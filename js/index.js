@@ -11,6 +11,7 @@
  *   - 元素   : 7元素を固定リストで「常に全種類表示」
  *   - 武器   : 全5種類を常時表示
  *   - レアリティ: データ内に存在する値を動的生成（★4 / ★5 など）
+ *   - 名前   : 部分一致（ひらがなでもカタカナの名前に一致）
  *   - 全条件 : AND で結合
  * ============================================================
  */
@@ -40,6 +41,7 @@ const filterState = {
   element: 'all',
   weapon:  'all',
   rarity:  'all',
+  word:    '',
 };
 
 /* ── キャッシュ ── */
@@ -111,6 +113,20 @@ async function fetchSummaries() {
 function buildFilters() {
   const bar = document.getElementById('filterBar');
   bar.innerHTML = '';
+
+  /* ── 名前検索 ─────────────────────────────────────── */
+  const search = document.createElement('input');
+  search.type = 'search';
+  search.id = 'nameSearch';
+  search.className = 'item-search';
+  search.placeholder = 'キャラ名で検索';
+  search.setAttribute('aria-label', 'キャラ名で検索');
+  search.addEventListener('input', () => {
+    filterState.word = toSearchText(search.value);
+    applyFilters();
+  });
+  bar.appendChild(search);
+  bar.appendChild(makeSeparator());
 
   /* ── 元素（固定7種、常時表示） ─────────────────────── */
   bar.appendChild(createLabel('元素'));
@@ -225,14 +241,21 @@ function onFilterClick(type, value, clickedBtn) {
    フィルター適用（AND条件）
    ============================================================ */
 
-/** filterState の3条件をすべてANDで適用してグリッドを再描画 */
+/** 検索用に、空白を除いて小文字にし、ひらがなをカタカナにそろえる */
+function toSearchText(s) {
+  return s.normalize('NFKC').replace(/\s/g, '').toLowerCase()
+    .replace(/[ぁ-ゖ]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+}
+
+/** filterState の条件をすべてANDで適用してグリッドを再描画 */
 function applyFilters() {
   const filtered = allCharacters.filter(c => {
     const elOk = filterState.element === 'all' || c.element === filterState.element;
     const wpOk = filterState.weapon  === 'all' || c.weapon  === filterState.weapon;
     const raOk = filterState.rarity  === 'all' || String(c.rarity) === filterState.rarity;
-    return elOk && wpOk && raOk;
+    return elOk && wpOk && raOk && toSearchText(c.name).includes(filterState.word);
   });
+  document.getElementById('itemCount').textContent = `${filtered.length}件 / 全${allCharacters.length}件`;
   renderGrid(filtered);
 }
 
@@ -244,13 +267,15 @@ function resetFilters() {
   filterState.element = 'all';
   filterState.weapon  = 'all';
   filterState.rarity  = 'all';
+  filterState.word    = '';
+  document.getElementById('nameSearch').value = '';
 
   // 全「全て」ボタンをアクティブに、他を非アクティブに
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.toggle('is-active', btn.dataset.filterValue === 'all');
   });
 
-  renderGrid(allCharacters);
+  applyFilters();
 }
 
 /* ============================================================
