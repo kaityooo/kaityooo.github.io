@@ -23,6 +23,8 @@ const TALENT_TYPES = {
   normal: '通常攻撃',
   skill:  '元素スキル',
   burst:  '元素爆発',
+  sprint: '特殊ダッシュ',
+  jump:   '特殊ジャンプ',
 };
 
 const WEAPONS = {
@@ -326,7 +328,7 @@ function fmtMult(v, usePercent = true) {
   if (v === null || v === undefined || v === '—') return '—';
   const n = Number(v);
   if (isNaN(n)) return String(v);
-  const formatted = Number.isInteger(n) ? String(n) : n.toFixed(1);
+  const formatted = String(Math.round(n * 100) / 100); // 小数は最大2桁（例: HP上限の6.26%）
   return usePercent ? `${formatted}%` : formatted;
 }
 

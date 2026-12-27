@@ -1,0 +1,1036 @@
+{
+ "characters": [
+  {
+   "id": "danica",
+   "name": "ダニカ",
+   "element": "electro",
+   "weapon": "claymore",
+   "rarity": 5,
+   "image": "images/charactericon/danica.webp"
+  },
+  {
+   "id": "anastasya",
+   "name": "アナスターシャ",
+   "element": "cryo",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/anastasya.webp"
+  },
+  {
+   "id": "mitya",
+   "name": "ミティヤ",
+   "element": "electro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/mitya.webp"
+  },
+  {
+   "id": "vodyanitsa",
+   "name": "ヴォジャニーツァ",
+   "element": "hydro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/vodyanitsa.webp"
+  },
+  {
+   "id": "vesna",
+   "name": "ヴェスナ",
+   "element": "anemo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/vesna.webp"
+  },
+  {
+   "id": "odette",
+   "name": "オデット",
+   "element": "cryo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/odette.webp"
+  },
+  {
+   "id": "sandrone",
+   "name": "サンドローネ",
+   "element": "cryo",
+   "weapon": "claymore",
+   "rarity": 5,
+   "image": "images/charactericon/sandrone.webp"
+  },
+  {
+   "id": "lohen",
+   "name": "ローエン",
+   "element": "cryo",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/lohen.webp"
+  },
+  {
+   "id": "nicole",
+   "name": "ニコ",
+   "element": "pyro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/nicole.webp"
+  },
+  {
+   "id": "linnea",
+   "name": "リンネア",
+   "element": "geo",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/linnea.webp"
+  },
+  {
+   "id": "varka",
+   "name": "ファルカ",
+   "element": "anemo",
+   "weapon": "claymore",
+   "rarity": 5,
+   "image": "images/charactericon/varka.webp"
+  },
+  {
+   "id": "columbina",
+   "name": "コロンビーナ",
+   "element": "hydro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/columbina.webp"
+  },
+  {
+   "id": "zibai",
+   "name": "兹白",
+   "element": "geo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/zibai.webp"
+  },
+  {
+   "id": "durin",
+   "name": "ドゥリン",
+   "element": "pyro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/durin.webp"
+  },
+  {
+   "id": "nefer",
+   "name": "ネフェル",
+   "element": "dendro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/nefer.webp"
+  },
+  {
+   "id": "lauma",
+   "name": "ラウマ",
+   "element": "dendro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/lauma.webp"
+  },
+  {
+   "id": "flins",
+   "name": "フリンズ",
+   "element": "electro",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/flins.webp"
+  },
+  {
+   "id": "ineffa",
+   "name": "イネファ",
+   "element": "electro",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/ineffa.webp"
+  },
+  {
+   "id": "skirk",
+   "name": "スカーク",
+   "element": "cryo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/skirk.webp"
+  },
+  {
+   "id": "escoffier",
+   "name": "エスコフィエ",
+   "element": "cryo",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/escoffier.webp"
+  },
+  {
+   "id": "varesa",
+   "name": "ヴァレサ",
+   "element": "electro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/varesa.webp"
+  },
+  {
+   "id": "yumemizukimizuki",
+   "name": "夢見月瑞希",
+   "element": "anemo",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/yumemizukimizuki.webp"
+  },
+  {
+   "id": "mavuika",
+   "name": "マーヴィカ",
+   "element": "pyro",
+   "weapon": "claymore",
+   "rarity": 5,
+   "image": "images/charactericon/mavuika.webp"
+  },
+  {
+   "id": "citlali",
+   "name": "シトラリ",
+   "element": "cryo",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/citlali.webp"
+  },
+  {
+   "id": "chasca",
+   "name": "チャスカ",
+   "element": "anemo",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/chasca.webp"
+  },
+  {
+   "id": "xilonen",
+   "name": "シロネン",
+   "element": "geo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/xilonen.webp"
+  },
+  {
+   "id": "kinich",
+   "name": "キィニチ",
+   "element": "dendro",
+   "weapon": "claymore",
+   "rarity": 5,
+   "image": "images/charactericon/kinich.webp"
+  },
+  {
+   "id": "mualani",
+   "name": "ムアラニ",
+   "element": "hydro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/mualani.webp"
+  },
+  {
+   "id": "emilie",
+   "name": "エミリエ",
+   "element": "dendro",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/emilie.webp"
+  },
+  {
+   "id": "sigewinne",
+   "name": "シグウィン",
+   "element": "hydro",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/sigewinne.webp"
+  },
+  {
+   "id": "clorinde",
+   "name": "クロリンデ",
+   "element": "electro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/clorinde.webp"
+  },
+  {
+   "id": "chiori",
+   "name": "千織",
+   "element": "geo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/chiori.webp"
+  },
+  {
+   "id": "xianyun",
+   "name": "閑雲",
+   "element": "anemo",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/xianyun.webp"
+  },
+  {
+   "id": "navia",
+   "name": "ナヴィア",
+   "element": "geo",
+   "weapon": "claymore",
+   "rarity": 5,
+   "image": "images/charactericon/navia.webp"
+  },
+  {
+   "id": "furina",
+   "name": "フリーナ",
+   "element": "hydro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/furina.webp"
+  },
+  {
+   "id": "wriothesley",
+   "name": "リオセスリ",
+   "element": "cryo",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/wriothesley.webp"
+  },
+  {
+   "id": "neuvillette",
+   "name": "ヌヴィレット",
+   "element": "hydro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/neuvillette.webp"
+  },
+  {
+   "id": "lyney",
+   "name": "リネ",
+   "element": "pyro",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/lyney.webp"
+  },
+  {
+   "id": "baizhu",
+   "name": "白朮",
+   "element": "dendro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/baizhu.webp"
+  },
+  {
+   "id": "dehya",
+   "name": "ディシア",
+   "element": "pyro",
+   "weapon": "claymore",
+   "rarity": 5,
+   "image": "images/charactericon/dehya.webp"
+  },
+  {
+   "id": "alhaitham",
+   "name": "アルハイゼン",
+   "element": "dendro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/alhaitham.webp"
+  },
+  {
+   "id": "wanderer",
+   "name": "放浪者",
+   "element": "anemo",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/wanderer.webp"
+  },
+  {
+   "id": "nahida",
+   "name": "ナヒーダ",
+   "element": "dendro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/nahida.webp"
+  },
+  {
+   "id": "nilou",
+   "name": "ニィロウ",
+   "element": "hydro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/nilou.webp"
+  },
+  {
+   "id": "cyno",
+   "name": "セノ",
+   "element": "electro",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/cyno.webp"
+  },
+  {
+   "id": "tighnari",
+   "name": "ティナリ",
+   "element": "dendro",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/tighnari.webp"
+  },
+  {
+   "id": "kamisatoayato",
+   "name": "神里綾人",
+   "element": "hydro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/kamisatoayato.webp"
+  },
+  {
+   "id": "yaemiko",
+   "name": "八重神子",
+   "element": "electro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/yaemiko.webp"
+  },
+  {
+   "id": "shenhe",
+   "name": "申鶴",
+   "element": "cryo",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/shenhe.webp"
+  },
+  {
+   "id": "aratakiitto",
+   "name": "荒瀧一斗",
+   "element": "geo",
+   "weapon": "claymore",
+   "rarity": 5,
+   "image": "images/charactericon/aratakiitto.webp"
+  },
+  {
+   "id": "raiden",
+   "name": "雷電将軍",
+   "element": "electro",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/raiden.webp"
+  },
+  {
+   "id": "sangonomiyakokomi",
+   "name": "珊瑚宮心海",
+   "element": "hydro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/sangonomiyakokomi.webp"
+  },
+  {
+   "id": "aloy",
+   "name": "アーロイ",
+   "element": "cryo",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/aloy.webp"
+  },
+  {
+   "id": "kamisatoayaka",
+   "name": "神里綾華",
+   "element": "cryo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/kamisatoayaka.webp"
+  },
+  {
+   "id": "yoimiya",
+   "name": "宵宮",
+   "element": "pyro",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/yoimiya.webp"
+  },
+  {
+   "id": "kazuha",
+   "name": "楓原万葉",
+   "element": "anemo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/kazuha.webp"
+  },
+  {
+   "id": "eula",
+   "name": "エウルア",
+   "element": "cryo",
+   "weapon": "claymore",
+   "rarity": 5,
+   "image": "images/charactericon/eula.webp"
+  },
+  {
+   "id": "xiao",
+   "name": "魈",
+   "element": "anemo",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/xiao.webp"
+  },
+  {
+   "id": "hutao",
+   "name": "胡桃",
+   "element": "pyro",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/hutao.webp"
+  },
+  {
+   "id": "ganyu",
+   "name": "甘雨",
+   "element": "cryo",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/ganyu.webp"
+  },
+  {
+   "id": "albedo",
+   "name": "アルベド",
+   "element": "geo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/albedo.webp"
+  },
+  {
+   "id": "zhongli",
+   "name": "鍾離",
+   "element": "geo",
+   "weapon": "polearm",
+   "rarity": 5,
+   "image": "images/charactericon/zhongli.webp"
+  },
+  {
+   "id": "tartaglia",
+   "name": "タルタリヤ",
+   "element": "hydro",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/tartaglia.webp"
+  },
+  {
+   "id": "jean",
+   "name": "ジン",
+   "element": "anemo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/jean.webp"
+  },
+  {
+   "id": "traveleranemo",
+   "name": "旅人（風）",
+   "element": "anemo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/traveler.webp"
+  },
+  {
+   "id": "travelercryo",
+   "name": "旅人（氷）",
+   "element": "cryo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/traveler.webp"
+  },
+  {
+   "id": "travelerdendro",
+   "name": "旅人（草）",
+   "element": "dendro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/traveler.webp"
+  },
+  {
+   "id": "travelerelectro",
+   "name": "旅人（雷）",
+   "element": "electro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/traveler.webp"
+  },
+  {
+   "id": "travelergeo",
+   "name": "旅人（岩）",
+   "element": "geo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/traveler.webp"
+  },
+  {
+   "id": "travelerhydro",
+   "name": "旅人（水）",
+   "element": "hydro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/traveler.webp"
+  },
+  {
+   "id": "travelerpyro",
+   "name": "旅人（炎）",
+   "element": "pyro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/traveler.webp"
+  },
+  {
+   "id": "diluc",
+   "name": "ディルック",
+   "element": "pyro",
+   "weapon": "claymore",
+   "rarity": 5,
+   "image": "images/charactericon/diluc.webp"
+  },
+  {
+   "id": "venti",
+   "name": "ウェンティ",
+   "element": "anemo",
+   "weapon": "bow",
+   "rarity": 5,
+   "image": "images/charactericon/venti.webp"
+  },
+  {
+   "id": "klee",
+   "name": "クレー",
+   "element": "pyro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/klee.webp"
+  },
+  {
+   "id": "qiqi",
+   "name": "七七",
+   "element": "cryo",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/qiqi.webp"
+  },
+  {
+   "id": "mona",
+   "name": "モナ",
+   "element": "hydro",
+   "weapon": "catalyst",
+   "rarity": 5,
+   "image": "images/charactericon/mona.webp"
+  },
+  {
+   "id": "keqing",
+   "name": "刻晴",
+   "element": "electro",
+   "weapon": "sword",
+   "rarity": 5,
+   "image": "images/charactericon/keqing.webp"
+  },
+  {
+   "id": "valeriy",
+   "name": "バレリー",
+   "element": "electro",
+   "weapon": "sword",
+   "rarity": 4,
+   "image": "images/charactericon/valeriy.webp"
+  },
+  {
+   "id": "alyosha",
+   "name": "アリョーシャ",
+   "element": "electro",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/alyosha.webp"
+  },
+  {
+   "id": "prune",
+   "name": "プルーネ",
+   "element": "anemo",
+   "weapon": "catalyst",
+   "rarity": 4,
+   "image": "images/charactericon/prune.webp"
+  },
+  {
+   "id": "illuga",
+   "name": "イルーガ",
+   "element": "geo",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/illuga.webp"
+  },
+  {
+   "id": "jahoda",
+   "name": "ヤフォダ",
+   "element": "anemo",
+   "weapon": "bow",
+   "rarity": 4,
+   "image": "images/charactericon/jahoda.webp"
+  },
+  {
+   "id": "aino",
+   "name": "アイノ",
+   "element": "hydro",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/aino.webp"
+  },
+  {
+   "id": "dahlia",
+   "name": "ダリア",
+   "element": "hydro",
+   "weapon": "sword",
+   "rarity": 4,
+   "image": "images/charactericon/dahlia.webp"
+  },
+  {
+   "id": "ifa",
+   "name": "イファ",
+   "element": "anemo",
+   "weapon": "catalyst",
+   "rarity": 4,
+   "image": "images/charactericon/ifa.webp"
+  },
+  {
+   "id": "iansan",
+   "name": "イアンサ",
+   "element": "electro",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/iansan.webp"
+  },
+  {
+   "id": "lanyan",
+   "name": "藍硯",
+   "element": "anemo",
+   "weapon": "catalyst",
+   "rarity": 4,
+   "image": "images/charactericon/lanyan.webp"
+  },
+  {
+   "id": "ororon",
+   "name": "オロルン",
+   "element": "electro",
+   "weapon": "bow",
+   "rarity": 4,
+   "image": "images/charactericon/ororon.webp"
+  },
+  {
+   "id": "kachina",
+   "name": "カチーナ",
+   "element": "geo",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/kachina.webp"
+  },
+  {
+   "id": "sethos",
+   "name": "セトス",
+   "element": "electro",
+   "weapon": "bow",
+   "rarity": 4,
+   "image": "images/charactericon/sethos.webp"
+  },
+  {
+   "id": "gaming",
+   "name": "嘉明",
+   "element": "pyro",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/gaming.webp"
+  },
+  {
+   "id": "chevreuse",
+   "name": "シュヴルーズ",
+   "element": "pyro",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/chevreuse.webp"
+  },
+  {
+   "id": "charlotte",
+   "name": "シャルロット",
+   "element": "cryo",
+   "weapon": "catalyst",
+   "rarity": 4,
+   "image": "images/charactericon/charlotte.webp"
+  },
+  {
+   "id": "lynette",
+   "name": "リネット",
+   "element": "anemo",
+   "weapon": "sword",
+   "rarity": 4,
+   "image": "images/charactericon/lynette.webp"
+  },
+  {
+   "id": "freminet",
+   "name": "フレミネ",
+   "element": "cryo",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/freminet.webp"
+  },
+  {
+   "id": "kirara",
+   "name": "綺良々",
+   "element": "dendro",
+   "weapon": "sword",
+   "rarity": 4,
+   "image": "images/charactericon/kirara.webp"
+  },
+  {
+   "id": "kaveh",
+   "name": "カーヴェ",
+   "element": "dendro",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/kaveh.webp"
+  },
+  {
+   "id": "mika",
+   "name": "ミカ",
+   "element": "cryo",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/mika.webp"
+  },
+  {
+   "id": "yaoyao",
+   "name": "ヨォーヨ",
+   "element": "dendro",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/yaoyao.webp"
+  },
+  {
+   "id": "faruzan",
+   "name": "ファルザン",
+   "element": "anemo",
+   "weapon": "bow",
+   "rarity": 4,
+   "image": "images/charactericon/faruzan.webp"
+  },
+  {
+   "id": "layla",
+   "name": "レイラ",
+   "element": "cryo",
+   "weapon": "sword",
+   "rarity": 4,
+   "image": "images/charactericon/layla.webp"
+  },
+  {
+   "id": "candace",
+   "name": "キャンディス",
+   "element": "hydro",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/candace.webp"
+  },
+  {
+   "id": "collei",
+   "name": "コレイ",
+   "element": "dendro",
+   "weapon": "bow",
+   "rarity": 4,
+   "image": "images/charactericon/collei.webp"
+  },
+  {
+   "id": "dori",
+   "name": "ドリー",
+   "element": "electro",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/dori.webp"
+  },
+  {
+   "id": "shikanoinheizou",
+   "name": "鹿野院平蔵",
+   "element": "anemo",
+   "weapon": "catalyst",
+   "rarity": 4,
+   "image": "images/charactericon/shikanoinheizou.webp"
+  },
+  {
+   "id": "kukishinobu",
+   "name": "久岐忍",
+   "element": "electro",
+   "weapon": "sword",
+   "rarity": 4,
+   "image": "images/charactericon/kukishinobu.webp"
+  },
+  {
+   "id": "yunjin",
+   "name": "雲菫",
+   "element": "geo",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/yunjin.webp"
+  },
+  {
+   "id": "gorou",
+   "name": "ゴロー",
+   "element": "geo",
+   "weapon": "bow",
+   "rarity": 4,
+   "image": "images/charactericon/gorou.webp"
+  },
+  {
+   "id": "thoma",
+   "name": "トーマ",
+   "element": "pyro",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/thoma.webp"
+  },
+  {
+   "id": "kujousara",
+   "name": "九条裟羅",
+   "element": "electro",
+   "weapon": "bow",
+   "rarity": 4,
+   "image": "images/charactericon/kujousara.webp"
+  },
+  {
+   "id": "sayu",
+   "name": "早柚",
+   "element": "anemo",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/sayu.webp"
+  },
+  {
+   "id": "yanfei",
+   "name": "煙緋",
+   "element": "pyro",
+   "weapon": "catalyst",
+   "rarity": 4,
+   "image": "images/charactericon/yanfei.webp"
+  },
+  {
+   "id": "rosaria",
+   "name": "ロサリア",
+   "element": "cryo",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/rosaria.webp"
+  },
+  {
+   "id": "diona",
+   "name": "ディオナ",
+   "element": "cryo",
+   "weapon": "bow",
+   "rarity": 4,
+   "image": "images/charactericon/diona.webp"
+  },
+  {
+   "id": "xinyan",
+   "name": "辛炎",
+   "element": "pyro",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/xinyan.webp"
+  },
+  {
+   "id": "lisa",
+   "name": "リサ",
+   "element": "electro",
+   "weapon": "catalyst",
+   "rarity": 4,
+   "image": "images/charactericon/lisa.webp"
+  },
+  {
+   "id": "barbara",
+   "name": "バーバラ",
+   "element": "hydro",
+   "weapon": "catalyst",
+   "rarity": 4,
+   "image": "images/charactericon/barbara.webp"
+  },
+  {
+   "id": "kaeya",
+   "name": "ガイア",
+   "element": "cryo",
+   "weapon": "sword",
+   "rarity": 4,
+   "image": "images/charactericon/kaeya.webp"
+  },
+  {
+   "id": "razor",
+   "name": "レザー",
+   "element": "electro",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/razor.webp"
+  },
+  {
+   "id": "amber",
+   "name": "アンバー",
+   "element": "pyro",
+   "weapon": "bow",
+   "rarity": 4,
+   "image": "images/charactericon/amber.webp"
+  },
+  {
+   "id": "xiangling",
+   "name": "香菱",
+   "element": "pyro",
+   "weapon": "polearm",
+   "rarity": 4,
+   "image": "images/charactericon/xiangling.webp"
+  },
+  {
+   "id": "beidou",
+   "name": "北斗",
+   "element": "electro",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/beidou.webp"
+  },
+  {
+   "id": "xingqiu",
+   "name": "行秋",
+   "element": "hydro",
+   "weapon": "sword",
+   "rarity": 4,
+   "image": "images/charactericon/xingqiu.webp"
+  },
+  {
+   "id": "ningguang",
+   "name": "凝光",
+   "element": "geo",
+   "weapon": "catalyst",
+   "rarity": 4,
+   "image": "images/charactericon/ningguang.webp"
+  },
+  {
+   "id": "fischl",
+   "name": "フィッシュル",
+   "element": "electro",
+   "weapon": "bow",
+   "rarity": 4,
+   "image": "images/charactericon/fischl.webp"
+  },
+  {
+   "id": "bennett",
+   "name": "ベネット",
+   "element": "pyro",
+   "weapon": "sword",
+   "rarity": 4,
+   "image": "images/charactericon/bennett.webp"
+  },
+  {
+   "id": "noelle",
+   "name": "ノエル",
+   "element": "geo",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/noelle.webp"
+  },
+  {
+   "id": "chongyun",
+   "name": "重雲",
+   "element": "cryo",
+   "weapon": "claymore",
+   "rarity": 4,
+   "image": "images/charactericon/chongyun.webp"
+  },
+  {
+   "id": "sucrose",
+   "name": "スクロース",
+   "element": "anemo",
+   "weapon": "catalyst",
+   "rarity": 4,
+   "image": "images/charactericon/sucrose.webp"
+  }
+ ]
+}

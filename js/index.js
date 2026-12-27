@@ -3,7 +3,8 @@
  * ============================================================
  * データ読み込みフロー:
  *   1. data/index.json からキャラクターID一覧を取得
- *   2. 各IDに対して data/{id}.json を並行fetch
+ *   2. data/characters.json（一覧用の要約）にあるキャラはそれを使い、
+ *      ないキャラだけ data/{id}.json を並行fetch
  *   3. 成功分のみ統合してグリッド表示（一部失敗しても継続）
  *
  * フィルター仕様:
@@ -61,10 +62,11 @@ async function init() {
       throw new Error('data/index.json に有効な characters 配列がありません');
     }
 
-    // Step 2: 各 {id}.json を並行fetch（失敗した個別ファイルはスキップ）
+    // Step 2: 要約にないキャラだけ {id}.json を並行fetch（失敗した個別ファイルはスキップ）
+    const summaries = await fetchSummaries();
     const results = await Promise.allSettled(
       indexData.characters.map(id =>
-        fetch(`data/${id}.json`).then(r => {
+        summaries.get(id) || fetch(`data/${id}.json`).then(r => {
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           return r.json();
         })
@@ -87,6 +89,18 @@ async function init() {
   } catch (e) {
     console.error('[index.js] 初期化エラー:', e);
     showGridError(e.message);
+  }
+}
+
+/** 一覧用の要約を id → データ の Map で返す（読めなければ空。個別ファイルで補う） */
+async function fetchSummaries() {
+  try {
+    const res = await fetch('data/characters.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return new Map((await res.json()).characters.map(c => [c.id, c]));
+  } catch (e) {
+    console.warn('[index.js] data/characters.json を読み込めませんでした', e.message);
+    return new Map();
   }
 }
 
@@ -285,8 +299,8 @@ function makeCard(c) {
 
   const imageHTML = c.image
     ? `<img src="${c.image}" alt="${c.name}" loading="lazy"
-         onerror="this.parentElement.innerHTML='<div class=\\'char-card__placeholder\\'>${elIconHTML(c.element, 56)}</div>`
-    : `<div class="char-card__placeholder">${elIconHTML(c.element, 56)}</div>`;
+         onerror="this.outerHTML=placeholderHTML('${c.element}')">`
+    : placeholderHTML(c.element);
 
   const a = document.createElement('a');
   a.href = `character.html?id=${c.id}`;
@@ -327,6 +341,11 @@ function elIconHTML(element, size = 18) {
                alt="${info.name}" width="${size}" height="${size}"
                style="object-fit:contain;vertical-align:middle"
                onerror="this.style.display='none'">`;
+}
+
+/** 画像がないカードに出す、大きな元素アイコン */
+function placeholderHTML(element) {
+  return `<div class="char-card__placeholder">${elIconHTML(element, 56)}</div>`;
 }
 
 /** グリッドにエラーメッセージを表示 */
