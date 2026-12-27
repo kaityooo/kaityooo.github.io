@@ -1,0 +1,30 @@
+{
+  "id": "wastergreatsword",
+  "name": "訓練用大剣",
+  "nameEn": "Waster Greatsword",
+  "type": "claymore",
+  "rarity": 1,
+  "version": "1.0",
+  "image": "images/weapons/wastergreatsword.webp",
+  "description": "剣の形をした、ただの厚い鉄の断片。意志の強い人が持つと、岩をも切り裂く力を発揮する。",
+  "subStat": null,
+  "levels": [
+    1,
+    20,
+    40,
+    50,
+    60,
+    70
+  ],
+  "atk": [
+    23,
+    56,
+    102,
+    130,
+    158,
+    185
+  ],
+  "sub": null,
+  "effectName": null,
+  "effects": []
+}

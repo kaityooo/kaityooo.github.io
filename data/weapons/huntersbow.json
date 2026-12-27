@@ -1,0 +1,30 @@
+{
+  "id": "huntersbow",
+  "name": "狩猟弓",
+  "nameEn": "Hunter's Bow",
+  "type": "bow",
+  "rarity": 1,
+  "version": "1.0",
+  "image": "images/weapons/huntersbow.webp",
+  "description": "狩人が奏でる音楽は二つの音色で構成される。弦が震える音と矢が空気を破る唸り声である。",
+  "subStat": null,
+  "levels": [
+    1,
+    20,
+    40,
+    50,
+    60,
+    70
+  ],
+  "atk": [
+    23,
+    56,
+    102,
+    130,
+    158,
+    185
+  ],
+  "sub": null,
+  "effectName": null,
+  "effects": []
+}

@@ -1,0 +1,30 @@
+{
+  "id": "seasonedhuntersbow",
+  "name": "歴戦の狩猟弓",
+  "nameEn": "Seasoned Hunter's Bow",
+  "type": "bow",
+  "rarity": 2,
+  "version": "1.0",
+  "image": "images/weapons/seasonedhuntersbow.webp",
+  "description": "長い年月の中で、経験と手入れを重ねたもの。射手の動きに合わせてくれる使いやすい弓。",
+  "subStat": null,
+  "levels": [
+    1,
+    20,
+    40,
+    50,
+    60,
+    70
+  ],
+  "atk": [
+    33,
+    80,
+    139,
+    174,
+    209,
+    243
+  ],
+  "sub": null,
+  "effectName": null,
+  "effects": []
+}

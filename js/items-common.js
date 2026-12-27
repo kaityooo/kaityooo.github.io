@@ -1,0 +1,146 @@
+/**
+ * items-common.js — 武器・聖遺物ページの共通処理
+ */
+
+const WEAPON_TYPES = [
+  { value: 'sword',    name: '片手剣',   icon: '⚔️' },
+  { value: 'claymore', name: '両手剣',   icon: '🗡️' },
+  { value: 'polearm',  name: '長柄武器', icon: '🔱' },
+  { value: 'bow',      name: '弓',       icon: '🏹' },
+  { value: 'catalyst', name: '法器',     icon: '📖' },
+];
+
+const PIECE_SLOTS = {
+  flower:  { name: '生の花', icon: '🌸' },
+  plume:   { name: '死の羽', icon: '🪶' },
+  sands:   { name: '時の砂', icon: '⏳' },
+  goblet:  { name: '空の杯', icon: '🏆' },
+  circlet: { name: '理の冠', icon: '👑' },
+};
+
+const weaponType = value => WEAPON_TYPES.find(t => t.value === value) || { name: value, icon: '' };
+
+async function fetchJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url} の取得失敗 (HTTP ${res.status})`);
+  return res.json();
+}
+
+/** 画像がない、または読み込めないときは絵文字を表示する */
+function itemImageHTML(image, alt, icon) {
+  const placeholder = `<span class="item-placeholder" aria-hidden="true">${icon}</span>`;
+  return image
+    ? `<img src="${image}" alt="${alt}" loading="lazy" onerror="this.nextElementSibling.hidden=false;this.remove()">
+       ${placeholder.replace('>', ' hidden>')}`
+    : placeholder;
+}
+
+/** 一覧ページのカード */
+function makeItemCard({ href, image, icon, name, rarity, badge, meta }) {
+  const a = document.createElement('a');
+  a.href = href;
+  a.className = 'char-card item-card';
+  a.dataset.rarity = rarity;
+  a.innerHTML = `
+    <div class="char-card__rarity-line"></div>
+    <div class="char-card__image">
+      ${itemImageHTML(image, name, icon)}
+      ${badge ? `<div class="char-card__element-icon" aria-hidden="true">${badge}</div>` : ''}
+    </div>
+    <div class="char-card__body">
+      <div class="char-card__name" title="${name}">${name}</div>
+      <div class="char-card__meta">
+        <span class="item-card__meta">${meta}</span>
+        <span class="char-card__stars" aria-label="★${rarity}">${'★'.repeat(rarity)}</span>
+      </div>
+    </div>`;
+  return a;
+}
+
+/**
+ * 検索欄と絞り込みボタンを備えた一覧を作る
+ * @param {object}   opt
+ * @param {Array}    opt.items   - 全データ（name を持つこと）
+ * @param {Array}    opt.filters - [{ key, label, options: [{ value, label, className }] }]
+ * @param {Function} opt.toCard  - 1件分のデータから makeItemCard の引数を作る
+ * @param {string}   opt.noun    - 「武器」など、件数表示に使う名前
+ */
+function initItemList({ items, filters, toCard, noun }) {
+  const bar   = document.getElementById('filterBar');
+  const grid  = document.getElementById('itemGrid');
+  const count = document.getElementById('itemCount');
+  const state = {};
+
+  bar.innerHTML = '';
+  const search = document.createElement('input');
+  search.type = 'search';
+  search.className = 'item-search';
+  search.placeholder = `${noun}名で検索`;
+  search.setAttribute('aria-label', `${noun}名で検索`);
+  search.addEventListener('input', apply);
+  bar.appendChild(search);
+
+  filters.forEach(({ key, label, options }) => {
+    state[key] = 'all';
+    const row = document.createElement('div');
+    row.className = 'item-filter-row';
+    row.innerHTML = `<span class="filter-bar__label">${label}</span>`;
+    [{ value: 'all', label: '全て' }, ...options].forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = `filter-btn ${o.className || ''}`;
+      btn.dataset.value = o.value;
+      btn.textContent = o.label;
+      btn.addEventListener('click', () => { state[key] = o.value; apply(); });
+      row.appendChild(btn);
+    });
+    row.dataset.key = key;
+    bar.appendChild(row);
+  });
+
+  function apply() {
+    bar.querySelectorAll('.filter-btn').forEach(btn => {
+      const active = state[btn.parentElement.dataset.key] === btn.dataset.value;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active);
+    });
+
+    const word = search.value.trim().toLowerCase();
+    const hits = items.filter(item =>
+      item.name.toLowerCase().includes(word) &&
+      filters.every(({ key }) => state[key] === 'all' || String(item[key]) === state[key]));
+
+    count.textContent = `${hits.length}件 / 全${items.length}件`;
+    grid.innerHTML = '';
+    if (hits.length) {
+      grid.append(...hits.map(item => makeItemCard(toCard(item))));
+      return;
+    }
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <p>該当する${noun}はありません</p>
+        <button class="filter-btn" style="margin-top:16px">フィルターをリセット</button>
+      </div>`;
+    grid.querySelector('button').addEventListener('click', () => {
+      search.value = '';
+      filters.forEach(({ key }) => { state[key] = 'all'; });
+      apply();
+    });
+  }
+
+  apply();
+}
+
+/** データ内にあるレアリティだけを絞り込みボタンにする */
+function rarityOptions(items) {
+  return [...new Set(items.map(i => i.rarity))].sort((a, b) => b - a)
+    .map(r => ({ value: String(r), label: '★'.repeat(r), className: `filter-btn--rarity filter-btn--rarity-${r}` }));
+}
+
+function showItemError(container, title, backHref) {
+  container.innerHTML = `
+    <div class="error-state" style="grid-column:1/-1">
+      <h2>⚠️ ${title}</h2>
+      <p>時間をおいて再読み込みするか、一覧から選び直してください。</p>
+      ${backHref ? `<div style="margin-top:20px"><a href="${backHref}" class="back-btn">← 一覧に戻る</a></div>` : ''}
+    </div>`;
+}

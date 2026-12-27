@@ -1,0 +1,3340 @@
+{
+  "artifacts": [
+    {
+      "id": "epochaladvent",
+      "name": "創始の遺物",
+      "nameEn": "Epochal Advent",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "7.3",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "装備者が元素スキル、元素爆発を発動した時、または通常攻撃を行った時、「星火」を1点獲得する。これは最大2点まで所持できる。「星火」を所持している時、装備者は「不滅の光」を獲得し、与える氷元素ダメージの会心率+20%。このダメージが星反応ダメージであった場合、会心率が追加で+20%。装備者がフィールド上にいる時、3秒ごとに「星火」は1点クリアされる。「星火」がすべて消えると、「不滅の光」もクリアされる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "恩寵の華",
+          "description": "約束された繁栄を象徴する、永遠に枯れることのない花。高天が惜しみなく大地に注いだ愛の証でもある。",
+          "image": "images/artifacts/epochaladvent_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "承命の羽",
+          "description": "高天への忠誠を象徴する、色褪せぬ羽。忠誠に対する最良の報いは、忠誠そのものである。",
+          "image": "images/artifacts/epochaladvent_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "信仰の日時計",
+          "description": "篤い信仰を象徴する、決して止まることのない日時計。「永遠」を守るためならば、いかなる代償も厭わない。",
+          "image": "images/artifacts/epochaladvent_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "忠実の杯",
+          "description": "揺るがぬ忠節を象徴する、堅忍の涙をなみなみと湛えた杯。ひとりではなく、すべての人を愛さねばならない。",
+          "image": "images/artifacts/epochaladvent_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "正義の冠",
+          "description": "永遠の正義を象徴する、不滅の朽ちぬ冠。正義の前に求められるのは、理解ではなく服従である。",
+          "image": "images/artifacts/epochaladvent_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "empyreansojourn",
+      "name": "遥天奉翠華引",
+      "nameEn": "Empyrean Sojourn",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "7.3",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素チャージ効率+20%。"
+        },
+        {
+          "count": 4,
+          "text": "装備者の元素スキルと元素爆発のダメージ+25%。<br>霄灯が再び空に昇る時、新たな加護を得られるかもしれない…"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "露滴る塵の花",
+          "description": "翠玉で作られた精巧な花。かつてある楽師が友人に友情のしるしとして贈った。",
+          "image": "images/artifacts/empyreansojourn_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "清流の拾い羽",
+          "description": "翠玉があしらわれた鳥の羽根。かつてある楽師が瑶琴の琴柱に載せていた。",
+          "image": "images/artifacts/empyreansojourn_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "宵張の玉時計",
+          "description": "翠玉で作られた日時計。夜は当然、時間を計ることができない。",
+          "image": "images/artifacts/empyreansojourn_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "春景に交す杯",
+          "description": "翠玉で作られた杯。かつてある楽師が瑶琴の傍らに置いていた。",
+          "image": "images/artifacts/empyreansojourn_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "晴れ雲の宝冠",
+          "description": "翠玉から彫り出された髪飾り。かつてある楽師が化粧箱の中で大切に保管していた。",
+          "image": "images/artifacts/empyreansojourn_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "scarletproof",
+      "name": "紅血の証",
+      "nameEn": "Scarlet Proof",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "7.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "装備者が星拡散反応を起こした後の10秒間、会心率+16%、星拡散反応ダメージ+40%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "献身に感謝を",
+          "description": "鮮やかな赤い花飾り。炎のごとき栄光の象徴。",
+          "image": "images/artifacts/scarletproof_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "功績に栄光を",
+          "description": "鮮やかな赤い羽根ペン。最も若き血に贈られる。",
+          "image": "images/artifacts/scarletproof_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "歳月の贈呈を",
+          "description": "鮮やかな赤い懐中時計。とある会話の終わりの時を刻んでいる。",
+          "image": "images/artifacts/scarletproof_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "聖杯に血涙を",
+          "description": "鮮やかな赤い酒瓶。何が入っていたかは、知らないままでいたほうがいい。",
+          "image": "images/artifacts/scarletproof_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "信仰に追悼を",
+          "description": "鮮やかな赤い被り物。この被り物が、誰かを守れた過去がありますように。",
+          "image": "images/artifacts/scarletproof_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "heartofthefurnace",
+      "name": "炉炎溶錬の心",
+      "nameEn": "Heart of the Furnace",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "7.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "装備者が星反応を起こす、または星反応ダメージを与えた後の12秒間、攻撃力+12%、近くにいるチーム内のすべてのキャラクターが与える星反応ダメージ+50%。装備したキャラクターが待機している場合にも効果を発動できる。同じ名前の聖遺物セットによるダメージアップ効果は重ね掛けできない。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "鋳造者の推察",
+          "description": "彼は知っていた——人の心とは、炉心の温度のように数値で測れるものではないことを。",
+          "image": "images/artifacts/heartofthefurnace_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "鋳造者の観測",
+          "description": "彼は知っていた——世の移ろいとは、炉心の色のように観察によって結果が分かるものではないことを。",
+          "image": "images/artifacts/heartofthefurnace_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "鋳造者の計算",
+          "description": "彼は知っていた——権勢の移り変わりとは、炉心のエネルギーのようにスイッチで制御できるものではないことを。",
+          "image": "images/artifacts/heartofthefurnace_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "鋳造者の寛容",
+          "description": "彼は知っていた——友情とは、炉心の炎のように燃料さえ与えれば燃え続けるものではないことを。",
+          "image": "images/artifacts/heartofthefurnace_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "鋳造者の遺志",
+          "description": "彼は知っていた——揺るがぬ理想とは、炉心の輝きのように後継者へと受け継がれるものではないことを。",
+          "image": "images/artifacts/heartofthefurnace_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "celestialgift",
+      "name": "天からの贈り物",
+      "nameEn": "Celestial Gift",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "6.6",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素チャージ効率+20%。"
+        },
+        {
+          "count": 4,
+          "text": "装備者が「魔女の課題」をクリアしている場合、元素スキルを発動すると、「天光の導き」効果を獲得する。この効果は装備者の元素タイプに基づき、付近にいるチーム全員に当該元素ダメージ+20%のバフを付与する。継続時間20秒。装備者が待機中でも発動可能。同じ聖遺物セットによるダメージアップ効果は重ね掛けできない。<br>・チームが「魔導秘儀」効果を持っている時、「天光の導き」効果は「浮世の頌歌」に強化される。装備者の元素タイプに加え、フィールド上にいる自身のキャラクターの元素タイプに基づき、周囲のチーム全員に当該元素のダメージアップ効果を付与する。さらに、上記2種類の元素ダメージアップ効果は40%までアップする。同じ元素タイプの元素ダメージアップ効果は重ね掛けできない。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "天より授かりし芳香",
+          "description": "高天が御使に授けた不凋花。終わりのない生命力は貪欲な心を生み出した。",
+          "image": "images/artifacts/celestialgift_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "天より授かりし終焉",
+          "description": "高天が御使に授けた往生の羽。あらゆる罪は運命の果てで赦される。",
+          "image": "images/artifacts/celestialgift_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "天より授かりし命令",
+          "description": "高天が御使に授けた時に逆らう日時計。越えられない禁制は怒りの集う淵藪となった。",
+          "image": "images/artifacts/celestialgift_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "天より授かりし賞賜",
+          "description": "高天が御使に授けた甘美なる霊酒。永遠に続く饗宴が欲望の扉を開いた。",
+          "image": "images/artifacts/celestialgift_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "天より授かりし栄冠",
+          "description": "高天が御使に授けた華麗なる冠。何者にも縛られない権力は傲慢な心を助長した。",
+          "image": "images/artifacts/celestialgift_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "disenchantmentindeepshadow",
+      "name": "影に沈む幻",
+      "nameEn": "Disenchantment in Deep Shadow",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "6.6",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "超電導反応によるダメージ+80%、星電導反応によるダメージ+40%。装備者が超電導または星電導反応の影響を受けた敵を攻撃する時、その攻撃の会心率+16%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "栄光の儀に留まる色彩",
+          "description": "それは彼女が氷のように冷たい手を持つ友人から贈られた、フラワーリボンである。",
+          "image": "images/artifacts/disenchantmentindeepshadow_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "創造に留まる鋒鋩",
+          "description": "それは彼女が自身の随行者に贈った、かつて荒唐無稽な夢を綴った羽根ペンである。",
+          "image": "images/artifacts/disenchantmentindeepshadow_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "偉大なる夢の目醒めに留まる刻",
+          "description": "それは彼女が寡黙な錬金術師に贈った、あらゆる予定を知らせる時計である。",
+          "image": "images/artifacts/disenchantmentindeepshadow_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "祝典に留まる喝采",
+          "description": "それは彼女が自身の同僚から贈られた、祝いの品としての酒杯である。",
+          "image": "images/artifacts/disenchantmentindeepshadow_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "墜落に留まる振り子",
+          "description": "それは彼女が自身の唯一の主から授かった、褒美としての装飾品である。",
+          "image": "images/artifacts/disenchantmentindeepshadow_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "aubadeofmorningstarandmoon",
+      "name": "暁の星と月の歌",
+      "nameEn": "Aubade of Morningstar and Moon",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "6.3",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素熟知+80。"
+        },
+        {
+          "count": 4,
+          "text": "装備者が待機中の時、与える月反応のダメージ+20%。チーム全体の月兆レベルが満照以上の時、与える月反応のダメージがさらに+40%。上記効果は装備者がフィールド上に3秒間滞在すると解除される。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "月に捧ぐ夢華",
+          "description": "空月の女神の彫像を作っていた古代の匠が、その美しい姿を表現すべく精巧に彫った花飾り。",
+          "image": "images/artifacts/aubadeofmorningstarandmoon_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "月に捧ぐ彩光",
+          "description": "空月のために祈祷文を書いていた古代の司祭が、無数の発想を得ていた羽根ペン。",
+          "image": "images/artifacts/aubadeofmorningstarandmoon_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "月に捧ぐ終幕",
+          "description": "空月に真相を求めた古代の賢者が、終末の時を記録するために用意した砂時計。",
+          "image": "images/artifacts/aubadeofmorningstarandmoon_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "月に捧ぐ祭礼",
+          "description": "空月に祭祀を捧げていた古代の信者が、儀式の最後の宴で失くした酒杯。",
+          "image": "images/artifacts/aubadeofmorningstarandmoon_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "月に捧ぐ銀冠",
+          "description": "空月に讃美歌を捧げていた古代の詩人が、最後の一音節を詠み終えた時に取り出した銀の冠。",
+          "image": "images/artifacts/aubadeofmorningstarandmoon_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "adaycarvedfromrisingwinds",
+      "name": "風立ちの日",
+      "nameEn": "A Day Carved From Rising Winds",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "6.3",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "通常攻撃、重撃、元素スキル、または元素爆発が敵に命中すると、継続時間6秒の「風と牧歌の寵愛」を獲得する。「風と牧歌の寵愛」：攻撃力+25%。装備者が「魔女の課題」をクリアしている場合、「風と牧歌の寵愛」は「風と牧歌の決意」に強化され、「魔女の課題」をクリアした装備者の会心率+20%。装備したキャラクターが待機している場合にも効果を発動できる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "風花の箴言",
+          "description": "永遠に散ることのない青い花。遥か昔、千の風と花を呼ぶ流浪の少女のものだったと言われている。",
+          "image": "images/artifacts/adaycarvedfromrisingwinds_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "朝日の誓約",
+          "description": "夜明けのように純粋な青色をした羽根飾り。遥か昔、名を捨てた侍従のものだったと伝えられる。",
+          "image": "images/artifacts/adaycarvedfromrisingwinds_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "春奏の一時",
+          "description": "青い砂が入った砂時計。しかし、逆さまにしても、中の砂は全く動かない。",
+          "image": "images/artifacts/adaycarvedfromrisingwinds_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "無言の酒宴",
+          "description": "古の青い酒杯。遥か昔、とある無名の吟遊詩人のものであったと言われている。",
+          "image": "images/artifacts/adaycarvedfromrisingwinds_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "愛慕の恋歌",
+          "description": "青玉と青い水晶があしらわれた華麗な髪飾り。遥か昔、烈風の王が寵愛していた者に贈ったのものだと言われている。",
+          "image": "images/artifacts/adaycarvedfromrisingwinds_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "nightoftheskysunveiling",
+      "name": "天穹の顕現せし夜",
+      "nameEn": "Night of the Sky's Unveiling",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "6.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素熟知+80。"
+        },
+        {
+          "count": 4,
+          "text": "付近にいるチーム内キャラクターが月反応を起こした時に装備者がフィールドにいる場合、4秒間継続する「月輝明光・蓄念」効果を獲得する。「月輝明光・蓄念」：チームの月兆が初照/満照の時、会心率+15%/30%。チーム内キャラクターの「月輝明光」効果が1種類存在するごとに、チーム内キャラクターが起こす月反応のダメージ+10%。「月輝明光」によって生じた効果は重ね掛け不可。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "渇真の花",
+          "description": "花の形に彫られた聖物。花のように咲き誇る、何らかの恐ろしい存在を象徴しているようだ。",
+          "image": "images/artifacts/nightoftheskysunveiling_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "深罪の羽",
+          "description": "フェルト帽にあしらわれていた深みのある羽飾り。華やかさを追い求めるスネージナヤの貴族たちには、受け入れられそうにない。",
+          "image": "images/artifacts/nightoftheskysunveiling_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "告諭の鐘",
+          "description": "神秘的な力で作動している精巧なボンボン時計。しかし、その役割は時間を示すことではないようだ。",
+          "image": "images/artifacts/nightoftheskysunveiling_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "満溢の壺",
+          "description": "宮廷の宴会で使われる特別な酒杯。かつては、とあるマジックのパフォーマンスにも使われていた。",
+          "image": "images/artifacts/nightoftheskysunveiling_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "永劫の冠",
+          "description": "罪人のサークレットをモチーフに作られた冠。ある者の心の中において、愛と罪は元を辿れば同じものなのかもしれない。",
+          "image": "images/artifacts/nightoftheskysunveiling_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "silkenmoonsserenade",
+      "name": "月を紡ぐ夜の歌",
+      "nameEn": "Silken Moon's Serenade",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "6.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素チャージ効率+20%。"
+        },
+        {
+          "count": 4,
+          "text": "元素ダメージを与えた時、8秒間継続する「月輝明光・崇拝」効果を獲得する。「月輝明光・崇拝」：チームの月兆が初照/満照の時、チーム全員の元素熟知+60/120。装備者が待機中でも、上記効果を発動できる。チーム内キャラクターの「月輝明光」効果が1種類存在するごとに、チーム内キャラクターが起こす月反応のダメージ+10%。「月輝明光」によって生じた効果は重ね掛け不可。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "彷徨える者の涙晶",
+          "description": "穢れなき花。氷風によって永遠の美しさが保たれていると言われている。",
+          "image": "images/artifacts/silkenmoonsserenade_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "祝福されし者の白羽",
+          "description": "穢れなき羽飾り。最初の詠月使が自ら作ったと言われている。",
+          "image": "images/artifacts/silkenmoonsserenade_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "霜祀者の狂宴",
+          "description": "穢れなき時計。かつての持ち主の執念と共に、今は動きを止めている。",
+          "image": "images/artifacts/silkenmoonsserenade_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "純粋なる者の歓喜",
+          "description": "穢れなき銀の盃。かつては霜月の子の儀式において、聖器として使われていたらしい。現在はもう、こうした盃が儀式で使われることはない。",
+          "image": "images/artifacts/silkenmoonsserenade_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "神託者の聖冠",
+          "description": "穢れなき頭飾り。蒼樹の御使いの角を模して作られたようだ。",
+          "image": "images/artifacts/silkenmoonsserenade_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "longnightsoath",
+      "name": "長き夜の誓い",
+      "nameEn": "Long Night's Oath",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "5.5",
+      "effects": [
+        {
+          "count": 2,
+          "text": "落下攻撃の与えるダメージ+25%。"
+        },
+        {
+          "count": 4,
+          "text": "装備者の落下攻撃/重撃/元素スキルが敵に命中した後、「永遠に輝く流光」効果を1/2/2層獲得する。落下攻撃、重撃、または元素スキルによるこの効果はそれぞれ1秒毎に1回のみ発動可能。「永遠に輝く流光」：落下攻撃ダメージ+15%、継続時間6秒、最大5層まで重ね掛け可能。継続時間は層ごとに独立してカウントされる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "ライトキーパーの誓い",
+          "description": "ライトキーパーが身につけていた鉄の花。永遠に見守るという誓いを示している。",
+          "image": "images/artifacts/longnightsoath_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "夜鳴鶯の尾羽",
+          "description": "夜鳴鶯の羽根を使って作られた帽子の飾り。その形は最初のライトブリンガーが決めたものらしい。",
+          "image": "images/artifacts/longnightsoath_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "不死者の弔鐘",
+          "description": "黒淵を歩く戦士が携帯する銅の鈴。光のない夜に、その悲鳴がよく耳に届く。",
+          "image": "images/artifacts/longnightsoath_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "未だ鳴らざる笛",
+          "description": "かつて、誓約を交わした者を召集するための角笛。今はもう使われていない。",
+          "image": "images/artifacts/longnightsoath_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "染められし羽兜",
+          "description": "古くて重い兜。北の古い戦士一族に受け継がれる象徴物である。",
+          "image": "images/artifacts/longnightsoath_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "finaleofthedeepgalleries",
+      "name": "深廊の終曲",
+      "nameEn": "Finale of the Deep Galleries",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "5.5",
+      "effects": [
+        {
+          "count": 2,
+          "text": "氷元素ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "装備者の元素エネルギーが0の時、通常攻撃ダメージ+60%、元素爆発ダメージ+60%。装備者の通常攻撃がダメージを与えた後、上記元素爆発ダメージアップ効果は6秒間無効になる。装備者の元素爆発がダメージを与えた後、上記通常攻撃ダメージアップ効果は6秒間無効になる。キャラクターが待機中でも発動できる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "深廊に響く歌",
+          "description": "北国の宝石から作られた氷の花。花びらは長い年月の中で粉々になった。",
+          "image": "images/artifacts/finaleofthedeepgalleries_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "深廊の遥かな契り",
+          "description": "北国の宝石から作られた羽飾り。この世のものとは思えない幽かな光をちらつかせている。",
+          "image": "images/artifacts/finaleofthedeepgalleries_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "深廊が埋もれる刻",
+          "description": "北国の宝石から作られた懐中時計。針は消え去る瞬間に、永久に止まることとなった。",
+          "image": "images/artifacts/finaleofthedeepgalleries_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "深廊の招宴",
+          "description": "北国の宝石から作られた盃。古い文明が高天に献上していた礼器だと言われている。",
+          "image": "images/artifacts/finaleofthedeepgalleries_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "深廊の失われた冠",
+          "description": "かつての持ち主の心のように「執念」に染まった兜。額の部分に飾られている宝石は、さらに古い時代のものらしい。",
+          "image": "images/artifacts/finaleofthedeepgalleries_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "scrolloftheheroofcindercity",
+      "name": "灰燼の都に立つ英雄の絵巻",
+      "nameEn": "Scroll of the Hero of Cinder City",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "5.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "付近にいるチーム内キャラクターが「夜魂バースト」を起こすと、装備者は元素エネルギーを6ポイント回復する。"
+        },
+        {
+          "count": 4,
+          "text": "装備者が自身の元素タイプの関連元素反応を起こした後、周囲のチーム全員の、該当元素反応の関連元素タイプのダメージ+12%、継続時間15秒。この効果を発動した時に、装備者が「夜魂の加護」状態にあった場合、周囲チーム全員の前述の元素タイプのダメージがさらに+28%、継続時間20秒。装備者が待機中でも、上記効果を発動できる。同名の聖遺物セットによるダメージアップ効果は重ね掛け不可。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "獣使いの護符",
+          "description": "火打ち石と竜晶を彫って作られた花。これを身に付ける者は、獣使いとしての資格を得たとされる。",
+          "image": "images/artifacts/scrolloftheheroofcindercity_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "登山者の標",
+          "description": "登山者が道を示すために使う標。鳥の羽根のような形をしており、道端に立っていると、ひときわ目立つ。",
+          "image": "images/artifacts/scrolloftheheroofcindercity_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "秘術家の金皿",
+          "description": "太陽の形をした金の皿。龍の模様は、まるで生と死の循環を象徴しているようだ。",
+          "image": "images/artifacts/scrolloftheheroofcindercity_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "遊学者の爪型杯",
+          "description": "竜の爪のような形をした奇妙な盃。製造者にはきっと特別な意図があったのだろう。",
+          "image": "images/artifacts/scrolloftheheroofcindercity_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "呪戦士の羽面",
+          "description": "羽を使って作られた、鷹に似た面。多くの伝説が残されている。",
+          "image": "images/artifacts/scrolloftheheroofcindercity_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "obsidiancodex",
+      "name": "黒曜の秘典",
+      "nameEn": "Obsidian Codex",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "5.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "装備者が夜魂の加護状態にあり、かつフィールド上にいる時、与えるダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "装備者がフィールド上で夜魂値を1消費すると、会心率+40%、継続時間6秒。この効果は1秒毎に1回のみ発動可能。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "異種の期待",
+          "description": "黒い晶石でできた精巧な花。夜になると神秘的な光を放つという。",
+          "image": "images/artifacts/obsidiancodex_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "霊髄の根源",
+          "description": "古龍の翼を模して作られた羽飾り。忘れ去られた歴史の証であるかもしれない。",
+          "image": "images/artifacts/obsidiancodex_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "夜域の神話",
+          "description": "時計でも羅針盤でもない、謎の道具。今やその用途を知る者はいない。",
+          "image": "images/artifacts/obsidiancodex_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "紛争の前夜",
+          "description": "石を気まぐれにねじって叩いて作ったかのような容器。そのような腕力の持ち主とは、一体何者なのだろうか…",
+          "image": "images/artifacts/obsidiancodex_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "諸聖の栄冠",
+          "description": "黒曜石の宝冠。その昔、高貴なる部族の長の戴冠式に使われていた。",
+          "image": "images/artifacts/obsidiancodex_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "fragmentofharmonicwhimsy",
+      "name": "諧律奇想の断章",
+      "nameEn": "Fragment of Harmonic Whimsy",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "4.6",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "命の契約の数値が増減する時、キャラクターの与えるダメージ+18%、継続時間6秒、最大3層まで重ね掛け可能。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "響き合う諧律の前奏",
+          "description": "黄金と青き石で飾られた咲き誇る花。かつて、不滅の者に与えられた栄章であった。",
+          "image": "images/artifacts/fragmentofharmonicwhimsy_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "古海の幽深なる夜想",
+          "description": "伝説の金の蜂の羽根を真似て作られた羽飾り。そよ風に吹かれて微かに震える。",
+          "image": "images/artifacts/fragmentofharmonicwhimsy_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "運命と輪廻の諧謔",
+          "description": "運命の輪を模して作られた時計。今はもう回せなくなっている。",
+          "image": "images/artifacts/fragmentofharmonicwhimsy_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "降り注ぐイコルの狂詩",
+          "description": "銅をベースにして焼き上げられたリュトン。かつては楽園の美酒で満たされていた。",
+          "image": "images/artifacts/fragmentofharmonicwhimsy_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "異想が枯れ落ちる円舞",
+          "description": "かつては金箔で覆われていた仮面。古代、軍団を率いていた人物の遺物かもしれない。",
+          "image": "images/artifacts/fragmentofharmonicwhimsy_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "unfinishedreverie",
+      "name": "遂げられなかった想い",
+      "nameEn": "Unfinished Reverie",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "4.6",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "戦闘状態が解除されてから3秒経過すると、与えるダメージ+50%。戦闘状態にある時、近くに燃焼状態の敵が存在しないまま6秒以上経過すると、上記強化効果の効果量は0%になるまで1秒毎に10%減少する。一方、燃焼状態の敵が存在する場合、50%になるまで1秒毎に10%増加する。この聖遺物セットを装備したキャラクターが待機している場合にも、効果を発動できる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "陰に咲く光の花",
+          "description": "灰色の石に彫刻され、巧みに金箔を貼られた花。ある戦争では、敵味方の区別の証として使われていたという。",
+          "image": "images/artifacts/unfinishedreverie_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "光褪せた翠尾",
+          "description": "輝きの褪せた尾羽の飾り。表面の模様は遥か昔の職人が手掛けたものらしい。",
+          "image": "images/artifacts/unfinishedreverie_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "大業を成す刻",
+          "description": "古の国が時間を測るために使った日時計。目盛りの一つには、細かく観察しないと見えない小さな印が残されている。",
+          "image": "images/artifacts/unfinishedreverie_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "計略の盃",
+          "description": "陶器の三足杯。かつては多くの英雄が篝火のそばで杯を掲げ、各々の野望と願いを語った。",
+          "image": "images/artifacts/unfinishedreverie_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "主なき冠",
+          "description": "ターコイズとエメラルドで飾られた黄金の宝冠。ベルベットのクッションの上に置かれるのみで、戴冠式に登場したことは一度もない。",
+          "image": "images/artifacts/unfinishedreverie_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "songofdayspast",
+      "name": "在りし日の歌",
+      "nameEn": "Song of Days Past",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "4.3",
+      "effects": [
+        {
+          "count": 2,
+          "text": "与える治療効果+15%。"
+        },
+        {
+          "count": 4,
+          "text": "装備者がチームにいるキャラクターのHPを回復した時、継続時間6秒の「渇望」効果が発動し、HP回復量（HP上限を超えた回復量も含む）を記録する。継続時間終了時、「渇望」効果は「かの時の潮」効果に変化する。「かの時の潮」効果発動中、フィールド上にいるチーム内の自身キャラクターの通常攻撃、重撃、落下攻撃、元素スキル、元素爆発が敵に命中すると、「渇望」効果で記録した回復量の8%分を基に与えるダメージをアップする。「かの時の潮」効果は、5回発動、または10秒後にクリアされる。1回の「渇望」効果が記録する回復量は最大15000ポイントまで。なお、「渇望」は1つのみ存在でき、複数の装備者の与える回復量を記録可能。装備したキャラクターが待機している場合にも効果を発動できる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "在りし日の遺失の契",
+          "description": "海紋石と蒼銀で作られた枯れない花。今でも抵抗者の象徴とされているらしい。",
+          "image": "images/artifacts/songofdayspast_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "在りし日の空想の念",
+          "description": "白銀と青い水晶で作られた、蝶の形をした羽飾り。遥か昔の永遠の誓いを象徴しているらしい。",
+          "image": "images/artifacts/songofdayspast_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "在りし日の余韻の音",
+          "description": "青金石と水玉で作られた、変わった形をした砂時計。設計のアイデアはペトリコール町の時計台に由来しているらしい。",
+          "image": "images/artifacts/songofdayspast_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "在りし日の約束の夢",
+          "description": "伝説の「純水の杯」を模して作られた華美な容器。最も純粋な人の願いを叶えるらしい。",
+          "image": "images/artifacts/songofdayspast_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "在りし日の伝奏の詩",
+          "description": "かつてフォンテーヌの歌劇創作者の間で流行っていた礼帽。羽飾りのデザインは、伝説の純水騎士の兜のひもを参考にしたらしい。",
+          "image": "images/artifacts/songofdayspast_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "nighttimewhispersintheechoingwoods",
+      "name": "残響の森で囁かれる夜話",
+      "nameEn": "Nighttime Whispers in the Echoing Woods",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "4.3",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "元素スキルを発動した後の10秒間、岩元素ダメージ+20%。結晶反応によるシールド状態にある時、または周囲に月結晶反応で生成された月籠が存在する時、上記強化効果が150%アップする。追加された効果量は、条件を満たさなくなった1秒後に解除される。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "無私の花飾り",
+          "description": "物語の中で魔法使いがつけていた花飾り。彼女が愛する他の装飾品と同じように、蝶の形があしらわれている。",
+          "image": "images/artifacts/nighttimewhispersintheechoingwoods_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "誠実なつけペン",
+          "description": "物語の中で魔法使いが使っていたつけペン。その滑らかな書き心地は、数ある美点の中でも特筆すべき箇所としては取るに足りない部分である。",
+          "image": "images/artifacts/nighttimewhispersintheechoingwoods_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "忠実な砂時計",
+          "description": "物語の中で魔法使いが頼りにしていた砂時計。それに対して間違った呪文を唱えると、時間の流れが急に速くなるらしい。",
+          "image": "images/artifacts/nighttimewhispersintheechoingwoods_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "寛容なインク壺",
+          "description": "物語の中で魔法使いが使っていたインク壺。つけペンに引けを取らない不思議な魔法を有している。",
+          "image": "images/artifacts/nighttimewhispersintheechoingwoods_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "慈愛の淑女ハット",
+          "description": "物語の中で魔法使いが愛用していた淑女ハット。彼女は特に、落ち着いていながら遊び心のあるデザインに惹かれたようだ。",
+          "image": "images/artifacts/nighttimewhispersintheechoingwoods_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "marechausseehunter",
+      "name": "ファントムハンター",
+      "nameEn": "Marechaussee Hunter",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "4.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "通常攻撃と重擊ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "現在HPが増減する時、会心率+12%、継続時間5秒、最大3層まで重ね掛け可能。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "狩人の胸花",
+          "description": "過去の戦いにおいて、顕著な功績を残した者に贈られた古い勲章。",
+          "image": "images/artifacts/marechausseehunter_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "傑作の序曲",
+          "description": "旧式のクロックワーク·マシナリーのトルクを調整する携帯式工具。今は実用的な価値を失っている。",
+          "image": "images/artifacts/marechausseehunter_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "審判の刻",
+          "description": "制式化された懐中時計。その精度は特別高いわけではない。",
+          "image": "images/artifacts/marechausseehunter_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "忘却の容器",
+          "description": "強い酒を入れる携帯用の金属容器。コートのポケットに常備しておくのに最適。",
+          "image": "images/artifacts/marechausseehunter_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "老兵の容貌",
+          "description": "ある程度、負傷した顔の代わりになる古いマスク。怪我の度合いや使用者の性別によって、さまざまなデザインがある。",
+          "image": "images/artifacts/marechausseehunter_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "goldentroupe",
+      "name": "黄金の劇団",
+      "nameEn": "Golden Troupe",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "4.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素スキルのダメージ+20%。"
+        },
+        {
+          "count": 4,
+          "text": "元素スキルのダメージ+25%。また、装備者が待機中の時、元素スキルのダメージがさらに+25%。この効果は装備キャラクターが登場してから2秒後に解除される。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "黄金の旋律の変奏",
+          "description": "硨磲、真珠の母貝、金箔で精巧に作られた花。誇らしげに咲いている。",
+          "image": "images/artifacts/goldentroupe_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "黄金の飛鳥の落羽",
+          "description": "黄金と白銀の糸で作られた鳥の羽根。上にあるサファイアは透き通っている。",
+          "image": "images/artifacts/goldentroupe_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "黄金の時代の前兆",
+          "description": "黄金と白銀を嵌め込んだ美しい日時計。時計盤の時間はとっくに止まっているようだ。",
+          "image": "images/artifacts/goldentroupe_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "黄金の夜の喧騒",
+          "description": "古い形をした銀瓶。かつてはルビーのような美酒で満たされていたが、今では苦い海水となっている。",
+          "image": "images/artifacts/goldentroupe_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "黄金の劇団の褒賞",
+          "description": "古い形をした冠。君主からの冠り物というより、舞台の道具に似ている。",
+          "image": "images/artifacts/goldentroupe_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "nymphsdream",
+      "name": "水仙の夢",
+      "nameEn": "Nymph's Dream",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "3.6",
+      "effects": [
+        {
+          "count": 2,
+          "text": "水元素ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "通常攻撃、重撃、落下攻撃、元素スキル、または元素爆発が敵に命中すると、8秒間継続する「鏡中の水仙」効果を1層獲得する。1/2/3層以上の「鏡中の水仙」効果を持つ時、それぞれ攻撃力+7%/16%/25%、水元素ダメージ+4%/9%/15%。通常攻撃、重撃、落下攻撃、元素スキル、元素爆発による「鏡中の水仙」効果はそれぞれ独立してカウントされる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "旅中の花",
+          "description": "物語はいつか必ず終わりを告げ、花もやがては散り衰える。しかし、夢で描いた花ならば、永遠に香り高く咲いてくれることだろう。",
+          "image": "images/artifacts/nymphsdream_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "悪しき魔法使いの羽杖",
+          "description": "ドレスハットに飾ってあった鳥の羽。濃い緑色は、さぞ目を惹くものだっただろう。",
+          "image": "images/artifacts/nymphsdream_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "水仙の一瞬一瞬",
+          "description": "とうの昔に止まった懐中時計。虚しく回転しながら、長い歳月を眺めてきたらしい。",
+          "image": "images/artifacts/nymphsdream_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "勇者たちのお茶会",
+          "description": "精巧なティーカップ。誰かと一緒にのんびりとした午後のひと時を過ごしたのだろう。",
+          "image": "images/artifacts/nymphsdream_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "悪龍の片眼鏡",
+          "description": "精巧な片眼鏡。古い噂によると、これを使えば未来の光景が見えるらしい。",
+          "image": "images/artifacts/nymphsdream_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "vourukashasglow",
+      "name": "花海甘露の光",
+      "nameEn": "Vourukasha's Glow",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "3.6",
+      "effects": [
+        {
+          "count": 2,
+          "text": "HP+20%。"
+        },
+        {
+          "count": 4,
+          "text": "元素スキルと元素爆発のダメージ+10%。装備者がダメージを受けた後の5秒間、上記強化効果が80%アップする。最大5層まで重ね掛け可能。継続時間は層ごとに独立してカウントされる。装備したキャラクターが待機している場合にも効果を発動できる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "霊光起源の蕊",
+          "description": "遥か昔の巡礼者がつけていた勲章。華麗な小花である。",
+          "image": "images/artifacts/vourukashasglow_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "霊彩奇麗の羽",
+          "description": "繊細な作りをした、羽の装飾品。緑の葉っぱとかぐわしい花の光沢が輝いている。",
+          "image": "images/artifacts/vourukashasglow_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "久遠落花の時",
+          "description": "霊光の輝く古い時計。中に入っているのは命があるかのような清潔な液体。",
+          "image": "images/artifacts/vourukashasglow_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "喜楽無限の宴",
+          "description": "美酒を入れていた華麗な盃。今はもう空っぽだ。",
+          "image": "images/artifacts/vourukashasglow_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "霊光明滅の心",
+          "description": "繊細な作りをした、鮮やかな耳飾り。無数の花が輝きを放っているようだ。",
+          "image": "images/artifacts/vourukashasglow_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "desertpavilionchronicle",
+      "name": "砂上の楼閣の史話",
+      "nameEn": "Desert Pavilion Chronicle",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "3.3",
+      "effects": [
+        {
+          "count": 2,
+          "text": "風元素ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "重撃が敵に命中すると、該当キャラクターの通常攻撃の攻撃速度+10%、通常攻撃、重撃および落下攻撃ダメージ+40%、継続時間15秒。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "諸王の都の始まり",
+          "description": "奇妙な輝きを放つ人造の花。耳をすますと、巧笑がかすかに聞こえてくるようだ。",
+          "image": "images/artifacts/desertpavilionchronicle_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "黄金の邦国の結末",
+          "description": "透き通った人造の羽。古代の人間の邦国における遺物の一つである。鷹の鳴き声もその中に封じられているようだ。",
+          "image": "images/artifacts/desertpavilionchronicle_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "没落迷途のコア",
+          "description": "古代のコア。その中央にはジンニーの欠片が輝き、微かに振動している。それはまるで何かを語っているようだ…",
+          "image": "images/artifacts/desertpavilionchronicle_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "迷酔の長夢の守護",
+          "description": "古代の金の盃。その形は奇妙でありながら華やかなもの。空っぽのその中には、囁くような声が響いている。",
+          "image": "images/artifacts/desertpavilionchronicle_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "流砂の嗣君の遺宝",
+          "description": "琥珀金で作られた耳飾り。不思議な輝きを放つ宝石が嵌め込まれている。",
+          "image": "images/artifacts/desertpavilionchronicle_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "flowerofparadiselost",
+      "name": "楽園の絶花",
+      "nameEn": "Flower of Paradise Lost",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "3.3",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素熟知+80。"
+        },
+        {
+          "count": 4,
+          "text": "開花、超開花、烈開花反応によるダメージ+40%、月開花反応によるダメージ+10%。また、装備者自身が開花、超開花、烈開花、または月開花を起こした後、上記強化効果が25%アップする。継続時間10秒、最大4層まで重ねられ、1秒毎に最大1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "月娘の華彩",
+          "description": "精巧に彫られた紫水晶の花。今はもうほとんど絶滅してしまった古代の花を模している。",
+          "image": "images/artifacts/flowerofparadiselost_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "落謝の宴席",
+          "description": "遠い昔に絶滅した鳥が残した羽。古代の花神の信者によって、華やかな黄金と宝石があしらわれた。",
+          "image": "images/artifacts/flowerofparadiselost_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "凝結の刹那",
+          "description": "砂が流れなくなった砂時計。いくら逆さまにしても、時間は流れない。",
+          "image": "images/artifacts/flowerofparadiselost_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "守秘の魔瓶",
+          "description": "紫色の水晶から彫られた小さな瓶。エメラルドの蓋によりしっかりと密封されている。",
+          "image": "images/artifacts/flowerofparadiselost_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "紫晶の花冠",
+          "description": "紫水晶とエメラルドが散りばめられている冠。古代の花神の祭司が身につけていた髪飾りのようだ。",
+          "image": "images/artifacts/flowerofparadiselost_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "deepwoodmemories",
+      "name": "深林の記憶",
+      "nameEn": "Deepwood Memories",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "3.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "草元素ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "元素スキルまたは元素爆発が敵に命中すると、その敵の草元素耐性-30%、継続時間8秒。装備したキャラクターが待機している場合にも効果を発動できる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "迷宮の遊客",
+          "description": "森林王の冠から取れた、装飾用の金の花。",
+          "image": "images/artifacts/deepwoodmemories_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "翠蔓の知者",
+          "description": "羽毛のように軽やかな翠色の葉っぱ。森の知者の衣服から摘み取られたものである。",
+          "image": "images/artifacts/deepwoodmemories_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "賢知の定期",
+          "description": "賢知の道を歩む者が使う時計。中に入っているのは生命無き砂ではなく、小さなカラシナの種だ。",
+          "image": "images/artifacts/deepwoodmemories_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "迷い人の灯",
+          "description": "元々は砂漠風のランプであったが、濃緑色の光を放つ葉っぱが生えてきた。",
+          "image": "images/artifacts/deepwoodmemories_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "月桂の宝冠",
+          "description": "草木を支配する神より授かりし王冠。かつては迷宮の王の間で代々受け継がれていたが、最後は王の侍従の手に渡った。",
+          "image": "images/artifacts/deepwoodmemories_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "gildeddreams",
+      "name": "金メッキの夢",
+      "nameEn": "Gilded Dreams",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "3.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素熟知+80。"
+        },
+        {
+          "count": 4,
+          "text": "元素反応を起こした後の8秒間、装備キャラクターは、チーム内自身以外のキャラクターの元素タイプに応じて強化効果を獲得する。チームに装備キャラクターと同じ元素タイプのキャラクターが1名存在する毎に攻撃力+14%、異なる元素タイプのキャラクターが1名存在する毎に元素熟知+50。上記効果は、それぞれ最大でキャラクター3名までカウントされる。この効果は8秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "夢境の鉄花",
+          "description": "色みの暗い金で仕上げられたつぼみ。決して開くことのない花びらは、深紅の芯を包んでいる。",
+          "image": "images/artifacts/gildeddreams_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "裁断の羽根",
+          "description": "かつて罪人の心臓の重さを量るために使われた特製の羽根。今はもう、元の機能を失っている。",
+          "image": "images/artifacts/gildeddreams_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "深金の歳月",
+          "description": "濃い金の光沢を放つ、いにしえの日時計。かつての砂漠を物語っているかのようだ。",
+          "image": "images/artifacts/gildeddreams_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "甘露の終宴",
+          "description": "古代の盛大な宴会で使われた杯。かつての輝きは今や、跡形もない。",
+          "image": "images/artifacts/gildeddreams_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "砂王の投影",
+          "description": "その昔、砂漠の祭司が使っていた金メッキの頭巾。伝説の、砂の民の王が身に着けていた頭巾の形を模している。",
+          "image": "images/artifacts/gildeddreams_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "vermillionhereafter",
+      "name": "辰砂往生録",
+      "nameEn": "Vermillion Hereafter",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "2.6",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "元素爆発を発動すると、継続時間16秒の「潜光」効果が発動する。「潜光」：攻撃力+8%、キャラクターがHPを失うたびに攻撃力がさらに10%アップする。HPの損失による攻撃力アップ効果は0.8秒毎に1回のみ発動でき、最大4回重ね掛けできる。「潜光」効果はキャラクターが戦闘不能、または退場する時に解除される。「潜光」効果の継続時間中に再び元素爆発を発動すると、既存の「潜光」効果が先にクリアされる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "生霊の華",
+          "description": "いにしえの時を思い起こす品。まるで数百年前に保存された生霊のごとく生気を放っている。",
+          "image": "images/artifacts/vermillionhereafter_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "潜光の羽",
+          "description": "薄暗い質感を持った羽。重々しい記憶を秘めている。",
+          "image": "images/artifacts/vermillionhereafter_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "陽轡の遺品",
+          "description": "頑丈な見た目をした古代の時計。晶砂の光沢が特徴的。",
+          "image": "images/artifacts/vermillionhereafter_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "契約の時",
+          "description": "いにしえの晶砂の杯。歳月の侵食を受けてもなお、まだ色褪せてはいないようだ。",
+          "image": "images/artifacts/vermillionhereafter_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "虺雷の姿",
+          "description": "山民が夜叉のために作ったと言われる冠。古朴な見た目だが、光沢があり艶やかである。",
+          "image": "images/artifacts/vermillionhereafter_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "echoesofanoffering",
+      "name": "来歆の余響",
+      "nameEn": "Echoes of an Offering",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "2.6",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "通常攻撃が敵に命中すると、36%の確率で「幽谷祭祀」が発動する。「幽谷祭祀」：通常攻撃ダメージが攻撃力70%分アップする。この効果は通常攻撃でダメージを与えた0.05秒後にクリアされる。通常攻撃後に「幽谷祭祀」が発動しなかった場合、次回の発動確率+20%。発動判定は0.2秒毎に1回のみ行われる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "魂香の花",
+          "description": "花の形をした宝玉の彫刻。幽幽たる魂の気を纏っている。",
+          "image": "images/artifacts/echoesofanoffering_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "垂玉の葉",
+          "description": "葉っぱの形をした玉佩。かつて、ある友人たちの間で特別な意味を持っていたようだ。",
+          "image": "images/artifacts/echoesofanoffering_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "祭祀の証",
+          "description": "円形の玉佩。とある伝説では、儀式を開始する時の証として使われていたという。",
+          "image": "images/artifacts/echoesofanoffering_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "湧水の杯",
+          "description": "水が永遠に湧き出る杯。恐らくは仙人からの贈り物か遺物、もしくは落とし物だろう。",
+          "image": "images/artifacts/echoesofanoffering_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "浮流の対玉",
+          "description": "美しい玉石をあしらった耳飾り。優しい温もりが紛れもなく感じられる。",
+          "image": "images/artifacts/echoesofanoffering_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "huskofopulentdreams",
+      "name": "華館夢醒形骸記",
+      "nameEn": "Husk of Opulent Dreams",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "2.3",
+      "effects": [
+        {
+          "count": 2,
+          "text": "防御力+30%。"
+        },
+        {
+          "count": 4,
+          "text": "この聖遺物セットを装備したキャラクターは、以下の状況において「問答」効果を獲得する。「問答」効果：フィールド上で岩元素攻撃を敵に命中した後に1層獲得、0.3秒毎に1層のみ獲得できる。待機中の時は、3秒毎に自動で1層獲得する。重ね掛けできる「問答」は最大4層までとなり、1層につき防御力+6%、岩元素ダメージ+6%。6秒毎に「問答」効果を獲得していない場合は、1層失う。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "栄花の期",
+          "description": "六枚の花びらを模した小さな金の飾り。枯れることのないその姿は、世の儚い栄華を知り尽くしているようだ。",
+          "image": "images/artifacts/huskofopulentdreams_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "華館の羽",
+          "description": "俗世間より切り離されし館から持ち出された矢羽状の物証。作り手の憐憫により、眠りについたある亡き骸と共に館へと置かれた。",
+          "image": "images/artifacts/huskofopulentdreams_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "衆生の歌",
+          "description": "稲妻にとって舶来の小物。芯部は既に取り外されており、針も回っていない。",
+          "image": "images/artifacts/huskofopulentdreams_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "夢醒の瓢箪",
+          "description": "黒漆と金粉で彩られたひょうたん。本来どのような色だったのかは、もはや知るすべはない。主に演劇の小道具として使われていたようだ。",
+          "image": "images/artifacts/huskofopulentdreams_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "形骸の笠",
+          "description": "かつて放浪者を日の光や雨から守った笠。後に顔や表情を隠すのに役立つ道具となった。",
+          "image": "images/artifacts/huskofopulentdreams_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "oceanhuedclam",
+      "name": "海染硨磲",
+      "nameEn": "Ocean-Hued Clam",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "2.3",
+      "effects": [
+        {
+          "count": 2,
+          "text": "与える治療効果+15%。"
+        },
+        {
+          "count": 4,
+          "text": "この聖遺物セットを装備したキャラクターがチーム内のキャラクターに治療を行うと、治療によるHP回復量（HP上限を超えた回復量も含む）を記録する海染の泡を生成する。海染の泡は3秒継続する。継続時間終了時、海染の泡は破裂し、周囲の敵に記録した回復量の90%分のダメージを与える（このダメージは感電や超電導などの元素反応と同じように計算されるが、元素熟知、キャラクターLv、または元素反応のダメージアップ効果の影響は受けない）。海染の泡は3.5秒毎に1回のみ生成可能。海染の泡が記録できる回復量は最大30000までとなり、HP上限超過分の回復量を含む。自身のチーム内に、海染の泡は1つのみ存在可能。この聖遺物セットを装備したキャラクターは待機中でも、この効果を発動できる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "海染の花",
+          "description": "多様に変化する海の色を帯びた、しなやかな花。月明かりに照らされると、不思議な色彩を反射する。",
+          "image": "images/artifacts/oceanhuedclam_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "淵宮の羽",
+          "description": "珊瑚と同じ色をした脆き彩羽。巫女の羽衣に使われていたらしい。",
+          "image": "images/artifacts/oceanhuedclam_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "別れの貝",
+          "description": "底なしの深き海に由来する、透き通った無垢の貝殻。",
+          "image": "images/artifacts/oceanhuedclam_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "真珠の籠",
+          "description": "海祇島の巫女たちが祀る真珠。常に微かな光を放っており、その光が弱まることはない。",
+          "image": "images/artifacts/oceanhuedclam_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "海祇の冠",
+          "description": "忘れ去られた「神人」が所有していた精巧な古の冠。今は海祇の人々によって大切に保管されている。",
+          "image": "images/artifacts/oceanhuedclam_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "shimenawasreminiscence",
+      "name": "追憶のしめ縄",
+      "nameEn": "Shimenawa's Reminiscence",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "2.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "元素スキルを発動した時、キャラクターの元素エネルギーが15以上の場合、元素エネルギーを15消費し、次の10秒間通常攻撃、重撃、落下攻撃ダメージ+50%。継続時間中この効果は再発動できない。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "羈絆の花",
+          "description": "精巧な水引お守り。願いを叶える力を秘めているとの噂。",
+          "image": "images/artifacts/shimenawasreminiscence_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "憶念の矢",
+          "description": "少し古い仕様の破魔矢。何者かによって大切に保管されているようだ。",
+          "image": "images/artifacts/shimenawasreminiscence_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "朝露の時",
+          "description": "水引と鈴で装飾された銅の懐中時計。時は、ある秋の夜明けに永遠に止まっているようだ。",
+          "image": "images/artifacts/shimenawasreminiscence_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "祈望の心",
+          "description": "特製のおみくじ筒。底面には、望ましくないくじを簡単に取り除くことができるからくりが組み込まれている。",
+          "image": "images/artifacts/shimenawasreminiscence_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "無常の面",
+          "description": "丁寧に保存された儀式用の狐面。常に奇怪な微笑みを浮かべている。",
+          "image": "images/artifacts/shimenawasreminiscence_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "emblemofseveredfate",
+      "name": "絶縁の旗印",
+      "nameEn": "Emblem of Severed Fate",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "2.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素チャージ効率+20%。"
+        },
+        {
+          "count": 4,
+          "text": "元素チャージ効率の25%を基準に、元素爆発ダメージがアップする。この方法でアップできるダメージは最大75%まで。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "威厳の鍔",
+          "description": "将軍を裏切った鬼人が、かつて授かった美しい鍔。",
+          "image": "images/artifacts/emblemofseveredfate_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "切落の羽",
+          "description": "ある天狗の所有物であった黒羽。昔の剣豪が秘蔵していた記念品。",
+          "image": "images/artifacts/emblemofseveredfate_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "雷雲の印籠",
+          "description": "黒色の細緻な印籠。光り輝く螺鈿と精巧な金物が装飾されている。",
+          "image": "images/artifacts/emblemofseveredfate_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "緋花の壺",
+          "description": "精巧な酒壺。かつて、名が轟く武人の酒用の器だった。",
+          "image": "images/artifacts/emblemofseveredfate_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "華飾の兜",
+          "description": "高貴な武士が着用していた、頑丈で硬い兜。",
+          "image": "images/artifacts/emblemofseveredfate_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "tenacityofthemillelith",
+      "name": "千岩牢固",
+      "nameEn": "Tenacity of the Millelith",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.5",
+      "effects": [
+        {
+          "count": 2,
+          "text": "HP+20%。"
+        },
+        {
+          "count": 4,
+          "text": "元素スキルが敵に命中すると、周囲のチーム全員の攻撃力+20%、シールド強化+30%、持続時間3秒。この効果は0.5秒毎に1回のみ発動可能。この聖遺物セットを装備したキャラクターが待機している場合にも効果を発動できる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "偉勲の花",
+          "description": "金箔で作られた精巧な花。所有主の功績と栄誉を象徴している。",
+          "image": "images/artifacts/tenacityofthemillelith_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "昭武の羽根",
+          "description": "式典の際に着用し、外国からの訪問者に威厳を示す羽毛。",
+          "image": "images/artifacts/tenacityofthemillelith_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "金銅の日時計",
+          "description": "素朴な見た目の計時器。戦争の時代、千岩軍の標準装備だった。",
+          "image": "images/artifacts/tenacityofthemillelith_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "誓いの金杯",
+          "description": "千岩軍が誓いの時に使う黄金の杯。酒の香が少し残っている。",
+          "image": "images/artifacts/tenacityofthemillelith_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "将帥の兜",
+          "description": "古きから伝わる華麗な兜。埃を拭き取ると新品同様に明るく光る。",
+          "image": "images/artifacts/tenacityofthemillelith_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "paleflame",
+      "name": "蒼白の炎",
+      "nameEn": "Pale Flame",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.5",
+      "effects": [
+        {
+          "count": 2,
+          "text": "物理ダメージ+25%。"
+        },
+        {
+          "count": 4,
+          "text": "元素スキルが敵に命中すると、攻撃力+9%。持続時間7秒、最大2重まで、0.3秒毎に1回のみ発動可能。2重まで重ねると、2セットの効果が2倍になる。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "無垢の花",
+          "description": "決して枯れず色褪せない、青くて硬い造花。",
+          "image": "images/artifacts/paleflame_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "良医の羽",
+          "description": "非常に鋭いふちを持つ不吉な羽。異類の不羈を象徴しているのかもしれない。",
+          "image": "images/artifacts/paleflame_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "停頓の時",
+          "description": "ふたが開かない懐中時計。時間の経過と同時に、しっかりカチカチと音を立てる。",
+          "image": "images/artifacts/paleflame_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "超越の盃",
+          "description": "何年もの歳月を経たか見た目からは全く見当がつかない精巧な盃。",
+          "image": "images/artifacts/paleflame_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "嗤笑の面",
+          "description": "誰にも表情がわからないように顔を隠すことができるマスク。",
+          "image": "images/artifacts/paleflame_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "blizzardstrayer",
+      "name": "氷風を彷徨う勇士",
+      "nameEn": "Blizzard Strayer",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.2",
+      "effects": [
+        {
+          "count": 2,
+          "text": "氷元素ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "氷元素の影響を受けている敵を攻撃した場合、会心率+20%。敵が凍結状態の場合、会心率は更に+20%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "吹雪の中の思い",
+          "description": "絶滅した氷河の花、上には凍った露がある。孤高な勇士もかつてこの花のために身を屈したらしい。",
+          "image": "images/artifacts/blizzardstrayer_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "氷を砕く執念",
+          "description": "極寒の冬を放つ鳥の羽。この猛禽が、雪原と氷峰の上で羽根を羽ばたかせた風を感じ取れるようだ。",
+          "image": "images/artifacts/blizzardstrayer_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "雪覆う故郷の最後",
+          "description": "勇士の帰りを待つ故郷の人々が使っていた時計。その中を流れるのは砂ではなく、溶けない氷の屑のである。",
+          "image": "images/artifacts/blizzardstrayer_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "霜を纏った気骨",
+          "description": "寒氷でできたコップ、冬のように堅い。かつての持ち主はそれで不凍の酒を飲んだらしい。",
+          "image": "images/artifacts/blizzardstrayer_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "氷雪を踏む音",
+          "description": "氷雪を征服すると夢見る古代英雄の冠、寒い冬に直面しても怯まない勇気の証。",
+          "image": "images/artifacts/blizzardstrayer_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "heartofdepth",
+      "name": "沈淪の心",
+      "nameEn": "Heart of Depth",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.2",
+      "effects": [
+        {
+          "count": 2,
+          "text": "水元素ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "元素スキルを発動した後の15秒間、通常攻撃と重撃のダメージ+30%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "金メッキのコサージュ",
+          "description": "仄暗い色をしたクロークピン。金色のメッキは既に海風に削り取られてしまった。",
+          "image": "images/artifacts/heartofdepth_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "追憶の風",
+          "description": "咽び泣く海風と、鮮やかな赤い波が連れてきた羽。長い年月がその形状と色を変えた。",
+          "image": "images/artifacts/heartofdepth_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "堅い銅のコンパス",
+          "description": "旧式の銅製のコンパス。針は始終、港の存在しない遥か彼方を示している。",
+          "image": "images/artifacts/heartofdepth_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "浮沈の杯",
+          "description": "何気なくすくい上げた色あせた酒杯、仄暗い外観は波の底にいた日々について囁いでいる。",
+          "image": "images/artifacts/heartofdepth_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "酒に漬けた帽子",
+          "description": "旧式の船長帽、今でも抜けきらない酒の匂いが纏わり付き、酒の痕跡があちこちに染みついている。",
+          "image": "images/artifacts/heartofdepth_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "thundersoother",
+      "name": "雷を鎮める尊者",
+      "nameEn": "Thundersoother",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "雷元素耐性+40%。"
+        },
+        {
+          "count": 4,
+          "text": "雷元素の影響を受けた敵に対するダメージ+35%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "雷討ちの心",
+          "description": "雷霆の中に咲き誇る花、今でも雷雨の中を行く人々に勇気を与える。",
+          "image": "images/artifacts/thundersoother_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "雷討ちの羽根",
+          "description": "伝説によると、雷電を退治した英雄が使用していたバッジ、狂雷の中を飛ぶ猛禽の羽根でできたらしい。",
+          "image": "images/artifacts/thundersoother_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "雷討ちの刻",
+          "description": "雷電を退治した勇士が使用していた時計、中の雷の結晶は雷電のように過ぎていく時間と共に落ちていく。",
+          "image": "images/artifacts/thundersoother_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "雷討ちの器",
+          "description": "雷討ちの勇士の盃。雷の魔獣を退治した英雄がこの盃を使って紫電を飲んだらしい。",
+          "image": "images/artifacts/thundersoother_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "雷討ちの冠",
+          "description": "雷討ちの勇士の冠、古き英雄が大地に害をなす雷の魔獣を倒して獲得した冠である。",
+          "image": "images/artifacts/thundersoother_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "lavawalker",
+      "name": "烈火を渡る賢者",
+      "nameEn": "Lavawalker",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "炎元素耐性+40%。"
+        },
+        {
+          "count": 4,
+          "text": "炎元素の影響を受けた敵に対するダメージ+35%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "火渡りの堅実",
+          "description": "烈火の中で咲く花、古代の知者はそれをつけて火の海に入ったらしい。",
+          "image": "images/artifacts/lavawalker_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "火渡りの解放",
+          "description": "火を浴びる孤高な鳥の羽根、炎の中で羽ばたく音が聞こえる。",
+          "image": "images/artifacts/lavawalker_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "火渡りの苦しみ",
+          "description": "光る熱砂が流れる砂時計。砂は流れていき、何の烙印も残さない。",
+          "image": "images/artifacts/lavawalker_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "火渡りの悟り",
+          "description": "流火の高熱を耐えるコップ、何が入っていなくてもその熱さを感じられる。",
+          "image": "images/artifacts/lavawalker_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "火渡りの知恵",
+          "description": "火の海を渡った賢者の冠、熱い浪の中に立つ古い姿を映したものである。",
+          "image": "images/artifacts/lavawalker_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "maidenbeloved",
+      "name": "愛される少女",
+      "nameEn": "Maiden Beloved",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "与える治療効果+15%。"
+        },
+        {
+          "count": 4,
+          "text": "元素スキルまたは元素爆発を発動した後10秒間、チーム全員の受ける治療効果+20%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "彼方にある少女の心",
+          "description": "永遠に咲く花、長い時を経ても枯れずに香りを放ち続ける。",
+          "image": "images/artifacts/maidenbeloved_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "少女の揺らぐ思い",
+          "description": "誰かの思いを乗せた羽根飾り、まるで風と共に遠くへ去った渡り鳥のようだ。",
+          "image": "images/artifacts/maidenbeloved_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "少女の短い華年",
+          "description": "時計の針に終点はないが、少女の愛される歳月はそうではない。",
+          "image": "images/artifacts/maidenbeloved_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "少女の暫く息抜き",
+          "description": "酒ではなく紅茶の容器。中は苦い味ではなく甘い味である。",
+          "image": "images/artifacts/maidenbeloved_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "少女の儚き顔",
+          "description": "丁寧に手入れされた帽子、目じりの皺をも完璧に隠せる。",
+          "image": "images/artifacts/maidenbeloved_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "gladiatorsfinale",
+      "name": "剣闘士のフィナーレ",
+      "nameEn": "Gladiator's Finale",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "該当聖遺物セットを装備したキャラが片手剣、両手剣、長柄武器キャラの場合、通常攻撃ダメージ+35%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "剣闘士の未練",
+          "description": "伝説の剣闘士がなぜこの花を胸につけたか誰も知らない。これは残酷な戦士にある唯一の弱点だ。",
+          "image": "images/artifacts/gladiatorsfinale_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "剣闘士の帰着",
+          "description": "ハヤブサのように飛ぶ夢の羽根、自由の鳥は彼の心にこの羽根を落とした。",
+          "image": "images/artifacts/gladiatorsfinale_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "剣闘士の希望",
+          "description": "剣闘士が闘技場で鮮血を浴びた年月を記録した時計。本人にとって、それは自由への道の象徴でもある。",
+          "image": "images/artifacts/gladiatorsfinale_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "剣闘士の酩酊",
+          "description": "古代の剣闘士が勝利の酒を楽しむ金の盃。盃には彼の歳月に満ちていて、彼が倒れる最後の時まで。",
+          "image": "images/artifacts/gladiatorsfinale_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "剣闘士の凱旋",
+          "description": "古代伝説の剣闘士の兜。数え切れないほど敵の鮮血と観客の歓声を浴びている。",
+          "image": "images/artifacts/gladiatorsfinale_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "viridescentvenerer",
+      "name": "翠緑の影",
+      "nameEn": "Viridescent Venerer",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "風元素ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "拡散反応によるダメージ+60%、星拡散反応によるダメージ+20%。拡散された元素タイプに応じて、影響を受けた敵の当該元素耐性-40%。継続時間10秒。敵に対して星拡散反応を起こした時も、その氷元素耐性-40%。同じ元素タイプの耐性ダウン効果は重ね掛けできない。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "野花の記憶の草原",
+          "description": "かつてある場所に咲いた野花、大地を離れ、狩人の胸につけられた。",
+          "image": "images/artifacts/viridescentvenerer_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "狩人の青緑色の矢羽",
+          "description": "一瞬で獲物を貫通した矢羽、今でも綺麗に整えられている。",
+          "image": "images/artifacts/viridescentvenerer_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "緑の狩人の決心",
+          "description": "狩人が持ち歩いていた奇妙な機械、永遠に獲物を指す。",
+          "image": "images/artifacts/viridescentvenerer_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "緑の狩人の容器",
+          "description": "緑の狩人が使用していた革水筒、中の空間は想像よりもずっと大きい。",
+          "image": "images/artifacts/viridescentvenerer_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "緑の狩人の冠",
+          "description": "かつて緑の狩人が使用していた自慢の冠、野原の風のような青緑色が特徴。",
+          "image": "images/artifacts/viridescentvenerer_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "wandererstroupe",
+      "name": "大地を流浪する楽団",
+      "nameEn": "Wanderer's Troupe",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素熟知+80。"
+        },
+        {
+          "count": 4,
+          "text": "該当聖遺物セットを装備したキャラが法器、弓キャラの場合、キャラの重撃ダメージ+35%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "楽団の朝の光",
+          "description": "小さい花の形をしたバッジ。耳をすませば、笛の音や歌声が聞こえるかもしれない。",
+          "image": "images/artifacts/wandererstroupe_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "琴師の矢羽",
+          "description": "青藍色の矢羽、長い年月の中で少しも色褪せない。水の流れのような琴の音さえ聞こえるようだ。",
+          "image": "images/artifacts/wandererstroupe_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "フィナーレの時計",
+          "description": "楽団の演奏に使用されていた砂時計、きちんとした音を出していたが、彼らのパフォーマンスはとうに幕を閉じた。",
+          "image": "images/artifacts/wandererstroupe_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "吟遊者の水筒",
+          "description": "変わった形をした水筒、内側に弦があって、水の流れと共に旋律のない音楽を奏でる。",
+          "image": "images/artifacts/wandererstroupe_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "指揮者のハット",
+          "description": "長い年月を経ても、輝きを失わない礼帽。古く抑揚のある音楽さえ聞こえてくるようだ。",
+          "image": "images/artifacts/wandererstroupe_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "thunderingfury",
+      "name": "雷のような怒り",
+      "nameEn": "Thundering Fury",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "雷元素ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "過負荷、感電、超電導、超開花反応によるダメージ+40%、超激化反応によるダメージアップ効果+20%、月感電、星電導反応によるダメージ+20%。上記元素反応または原激化反応を起こすと、元素スキルのクールタイム-1秒。0.8秒毎に最大1回のみ発動可能。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "雷鳥の憐み",
+          "description": "災難の日に紫炎の怒りから逃れ、災禍の生き残りとなった雷色の花。",
+          "image": "images/artifacts/thunderingfury_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "雷災の生存者",
+          "description": "雷の羽根は雷の魔鳥が与えた残酷な罰の証、落ちた羽根にその怒りを表す雷光がちらつく。",
+          "image": "images/artifacts/thunderingfury_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "雷霆の時計",
+          "description": "雷鳥を信奉する部族が、天空の雷の主の降臨を予告する際に使われた砂時計。一族の終焉によって永遠の静止に陥った。",
+          "image": "images/artifacts/thunderingfury_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "落雷の前兆",
+          "description": "鮮血が注がれた儀式の杯、雷鳴が中に響き渡るように願う。最終的に雷のような怒りが溢れていた。",
+          "image": "images/artifacts/thunderingfury_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "雷を呼ぶ冠",
+          "description": "雷の魔鳥を崇拝した古代のシャーマンが被っていた冠。純粋な信仰は気ままに生きる魔獣を感動させることはなかった。",
+          "image": "images/artifacts/thunderingfury_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "crimsonwitchofflames",
+      "name": "燃え盛る炎の魔女",
+      "nameEn": "Crimson Witch of Flames",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "炎元素ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "過負荷、燃焼、烈開花反応によるダメージ+40%。蒸発、溶解反応による加算効果+15%。元素スキルを発動した10秒間、2セットの効果が50%アップし、最大3重まで。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "魔女の炎の花",
+          "description": "かつて、世の魔物を全て燃やそうと夢見た炎の魔女が触れた花。触ると、名も無き炎の暖かさに優しく包まれる。",
+          "image": "images/artifacts/crimsonwitchofflames_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "魔女の炎の羽根",
+          "description": "かつて世の魔物を全て燃やそうと夢見た炎の魔女が触れた鳥の羽根、常に烈炎と同じ温度を保っている。",
+          "image": "images/artifacts/crimsonwitchofflames_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "魔女の破滅の時",
+          "description": "かつて世の魔物を全て燃やそうと夢見た炎の魔女が使用していた時計、中に流れているのは魔女が炎に捧げた歳月である。",
+          "image": "images/artifacts/crimsonwitchofflames_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "魔女の心の炎",
+          "description": "かつて世の魔物を全て燃やそうと夢見た炎の魔女が残した流火の甕。中の炎は消えない、まるで魔女その人のようだ。",
+          "image": "images/artifacts/crimsonwitchofflames_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "焦げた魔女の帽子",
+          "description": "かつて世の魔物を全て燃やそうと夢見た炎の魔女が被っていた帽子、広いツバは彼女の視線を隠した。",
+          "image": "images/artifacts/crimsonwitchofflames_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "noblesseoblige",
+      "name": "旧貴族のしつけ",
+      "nameEn": "Noblesse Oblige",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素爆発のダメージ+20%。"
+        },
+        {
+          "count": 4,
+          "text": "元素爆発を発動すると、チーム全員の攻撃力+20%、継続時間12秒、重ねがけ不可。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "旧貴族の花",
+          "description": "絹で作った琉璃色の花、様々な場面で付けられた。今でも捨てられた日と同じくらい鮮やかである。",
+          "image": "images/artifacts/noblesseoblige_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "旧貴族の羽根",
+          "description": "モンドの旧貴族が狩りの時に帽子につけた羽根、今でもまっすぐに立っていて、時間の影響を受けていない。",
+          "image": "images/artifacts/noblesseoblige_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "旧貴族の時計",
+          "description": "モンドの旧貴族の懐中時計、長い族譜と共に今日に伝わった。",
+          "image": "images/artifacts/noblesseoblige_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "旧貴族の銀瓶",
+          "description": "モンドの旧貴族が使っていた瓶、中身は何もなく、悲しい風の音だけが響いている。",
+          "image": "images/artifacts/noblesseoblige_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "旧貴族の仮面",
+          "description": "モンドの旧貴族が舞踏会に使用していた仮面、空洞となった目の縁は今でも昔の光景を見つめている。",
+          "image": "images/artifacts/noblesseoblige_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "bloodstainedchivalry",
+      "name": "血染めの騎士道",
+      "nameEn": "Bloodstained Chivalry",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "物理ダメージ+25%。"
+        },
+        {
+          "count": 4,
+          "text": "敵を倒した後の10秒間、重撃の際にスタミナを消費しない。また、重撃のダメージ+50%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "血染めの鉄の心",
+          "description": "血に黒く染められ、鋼鉄のように硬くなった花。過去の持ち主にとって、記念品の一つかもしれない。",
+          "image": "images/artifacts/bloodstainedchivalry_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "血染めの黒羽",
+          "description": "騎士のマントにあった羽根、大量の黒い血を浴びたせいで黒に染まった。",
+          "image": "images/artifacts/bloodstainedchivalry_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "騎士が血に染まりし時",
+          "description": "騎士が使用していた時計。中の液体は完全に固体になり、時計としての機能を失った。",
+          "image": "images/artifacts/bloodstainedchivalry_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "血染めの騎士のコップ",
+          "description": "血染めの騎士が持つ金属の杯。外側は硝煙と乾いた血の影響で黒くなった。",
+          "image": "images/artifacts/bloodstainedchivalry_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "血染めの鉄仮面",
+          "description": "騎士が顔を隠すための鉄仮面、仮面の下の顔は誰も知らない。",
+          "image": "images/artifacts/bloodstainedchivalry_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "archaicpetra",
+      "name": "悠久の磐岩",
+      "nameEn": "Archaic Petra",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "岩元素ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "結晶反応で形成された欠片を獲得、または月結晶反応を起こすと、チーム全員の該当元素ダメージ+35%、継続時間10秒。元素ダメージアップは1種類のみ獲得可能。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "盤石芽生の花",
+          "description": "磐陀巨岩に咲いた金石の花。花びらが風と踊り、生気が宿るように感じられる。",
+          "image": "images/artifacts/archaicpetra_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "嵯峨連山の翼",
+          "description": "磯岩巨鳶の硬い羽根、玄石の羽先が露を凍らすことがたまにある。",
+          "image": "images/artifacts/archaicpetra_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "星羅圭玉の日時計",
+          "description": "丸一枚の圭璧を彫って作られた日時計、模様は無数の星が連なっているように見える。無言のままに時間の流れを記録している。",
+          "image": "images/artifacts/archaicpetra_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "危岩磐石の杯",
+          "description": "華麗さと荘厳さを併せ持つ杯、千年前は美酒に満ちていた。",
+          "image": "images/artifacts/archaicpetra_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "不動玄石の相",
+          "description": "玄石を彫って作られた荘厳な仮面、形のない両眼が冷たく永遠に前方を凝視する。",
+          "image": "images/artifacts/archaicpetra_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "retracingbolide",
+      "name": "逆飛びの流星",
+      "nameEn": "Retracing Bolide",
+      "rarity": 5,
+      "rarities": [
+        4,
+        5
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "シールド強化+35%"
+        },
+        {
+          "count": 4,
+          "text": "シールド状態の時、通常攻撃と重撃ダメージ+40%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "夏祭りの花",
+          "description": "永遠に咲き続ける造花、その中には命が宿っているかな？",
+          "image": "images/artifacts/retracingbolide_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "夏祭りの終わり",
+          "description": "精巧な木製ダーツ。終点に着くまでは止まらない物。",
+          "image": "images/artifacts/retracingbolide_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "夏祭りの刻",
+          "description": "ある時間に止まった懐中時計。",
+          "image": "images/artifacts/retracingbolide_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "夏祭りの水風船",
+          "description": "夏祭りでは水風船がよく見られる。しかしこれほど精巧な水風船はこの一個しかない。",
+          "image": "images/artifacts/retracingbolide_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "夏祭りの仮面",
+          "description": "伝説の神のイメージを元に作った仮面、とても流行っているもの。",
+          "image": "images/artifacts/retracingbolide_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "resolutionofsojourner",
+      "name": "旅人の心",
+      "nameEn": "Resolution of Sojourner",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "重撃の会心率+30%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "故人の心",
+          "description": "藍色の小花、花茎に誰かのリボンがついている。",
+          "image": "images/artifacts/resolutionofsojourner_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "帰郷の羽",
+          "description": "青い矢羽、その中に旅人の消えていった眷恋が宿っている。",
+          "image": "images/artifacts/resolutionofsojourner_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "逐光の石",
+          "description": "世の移り変わりを経験してきた日時計、永遠に静かに時の循環を記録している。",
+          "image": "images/artifacts/resolutionofsojourner_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "異国の杯",
+          "description": "素朴な白い磁器の酒盃、かつては歓喜のお酒に満ちていた。",
+          "image": "images/artifacts/resolutionofsojourner_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "別離の冠",
+          "description": "春の気配が漂う柳の冠。",
+          "image": "images/artifacts/resolutionofsojourner_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "braveheart",
+      "name": "勇士の心",
+      "nameEn": "Brave Heart",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "攻撃力+18%。"
+        },
+        {
+          "count": 4,
+          "text": "HPが50%以上の敵に対するダメージ+30%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "勇士の勲章",
+          "description": "胸元につける素朴な小花、冒険の後に入手した記念品である。",
+          "image": "images/artifacts/braveheart_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "勇士の期待",
+          "description": "明るいスズメの羽根。小さな勇気をもたらしてくれる。",
+          "image": "images/artifacts/braveheart_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "勇士の毅然",
+          "description": "古くて小さな砂時計、実用性がない。時の流れのように不思議である。",
+          "image": "images/artifacts/braveheart_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "勇士の壮行",
+          "description": "雑な木製の容器、中には思い出がたくさんある。",
+          "image": "images/artifacts/braveheart_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "勇士の冠",
+          "description": "粗雑に編まれた草の冠。一部の人にとって、この冠は金の冠ように貴重だろう。",
+          "image": "images/artifacts/braveheart_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "defenderswill",
+      "name": "守護の心",
+      "nameEn": "Defender's Will",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "防御力+30%。"
+        },
+        {
+          "count": 4,
+          "text": "チーム内の自身のキャラクターの元素タイプ1種類につき、自身にその元素の耐性+30%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "守護の花",
+          "description": "守護者が大事にしていた菖蒲。しかし愛しい人に贈る日を迎えられなかった。",
+          "image": "images/artifacts/defenderswill_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "守護の印",
+          "description": "ある人の「堅い盾になりたい」という意志を象徴する羽根型の安全ピン。",
+          "image": "images/artifacts/defenderswill_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "守護の置き時計",
+          "description": "時間を示す道具。月のない暗い夜に唯一時間を教えてくれるもの。",
+          "image": "images/artifacts/defenderswill_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "守護の瓶",
+          "description": "金属の容器。長い夜の孤独を解消してくれるある液体が入れられる。",
+          "image": "images/artifacts/defenderswill_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "守護の帯",
+          "description": "夜色に染まった藍色の織物。緊急時に包帯として使える。",
+          "image": "images/artifacts/defenderswill_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "tinymiracle",
+      "name": "奇跡",
+      "nameEn": "Tiny Miracle",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "全ての元素耐性+20%。"
+        },
+        {
+          "count": 4,
+          "text": "元素ダメージを受けると、その元素の耐性+30%、継続時間10秒。10秒毎に1回のみ発動可能。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "奇跡の花",
+          "description": "岩石の中に生えた花。光を求める花は、硬い岩壁でも引き裂く。",
+          "image": "images/artifacts/tinymiracle_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "奇跡の羽根",
+          "description": "素早いスピードを持つ猛禽の羽根、あの奇跡のような一撃は肉眼では捕捉しきれないものである。",
+          "image": "images/artifacts/tinymiracle_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "奇跡の砂",
+          "description": "普通の砂時計に見えるが、乾いた砂は水のように動く。",
+          "image": "images/artifacts/tinymiracle_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "奇跡のコップ",
+          "description": "占いの時に使うコップだが、水を入れることも可能だ。",
+          "image": "images/artifacts/tinymiracle_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "奇跡のピアス",
+          "description": "安いアクセサリーだが、遠古時代の隕石から取った不思議な金属でできたもの。",
+          "image": "images/artifacts/tinymiracle_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "berserker",
+      "name": "狂戦士",
+      "nameEn": "Berserker",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "会心率+12%。"
+        },
+        {
+          "count": 4,
+          "text": "HPが70%以下になると、会心率+24%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "狂戦士の薔薇",
+          "description": "赤く染まった綺麗な花、狂戦士の気質と微妙に釣り合う。",
+          "image": "images/artifacts/berserker_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "狂戦士の羽根",
+          "description": "伝説の死を告げる鳥の勝色の尾羽、今は一部が赤く染まっている。",
+          "image": "images/artifacts/berserker_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "狂戦士の時計",
+          "description": "永遠に無情に流れ続ける砂時計。狂戦士に戦場にいられる時間と余命の時間を教える。",
+          "image": "images/artifacts/berserker_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "狂戦士のコップ",
+          "description": "ある種の巨大獣の骨でできたコップ。ある死闘の後の獲物。",
+          "image": "images/artifacts/berserker_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "狂戦士の仮面",
+          "description": "生死を問わない激戦で、半分に割れた怖気の鉄仮面。",
+          "image": "images/artifacts/berserker_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "martialartist",
+      "name": "武人",
+      "nameEn": "Martial Artist",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "通常攻撃と重擊ダメージ+15%。"
+        },
+        {
+          "count": 4,
+          "text": "元素スキル発動後、通常攻撃と重撃ダメージ+25%、継続時間8秒。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "武人の赤い花",
+          "description": "武芸を習う者は花を好まないが、この痛みを麻痺させる赤い花だけは別だ。",
+          "image": "images/artifacts/martialartist_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "武人の羽飾り",
+          "description": "どこにもある鳥の羽根、熟練者はそれを鍛錬に使い、初心者はそれを扇子の素材に使う。",
+          "image": "images/artifacts/martialartist_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "武人の水時計",
+          "description": "忍耐力を鍛える時、時間を計るために使う小道具。砂時計より安定している。",
+          "image": "images/artifacts/martialartist_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "武人の酒器",
+          "description": "繊細な作りをした金属の杯、武人が出陣する前に使う儀式の道具でしかない。",
+          "image": "images/artifacts/martialartist_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "武人のバンダナ",
+          "description": "武人としての基本は精·気·神。バンダナをつけて、この三文字を忘れないようにする。",
+          "image": "images/artifacts/martialartist_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "instructor",
+      "name": "教官",
+      "nameEn": "Instructor",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素熟知+80。"
+        },
+        {
+          "count": 4,
+          "text": "元素反応を引き起こした後、チーム全員の元素熟知+120、継続時間8秒。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "教官の花飾り",
+          "description": "胸にこの花を付ける時は、今日は訓練しないという意味だ。",
+          "image": "images/artifacts/instructor_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "教官の羽飾り",
+          "description": "攻撃の力を和らげる方法を熟知している教官は、羽飾りが風に飛ばされないようにすることができる。",
+          "image": "images/artifacts/instructor_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "教官の懐中時計",
+          "description": "正しい時間の確認に使えない懐中時計だが、訓練の時間なら測ることができる。",
+          "image": "images/artifacts/instructor_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "教官のティーカップ",
+          "description": "普通のティーカップだが、生徒からするとそれは教官の権力を象徴するものである。",
+          "image": "images/artifacts/instructor_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "教官の帽子",
+          "description": "制式化された教官帽子。昇級を拒んだ軍官のみが得られる栄誉。",
+          "image": "images/artifacts/instructor_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "gambler",
+      "name": "博徒",
+      "nameEn": "Gambler",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素スキルのダメージ+20%。"
+        },
+        {
+          "count": 4,
+          "text": "敵を倒した時、100%の確率で元素スキルのクールタイムをリセットする。15秒に1回のみ発動可能。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "博徒の花飾り",
+          "description": "大きくて華麗な花。事前に用意したサイコロを隠すことができる。",
+          "image": "images/artifacts/gambler_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "博徒の羽飾り",
+          "description": "大型鳥の羽根、運命を変えられるカードを隠すことができる。",
+          "image": "images/artifacts/gambler_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "博徒の懐中時計",
+          "description": "壊れた懐中時計、かつて致命的な攻撃から持ち主を救ったことがある。",
+          "image": "images/artifacts/gambler_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "博徒のツボ",
+          "description": "特製品。単一用途の容器だが、詐欺用のからくりはない。",
+          "image": "images/artifacts/gambler_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "博徒のピアス",
+          "description": "この青のイヤリングをつけると冷静に状況とリスクを分析し、危機を避けられるようになる。",
+          "image": "images/artifacts/gambler_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "theexile",
+      "name": "亡命者",
+      "nameEn": "The Exile",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素チャージ効率+20%。"
+        },
+        {
+          "count": 4,
+          "text": "元素爆発を発動すると、2秒毎にチーム全員（自分を除く）の元素エネルギーを2回復する、継続時間6秒。重ね掛け不可。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "亡命者の花",
+          "description": "薄暗い花、たとえ亡命の身になっても手放すことはないから、きっとなにか意味はあるのであろう。",
+          "image": "images/artifacts/theexile_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "亡命者の羽根",
+          "description": "装飾物ではなく、亡命の旅の途中で偶然手に入れた羽根である。",
+          "image": "images/artifacts/theexile_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "亡命者の懐中時計",
+          "description": "水晶でできた風防は砕け、針も全部なくなったが。それでも捨てられない。",
+          "image": "images/artifacts/theexile_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "亡命者のコップ",
+          "description": "薄暗い重金属でできたコップ。外側には宝石の装飾があったが、今はもうなくなった。",
+          "image": "images/artifacts/theexile_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "亡命者の冠",
+          "description": "高貴だった冠。本来高貴な身分が廃却されたように、身分を象徴する部分が刀によって壊された。",
+          "image": "images/artifacts/theexile_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "scholar",
+      "name": "学者",
+      "nameEn": "Scholar",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "元素チャージ効率+20%。"
+        },
+        {
+          "count": 4,
+          "text": "元素オーブまたは元素粒子を獲得した時、チーム内全ての弓と法器キャラの元素エネルギーが3回復する。3秒毎に1回のみ発動可能。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "学者のしおり",
+          "description": "しおりに使われた乾燥花、書籍のにおいがする。",
+          "image": "images/artifacts/scholar_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "学者の羽根ペン",
+          "description": "ペンに作られたある鳥類の尾羽、根元は洗っても消えないほどの黒である。",
+          "image": "images/artifacts/scholar_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "学者の時計",
+          "description": "机に置くのに適した時計。研究に没頭する学者に時間を教える。",
+          "image": "images/artifacts/scholar_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "学者のコップ",
+          "description": "水を飲むための容器だったが、筆を洗う容器に使われたため、真っ黒に染まった。",
+          "image": "images/artifacts/scholar_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "学者のレンズ",
+          "description": "大量の読書によってダメージを受けた視力はこれがあれば問題ない。",
+          "image": "images/artifacts/scholar_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "prayersforillumination",
+      "name": "火祭りの人",
+      "nameEn": "Prayers for Illumination",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 1,
+          "text": "受けた炎元素付着の効果継続時間-40%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "circlet",
+          "name": "火祭りの冠",
+          "description": "大昔の時代の司祭が使用していた冠。長年火に焼かれていたため、不思議な耐性を持っている。",
+          "image": "images/artifacts/prayersforillumination_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "prayersfordestiny",
+      "name": "水祭りの人",
+      "nameEn": "Prayers for Destiny",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 1,
+          "text": "受けた水元素付着の効果継続時間-40%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "circlet",
+          "name": "水祭りの冠",
+          "description": "大昔の時代の司祭が使用していた冠。長年水に浸かっていたため、不思議な耐性を持っている。",
+          "image": "images/artifacts/prayersfordestiny_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "prayersforwisdom",
+      "name": "雷祭りの人",
+      "nameEn": "Prayers for Wisdom",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 1,
+          "text": "受けた雷元素付着の効果継続時間-40%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "circlet",
+          "name": "雷祭りの冠",
+          "description": "大昔の時代の司祭が使用していた冠。長年雷鳴を傾聴していたため、不思議な耐性を持っている。",
+          "image": "images/artifacts/prayersforwisdom_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "prayerstospringtime",
+      "name": "氷祭りの人",
+      "nameEn": "Prayers to Springtime",
+      "rarity": 4,
+      "rarities": [
+        3,
+        4
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 1,
+          "text": "受けた氷元素付着の効果継続時間-40%。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "circlet",
+          "name": "氷祭りの冠",
+          "description": "大昔の時代の司祭が使用していた冠。過去に寒さを味わっていたため、不思議な耐性を持っている。",
+          "image": "images/artifacts/prayerstospringtime_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "adventurer",
+      "name": "冒険者",
+      "nameEn": "Adventurer",
+      "rarity": 3,
+      "rarities": [
+        1,
+        2,
+        3
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "HP上限+1000。"
+        },
+        {
+          "count": 4,
+          "text": "宝箱を開けた後5秒間、HPの30%を徐々に回復する。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "冒険者の花",
+          "description": "深き古都の絶境で手に入れた花、自慢の勲章として胸元につけられた。",
+          "image": "images/artifacts/adventurer_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "冒険者の羽根",
+          "description": "異国の不思議な鳥から取った羽根、この大陸では非常に珍しい。",
+          "image": "images/artifacts/adventurer_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "冒険者の懐中時計",
+          "description": "太陽が見えない深淵や失われた古都で探検する冒険者はよく時間を忘れてしまう。",
+          "image": "images/artifacts/adventurer_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "冒険者の金杯",
+          "description": "冒険の戦利品だと思われる。欠けはあるが、それでも自慢できるものだ。",
+          "image": "images/artifacts/adventurer_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "冒険者のバンダナ",
+          "description": "汗と塵がたくさんついたバンダナは汚れているが、それでも冒険者の自慢である。",
+          "image": "images/artifacts/adventurer_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "luckydog",
+      "name": "幸運",
+      "nameEn": "Lucky Dog",
+      "rarity": 3,
+      "rarities": [
+        1,
+        2,
+        3
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "防御力+100。"
+        },
+        {
+          "count": 4,
+          "text": "モラを拾得すると、HPを300回復する。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "幸運のクローバー",
+          "description": "気ままに成長した四つ葉のクローバーは幸運の象徴である。",
+          "image": "images/artifacts/luckydog_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "幸運の鷹の羽根",
+          "description": "襲ってくる魔物は鷹の捕食対象になった…そういう幸運をもたらす羽根である。",
+          "image": "images/artifacts/luckydog_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "幸運の砂時計",
+          "description": "穴が開いて中身が空っぽになった砂時計。時間の流れは気ままに生きる人にとって何の意味もない。",
+          "image": "images/artifacts/luckydog_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "幸運のコップ",
+          "description": "繊細な作りをした金属容器、泥棒退治に使われたこともあるとか。",
+          "image": "images/artifacts/luckydog_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "幸運の冠",
+          "description": "穴に落ちたと思ったら、貴族の宝庫を発見した。これはまさにその記念品である。",
+          "image": "images/artifacts/luckydog_circlet.webp"
+        }
+      ]
+    },
+    {
+      "id": "travelingdoctor",
+      "name": "医者",
+      "nameEn": "Traveling Doctor",
+      "rarity": 3,
+      "rarities": [
+        1,
+        2,
+        3
+      ],
+      "version": "1.0",
+      "effects": [
+        {
+          "count": 2,
+          "text": "受ける治療効果+20%。"
+        },
+        {
+          "count": 4,
+          "text": "元素爆発を発動すると、HPを20%回復する。"
+        }
+      ],
+      "pieces": [
+        {
+          "slot": "flower",
+          "name": "医者のアネモネ",
+          "description": "貴重な薬材だったが、長い間放置されて薬としての価値を失った。",
+          "image": "images/artifacts/travelingdoctor_flower.webp"
+        },
+        {
+          "slot": "plume",
+          "name": "医者の梟の羽根",
+          "description": "夜行性猛禽の硬い羽根。夜に仕事する時はそれを見て自分を励ます。",
+          "image": "images/artifacts/travelingdoctor_plume.webp"
+        },
+        {
+          "slot": "sands",
+          "name": "医者の懐中時計",
+          "description": "時間を測るための道具。医者は、1秒でも無駄にしたくない。",
+          "image": "images/artifacts/travelingdoctor_sands.webp"
+        },
+        {
+          "slot": "goblet",
+          "name": "医者の薬壺",
+          "description": "精錬後の薬でいっぱいだった壺も、今は濃い薬のにおいしか残っていない。",
+          "image": "images/artifacts/travelingdoctor_goblet.webp"
+        },
+        {
+          "slot": "circlet",
+          "name": "医者の方巾",
+          "description": "普段は乱れた髪を束ねる。緊急時は捻挫、骨折した腕の固定にも使える。",
+          "image": "images/artifacts/travelingdoctor_circlet.webp"
+        }
+      ]
+    }
+  ]
+}

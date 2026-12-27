@@ -1,0 +1,30 @@
+{
+  "id": "ironpoint",
+  "name": "鉄尖槍",
+  "nameEn": "Iron Point",
+  "type": "polearm",
+  "rarity": 2,
+  "version": "1.0",
+  "image": "images/weapons/ironpoint.webp",
+  "description": "片方が尖っている、攻撃も防御もできる護身用武器。旅人の間で流行っているもの。",
+  "subStat": null,
+  "levels": [
+    1,
+    20,
+    40,
+    50,
+    60,
+    70
+  ],
+  "atk": [
+    33,
+    80,
+    139,
+    174,
+    209,
+    243
+  ],
+  "sub": null,
+  "effectName": null,
+  "effects": []
+}
