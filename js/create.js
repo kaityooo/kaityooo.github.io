@@ -534,7 +534,7 @@ function collectFormData() {
     weapon:         v('weaponSelect'),
     rarity,
     region:         v('charRegion') || '',
-    image:          `images/characters/${id || 'unknown'}.png`,
+    image:          `images/charactericon/${id || 'unknown'}.webp`,
     description:    nlToBr(v('charDesc')) || '',
     stats,
     talents:          collectTalents(),
