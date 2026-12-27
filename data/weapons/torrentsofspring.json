@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 5,
   "version": "7.3",
-  "image": null,
+  "image": "images/weapons/torrentsofspring.webp",
   "description": "船の錨のように重い大剣。遥か昔にベロヴォディ港の建設者が所有していたものだといわれている。",
   "subStat": "攻撃力",
   "levels": [

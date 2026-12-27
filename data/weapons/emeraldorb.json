@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/emeraldorb.webp",
   "description": "璃月北部にある絶雲の間の硬玉で出来た法器。小さくて軽い上、かなり長持ちする。",
   "subStat": "元素熟知",
   "levels": [

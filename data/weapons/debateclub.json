@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/debateclub.webp",
   "description": "精密な鋼鉄で作った棒、最高な理屈となるだろう。",
   "subStat": "攻撃力",
   "levels": [

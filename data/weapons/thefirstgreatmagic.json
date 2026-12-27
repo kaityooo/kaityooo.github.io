@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/thefirstgreatmagic.webp",
   "description": "かつての「大魔術師」が使用していた公演用の道具。最後に明らかとなった秘密は、実はこれがなかなか凄い武器であるということ。",
   "subStat": "会心ダメージ",
   "levels": [

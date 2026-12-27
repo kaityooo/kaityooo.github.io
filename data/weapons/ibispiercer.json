@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "3.7",
-  "image": null,
+  "image": "images/weapons/ibispiercer.webp",
   "description": "物語の描写になぞらえて鍛え上げられた黄金の弓。これを普通の武器として扱えば、紙に描かれた物語の一角を、その外の世界に具現化したと言えるだろう。",
   "subStat": "攻撃力",
   "levels": [

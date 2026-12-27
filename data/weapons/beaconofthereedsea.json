@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 5,
   "version": "3.5",
-  "image": null,
+  "image": "images/weapons/beaconofthereedsea.webp",
   "description": "古い形をした四角い剣。かつては王器、または儀式用の武器として使われていたようだ。",
   "subStat": "会心率",
   "levels": [

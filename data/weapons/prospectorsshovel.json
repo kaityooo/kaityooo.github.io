@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "6.0",
-  "image": null,
+  "image": "images/weapons/prospectorsshovel.webp",
   "description": "槍の柄は元々、農業用のシャベルであったようだ。一見目立たないが、控えめなデザインの中にあしらわれた装飾は極めて豪華で、無視できないほどに精巧である。",
   "subStat": "攻撃力",
   "levels": [

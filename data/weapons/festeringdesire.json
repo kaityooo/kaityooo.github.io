@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "1.2",
-  "image": null,
+  "image": "images/weapons/festeringdesire.webp",
   "description": "命に飢える不気味な直剣。龍さえも侵食する腐植の毒を持っている。",
   "subStat": "元素チャージ効率",
   "levels": [

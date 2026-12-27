@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/otherworldlystory.webp",
   "description": "ファンタジー小説。参考の価値はない。法器としての力ももちろん幻想から来ている。",
   "subStat": "元素チャージ効率",
   "levels": [

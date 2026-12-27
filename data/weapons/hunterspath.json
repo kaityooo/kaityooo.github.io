@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "3.0",
-  "image": null,
+  "image": "images/weapons/hunterspath.webp",
   "description": "貴重な白き枝で作られた金メッキの弓。森に侵入する無数の悪しき獣を倒してきた。",
   "subStat": "会心率",
   "levels": [

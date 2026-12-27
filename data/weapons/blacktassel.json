@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/blacktassel.webp",
   "description": "白紐の汚れやすい問題を解決した絶世の良槍。",
   "subStat": "HP",
   "levels": [

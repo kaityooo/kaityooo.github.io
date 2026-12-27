@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/rightfulreward.webp",
   "description": "鋭利な長槍。槍先には血塗られた痕跡が残っている。",
   "subStat": "HP",
   "levels": [

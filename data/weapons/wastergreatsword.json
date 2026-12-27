@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 1,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/wastergreatsword.webp",
   "description": "剣の形をした、ただの厚い鉄の断片。意志の強い人が持つと、岩をも切り裂く力を発揮する。",
   "subStat": null,
   "levels": [

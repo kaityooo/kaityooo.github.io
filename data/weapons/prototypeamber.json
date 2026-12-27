@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/prototypeamber.webp",
   "description": "黒岩場の中に隠されていた金珀法器。微かに太陽と月と星の光を放っている。",
   "subStat": "HP",
   "levels": [

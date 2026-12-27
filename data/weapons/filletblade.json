@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/filletblade.webp",
   "description": "魚を捌く鉄刀。刀身は細く、非常に鋭い。",
   "subStat": "攻撃力",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/thebell.webp",
   "description": "時計が飾られた大剣、その中の時計はすでに壊れている。",
   "subStat": "HP",
   "levels": [

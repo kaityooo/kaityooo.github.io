@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "4.7",
-  "image": null,
+  "image": "images/weapons/silvershowerheartstrings.webp",
   "description": "伝説の精霊の弓。舞台でも戦場でも、聴き手の心をいとも簡単に揺さぶる。",
   "subStat": "HP",
   "levels": [

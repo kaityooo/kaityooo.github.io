@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 2,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/oldmercspal.webp",
   "description": "重くてしっかりしている古い大剣、戦火と歳月の洗練を経た優れもの。",
   "subStat": null,
   "levels": [

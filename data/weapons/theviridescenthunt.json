@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/theviridescenthunt.webp",
   "description": "青緑色をした高潔な狩猟弓。かつて森を行き交う狩人が所持していた。",
   "subStat": "会心率",
   "levels": [

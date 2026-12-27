@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "3.3",
-  "image": null,
+  "image": "images/weapons/tulaytullahsremembrance.webp",
   "description": "ダークサファイアと純銀から彫られたベル。澄んだ音を遠くまで響き渡らせる。",
   "subStat": "会心ダメージ",
   "levels": [

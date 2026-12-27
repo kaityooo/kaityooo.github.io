@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "6.3",
-  "image": null,
+  "image": "images/weapons/lightbearingmoonshard.webp",
   "description": "泉に隠れる仙人が月の光で作ったとされる宝剣。日暮れ時にのみ、真の姿を顕す。",
   "subStat": "会心ダメージ",
   "levels": [

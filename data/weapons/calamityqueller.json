@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "2.4",
-  "image": null,
+  "image": "images/weapons/calamityqueller.webp",
   "description": "奇妙な晶鉱から作られた鋭利な武器。幽幽たる青白い光は、果てしない過去を語っているかのようだ。",
   "subStat": "攻撃力",
   "levels": [

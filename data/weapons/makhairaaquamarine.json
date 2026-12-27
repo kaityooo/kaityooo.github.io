@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "3.1",
-  "image": null,
+  "image": "images/weapons/makhairaaquamarine.webp",
   "description": "水のような艶やかさを持つ古い大剣。流砂により磨き上げられ、千年ほど経った今も切れ味は鋭いままである。",
   "subStat": "元素熟知",
   "levels": [

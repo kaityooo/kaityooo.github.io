@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "4.1",
-  "image": null,
+  "image": "images/weapons/thedockhandsassistant.webp",
   "description": "今では、ほとんど見かけなくなった便利な切断ツール。使い込むことで切れ味が鈍くなると、自然と刃が置き換わる。",
   "subStat": "HP",
   "levels": [

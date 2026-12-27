@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/ravenbow.webp",
   "description": "鴉は死の使者だと言われている。鴉の羽の弓は獲物に終末を告げる。",
   "subStat": "元素熟知",
   "levels": [

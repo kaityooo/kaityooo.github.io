@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "7.0",
-  "image": null,
+  "image": "images/weapons/emberwell.webp",
   "description": "宝石を刀身とする長剣。正義のために作られたとされ、鞘から抜くと青い炎の輝きが溢れ出す。",
   "subStat": "元素熟知",
   "levels": [

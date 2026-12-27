@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/amosbow.webp",
   "description": "極めて古い弓。元の主がいなくても、その力は変わらない。それは万物の中にある力であり、欲するものから遠くなるほど、その力は強くなる。",
   "subStat": "攻撃力",
   "levels": [

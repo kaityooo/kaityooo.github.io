@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 2,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/ironpoint.webp",
   "description": "片方が尖っている、攻撃も防御もできる護身用武器。旅人の間で流行っているもの。",
   "subStat": null,
   "levels": [

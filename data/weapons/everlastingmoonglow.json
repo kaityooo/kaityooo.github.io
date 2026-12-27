@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "2.1",
-  "image": null,
+  "image": "images/weapons/everlastingmoonglow.webp",
   "description": "深海から訪れし玉石の輪。今でも遠い過去と変わらぬ、月のように純粋な輝きを見せる。",
   "subStat": "HP",
   "levels": [

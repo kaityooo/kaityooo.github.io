@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/favoniusgreatsword.webp",
   "description": "西風騎士団でよく使われる重剣。元素の力を簡単に引き出すことができ、優れた破壊力を持つ。",
   "subStat": "元素チャージ効率",
   "levels": [

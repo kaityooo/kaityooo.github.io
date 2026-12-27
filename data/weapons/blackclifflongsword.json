@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/blackclifflongsword.webp",
   "description": "黒岩でできた長剣。黒い剣身には微かに血の光が見える。",
   "subStat": "会心ダメージ",
   "levels": [

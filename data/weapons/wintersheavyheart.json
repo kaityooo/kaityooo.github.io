@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "7.1",
-  "image": null,
+  "image": "images/weapons/wintersheavyheart.webp",
   "description": "至純の氷雪が凝結してできた礼器。伝説によれば、五百年前まで歴代の雪の精の王公たちの戴冠式に用いられていたという。",
   "subStat": "会心ダメージ",
   "levels": [

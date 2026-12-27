@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "6.0",
-  "image": null,
+  "image": "images/weapons/masterkey.webp",
   "description": "重く鋭い大剣。力を込めれば、どんな錠も大抵壊せる。",
   "subStat": "元素チャージ効率",
   "levels": [

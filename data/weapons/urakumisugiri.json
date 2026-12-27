@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "4.5",
-  "image": null,
+  "image": "images/weapons/urakumisugiri.webp",
   "description": "かつて、風雅の名士である有楽斎が直々に監製した名剣。伝説によれば、数百年もの間、一度も生き物を斬ったことがないという。",
   "subStat": "会心ダメージ",
   "levels": [

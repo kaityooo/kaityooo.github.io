@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "7.1",
-  "image": null,
+  "image": "images/weapons/newbough.webp",
   "description": "聖なる木で作られた宝剣。かつて、戦いの勝敗を決する鍵になったと言われている。",
   "subStat": "会心ダメージ",
   "levels": [

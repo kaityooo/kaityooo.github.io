@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "5.7",
-  "image": null,
+  "image": "images/weapons/azurelight.webp",
   "description": "かつては暁の白き星のように無垢であった刃。今では、青白く暗い光をたたえている。",
   "subStat": "会心率",
   "levels": [

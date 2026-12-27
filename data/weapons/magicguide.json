@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/magicguide.webp",
   "description": "Ver.12。時代発展などの内容が追加され、Ver.11の誤字を修正したもの。",
   "subStat": "元素熟知",
   "levels": [

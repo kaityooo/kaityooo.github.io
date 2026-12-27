@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/wolffang.webp",
   "description": "伝説によると、遥か昔の流浪騎士が使っていた長剣。",
   "subStat": "会心率",
   "levels": [

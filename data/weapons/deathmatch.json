@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/deathmatch.webp",
   "description": "血のように赤くて鋭い長槍。かつてはある剣闘士が重宝したものである。槍先は無数の野獣と人の血で染められていた。",
   "subStat": "会心率",
   "levels": [

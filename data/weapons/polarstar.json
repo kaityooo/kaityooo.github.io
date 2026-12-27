@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "2.2",
-  "image": null,
+  "image": "images/weapons/polarstar.webp",
   "description": "真冬の堅氷の如く、鋭き無垢なる弓。",
   "subStat": "会心率",
   "levels": [

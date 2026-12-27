@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "2.0",
-  "image": null,
+  "image": "images/weapons/hakushinring.webp",
   "description": "過去の「狐斎宮」の想いが込められた法器。しかし、彼女の想いの大きさでは、この小さな器に入りきらない。",
   "subStat": "元素チャージ効率",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "3.3",
-  "image": null,
+  "image": "images/weapons/toukaboushigure.webp",
   "description": "些か特別な油紙傘。長旅の中で風雨とはとうに慣れ親しんできたが、この傘と共に雨景を静かに楽しむのは風情があるものだろう。",
   "subStat": "元素熟知",
   "levels": [

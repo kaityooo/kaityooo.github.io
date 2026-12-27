@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "4.3",
-  "image": null,
+  "image": "images/weapons/ultimateoverlordsmegamagicsword.webp",
   "description": "海原を統治するアルティメット覇王にしか扱えないスーパー魔剣。特殊な防水素材を使っているため、水に濡れても壊れない。ほぼ無敵と言える！",
   "subStat": "元素チャージ効率",
   "levels": [

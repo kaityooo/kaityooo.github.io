@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/ironsting.webp",
   "description": "外形が細長い剣、異国から貿易ルートを経て璃月に渡った変わった兵器。とても軽く、刃先が鋭い。",
   "subStat": "元素熟知",
   "levels": [

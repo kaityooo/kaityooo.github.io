@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "5.0",
-  "image": null,
+  "image": "images/weapons/ringofyaxche.webp",
   "description": "かつて、双子の英傑が鍛え上げた玉器。伝説によると、火山を巣くう巨龍を天穹から叩き落としたという。",
   "subStat": "HP",
   "levels": [

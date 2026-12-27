@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/balladofthefjords.webp",
   "description": "氷原で魚を捕る人が使用する長槍。これまでに獲物を逃がしたことは決してない。",
   "subStat": "会心率",
   "levels": [

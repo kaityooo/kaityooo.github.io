@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "4.6",
-  "image": null,
+  "image": "images/weapons/crimsonmoonssemblance.webp",
   "description": "赤月のような眩い色をした鋭利な武器。古代の王朝では双界を繋ぐ儀式用の祭具とされていたそうだが、当時の信仰や儀式を覚えている者はもういない。",
   "subStat": "会心率",
   "levels": [

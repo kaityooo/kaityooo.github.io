@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/travelershandysword.webp",
   "description": "使いやすい鋼剣。柄にはハサミ、虫眼鏡、点火具など旅の必須品が隠されている。",
   "subStat": "防御力",
   "levels": [

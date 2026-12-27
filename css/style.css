@@ -448,7 +448,8 @@ button { cursor: pointer; font-family: inherit; }
 .item-card .char-card__image { aspect-ratio: 4 / 3; }
 .item-card .char-card__image img, .item-portrait img { object-fit: contain; object-position: center; }
 .item-card .char-card__name { white-space: normal; line-height: 1.45; min-height: 2.9em; }
-.item-card__meta { font-size: 0.7rem; color: var(--text-secondary); }
+.item-card .char-card__meta { flex-wrap: wrap; }
+.item-card__meta { white-space: nowrap; font-size: 0.7rem; color: var(--text-secondary); }
 .char-card[data-rarity="3"] .char-card__stars, .char-rarity--3 { color: #6fa8d6; }
 .char-card[data-rarity="2"] .char-card__stars, .char-rarity--2 { color: #78b08a; }
 .char-card[data-rarity="1"] .char-card__stars, .char-rarity--1 { color: var(--text-secondary); }

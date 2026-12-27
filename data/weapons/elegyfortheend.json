@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "1.4",
-  "image": null,
+  "image": "images/weapons/elegyfortheend.webp",
   "description": "詩人の楽器のような美しい弓。放った矢は嘆き声のように心に響く。",
   "subStat": "元素チャージ効率",
   "levels": [

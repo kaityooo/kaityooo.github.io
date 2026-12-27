@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "6.6",
-  "image": null,
+  "image": "images/weapons/disasterandremorse.webp",
   "description": "白石と星銀で造られた長槍。その鋭利な穂先は、常に骨を刺すような冷気をまとっている。",
   "subStat": "会心率",
   "levels": [

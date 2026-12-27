@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "6.3",
-  "image": null,
+  "image": "images/weapons/nocturnescurtaincall.webp",
   "description": "月光のベールを纏った玉。冬の寒い夜でも、歌のような温もりを感じさせてくれる。",
   "subStat": "会心ダメージ",
   "levels": [

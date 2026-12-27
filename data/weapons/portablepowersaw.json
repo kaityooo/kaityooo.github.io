@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "4.1",
-  "image": null,
+  "image": "images/weapons/portablepowersaw.webp",
   "description": "今では、ほとんど見かけなくなった旧式のチェーンソー。かつては職人たちから深く信頼された切断ツールだった。",
   "subStat": "HP",
   "levels": [

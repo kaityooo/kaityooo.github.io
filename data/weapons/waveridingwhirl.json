@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "5.2",
-  "image": null,
+  "image": "images/weapons/waveridingwhirl.webp",
   "description": "海中の巨蛇の牙で作られたブーメラン。巨人のトゥパックにとって、珍しく使い勝手の良い武器である。",
   "subStat": "元素チャージ効率",
   "levels": [

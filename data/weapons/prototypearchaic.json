@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/prototypearchaic.webp",
   "description": "黒岩場の中に隠されていた古い大剣、振り回す時の圧は空間さえも切り裂くようだ。",
   "subStat": "攻撃力",
   "levels": [

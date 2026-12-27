@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/coolsteel.webp",
   "description": "精巧な鋼を折り返し鍛錬により仕上げた心強い武器。かつての持ち主の冒険を見守ってきた。",
   "subStat": "攻撃力",
   "levels": [

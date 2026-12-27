@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "6.0",
-  "image": null,
+  "image": "images/weapons/moonweaversdawn.webp",
   "description": "穢れなき鋭い銀の剣。暗闇に射す月光のように、頑丈な鎧をも貫くことができる。伝説では、最初の詠月使が祝福を授けた聖器とされている。",
   "subStat": "攻撃力",
   "levels": [

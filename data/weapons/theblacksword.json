@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/theblacksword.webp",
   "description": "紛争と殺戮を渇望する漆黒の剣。手にした人は殺戮の悦びに溺れてしまうらしい。",
   "subStat": "会心率",
   "levels": [

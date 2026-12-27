@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/rust.webp",
   "description": "錆だらけの鉄の弓。かなり重いため、矢を射るどころか、持ち上げることも困難である。",
   "subStat": "攻撃力",
   "levels": [

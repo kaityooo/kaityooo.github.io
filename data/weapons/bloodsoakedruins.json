@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "6.0",
-  "image": null,
+  "image": "images/weapons/bloodsoakedruins.webp",
   "description": "長い戦いの中で漆黒に染まった長槍。青い炎を浴びて、独特の輝きを放っている。",
   "subStat": "会心率",
   "levels": [

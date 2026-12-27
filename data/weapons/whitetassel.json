@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/whitetassel.webp",
   "description": "千岩軍兵士の制式装備。槍身は丈夫で槍先が鋭い頼もしい武器。",
   "subStat": "会心率",
   "levels": [

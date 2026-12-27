@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/skyridersword.webp",
   "description": "頼もしい鋼の剣、伝説の中で「御剣公子」はこれの力を借りて飛天しようとしたらしい。",
   "subStat": "元素チャージ効率",
   "levels": [

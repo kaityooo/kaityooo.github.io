@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "5.0",
-  "image": null,
+  "image": "images/weapons/ashgravendrinkinghorn.webp",
   "description": "メツトリの伝承を受け継ぐ礼器。「巨人」と呼ばれる英傑トゥパックが大切にしながらも使わなかった宝物と言われている。",
   "subStat": "HP",
   "levels": [

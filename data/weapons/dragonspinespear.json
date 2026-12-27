@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "1.2",
-  "image": null,
+  "image": "images/weapons/dragonspinespear.webp",
   "description": "龍の牙で作られた長槍。妙に暖かさを感じる。",
   "subStat": "物理ダメージ",
   "levels": [

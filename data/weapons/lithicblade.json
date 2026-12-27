@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "1.3",
-  "image": null,
+  "image": "images/weapons/lithicblade.webp",
   "description": "璃月の基盤岩を原材料として作った重厚な大剣。",
   "subStat": "攻撃力",
   "levels": [

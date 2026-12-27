@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "5.1",
-  "image": null,
+  "image": "images/weapons/sturdybone.webp",
   "description": "幾千万回と叩き、振り回されるうちにより硬くなった骨の長剣。かつて、英傑ワンジルが使いこなした武器だと言われている。",
   "subStat": "攻撃力",
   "levels": [

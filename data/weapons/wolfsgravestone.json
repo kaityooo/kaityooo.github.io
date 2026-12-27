@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 5,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/wolfsgravestone.webp",
   "description": "狼の騎士が使っていた大剣。本来は鉄工房の職人に贈られた鉄の塊だったが、狼との絆によって神話のような力を得た。",
   "subStat": "攻撃力",
   "levels": [

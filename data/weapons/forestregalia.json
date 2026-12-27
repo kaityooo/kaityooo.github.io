@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "3.0",
-  "image": null,
+  "image": "images/weapons/forestregalia.webp",
   "description": "アランナラの物語で手に入る武器。大剣のような形をしており、森に出没する敵を粉砕できる。",
   "subStat": "元素チャージ効率",
   "levels": [

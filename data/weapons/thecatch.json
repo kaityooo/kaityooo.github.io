@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "2.1",
-  "image": null,
+  "image": "images/weapons/thecatch.webp",
   "description": "遠い昔、稲妻に名を轟かせた大泥棒が愛用していた槍。",
   "subStat": "元素チャージ効率",
   "levels": [

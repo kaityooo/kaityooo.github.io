@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/serpentspine.webp",
   "description": "古代の海から発見された希少な武器。剣を振るうと、太古の波音が響く。",
   "subStat": "会心率",
   "levels": [

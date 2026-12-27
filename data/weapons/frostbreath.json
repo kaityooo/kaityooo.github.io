@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "7.0",
-  "image": null,
+  "image": "images/weapons/frostbreath.webp",
   "description": "冷気を纏う堅氷の槍。遥かなる昔、スネージナヤを統べたツァーリ・ベールイが手にしていたと言われている。",
   "subStat": "元素チャージ効率",
   "levels": [

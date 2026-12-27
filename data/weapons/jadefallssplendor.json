@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "3.6",
-  "image": null,
+  "image": "images/weapons/jadefallssplendor.webp",
   "description": "緑色の玉でできた礼器。空と水の輝きを放っている。",
   "subStat": "HP",
   "levels": [

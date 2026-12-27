@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "2.0",
-  "image": null,
+  "image": "images/weapons/hamayumi.webp",
   "description": "ある巫女の所有物だった戦弓。優れた技術で作られ、精巧で強靭である。",
   "subStat": "攻撃力",
   "levels": [

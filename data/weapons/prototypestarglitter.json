@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/prototypestarglitter.webp",
   "description": "黒岩場の中に隠されていた古い鉤槍。槍先の輝きはまるで夜空の星のようだ。",
   "subStat": "元素チャージ効率",
   "levels": [

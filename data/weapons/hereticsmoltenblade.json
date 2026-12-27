@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "7.0",
-  "image": null,
+  "image": "images/weapons/hereticsmoltenblade.webp",
   "description": "長らく使われることのなかった武器。皆から祝福されたあの炎の神に初めて出会った時——彼は再び、この剣を抜いた。",
   "subStat": "会心率",
   "levels": [

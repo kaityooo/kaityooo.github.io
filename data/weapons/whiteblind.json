@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/whiteblind.webp",
   "description": "剣身に鈍い刃がある異国の大剣。貿易ルートを経て璃月に渡った。剣を理解する者が使うと、その破壊力は凄まじい。",
   "subStat": "防御力",
   "levels": [

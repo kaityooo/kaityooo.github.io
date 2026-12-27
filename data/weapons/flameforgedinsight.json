@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "5.8",
-  "image": null,
+  "image": "images/weapons/flameforgedinsight.webp",
   "description": "部族の言い伝えによると、流泉の衆の職人が遠出する子供のために作った護身用の剣。物語に登場する巨大な剣を模して作られたレプリカのようだ。",
   "subStat": "元素熟知",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/talkingstick.webp",
   "description": "黒曜石の嵌め込まれた重い棍棒。物凄い説得力を持っている。",
   "subStat": "会心率",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "7.2",
-  "image": null,
+  "image": "images/weapons/starsealededict.webp",
   "description": "皇立エネルギー協会の内部業務規則を記した分厚い書物。項目は非常に多く、歴史も長い。",
   "subStat": "会心ダメージ",
   "levels": [

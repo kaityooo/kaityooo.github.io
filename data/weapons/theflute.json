@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/theflute.webp",
   "description": "剣の錆跡から本来の華やかな装飾が透けて見える。風のように軽い。",
   "subStat": "攻撃力",
   "levels": [

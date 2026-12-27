@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "1.4",
-  "image": null,
+  "image": "images/weapons/alleyhunter.webp",
   "description": "豪華な装飾が施された長弓。一度も捕らえられたことのない義賊が所持していた。",
   "subStat": "攻撃力",
   "levels": [

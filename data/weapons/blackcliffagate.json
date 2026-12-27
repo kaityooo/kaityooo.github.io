@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/blackcliffagate.webp",
   "description": "黒岩でできた不思議な法器。赤い光はまるで大地の奥にある動きと同調しているみたいだ。",
   "subStat": "会心ダメージ",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/fleuvecendreferryman.webp",
   "description": "かつて武器として使われていた、使い勝手の良い廃棄された銅のパイプ。一部の人のあいだでは有名だったり、悪名高かったりする。",
   "subStat": "元素チャージ効率",
   "levels": [

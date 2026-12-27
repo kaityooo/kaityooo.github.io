@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/bloodtaintedgreatsword.webp",
   "description": "噂によると、北方の英雄がこの剣を龍血に浸してから、どんなダメージを受けても壊れなくなった……ただ、この加護は使用者には共有されない。",
   "subStat": "元素熟知",
   "levels": [

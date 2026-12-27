@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "3.0",
-  "image": null,
+  "image": "images/weapons/endoftheline.webp",
   "description": "すでに絶滅してしまった魚なのかもしれない。身には弾力があり、紐をつければ弓として使えそうだ。",
   "subStat": "元素チャージ効率",
   "levels": [

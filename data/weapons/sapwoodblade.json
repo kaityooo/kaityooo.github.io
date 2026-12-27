@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "3.0",
-  "image": null,
+  "image": "images/weapons/sapwoodblade.webp",
   "description": "アランナラの物語で手に入る武器。刀のような形をしており、森に出没する敵を切り伏せられる。",
   "subStat": "元素チャージ効率",
   "levels": [

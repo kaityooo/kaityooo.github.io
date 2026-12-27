@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "7.1",
-  "image": null,
+  "image": "images/weapons/silverlight.webp",
   "description": "璃月の帰蔵三隠の一人である「万象風角霊官」が残した長剣。伝説によると、天から降ってきた秘銀によって鍛造されており、かつて一太刀で流れる海水を断ち切ったという。",
   "subStat": "攻撃力",
   "levels": [

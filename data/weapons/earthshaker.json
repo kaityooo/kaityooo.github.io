@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "5.0",
-  "image": null,
+  "image": "images/weapons/earthshaker.webp",
   "description": "「盗炎者」と呼ばれる英傑が愛用していた重い剣。灰燼の都の王の烈火でさえ、それを焼き尽くすことはできなかったという。",
   "subStat": "攻撃力",
   "levels": [

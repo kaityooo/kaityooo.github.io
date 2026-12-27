@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "7.1",
-  "image": null,
+  "image": "images/weapons/breezebornerefrain.webp",
   "description": "純粋無垢な宝石で作られた蒼翠の弓。弓を引けば、いつも春のように柔らかな風が巻き起こる。",
   "subStat": "会心率",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "5.5",
-  "image": null,
+  "image": "images/weapons/vividnotions.webp",
   "description": "豊穣の邦の宝石と花翼の集の水晶で作られたトロフィー。ある伝説のレスラーが所持していたと言われている。",
   "subStat": "会心ダメージ",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "2.5",
-  "image": null,
+  "image": "images/weapons/oathsworneye.webp",
   "description": "大日御輿に収蔵されている白夜国の宝。蛇神が訪れた後、淵下宮の大いなる誓いと願いの公証として使われていた。",
   "subStat": "攻撃力",
   "levels": [

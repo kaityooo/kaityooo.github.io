@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "2.8",
-  "image": null,
+  "image": "images/weapons/kagotsurubeisshin.webp",
   "description": "遠い北国で造られた名刀。かつて「一心」という言葉のために、帰郷の途上、無数の罪に染まった。",
   "subStat": "攻撃力",
   "levels": [

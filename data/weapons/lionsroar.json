@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/lionsroar.webp",
   "description": "華やかな模様が、その鋭さを損なうことはない。空を裂く時の音はまるで龍の咆哮のようだ。",
   "subStat": "攻撃力",
   "levels": [

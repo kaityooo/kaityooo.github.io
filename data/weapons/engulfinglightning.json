@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "2.1",
-  "image": null,
+  "image": "images/weapons/engulfinglightning.webp",
   "description": "「草斬り」に使われる薙刀。この武器の前に立ちはだかる軍隊は、草のように刈られるだろう…",
   "subStat": "元素チャージ効率",
   "levels": [

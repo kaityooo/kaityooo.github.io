@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/favoniuslance.webp",
   "description": "西風騎士団でよく使われる長槍。身が真っ直ぐで、槍先からそよ風が溢れている。",
   "subStat": "元素チャージ効率",
   "levels": [

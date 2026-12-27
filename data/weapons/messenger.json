@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/messenger.webp",
   "description": "デザインがシンプルな木弓。かつて遠隔通信の道具として使われていたらしい。",
   "subStat": "会心ダメージ",
   "levels": [

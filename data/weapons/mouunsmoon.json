@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "2.2",
-  "image": null,
+  "image": "images/weapons/mouunsmoon.webp",
   "description": "螺鈿と珊瑚でできた精巧な弓。月色の弓幹には凄然たる光沢を放っている。",
   "subStat": "攻撃力",
   "levels": [

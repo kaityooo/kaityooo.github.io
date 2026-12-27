@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "1.1",
-  "image": null,
+  "image": "images/weapons/memoryofdust.webp",
   "description": "ある遠い昔の記憶が秘められている石の錠。窮まりない変化の中からその力が伺える。",
   "subStat": "攻撃力",
   "levels": [

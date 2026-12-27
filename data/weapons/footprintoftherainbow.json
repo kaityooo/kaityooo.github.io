@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "5.0",
-  "image": null,
+  "image": "images/weapons/footprintoftherainbow.webp",
   "description": "玉石で鍛えられた鋭い長槍。日の光の中でかすかに虹色の光を放つ。",
   "subStat": "防御力",
   "levels": [

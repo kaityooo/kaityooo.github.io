@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "4.7",
-  "image": null,
+  "image": "images/weapons/cloudforged.webp",
   "description": "かつて天衡を守っていた仙人の仕掛けが解析された後、玉衡が黒岩場に鍛造を依頼した実験型制式兵器。",
   "subStat": "元素熟知",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "1.4",
-  "image": null,
+  "image": "images/weapons/wineandsong.webp",
   "description": "貴族時代に流行った楽譜、作曲家は不明。とある義賊のことを描いた物語である。",
   "subStat": "元素チャージ効率",
   "levels": [

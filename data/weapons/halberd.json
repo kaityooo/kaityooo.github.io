@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/halberd.webp",
   "description": "矛の先に斧の刃を追加した兵器。悪くない破壊力を持つ。千岩軍兵士にも愛された武器である。",
   "subStat": "攻撃力",
   "levels": [

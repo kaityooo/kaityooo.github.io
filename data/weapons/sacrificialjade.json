@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/sacrificialjade.webp",
   "description": "清水のような光沢を放つ古い瓏。古代の祭祀に使う道具らしい。",
   "subStat": "会心率",
   "levels": [

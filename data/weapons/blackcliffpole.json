@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/blackcliffpole.webp",
   "description": "黒岩と隕石でできた兵器。黒い剣先にある輝きの中で微かに血の色が見える。",
   "subStat": "会心ダメージ",
   "levels": [

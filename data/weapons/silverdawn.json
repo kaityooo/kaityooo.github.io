@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "7.3",
-  "image": null,
+  "image": "images/weapons/silverdawn.webp",
   "description": "冬の夜明けのように透き通った長弓。記録によれば、クルースニクの炉を灯した最初の炎で鍛えられたのだという。",
   "subStat": "会心ダメージ",
   "levels": [

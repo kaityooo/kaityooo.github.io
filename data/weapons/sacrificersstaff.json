@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "6.1",
-  "image": null,
+  "image": "images/weapons/sacrificersstaff.webp",
   "description": "清らかな銀白の長槍。かつてヒュペルボレイアの大司祭たちが、霜月の子を導く杖として用いたと伝えられている。",
   "subStat": "会心率",
   "levels": [

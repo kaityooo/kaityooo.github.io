@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "5.0",
-  "image": null,
+  "image": "images/weapons/surfsup.webp",
   "description": "「第一回全部族サーフィントーナメント」の優勝者へ贈られる賞品。大会はまだ準備段階にあるため、賞品は「プクフグスローライフ」に一時的に預けられ、店主が保管することになった。",
   "subStat": "会心ダメージ",
   "levels": [

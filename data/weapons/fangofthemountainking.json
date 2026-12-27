@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 5,
   "version": "5.0",
-  "image": null,
+  "image": "images/weapons/fangofthemountainking.webp",
   "description": "純粋なターコイズで鍛えられた巨大な剣。通常の武器よりも遥かに重いことから、「山の王」コンガマトーに因んで名付けられた。",
   "subStat": "会心率",
   "levels": [

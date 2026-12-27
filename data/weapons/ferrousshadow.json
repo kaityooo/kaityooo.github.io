@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/ferrousshadow.webp",
   "description": "この剣は、かの「光の獅子」エレンドリンが腰に下げていた剣の模造品だ。これを握って、伝説の英雄の力を感じよう！注意：空想ほどほどに！",
   "subStat": "HP",
   "levels": [

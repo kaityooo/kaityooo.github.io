@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "5.1",
-  "image": null,
+  "image": "images/weapons/peakpatrolsong.webp",
   "description": "鋭く尖った、歌のように軽い黒曜石の長刀。ある職人の改造により、レコードを再生できる取り外し可能な燃素装置がついている。",
   "subStat": "防御力",
   "levels": [

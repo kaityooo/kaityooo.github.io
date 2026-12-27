@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "5.2",
-  "image": null,
+  "image": "images/weapons/astralvulturescrimsonplumage.webp",
   "description": "紅い羽根で飾られた古い長弓。花翼の集に代々受け継がれるレリックの一つ。",
   "subStat": "会心ダメージ",
   "levels": [

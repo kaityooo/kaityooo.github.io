@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/slingshot.webp",
   "description": "弾弓ではなく弓である。無数の改良と実験を経て、最後にできたのは弓であることに製作者自身も気付いた。",
   "subStat": "会心率",
   "levels": [

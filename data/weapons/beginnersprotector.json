@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 1,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/beginnersprotector.webp",
   "description": "旗竿のように真っすぐで、舞うと勢いがある。多くの状況に対応できる。",
   "subStat": null,
   "levels": [

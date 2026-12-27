@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "6.2",
-  "image": null,
+  "image": "images/weapons/rainbowserpentsrainbow.webp",
   "description": "「謎煙の主」が受け継いできた儀式の祭器。ほの暗い色の弓には、常に不気味な冷たさがつきまとう。",
   "subStat": "元素チャージ効率",
   "levels": [

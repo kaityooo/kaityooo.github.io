@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "5.0",
-  "image": null,
+  "image": "images/weapons/fluteofezpitzal.webp",
   "description": "変わった形をした玉石の長刀。謎煙の主の伝承では、「祭司の笛」と呼ばれる礼器である。",
   "subStat": "防御力",
   "levels": [

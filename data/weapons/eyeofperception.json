@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/eyeofperception.webp",
   "description": "幽闇な琉璃宝玉。伝説によると、人の心を読める力を持っているらしい。",
   "subStat": "攻撃力",
   "levels": [

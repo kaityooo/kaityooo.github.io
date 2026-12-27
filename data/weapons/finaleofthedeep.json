@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/finaleofthedeep.webp",
   "description": "謎めいた海淵のように沈黙する長剣。それが属する年代は見た目よりも古い。",
   "subStat": "攻撃力",
   "levels": [

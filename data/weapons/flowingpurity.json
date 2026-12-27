@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/flowingpurity.webp",
   "description": "変わった形をした台本集。コペリウスが創作したすべての台本が記録されている。",
   "subStat": "攻撃力",
   "levels": [

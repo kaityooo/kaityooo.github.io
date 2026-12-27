@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "7.0",
-  "image": null,
+  "image": "images/weapons/whitelakefrostfeather.webp",
   "description": "白き雪鳥の柔らかな羽根のように軽やかな長剣。いかなる時も、何ものにも染まらぬ純潔を保ち続ける。",
   "subStat": "会心率",
   "levels": [

@@ -5,7 +5,7 @@
       "name": "春の水",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/torrentsofspring.webp",
       "subStat": "攻撃力",
       "atkMax": 741,
       "subMax": "16.5%"
@@ -15,7 +15,7 @@
       "name": "白銀の夜明け",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/silverdawn.webp",
       "subStat": "会心ダメージ",
       "atkMax": 674,
       "subMax": "44.1%"
@@ -25,7 +25,7 @@
       "name": "秘星の聖典",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/starsealededict.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -35,7 +35,7 @@
       "name": "蝶の羽化",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/beyondthechrysalis.webp",
       "subStat": "会心ダメージ",
       "atkMax": 674,
       "subMax": "44.1%"
@@ -45,7 +45,7 @@
       "name": "旋流の讃美歌",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/hymnofthemaelstrom.webp",
       "subStat": "HP",
       "atkMax": 542,
       "subMax": "66.2%"
@@ -55,7 +55,7 @@
       "name": "白銀の湖を舞う翼",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/whitelakefrostfeather.webp",
       "subStat": "会心率",
       "atkMax": 674,
       "subMax": "22.1%"
@@ -65,7 +65,7 @@
       "name": "星鋒の剣",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/exaiphanesblade.webp",
       "subStat": "会心率",
       "atkMax": 608,
       "subMax": "33.1%"
@@ -75,7 +75,7 @@
       "name": "超越の鍵",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/ateaspoonoftranscendence.webp",
       "subStat": "会心ダメージ",
       "atkMax": 674,
       "subMax": "44.1%"
@@ -85,7 +85,7 @@
       "name": "災憾",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/disasterandremorse.webp",
       "subStat": "会心率",
       "atkMax": 674,
       "subMax": "22.1%"
@@ -95,7 +95,7 @@
       "name": "塵と光の七つの誓約",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/angelosheptades.webp",
       "subStat": "攻撃力",
       "atkMax": 741,
       "subMax": "16.5%"
@@ -105,7 +105,7 @@
       "name": "霜契の金枝",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/goldenfrostboundoath.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -115,7 +115,7 @@
       "name": "狼の武勲詩",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/gestofthemightywolf.webp",
       "subStat": "会心率",
       "atkMax": 608,
       "subMax": "33.1%"
@@ -125,7 +125,7 @@
       "name": "三日月の含光",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/lightbearingmoonshard.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -135,7 +135,7 @@
       "name": "帳の夜曲",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/nocturnescurtaincall.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -145,7 +145,7 @@
       "name": "黒蝕",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/athameartis.webp",
       "subStat": "会心率",
       "atkMax": 608,
       "subMax": "33.1%"
@@ -155,7 +155,7 @@
       "name": "暁を告げる歴史",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/thedaybreakchronicles.webp",
       "subStat": "会心ダメージ",
       "atkMax": 674,
       "subMax": "44.1%"
@@ -165,7 +165,7 @@
       "name": "真言の匣",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/reliquaryoftruth.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -175,7 +175,7 @@
       "name": "血染めの荒れ地",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/bloodsoakedruins.webp",
       "subStat": "会心率",
       "atkMax": 674,
       "subMax": "22.1%"
@@ -185,7 +185,7 @@
       "name": "夜を紡ぐ天鏡",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/nightweaverslookingglass.webp",
       "subStat": "元素熟知",
       "atkMax": 542,
       "subMax": "265"
@@ -195,7 +195,7 @@
       "name": "砕け散る光輪",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/fracturedhalo.webp",
       "subStat": "会心ダメージ",
       "atkMax": 608,
       "subMax": "66.2%"
@@ -205,7 +205,7 @@
       "name": "蒼耀",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/azurelight.webp",
       "subStat": "会心率",
       "atkMax": 674,
       "subMax": "22.1%"
@@ -215,7 +215,7 @@
       "name": "香りのシンフォニスト",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/symphonistofscents.webp",
       "subStat": "会心ダメージ",
       "atkMax": 608,
       "subMax": "66.2%"
@@ -225,7 +225,7 @@
       "name": "ヴィヴィッド・ハート",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/vividnotions.webp",
       "subStat": "会心ダメージ",
       "atkMax": 674,
       "subMax": "44.1%"
@@ -235,7 +235,7 @@
       "name": "寝正月の初晴",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/sunnymorningsleepin.webp",
       "subStat": "元素熟知",
       "atkMax": 542,
       "subMax": "265"
@@ -245,7 +245,7 @@
       "name": "千烈の日輪",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/athousandblazingsuns.webp",
       "subStat": "会心率",
       "atkMax": 741,
       "subMax": "11.0%"
@@ -255,7 +255,7 @@
       "name": "祭星者の眺め",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/starcallerswatch.webp",
       "subStat": "元素熟知",
       "atkMax": 542,
       "subMax": "265"
@@ -265,7 +265,7 @@
       "name": "星鷲の紅き羽",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/astralvulturescrimsonplumage.webp",
       "subStat": "会心ダメージ",
       "atkMax": 608,
       "subMax": "66.2%"
@@ -275,7 +275,7 @@
       "name": "岩峰を巡る歌",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/peakpatrolsong.webp",
       "subStat": "防御力",
       "atkMax": 542,
       "subMax": "82.7%"
@@ -285,7 +285,7 @@
       "name": "山の王の長牙",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/fangofthemountainking.webp",
       "subStat": "会心率",
       "atkMax": 741,
       "subMax": "11.0%"
@@ -295,7 +295,7 @@
       "name": "サーフィンタイム",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/surfsup.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -305,7 +305,7 @@
       "name": "ルミドゥースの挽歌",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/lumidouceelegy.webp",
       "subStat": "会心率",
       "atkMax": 608,
       "subMax": "33.1%"
@@ -315,7 +315,7 @@
       "name": "赦罪",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/absolution.webp",
       "subStat": "会心ダメージ",
       "atkMax": 674,
       "subMax": "44.1%"
@@ -325,7 +325,7 @@
       "name": "白雨心弦",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/silvershowerheartstrings.webp",
       "subStat": "HP",
       "atkMax": 542,
       "subMax": "66.2%"
@@ -335,7 +335,7 @@
       "name": "赤月のシルエット",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/crimsonmoonssemblance.webp",
       "subStat": "会心率",
       "atkMax": 674,
       "subMax": "22.1%"
@@ -345,7 +345,7 @@
       "name": "有楽御簾切",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/urakumisugiri.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -355,7 +355,7 @@
       "name": "鶴鳴の余韻",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/cranesechoingcall.webp",
       "subStat": "攻撃力",
       "atkMax": 741,
       "subMax": "16.5%"
@@ -365,7 +365,7 @@
       "name": "裁断",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/verdict.webp",
       "subStat": "会心率",
       "atkMax": 674,
       "subMax": "22.1%"
@@ -375,7 +375,7 @@
       "name": "静水流転の輝き",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/splendoroftranquilwaters.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -385,7 +385,7 @@
       "name": "凛流の監視者",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/cashflowsupervision.webp",
       "subStat": "会心率",
       "atkMax": 674,
       "subMax": "22.1%"
@@ -395,7 +395,7 @@
       "name": "久遠流転の大典",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/tomeoftheeternalflow.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -405,7 +405,7 @@
       "name": "始まりの大魔術",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/thefirstgreatmagic.webp",
       "subStat": "会心ダメージ",
       "atkMax": 608,
       "subMax": "66.2%"
@@ -415,7 +415,7 @@
       "name": "碧落の瓏",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/jadefallssplendor.webp",
       "subStat": "HP",
       "atkMax": 608,
       "subMax": "49.6%"
@@ -425,7 +425,7 @@
       "name": "葦海の標",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/beaconofthereedsea.webp",
       "subStat": "会心率",
       "atkMax": 608,
       "subMax": "33.1%"
@@ -435,7 +435,7 @@
       "name": "萃光の裁葉",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/lightoffoliarincision.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -445,7 +445,7 @@
       "name": "トゥライトゥーラの記憶",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/tulaytullahsremembrance.webp",
       "subStat": "会心ダメージ",
       "atkMax": 674,
       "subMax": "44.1%"
@@ -455,7 +455,7 @@
       "name": "千夜に浮かぶ夢",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/athousandfloatingdreams.webp",
       "subStat": "元素熟知",
       "atkMax": 542,
       "subMax": "265"
@@ -465,7 +465,7 @@
       "name": "聖顕の鍵",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/keyofkhajnisut.webp",
       "subStat": "HP",
       "atkMax": 542,
       "subMax": "66.2%"
@@ -475,7 +475,7 @@
       "name": "赤砂の杖",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/staffofthescarletsands.webp",
       "subStat": "会心率",
       "atkMax": 542,
       "subMax": "44.1%"
@@ -485,7 +485,7 @@
       "name": "狩人の道",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/hunterspath.webp",
       "subStat": "会心率",
       "atkMax": 542,
       "subMax": "44.1%"
@@ -495,7 +495,7 @@
       "name": "若水",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/aquasimulacra.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -505,7 +505,7 @@
       "name": "波乱月白経津",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/harangeppakufutsu.webp",
       "subStat": "会心率",
       "atkMax": 608,
       "subMax": "33.1%"
@@ -515,7 +515,7 @@
       "name": "神楽の真意",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/kagurasverity.webp",
       "subStat": "会心ダメージ",
       "atkMax": 608,
       "subMax": "66.2%"
@@ -525,7 +525,7 @@
       "name": "息災",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/calamityqueller.webp",
       "subStat": "攻撃力",
       "atkMax": 741,
       "subMax": "16.5%"
@@ -535,7 +535,7 @@
       "name": "赤角石塵滅砕",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/redhornstonethresher.webp",
       "subStat": "会心ダメージ",
       "atkMax": 542,
       "subMax": "88.2%"
@@ -545,7 +545,7 @@
       "name": "冬極の白星",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/polarstar.webp",
       "subStat": "会心率",
       "atkMax": 608,
       "subMax": "33.1%"
@@ -555,7 +555,7 @@
       "name": "草薙の稲光",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/engulfinglightning.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 608,
       "subMax": "55.1%"
@@ -565,7 +565,7 @@
       "name": "不滅の月華",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/everlastingmoonglow.webp",
       "subStat": "HP",
       "atkMax": 608,
       "subMax": "49.6%"
@@ -575,7 +575,7 @@
       "name": "霧切の廻光",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/mistsplitterreforged.webp",
       "subStat": "会心ダメージ",
       "atkMax": 674,
       "subMax": "44.1%"
@@ -585,7 +585,7 @@
       "name": "飛雷の鳴弦",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/thunderingpulse.webp",
       "subStat": "会心ダメージ",
       "atkMax": 608,
       "subMax": "66.2%"
@@ -595,7 +595,7 @@
       "name": "蒼古なる自由への誓い",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/freedomsworn.webp",
       "subStat": "元素熟知",
       "atkMax": 608,
       "subMax": "198"
@@ -605,7 +605,7 @@
       "name": "松韻の響く頃",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/songofbrokenpines.webp",
       "subStat": "物理ダメージ",
       "atkMax": 741,
       "subMax": "20.7%"
@@ -615,7 +615,7 @@
       "name": "終焉を嘆く詩",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/elegyfortheend.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 608,
       "subMax": "55.1%"
@@ -625,7 +625,7 @@
       "name": "磐岩結緑",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/primordialjadecutter.webp",
       "subStat": "会心率",
       "atkMax": 542,
       "subMax": "44.1%"
@@ -635,7 +635,7 @@
       "name": "護摩の杖",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/staffofhoma.webp",
       "subStat": "会心ダメージ",
       "atkMax": 608,
       "subMax": "66.2%"
@@ -645,7 +645,7 @@
       "name": "斬山の刃",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/summitshaper.webp",
       "subStat": "攻撃力",
       "atkMax": 608,
       "subMax": "49.6%"
@@ -655,7 +655,7 @@
       "name": "無工の剣",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/theunforged.webp",
       "subStat": "攻撃力",
       "atkMax": 608,
       "subMax": "49.6%"
@@ -665,7 +665,7 @@
       "name": "破天の槍",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/vortexvanquisher.webp",
       "subStat": "攻撃力",
       "atkMax": 608,
       "subMax": "49.6%"
@@ -675,7 +675,7 @@
       "name": "浮世の錠",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/memoryofdust.webp",
       "subStat": "攻撃力",
       "atkMax": 608,
       "subMax": "49.6%"
@@ -685,7 +685,7 @@
       "name": "風鷹剣",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/aquilafavonia.webp",
       "subStat": "物理ダメージ",
       "atkMax": 674,
       "subMax": "41.3%"
@@ -695,7 +695,7 @@
       "name": "天空の刃",
       "type": "sword",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/skywardblade.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 608,
       "subMax": "55.1%"
@@ -705,7 +705,7 @@
       "name": "天空の傲",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/skywardpride.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 674,
       "subMax": "36.8%"
@@ -715,7 +715,7 @@
       "name": "狼の末路",
       "type": "claymore",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/wolfsgravestone.webp",
       "subStat": "攻撃力",
       "atkMax": 608,
       "subMax": "49.6%"
@@ -725,7 +725,7 @@
       "name": "天空の脊",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/skywardspine.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 674,
       "subMax": "36.8%"
@@ -735,7 +735,7 @@
       "name": "和璞鳶",
       "type": "polearm",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/primordialjadewingedspear.webp",
       "subStat": "会心率",
       "atkMax": 674,
       "subMax": "22.1%"
@@ -745,7 +745,7 @@
       "name": "天空の巻",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/skywardatlas.webp",
       "subStat": "攻撃力",
       "atkMax": 674,
       "subMax": "33.1%"
@@ -755,7 +755,7 @@
       "name": "四風原典",
       "type": "catalyst",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/lostprayertothesacredwinds.webp",
       "subStat": "会心率",
       "atkMax": 608,
       "subMax": "33.1%"
@@ -765,7 +765,7 @@
       "name": "天空の翼",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/skywardharp.webp",
       "subStat": "会心率",
       "atkMax": 674,
       "subMax": "22.1%"
@@ -775,7 +775,7 @@
       "name": "アモスの弓",
       "type": "bow",
       "rarity": 5,
-      "image": null,
+      "image": "images/weapons/amosbow.webp",
       "subStat": "攻撃力",
       "atkMax": 608,
       "subMax": "49.6%"
@@ -785,7 +785,7 @@
       "name": "炎烈獅牙",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/blazinglionfang.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -795,7 +795,7 @@
       "name": "新たなる枝",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/newbough.webp",
       "subStat": "会心ダメージ",
       "atkMax": 510,
       "subMax": "55.1%"
@@ -805,7 +805,7 @@
       "name": "銀灯",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/silverlight.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -815,7 +815,7 @@
       "name": "雪に沈む心",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/wintersheavyheart.webp",
       "subStat": "会心ダメージ",
       "atkMax": 510,
       "subMax": "55.1%"
@@ -825,7 +825,7 @@
       "name": "風に遊ぶ弦",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/breezebornerefrain.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -835,7 +835,7 @@
       "name": "異端を狩る熔刃",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/hereticsmoltenblade.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -845,7 +845,7 @@
       "name": "導炎の源",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/emberwell.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -855,7 +855,7 @@
       "name": "シンフォニーの鋳影",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/forgedbythegoldenmelody.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -865,7 +865,7 @@
       "name": "救済の剣",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/bladeofatonement.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -875,7 +875,7 @@
       "name": "氷の吐息",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/frostbreath.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -885,7 +885,7 @@
       "name": "遠望の歌",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/songofthevigil.webp",
       "subStat": "元素熟知",
       "atkMax": 565,
       "subMax": "110"
@@ -895,7 +895,7 @@
       "name": "諸王の対局",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/clashofkings.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -905,7 +905,7 @@
       "name": "胸中の谺",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/echoesoftheheart.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -915,7 +915,7 @@
       "name": "千鈞懸黎",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/jadevista.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -925,7 +925,7 @@
       "name": "霜雪の契",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/covenantoffrostandsnow.webp",
       "subStat": "防御力",
       "atkMax": 510,
       "subMax": "51.7%"
@@ -935,7 +935,7 @@
       "name": "虹蛇の雨弦",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/rainbowserpentsrainbow.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -945,7 +945,7 @@
       "name": "聖祭者の輝杖",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/sacrificersstaff.webp",
       "subStat": "会心率",
       "atkMax": 620,
       "subMax": "9.2%"
@@ -955,7 +955,7 @@
       "name": "霜辰",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/dawningfrost.webp",
       "subStat": "会心ダメージ",
       "atkMax": 510,
       "subMax": "55.1%"
@@ -965,7 +965,7 @@
       "name": "静謐の笛",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/serenityscall.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 454,
       "subMax": "61.3%"
@@ -975,7 +975,7 @@
       "name": "月紡ぎの曙光",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/moonweaversdawn.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -985,7 +985,7 @@
       "name": "万能の鍵",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/masterkey.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 454,
       "subMax": "61.3%"
@@ -995,7 +995,7 @@
       "name": "金掘りのシャベル",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/prospectorsshovel.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1005,7 +1005,7 @@
       "name": "天光のリュート",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/etherlightspindlelute.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -1015,7 +1015,7 @@
       "name": "烏髄の孤灯",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/blackmarrowlantern.webp",
       "subStat": "元素熟知",
       "atkMax": 454,
       "subMax": "221"
@@ -1025,7 +1025,7 @@
       "name": "羅網の針",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/snarehook.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 454,
       "subMax": "61.3%"
@@ -1035,7 +1035,7 @@
       "name": "知恵の溶炎",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/flameforgedinsight.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -1045,7 +1045,7 @@
       "name": "冷寂の音",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/sequenceofsolitude.webp",
       "subStat": "HP",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1055,7 +1055,7 @@
       "name": "玉響停の御噺",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/tamayurateinoohanashi.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -1065,7 +1065,7 @@
       "name": "厄水の災い",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/calamityofeshu.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1075,7 +1075,7 @@
       "name": "波乗りの旋回",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/waveridingwhirl.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 454,
       "subMax": "61.3%"
@@ -1085,7 +1085,7 @@
       "name": "花飾りの羽",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/flowerwreathedfeathers.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1095,7 +1095,7 @@
       "name": "ストロング・ボーン",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/sturdybone.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1105,7 +1105,7 @@
       "name": "実りの鉤鉈",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/fruitfulhook.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1115,7 +1115,7 @@
       "name": "鎮山の釘",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/mountainbracingbolt.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -1125,7 +1125,7 @@
       "name": "エズピツァルの笛",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/fluteofezpitzal.webp",
       "subStat": "防御力",
       "atkMax": 454,
       "subMax": "69.0%"
@@ -1135,7 +1135,7 @@
       "name": "アースシェイカー",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/earthshaker.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1145,7 +1145,7 @@
       "name": "虹の行方",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/footprintoftherainbow.webp",
       "subStat": "防御力",
       "atkMax": 510,
       "subMax": "51.7%"
@@ -1155,7 +1155,7 @@
       "name": "蒼紋の角杯",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/ashgravendrinkinghorn.webp",
       "subStat": "HP",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1165,7 +1165,7 @@
       "name": "ヤシュチェの環",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/ringofyaxche.webp",
       "subStat": "HP",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1175,7 +1175,7 @@
       "name": "チェーンブレイカー",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/chainbreaker.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1185,7 +1185,7 @@
       "name": "築雲",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/cloudforged.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -1195,7 +1195,7 @@
       "name": "砂中の賢者達の問答",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/dialoguesofthedesertsages.webp",
       "subStat": "HP",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1205,7 +1205,7 @@
       "name": "「スーパーアルティメット覇王魔剣」",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/ultimateoverlordsmegamagicsword.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -1215,7 +1215,7 @@
       "name": "水仙十字の剣",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/swordofnarzissenkreuz.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1225,7 +1225,7 @@
       "name": "船渠剣",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/thedockhandsassistant.webp",
       "subStat": "HP",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1235,7 +1235,7 @@
       "name": "携帯型チェーンソー",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/portablepowersaw.webp",
       "subStat": "HP",
       "atkMax": 454,
       "subMax": "55.1%"
@@ -1245,7 +1245,7 @@
       "name": "プロスペクタードリル",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/prospectorsdrill.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1255,7 +1255,7 @@
       "name": "果てなき紺碧の唄",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/balladoftheboundlessblue.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -1265,7 +1265,7 @@
       "name": "レンジゲージ",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/rangegauge.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1275,7 +1275,7 @@
       "name": "狼牙",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/wolffang.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -1285,7 +1285,7 @@
       "name": "海淵のフィナーレ",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/finaleofthedeep.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1295,7 +1295,7 @@
       "name": "サーンドルの渡し守",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/fleuvecendreferryman.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -1305,7 +1305,7 @@
       "name": "話死合い棒",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/talkingstick.webp",
       "subStat": "会心率",
       "atkMax": 565,
       "subMax": "18.4%"
@@ -1315,7 +1315,7 @@
       "name": "タイダル·シャドー",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/tidalshadow.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1325,7 +1325,7 @@
       "name": "フィヨルドの歌",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/balladofthefjords.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -1335,7 +1335,7 @@
       "name": "正義の報酬",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/rightfulreward.webp",
       "subStat": "HP",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1345,7 +1345,7 @@
       "name": "古祠の瓏",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/sacrificialjade.webp",
       "subStat": "会心率",
       "atkMax": 454,
       "subMax": "36.8%"
@@ -1355,7 +1355,7 @@
       "name": "純水流華",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/flowingpurity.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1365,7 +1365,7 @@
       "name": "烈日の後嗣",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/scionoftheblazingsun.webp",
       "subStat": "会心率",
       "atkMax": 565,
       "subMax": "18.4%"
@@ -1375,7 +1375,7 @@
       "name": "静寂の唄",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/songofstillness.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1385,7 +1385,7 @@
       "name": "トキの嘴",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/ibispiercer.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1395,7 +1395,7 @@
       "name": "鉄彩の花",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/mailedflower.webp",
       "subStat": "元素熟知",
       "atkMax": 565,
       "subMax": "110"
@@ -1405,7 +1405,7 @@
       "name": "東花坊時雨",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/toukaboushigure.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -1415,7 +1415,7 @@
       "name": "サイフォスの月明かり",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/xiphosmoonlight.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -1425,7 +1425,7 @@
       "name": "マカイラの水色",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/makhairaaquamarine.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -1435,7 +1435,7 @@
       "name": "風信の矛",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/missivewindspear.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1445,7 +1445,7 @@
       "name": "彷徨える星",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/wanderingevenstar.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -1455,7 +1455,7 @@
       "name": "原木刀",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/sapwoodblade.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -1465,7 +1465,7 @@
       "name": "森林のレガリア",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/forestregalia.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -1475,7 +1475,7 @@
       "name": "ムーンピアサー",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/moonpiercer.webp",
       "subStat": "元素熟知",
       "atkMax": 565,
       "subMax": "110"
@@ -1485,7 +1485,7 @@
       "name": "満悦の実",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/fruitoffulfillment.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -1495,7 +1495,7 @@
       "name": "王の近侍",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/kingssquire.webp",
       "subStat": "攻撃力",
       "atkMax": 454,
       "subMax": "55.1%"
@@ -1505,7 +1505,7 @@
       "name": "竭沢",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/endoftheline.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -1515,7 +1515,7 @@
       "name": "籠釣瓶一心",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/kagotsurubeisshin.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1525,7 +1525,7 @@
       "name": "「一心伝」名刀",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/prizedisshinblade.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1535,7 +1535,7 @@
       "name": "落霞",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/fadingtwilight.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -1545,7 +1545,7 @@
       "name": "誓いの明瞳",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/oathsworneye.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1555,7 +1555,7 @@
       "name": "シナバースピンドル",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/cinnabarspindle.webp",
       "subStat": "防御力",
       "atkMax": 454,
       "subMax": "69.0%"
@@ -1565,7 +1565,7 @@
       "name": "惡王丸",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/akuoumaru.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1575,7 +1575,7 @@
       "name": "斬波のひれ長",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/wavebreakersfin.webp",
       "subStat": "攻撃力",
       "atkMax": 620,
       "subMax": "13.8%"
@@ -1585,7 +1585,7 @@
       "name": "曚雲の月",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/mouunsmoon.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1595,7 +1595,7 @@
       "name": "銜玉の海皇",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/luxurioussealord.webp",
       "subStat": "攻撃力",
       "atkMax": 454,
       "subMax": "55.1%"
@@ -1605,7 +1605,7 @@
       "name": "「漁獲」",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/thecatch.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -1615,7 +1615,7 @@
       "name": "プレデター",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/predator.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1625,7 +1625,7 @@
       "name": "天目影打",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/amenomakageuchi.webp",
       "subStat": "攻撃力",
       "atkMax": 454,
       "subMax": "55.1%"
@@ -1635,7 +1635,7 @@
       "name": "桂木斬長正",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/katsuragikirinagamasa.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -1645,7 +1645,7 @@
       "name": "喜多院十文字槍",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/kitaincrossspear.webp",
       "subStat": "元素熟知",
       "atkMax": 565,
       "subMax": "110"
@@ -1655,7 +1655,7 @@
       "name": "白辰の輪",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/hakushinring.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -1665,7 +1665,7 @@
       "name": "破魔の弓",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/hamayumi.webp",
       "subStat": "攻撃力",
       "atkMax": 454,
       "subMax": "55.1%"
@@ -1675,7 +1675,7 @@
       "name": "ドドコの物語",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/dodocotales.webp",
       "subStat": "攻撃力",
       "atkMax": 454,
       "subMax": "55.1%"
@@ -1685,7 +1685,7 @@
       "name": "幽夜のワルツ",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/mitternachtswaltz.webp",
       "subStat": "物理ダメージ",
       "atkMax": 510,
       "subMax": "51.7%"
@@ -1695,7 +1695,7 @@
       "name": "ダークアレイの閃光",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/thealleyflash.webp",
       "subStat": "元素熟知",
       "atkMax": 620,
       "subMax": "55"
@@ -1705,7 +1705,7 @@
       "name": "ダークアレイの酒と詩",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/wineandsong.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -1715,7 +1715,7 @@
       "name": "ダークアレイの狩人",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/alleyhunter.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1725,7 +1725,7 @@
       "name": "風花の頌歌",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/windblumeode.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -1735,7 +1735,7 @@
       "name": "千岩古剣",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/lithicblade.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1745,7 +1745,7 @@
       "name": "千岩長槍",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/lithicspear.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1755,7 +1755,7 @@
       "name": "腐植の剣",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/festeringdesire.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -1765,7 +1765,7 @@
       "name": "雪葬の星銀",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/snowtombedstarsilver.webp",
       "subStat": "物理ダメージ",
       "atkMax": 565,
       "subMax": "34.5%"
@@ -1775,7 +1775,7 @@
       "name": "ドラゴンスピア",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/dragonspinespear.webp",
       "subStat": "物理ダメージ",
       "atkMax": 454,
       "subMax": "69.0%"
@@ -1785,7 +1785,7 @@
       "name": "冬忍びの実",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/frostbearer.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1795,7 +1795,7 @@
       "name": "旧貴族猟槍",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/royalspear.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1805,7 +1805,7 @@
       "name": "西風剣",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/favoniussword.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 454,
       "subMax": "61.3%"
@@ -1815,7 +1815,7 @@
       "name": "笛の剣",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/theflute.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1825,7 +1825,7 @@
       "name": "祭礼の剣",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/sacrificialsword.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 454,
       "subMax": "61.3%"
@@ -1835,7 +1835,7 @@
       "name": "旧貴族長剣",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/royallongsword.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1845,7 +1845,7 @@
       "name": "匣中龍吟",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/lionsroar.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1855,7 +1855,7 @@
       "name": "斬岩·試作",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/prototyperancour.webp",
       "subStat": "物理ダメージ",
       "atkMax": 565,
       "subMax": "34.5%"
@@ -1865,7 +1865,7 @@
       "name": "鉄蜂の刺し",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/ironsting.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -1875,7 +1875,7 @@
       "name": "黒岩の長剣",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/blackclifflongsword.webp",
       "subStat": "会心ダメージ",
       "atkMax": 565,
       "subMax": "36.8%"
@@ -1885,7 +1885,7 @@
       "name": "黒剣",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/theblacksword.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -1895,7 +1895,7 @@
       "name": "降臨の剣",
       "type": "sword",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/swordofdescension.webp",
       "subStat": "攻撃力",
       "atkMax": 440,
       "subMax": "35.2%"
@@ -1905,7 +1905,7 @@
       "name": "西風大剣",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/favoniusgreatsword.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 454,
       "subMax": "61.3%"
@@ -1915,7 +1915,7 @@
       "name": "鐘の剣",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/thebell.webp",
       "subStat": "HP",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -1925,7 +1925,7 @@
       "name": "祭礼の大剣",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/sacrificialgreatsword.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -1935,7 +1935,7 @@
       "name": "旧貴族大剣",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/royalgreatsword.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1945,7 +1945,7 @@
       "name": "雨裁",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/rainslasher.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -1955,7 +1955,7 @@
       "name": "古華·試作",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/prototypearchaic.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -1965,7 +1965,7 @@
       "name": "白影の剣",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/whiteblind.webp",
       "subStat": "防御力",
       "atkMax": 510,
       "subMax": "51.7%"
@@ -1975,7 +1975,7 @@
       "name": "黒岩の斬刀",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/blackcliffslasher.webp",
       "subStat": "会心ダメージ",
       "atkMax": 510,
       "subMax": "55.1%"
@@ -1985,7 +1985,7 @@
       "name": "螭龍の剣",
       "type": "claymore",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/serpentspine.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -1995,7 +1995,7 @@
       "name": "匣中滅龍",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/dragonsbane.webp",
       "subStat": "元素熟知",
       "atkMax": 454,
       "subMax": "221"
@@ -2005,7 +2005,7 @@
       "name": "星鎌·試作",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/prototypestarglitter.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -2015,7 +2015,7 @@
       "name": "流月の針",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/crescentpike.webp",
       "subStat": "物理ダメージ",
       "atkMax": 565,
       "subMax": "34.5%"
@@ -2025,7 +2025,7 @@
       "name": "黒岩の突槍",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/blackcliffpole.webp",
       "subStat": "会心ダメージ",
       "atkMax": 510,
       "subMax": "55.1%"
@@ -2035,7 +2035,7 @@
       "name": "死闘の槍",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/deathmatch.webp",
       "subStat": "会心率",
       "atkMax": 454,
       "subMax": "36.8%"
@@ -2045,7 +2045,7 @@
       "name": "西風長槍",
       "type": "polearm",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/favoniuslance.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -2055,7 +2055,7 @@
       "name": "西風秘典",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/favoniuscodex.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 510,
       "subMax": "45.9%"
@@ -2065,7 +2065,7 @@
       "name": "流浪楽章",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/thewidsith.webp",
       "subStat": "会心ダメージ",
       "atkMax": 510,
       "subMax": "55.1%"
@@ -2075,7 +2075,7 @@
       "name": "祭礼の断片",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/sacrificialfragments.webp",
       "subStat": "元素熟知",
       "atkMax": 454,
       "subMax": "221"
@@ -2085,7 +2085,7 @@
       "name": "旧貴族秘法録",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/royalgrimoire.webp",
       "subStat": "攻撃力",
       "atkMax": 565,
       "subMax": "27.6%"
@@ -2095,7 +2095,7 @@
       "name": "匣中日月",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/solarpearl.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -2105,7 +2105,7 @@
       "name": "金珀·試作",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/prototypeamber.webp",
       "subStat": "HP",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -2115,7 +2115,7 @@
       "name": "万国諸海の図譜",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/mappamare.webp",
       "subStat": "元素熟知",
       "atkMax": 565,
       "subMax": "110"
@@ -2125,7 +2125,7 @@
       "name": "黒岩の緋玉",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/blackcliffagate.webp",
       "subStat": "会心ダメージ",
       "atkMax": 510,
       "subMax": "55.1%"
@@ -2135,7 +2135,7 @@
       "name": "昭心",
       "type": "catalyst",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/eyeofperception.webp",
       "subStat": "攻撃力",
       "atkMax": 454,
       "subMax": "55.1%"
@@ -2145,7 +2145,7 @@
       "name": "西風猟弓",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/favoniuswarbow.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 454,
       "subMax": "61.3%"
@@ -2155,7 +2155,7 @@
       "name": "絶弦",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/thestringless.webp",
       "subStat": "元素熟知",
       "atkMax": 510,
       "subMax": "165"
@@ -2165,7 +2165,7 @@
       "name": "祭礼の弓",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/sacrificialbow.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 565,
       "subMax": "30.6%"
@@ -2175,7 +2175,7 @@
       "name": "旧貴族長弓",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/royalbow.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -2185,7 +2185,7 @@
       "name": "弓蔵",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/rust.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -2195,7 +2195,7 @@
       "name": "澹月·試作",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/prototypecrescent.webp",
       "subStat": "攻撃力",
       "atkMax": 510,
       "subMax": "41.3%"
@@ -2205,7 +2205,7 @@
       "name": "リングボウ",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/compoundbow.webp",
       "subStat": "物理ダメージ",
       "atkMax": 454,
       "subMax": "69.0%"
@@ -2215,7 +2215,7 @@
       "name": "黒岩の戦弓",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/blackcliffwarbow.webp",
       "subStat": "会心ダメージ",
       "atkMax": 565,
       "subMax": "36.8%"
@@ -2225,7 +2225,7 @@
       "name": "蒼翠の狩猟弓",
       "type": "bow",
       "rarity": 4,
-      "image": null,
+      "image": "images/weapons/theviridescenthunt.webp",
       "subStat": "会心率",
       "atkMax": 510,
       "subMax": "27.6%"
@@ -2235,7 +2235,7 @@
       "name": "冷刃",
       "type": "sword",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/coolsteel.webp",
       "subStat": "攻撃力",
       "atkMax": 401,
       "subMax": "35.2%"
@@ -2245,7 +2245,7 @@
       "name": "黎明の神剣",
       "type": "sword",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/harbingerofdawn.webp",
       "subStat": "会心ダメージ",
       "atkMax": 401,
       "subMax": "46.9%"
@@ -2255,7 +2255,7 @@
       "name": "旅道の剣",
       "type": "sword",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/travelershandysword.webp",
       "subStat": "防御力",
       "atkMax": 448,
       "subMax": "29.3%"
@@ -2265,7 +2265,7 @@
       "name": "暗鉄剣",
       "type": "sword",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/darkironsword.webp",
       "subStat": "元素熟知",
       "atkMax": 401,
       "subMax": "141"
@@ -2275,7 +2275,7 @@
       "name": "チ虎魚の刀",
       "type": "sword",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/filletblade.webp",
       "subStat": "攻撃力",
       "atkMax": 401,
       "subMax": "35.2%"
@@ -2285,7 +2285,7 @@
       "name": "飛天御剣",
       "type": "sword",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/skyridersword.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 354,
       "subMax": "52.1%"
@@ -2295,7 +2295,7 @@
       "name": "鉄影段平",
       "type": "claymore",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/ferrousshadow.webp",
       "subStat": "HP",
       "atkMax": 401,
       "subMax": "35.2%"
@@ -2305,7 +2305,7 @@
       "name": "龍血を浴びた剣",
       "type": "claymore",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/bloodtaintedgreatsword.webp",
       "subStat": "元素熟知",
       "atkMax": 354,
       "subMax": "187"
@@ -2315,7 +2315,7 @@
       "name": "白鉄の大剣",
       "type": "claymore",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/whiteirongreatsword.webp",
       "subStat": "防御力",
       "atkMax": 401,
       "subMax": "43.9%"
@@ -2325,7 +2325,7 @@
       "name": "理屈責め",
       "type": "claymore",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/debateclub.webp",
       "subStat": "攻撃力",
       "atkMax": 401,
       "subMax": "35.2%"
@@ -2335,7 +2335,7 @@
       "name": "飛天大御剣",
       "type": "claymore",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/skyridergreatsword.webp",
       "subStat": "物理ダメージ",
       "atkMax": 401,
       "subMax": "43.9%"
@@ -2345,7 +2345,7 @@
       "name": "白纓槍",
       "type": "polearm",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/whitetassel.webp",
       "subStat": "会心率",
       "atkMax": 401,
       "subMax": "23.4%"
@@ -2355,7 +2355,7 @@
       "name": "鉾槍",
       "type": "polearm",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/halberd.webp",
       "subStat": "攻撃力",
       "atkMax": 448,
       "subMax": "23.5%"
@@ -2365,7 +2365,7 @@
       "name": "黒纓槍",
       "type": "polearm",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/blacktassel.webp",
       "subStat": "HP",
       "atkMax": 354,
       "subMax": "46.9%"
@@ -2375,7 +2375,7 @@
       "name": "魔導緒論",
       "type": "catalyst",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/magicguide.webp",
       "subStat": "元素熟知",
       "atkMax": 354,
       "subMax": "187"
@@ -2385,7 +2385,7 @@
       "name": "龍殺しの英傑譚",
       "type": "catalyst",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/thrillingtalesofdragonslayers.webp",
       "subStat": "HP",
       "atkMax": 401,
       "subMax": "35.2%"
@@ -2395,7 +2395,7 @@
       "name": "異世界旅行記",
       "type": "catalyst",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/otherworldlystory.webp",
       "subStat": "元素チャージ効率",
       "atkMax": 401,
       "subMax": "39.0%"
@@ -2405,7 +2405,7 @@
       "name": "翡玉法珠",
       "type": "catalyst",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/emeraldorb.webp",
       "subStat": "元素熟知",
       "atkMax": 448,
       "subMax": "94"
@@ -2415,7 +2415,7 @@
       "name": "特級の宝玉",
       "type": "catalyst",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/twinnephrite.webp",
       "subStat": "会心率",
       "atkMax": 448,
       "subMax": "15.6%"
@@ -2425,7 +2425,7 @@
       "name": "鴉羽の弓",
       "type": "bow",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/ravenbow.webp",
       "subStat": "元素熟知",
       "atkMax": 448,
       "subMax": "94"
@@ -2435,7 +2435,7 @@
       "name": "シャープシューターの誓い",
       "type": "bow",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/sharpshootersoath.webp",
       "subStat": "会心ダメージ",
       "atkMax": 401,
       "subMax": "46.9%"
@@ -2445,7 +2445,7 @@
       "name": "リカーブボウ",
       "type": "bow",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/recurvebow.webp",
       "subStat": "HP",
       "atkMax": 354,
       "subMax": "46.9%"
@@ -2455,7 +2455,7 @@
       "name": "弾弓",
       "type": "bow",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/slingshot.webp",
       "subStat": "会心率",
       "atkMax": 354,
       "subMax": "31.2%"
@@ -2465,7 +2465,7 @@
       "name": "文使い",
       "type": "bow",
       "rarity": 3,
-      "image": null,
+      "image": "images/weapons/messenger.webp",
       "subStat": "会心ダメージ",
       "atkMax": 448,
       "subMax": "31.2%"
@@ -2475,7 +2475,7 @@
       "name": "銀の剣",
       "type": "sword",
       "rarity": 2,
-      "image": null,
+      "image": "images/weapons/silversword.webp",
       "subStat": null,
       "atkMax": 243,
       "subMax": null
@@ -2485,7 +2485,7 @@
       "name": "傭兵の重剣",
       "type": "claymore",
       "rarity": 2,
-      "image": null,
+      "image": "images/weapons/oldmercspal.webp",
       "subStat": null,
       "atkMax": 243,
       "subMax": null
@@ -2495,7 +2495,7 @@
       "name": "鉄尖槍",
       "type": "polearm",
       "rarity": 2,
-      "image": null,
+      "image": "images/weapons/ironpoint.webp",
       "subStat": null,
       "atkMax": 243,
       "subMax": null
@@ -2505,7 +2505,7 @@
       "name": "ポケット魔導書",
       "type": "catalyst",
       "rarity": 2,
-      "image": null,
+      "image": "images/weapons/pocketgrimoire.webp",
       "subStat": null,
       "atkMax": 243,
       "subMax": null
@@ -2515,7 +2515,7 @@
       "name": "歴戦の狩猟弓",
       "type": "bow",
       "rarity": 2,
-      "image": null,
+      "image": "images/weapons/seasonedhuntersbow.webp",
       "subStat": null,
       "atkMax": 243,
       "subMax": null
@@ -2525,7 +2525,7 @@
       "name": "無鋒の剣",
       "type": "sword",
       "rarity": 1,
-      "image": null,
+      "image": "images/weapons/dullblade.webp",
       "subStat": null,
       "atkMax": 185,
       "subMax": null
@@ -2535,7 +2535,7 @@
       "name": "訓練用大剣",
       "type": "claymore",
       "rarity": 1,
-      "image": null,
+      "image": "images/weapons/wastergreatsword.webp",
       "subStat": null,
       "atkMax": 185,
       "subMax": null
@@ -2545,7 +2545,7 @@
       "name": "新米の長槍",
       "type": "polearm",
       "rarity": 1,
-      "image": null,
+      "image": "images/weapons/beginnersprotector.webp",
       "subStat": null,
       "atkMax": 185,
       "subMax": null
@@ -2555,7 +2555,7 @@
       "name": "生徒ノート",
       "type": "catalyst",
       "rarity": 1,
-      "image": null,
+      "image": "images/weapons/apprenticesnotes.webp",
       "subStat": null,
       "atkMax": 185,
       "subMax": null
@@ -2565,7 +2565,7 @@
       "name": "狩猟弓",
       "type": "bow",
       "rarity": 1,
-      "image": null,
+      "image": "images/weapons/huntersbow.webp",
       "subStat": null,
       "atkMax": 185,
       "subMax": null

@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/thrillingtalesofdragonslayers.webp",
   "description": "5人の英雄がドラゴン討伐の旅に出るフィクション。文章は悪く、作りもかなり雑。失敗の教訓だけがこの本が持つ偉大な力。",
   "subStat": "HP",
   "levels": [

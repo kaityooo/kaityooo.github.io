@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "4.1",
-  "image": null,
+  "image": "images/weapons/rangegauge.webp",
   "description": "今では、ほとんど見かけなくなった測量ツール。矢を放つ機能を持っている。",
   "subStat": "攻撃力",
   "levels": [

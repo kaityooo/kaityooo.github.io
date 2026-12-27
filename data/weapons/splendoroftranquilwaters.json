@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "4.2",
-  "image": null,
+  "image": "images/weapons/splendoroftranquilwaters.webp",
   "description": "至純の水をまとう杖。遥か昔、海原の上の至高なる権威を象徴していた。",
   "subStat": "会心ダメージ",
   "levels": [

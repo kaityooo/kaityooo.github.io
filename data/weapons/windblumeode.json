@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "1.4",
-  "image": null,
+  "image": "images/weapons/windblumeode.webp",
   "description": "名も無き花で飾られた弓、名も無き者の強き希望を宿している。",
   "subStat": "元素熟知",
   "levels": [

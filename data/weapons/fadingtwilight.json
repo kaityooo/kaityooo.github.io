@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "2.7",
-  "image": null,
+  "image": "images/weapons/fadingtwilight.webp",
   "description": "白金から作られた無二の弓。輝く霞光を放つ宝珠が嵌め込まれている。",
   "subStat": "元素チャージ効率",
   "levels": [

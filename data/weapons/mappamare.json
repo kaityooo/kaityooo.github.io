@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/mappamare.webp",
   "description": "大陸周辺の海流気候を詳しく記載した海図、貿易ルートを経て異国から璃月に渡った。",
   "subStat": "元素熟知",
   "levels": [

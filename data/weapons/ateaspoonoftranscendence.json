@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 5,
   "version": "6.7",
-  "image": null,
+  "image": "images/weapons/ateaspoonoftranscendence.webp",
   "description": "たくさんある物語の中で、数え切れないほどの定義を持つ空想のアイテム。壮大な宇宙や夢のスケールから見渡せば、勇者の聖剣も姫のティースプーンも、無機質なゼンマイも超越の扉を開く鍵も、本質的には同じようなものだ。",
   "subStat": "会心ダメージ",
   "levels": [

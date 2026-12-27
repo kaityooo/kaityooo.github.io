@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/dragonsbane.webp",
   "description": "金の龍の装飾を施した長槍。軽くて鋭い。龍が相手でも楽勝である。",
   "subStat": "元素熟知",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "6.5",
-  "image": null,
+  "image": "images/weapons/goldenfrostboundoath.webp",
   "description": "古い白木で作られた長弓。遥か昔、北方の霜の精の王が所有していたものである。",
   "subStat": "会心ダメージ",
   "levels": [

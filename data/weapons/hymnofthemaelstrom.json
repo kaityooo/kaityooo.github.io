@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "7.1",
-  "image": null,
+  "image": "images/weapons/hymnofthemaelstrom.webp",
   "description": "青玉髄で造られた精巧なランプ。童話から生まれた宝物のようであり、誰もが忘れ去ってしまったある頌歌が秘められているという。",
   "subStat": "HP",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 1,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/huntersbow.webp",
   "description": "狩人が奏でる音楽は二つの音色で構成される。弦が震える音と矢が空気を破る唸り声である。",
   "subStat": null,
   "levels": [

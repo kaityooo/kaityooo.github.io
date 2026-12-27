@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "3.1",
-  "image": null,
+  "image": "images/weapons/wanderingevenstar.webp",
   "description": "元々は、学者が天象を観測し、計算するために使用していた古い装置。力を伝導でき、法器としても機能する。",
   "subStat": "元素熟知",
   "levels": [

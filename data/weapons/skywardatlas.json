@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/skywardatlas.webp",
   "description": "風龍とその主である風の神を象徴した図表集。北の風と雲が詳しく記載されており、蒼空と長風の力が秘められている。",
   "subStat": "攻撃力",
   "levels": [

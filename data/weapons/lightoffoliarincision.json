@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "3.4",
-  "image": null,
+  "image": "images/weapons/lightoffoliarincision.webp",
   "description": "貴重な白き枝で作られた金メッキの刃。かつては、森を浸す無数の黒い毒を切り裂いていた。",
   "subStat": "会心ダメージ",
   "levels": [

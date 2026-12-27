@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "5.4",
-  "image": null,
+  "image": "images/weapons/tamayurateinoohanashi.webp",
   "description": "かつて、提灯の炎を模して稲妻各地を駆け回る妖怪がいた。これも、それが宿っていた灯の一つなのだろう。",
   "subStat": "元素チャージ効率",
   "levels": [

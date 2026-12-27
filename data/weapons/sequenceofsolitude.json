@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "5.6",
-  "image": null,
+  "image": "images/weapons/sequenceofsolitude.webp",
   "description": "極めて遠くからの射撃と静かな暗殺のために作られた、機械仕掛けの長弓。矢を放ったその音は夜に紛れ、冷たく奥深い音色となる。",
   "subStat": "HP",
   "levels": [

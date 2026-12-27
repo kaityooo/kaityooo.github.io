@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "7.0",
-  "image": null,
+  "image": "images/weapons/covenantoffrostandsnow.webp",
   "description": "秩序を保つべく作られた弓。氷のように冷たいその光は、まさしく公正無私な法のようである。",
   "subStat": "防御力",
   "levels": [

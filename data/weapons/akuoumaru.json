@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "2.2",
-  "image": null,
+  "image": "images/weapons/akuoumaru.webp",
   "description": "伝説の「惡王」がかつて愛用していた刀。刀身が大きく威厳があるが、振るうと驚くほど軽い。",
   "subStat": "攻撃力",
   "levels": [

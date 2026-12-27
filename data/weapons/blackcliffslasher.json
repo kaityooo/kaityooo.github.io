@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/blackcliffslasher.webp",
   "description": "とても丈夫な黒岩大刀、刀身は暗赤色。",
   "subStat": "会心ダメージ",
   "levels": [

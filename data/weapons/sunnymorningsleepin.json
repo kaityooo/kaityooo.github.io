@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "5.4",
-  "image": null,
+  "image": "images/weapons/sunnymorningsleepin.webp",
   "description": "澄み切った紫の玉で作られた風鈴灯。枕元に飾ると幸せな夢を見ることができるらしい。",
   "subStat": "元素熟知",
   "levels": [

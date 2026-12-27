@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 5,
   "version": "1.5",
-  "image": null,
+  "image": "images/weapons/songofbrokenpines.webp",
   "description": "草木を撫でる風のように軽い大剣だが、その破壊力は木々を吹き飛ばす竜巻を想起させるほど強大なものである。",
   "subStat": "物理ダメージ",
   "levels": [

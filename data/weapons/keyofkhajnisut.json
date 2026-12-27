@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "3.1",
-  "image": null,
+  "image": "images/weapons/keyofkhajnisut.webp",
   "description": "黒曜石で形作られた一対の杖の片方。伝説によると、砂海の果てに隠された楽園への扉がこの秘密の鍵によって開かれたという。",
   "subStat": "HP",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 1,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/dullblade.webp",
   "description": "少年の夢、旅に出る興奮——この2つでも物足りないなら、勇気も入れてみよう。",
   "subStat": null,
   "levels": [

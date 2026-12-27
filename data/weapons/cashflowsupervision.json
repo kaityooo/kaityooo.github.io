@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "4.1",
-  "image": null,
+  "image": "images/weapons/cashflowsupervision.webp",
   "description": "特定の現象を監視できる浮遊装置。廃棄された後、拾った者が他の用途に改造した。",
   "subStat": "会心率",
   "levels": [

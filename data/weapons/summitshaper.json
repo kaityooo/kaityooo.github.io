@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "1.2",
-  "image": null,
+  "image": "images/weapons/summitshaper.webp",
   "description": "とある特別な契約を象徴する剣、昔この剣は山頂を削り平らにしたらしい。",
   "subStat": "攻撃力",
   "levels": [

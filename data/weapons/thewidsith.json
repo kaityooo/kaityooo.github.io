@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/thewidsith.webp",
   "description": "楽譜が記されているノート。風化と虫の侵食はあるが、それでも筆跡から力を感じられる。",
   "subStat": "会心ダメージ",
   "levels": [

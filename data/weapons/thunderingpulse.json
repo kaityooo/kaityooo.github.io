@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "2.0",
-  "image": null,
+  "image": "images/weapons/thunderingpulse.webp",
   "description": "将軍から賜わった長弓。消えぬ雷光が輝いている。",
   "subStat": "会心ダメージ",
   "levels": [

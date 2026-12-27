@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "5.3",
-  "image": null,
+  "image": "images/weapons/starcallerswatch.webp",
   "description": "鷹を模して彫られた彫像。謎煙の主に代々受け継がれる聖なる遺物。",
   "subStat": "元素熟知",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "4.7",
-  "image": null,
+  "image": "images/weapons/absolution.webp",
   "description": "かつてすべてを捨てた嘘つきが使っていたレイピア。昔は主に身分を隠して行動するための道具だった。",
   "subStat": "会心ダメージ",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/favoniuswarbow.webp",
   "description": "西風騎士団でよく使われる弓。優れた弓使いだけがその優れた性能を発揮できる。",
   "subStat": "元素チャージ効率",
   "levels": [

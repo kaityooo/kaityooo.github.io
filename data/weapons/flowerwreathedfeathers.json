@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "5.2",
-  "image": null,
+  "image": "images/weapons/flowerwreathedfeathers.webp",
   "description": "炎のような灼熱の長弓。その装飾の羽は、古代の「暴君」ンゴウボウのものだと言われている。",
   "subStat": "攻撃力",
   "levels": [

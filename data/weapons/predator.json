@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "2.1",
-  "image": null,
+  "image": "images/weapons/predator.webp",
   "description": "ユニークなデザインの弓。恐らくこの世界のものではない。",
   "subStat": "攻撃力",
   "levels": [

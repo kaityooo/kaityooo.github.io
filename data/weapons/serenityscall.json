@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "6.0",
-  "image": null,
+  "image": "images/weapons/serenityscall.webp",
   "description": "金属で作られた長剣。振ると重く唸る。",
   "subStat": "元素チャージ効率",
   "levels": [

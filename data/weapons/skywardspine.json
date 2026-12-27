@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/skywardspine.webp",
   "description": "風龍の堅い決心を象徴する長槍。真っ直ぐに空を指し、蒼空と長風の力が秘められている。",
   "subStat": "元素チャージ効率",
   "levels": [

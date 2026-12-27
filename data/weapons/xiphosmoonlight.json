@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "3.1",
-  "image": null,
+  "image": "images/weapons/xiphosmoonlight.webp",
   "description": "月色の光に輝く古い両刃の剣。その中には、今は沈黙を保つジンニーが宿っているらしい。",
   "subStat": "元素熟知",
   "levels": [

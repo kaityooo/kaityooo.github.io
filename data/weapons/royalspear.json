@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "1.1",
-  "image": null,
+  "image": "images/weapons/royalspear.webp",
   "description": "かつてモンドを支配していた旧貴族が愛用していた長槍。長く封印されていたが、槍先は未だ鋭い。",
   "subStat": "攻撃力",
   "levels": [

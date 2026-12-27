@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/primordialjadewingedspear.webp",
   "description": "魔神の美玉で作った長槍、遠昔の海獣を倒せる重さと鋭さがある。",
   "subStat": "会心率",
   "levels": [

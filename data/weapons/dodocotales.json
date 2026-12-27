@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "1.6",
-  "image": null,
+  "image": "images/weapons/dodocotales.webp",
   "description": "豪華な表紙の児童書、子供向けの短いストーリーで構成されている。読むと心がリラックスできるものばかり。<br>その無邪気な冒険物語を読めば、たとえ大人でも夢中になるだろう。",
   "subStat": "攻撃力",
   "levels": [

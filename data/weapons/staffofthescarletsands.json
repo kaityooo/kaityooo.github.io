@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "3.1",
-  "image": null,
+  "image": "images/weapons/staffofthescarletsands.webp",
   "description": "黒曜石で形作られた一対の杖の片方。伝説によると、砂の民を率いることができる権威を持っていた。しかし、現在はこの王器を見分けられる臣下はいない。",
   "subStat": "会心率",
   "levels": [

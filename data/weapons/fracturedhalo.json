@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "5.8",
-  "image": null,
+  "image": "images/weapons/fracturedhalo.webp",
   "description": "「カチャカチャ・クルムカケ工房」が製作した回転型の機械式武器。大昔の何らかの秘密が隠されているようだ…",
   "subStat": "会心ダメージ",
   "levels": [

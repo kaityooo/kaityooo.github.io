@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "5.6",
-  "image": null,
+  "image": "images/weapons/symphonistofscents.webp",
   "description": "優雅な形の長槍。とある偉大な楽師による、音楽と味覚の架け橋を作るための指揮棒だという。",
   "subStat": "会心ダメージ",
   "levels": [

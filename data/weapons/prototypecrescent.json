@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/prototypecrescent.webp",
   "description": "黒岩場の中に隠されていた長弓の原形。矢を放つ時の姿は夕方の月と似ている。",
   "subStat": "攻撃力",
   "levels": [

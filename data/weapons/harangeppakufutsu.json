@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "2.6",
-  "image": null,
+  "image": "images/weapons/harangeppakufutsu.webp",
   "description": "経津伝が命を受けて鍛造した名刀。その波濤を彷彿させる佇まいから、「波乱」と名付けられた。",
   "subStat": "会心率",
   "levels": [

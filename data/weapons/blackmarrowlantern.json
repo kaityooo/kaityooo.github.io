@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "6.0",
-  "image": null,
+  "image": "images/weapons/blackmarrowlantern.webp",
   "description": "仄暗く光るランタン。骨の関節を象った黒い合金に包まれている。ある秘密組織は、これを至宝として崇めていたらしい…",
   "subStat": "元素熟知",
   "levels": [

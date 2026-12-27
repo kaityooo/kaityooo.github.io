@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "4.2",
-  "image": null,
+  "image": "images/weapons/swordofnarzissenkreuz.webp",
   "description": "物語の終わりとともに意志と力が衰えてしまった長剣は、再び新たな旅に出ることになる。中に残されたわずかな力が、壮大な夢を記念している。",
   "subStat": "攻撃力",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "1.2",
-  "image": null,
+  "image": "images/weapons/frostbearer.webp",
   "description": "冷徹な意志がこもった奇妙な果実。微かな苦渋を醸し出している。",
   "subStat": "攻撃力",
   "levels": [

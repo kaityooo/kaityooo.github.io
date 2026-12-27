@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "1.2",
-  "image": null,
+  "image": "images/weapons/snowtombedstarsilver.webp",
   "description": "壁画の間に保存されていた太古の大剣。星銀で鍛錬された刀身は、氷雪をも切り裂く力がある。",
   "subStat": "物理ダメージ",
   "levels": [

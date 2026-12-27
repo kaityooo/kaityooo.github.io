@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 5,
   "version": "2.3",
-  "image": null,
+  "image": "images/weapons/redhornstonethresher.webp",
   "description": "かつての持ち主によると、これはあらゆる魑魅魍魎を打ち払うことのできる金剛杵——「赤角石塵滅砕金塗金嚼獅子」だそうだ。",
   "subStat": "会心ダメージ",
   "levels": [

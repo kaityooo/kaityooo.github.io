@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "4.1",
-  "image": null,
+  "image": "images/weapons/tomeoftheeternalflow.webp",
   "description": "かつて、水中の隠修会に代々伝わっていた教諭書。今やその存在を存じる者は誰もいない。",
   "subStat": "会心ダメージ",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "1.1",
-  "image": null,
+  "image": "images/weapons/vortexvanquisher.webp",
   "description": "あらゆるものを貫く鋭い長槍。空気に裂け目を開けるほど、その一振りは凄まじい。",
   "subStat": "攻撃力",
   "levels": [

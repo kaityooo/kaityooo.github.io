@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "5.0",
-  "image": null,
+  "image": "images/weapons/chainbreaker.webp",
   "description": "玉石をあしらった長弓。弦にいつも柔らかな風を巻き付けているようだ。伝説によると、もっと古い時代に龍の職人によって鍛え上げられたという。",
   "subStat": "攻撃力",
   "levels": [

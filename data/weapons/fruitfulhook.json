@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "5.1",
-  "image": null,
+  "image": "images/weapons/fruitfulhook.webp",
   "description": "かつて、ナタで最高の品質を誇ったフレイムグレネードの実を採るために、懸木の民の戦士ブルキナが英雄テノッチの助けを借りて特別に作った武器。",
   "subStat": "攻撃力",
   "levels": [

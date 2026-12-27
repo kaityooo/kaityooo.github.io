@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "2.7",
-  "image": null,
+  "image": "images/weapons/aquasimulacra.webp",
   "description": "色の流れが予測不能な長弓。光りの下では、水のような藍の輝きを見せる。",
   "subStat": "会心ダメージ",
   "levels": [

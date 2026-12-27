@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 5,
   "version": "6.2",
-  "image": null,
+  "image": "images/weapons/thedaybreakchronicles.webp",
   "description": "全ての抗争は詩歌となり、弦に乗る軽やかな音となった。楽譜に秘められた力はまるで、暗闇を切り裂く払暁の光のようだ。",
   "subStat": "会心ダメージ",
   "levels": [

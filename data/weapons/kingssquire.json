@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "3.0",
-  "image": null,
+  "image": "images/weapons/kingssquire.webp",
   "description": "アランナラの物語で手に入る武器。弓のような形をしており、森に出没する敵を撃ち落とせる。",
   "subStat": "攻撃力",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "1.6",
-  "image": null,
+  "image": "images/weapons/freedomsworn.webp",
   "description": "悠久なる歌声のように青く、真っすぐな直剣。風の国を代表する自由の誓いのように、その切っ先は鋭い。",
   "subStat": "元素熟知",
   "levels": [

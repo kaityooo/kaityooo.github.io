@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "7.0",
-  "image": null,
+  "image": "images/weapons/bladeofatonement.webp",
   "description": "ルチーキンから受け継がれた大剣。最も勇猛な戦士のみが、それを手にする資格を持つと言われている。",
   "subStat": "攻撃力",
   "levels": [

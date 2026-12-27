@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/aquilafavonia.webp",
   "description": "西風騎士団の魂。この剣を振り回していた女傑と同じように、千年経っても未だ正義の風を巻き起こし、悪を排除しようとする。",
   "subStat": "物理ダメージ",
   "levels": [

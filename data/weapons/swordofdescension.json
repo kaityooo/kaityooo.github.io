@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/swordofdescension.webp",
   "description": "独特な形をした剣。この世界の物ではないようだ。",
   "subStat": "攻撃力",
   "levels": [

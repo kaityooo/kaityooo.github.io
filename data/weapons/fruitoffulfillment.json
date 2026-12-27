@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "3.0",
-  "image": null,
+  "image": "images/weapons/fruitoffulfillment.webp",
   "description": "アランナラの物語で手に入る果実。どんな危機も克服できる可能性を秘めている。",
   "subStat": "元素チャージ効率",
   "levels": [

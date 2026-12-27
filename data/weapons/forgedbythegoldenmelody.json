@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "7.0",
-  "image": null,
+  "image": "images/weapons/forgedbythegoldenmelody.webp",
   "description": "黄金の装飾を纏う重剣。遥かなる昔、ある大調律師が愛用した兵器であったと伝えられている。",
   "subStat": "会心率",
   "levels": [

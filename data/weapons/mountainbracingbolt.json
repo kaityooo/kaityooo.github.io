@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "5.1",
-  "image": null,
+  "image": "images/weapons/mountainbracingbolt.webp",
   "description": "鉱山の職人たちが力を合わせて鍛え上げた長槍。昔、山々の霊に献上されていた。",
   "subStat": "元素チャージ効率",
   "levels": [

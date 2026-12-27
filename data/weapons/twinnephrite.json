@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/twinnephrite.webp",
   "description": "二つの玉石でできた精巧な玉佩。",
   "subStat": "会心率",
   "levels": [

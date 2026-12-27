@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 5,
   "version": "4.8",
-  "image": null,
+  "image": "images/weapons/lumidouceelegy.webp",
   "description": "青い水晶があしらわれた華麗な長槍。とある伝説の決闘代理人が生涯大切にしていたが、一度も使ったことがない武器だと言われている。",
   "subStat": "会心率",
   "levels": [

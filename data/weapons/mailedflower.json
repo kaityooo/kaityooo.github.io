@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "3.5",
-  "image": null,
+  "image": "images/weapons/mailedflower.webp",
   "description": "優雅で洗練されたフォルムの大剣。祭典の花やリボンが飾られている。",
   "subStat": "元素熟知",
   "levels": [

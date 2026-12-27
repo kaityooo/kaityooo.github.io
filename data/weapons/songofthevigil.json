@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "7.0",
-  "image": null,
+  "image": "images/weapons/songofthevigil.webp",
   "description": "かつて人々を見守っていた長槍。今は子供たちのごっこ遊びで重要な役割を担っている。",
   "subStat": "元素熟知",
   "levels": [

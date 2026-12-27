@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 5,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/lostprayertothesacredwinds.webp",
   "description": "風を信仰する先民たちが書いた教典。数千年の歴史を経た信仰は風に恵まれ、祝福の力に満ちている。",
   "subStat": "会心率",
   "levels": [

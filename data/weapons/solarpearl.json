@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/solarpearl.webp",
   "description": "素材の解析が難しい宝珠。太陽と月の光に満ちており、暖かい力が秘められている。",
   "subStat": "会心率",
   "levels": [

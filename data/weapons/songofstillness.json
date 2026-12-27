@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/songofstillness.webp",
   "description": "海中の生き物のように不思議な形をした長弓。弦を打っても音がしないらしい。",
   "subStat": "攻撃力",
   "levels": [

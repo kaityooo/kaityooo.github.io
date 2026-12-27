@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "2.1",
-  "image": null,
+  "image": "images/weapons/luxurioussealord.webp",
   "description": "海の王様。風乾を経た今、武器としてはもちろん、非常食としても使える。",
   "subStat": "攻撃力",
   "levels": [

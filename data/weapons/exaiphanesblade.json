@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "7.0",
-  "image": null,
+  "image": "images/weapons/exaiphanesblade.webp",
   "description": "かつて蒼星の輝きを纏っていた長剣。旅する者の手に渡り、いかなる旧き時代にも属さない、新たな光となった。",
   "subStat": "会心率",
   "levels": [

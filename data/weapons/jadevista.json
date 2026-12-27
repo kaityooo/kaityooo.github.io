@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "7.0",
-  "image": null,
+  "image": "images/weapons/jadevista.webp",
   "description": "千鈞の力を秘めた長弓。深く暗い夜の中でもなお、夢色の輝きを放つ。",
   "subStat": "会心率",
   "levels": [

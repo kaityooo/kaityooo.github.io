@@ -5,7 +5,7 @@
   "type": "claymore",
   "rarity": 4,
   "version": "7.3",
-  "image": null,
+  "image": "images/weapons/blazinglionfang.webp",
   "description": "千年前に鍛えられた大剣。戦いにまつわる過去が刻まれており、疾風のように速く、焔のように烈しく風をきる。",
   "subStat": "元素チャージ効率",
   "levels": [

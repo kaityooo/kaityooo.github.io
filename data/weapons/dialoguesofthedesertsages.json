@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "4.5",
-  "image": null,
+  "image": "images/weapons/dialoguesofthedesertsages.webp",
   "description": "錬金術の栄光を象徴するケーリュケイオン。その特殊な位置づけから特別な合金が使われている。非常に剛性が高く重いため、これを使って人を殴ったらかなり痛そうだ。",
   "subStat": "HP",
   "levels": [

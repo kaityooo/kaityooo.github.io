@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/harbingerofdawn.webp",
   "description": "かつて朝日のように輝いていた宝剣。手にした人は「自己悦楽」の力を身に宿す。剣身にあった発光素材は既に失われている。",
   "subStat": "会心ダメージ",
   "levels": [

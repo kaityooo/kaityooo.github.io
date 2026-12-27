@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 3,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/recurvebow.webp",
   "description": "蒼鷹を射る狩弓だが、本当に射られるかどうかは弓使いの腕次第である。",
   "subStat": "HP",
   "levels": [

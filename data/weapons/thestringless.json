@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/thestringless.webp",
   "description": "かつて楽器として有名だった弓。今はもう踊りに使われることはない。",
   "subStat": "元素熟知",
   "levels": [

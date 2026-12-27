@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "6.0",
-  "image": null,
+  "image": "images/weapons/etherlightspindlelute.webp",
   "description": "天空の光のような金色の弦を持つリュート。古の仙霊が残した遺物のようだ。",
   "subStat": "元素チャージ効率",
   "levels": [

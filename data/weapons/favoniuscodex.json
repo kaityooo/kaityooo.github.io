@@ -5,7 +5,7 @@
   "type": "catalyst",
   "rarity": 4,
   "version": "1.0",
-  "image": null,
+  "image": "images/weapons/favoniuscodex.webp",
   "description": "西風騎士団の錬金学者の間に伝わる秘典。元素と物質の理論と力が記されている。",
   "subStat": "元素チャージ効率",
   "levels": [

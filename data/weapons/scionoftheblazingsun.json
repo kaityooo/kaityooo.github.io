@@ -5,7 +5,7 @@
   "type": "bow",
   "rarity": 4,
   "version": "4.0",
-  "image": null,
+  "image": "images/weapons/scionoftheblazingsun.webp",
   "description": "キングデシェレトの国、その古い時代に残された古代の長弓。解読不能な古代文字や荘厳な図案が刻まれている。",
   "subStat": "会心率",
   "levels": [

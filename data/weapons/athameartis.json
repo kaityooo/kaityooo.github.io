@@ -5,7 +5,7 @@
   "type": "sword",
   "rarity": 5,
   "version": "6.2",
-  "image": null,
+  "image": "images/weapons/athameartis.webp",
   "description": "小さな魔女の物語の中で、白日の王は勇者に宝剣を与えたが、小さな魔女はそれを使って勇者を倒したのだった…",
   "subStat": "会心率",
   "levels": [

@@ -5,7 +5,7 @@
   "type": "polearm",
   "rarity": 4,
   "version": "3.0",
-  "image": null,
+  "image": "images/weapons/moonpiercer.webp",
   "description": "アランナラの物語で手に入る武器。巨大な矢のような形をしており、槍として使える。",
   "subStat": "元素熟知",
   "levels": [
