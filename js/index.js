@@ -29,11 +29,11 @@ const ALL_ELEMENTS = [
 
 /* ── 武器: 固定5種（常時表示） ── */
 const ALL_WEAPONS = [
-  { value: 'sword',    name: '片手剣',   icon: '' },
-  { value: 'claymore', name: '両手剣',   icon: '' },
-  { value: 'polearm',  name: '長柄武器', icon: '' },
-  { value: 'bow',      name: '弓',       icon: '' },
-  { value: 'catalyst', name: '法器',     icon: '' },
+  { value: 'sword',    name: '片手剣' },
+  { value: 'claymore', name: '両手剣' },
+  { value: 'polearm',  name: '長柄武器' },
+  { value: 'bow',      name: '弓' },
+  { value: 'catalyst', name: '法器' },
 ];
 
 /* ── フィルター状態（初期値はすべて "all"） ── */
@@ -152,7 +152,7 @@ function buildFilters() {
     btn.className = 'filter-btn';
     btn.dataset.filterType  = 'weapon';
     btn.dataset.filterValue = w.value;
-    btn.innerHTML = `${w.icon} ${w.name}`;
+    btn.innerHTML = `${weaponIconHTML(w.value)} ${w.name}`;
     btn.addEventListener('click', () => onFilterClick('weapon', w.value, btn));
     bar.appendChild(btn);
   });
@@ -358,6 +358,10 @@ function makeCard(c) {
 /* ============================================================
    ユーティリティ
    ============================================================ */
+
+/** 武器種アイコン（ゲーム内の画像）の <img> HTMLを返す。横に武器種名を出すので alt は空 */
+const weaponIconHTML = type =>
+  `<img src="images/weapontypes/${type}.webp" alt="" class="weapon-icon" onerror="this.remove()">`;
 
 /** 元素アイコン <img> HTML を返す */
 function elIconHTML(element, size = 18) {

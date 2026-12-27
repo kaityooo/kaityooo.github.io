@@ -28,12 +28,16 @@ const TALENT_TYPES = {
 };
 
 const WEAPONS = {
-  sword:    '⚔️ 片手剣',
-  claymore: '🗡️ 両手剣',
-  polearm:  '🔱 長柄武器',
-  bow:      '🏹 弓',
-  catalyst: '📖 法器',
+  sword:    '片手剣',
+  claymore: '両手剣',
+  polearm:  '長柄武器',
+  bow:      '弓',
+  catalyst: '法器',
 };
+
+/** 武器種アイコン（ゲーム内の画像）の <img> HTMLを返す。横に武器種名を出すので alt は空 */
+const weaponIconHTML = type =>
+  `<img src="images/weapontypes/${type}.webp" alt="" class="weapon-icon" onerror="this.remove()">`;
 
 /* --- 初期化 --- */
 document.addEventListener('DOMContentLoaded', init);
@@ -106,7 +110,7 @@ function buildHero(char, el) {
               style="--el-color:var(--c-${char.element})">
               ${elIconHTML(char.element, 16)} ${el.name}
             </span>
-            <span class="badge badge--weapon">${WEAPONS[char.weapon] || char.weapon}</span>
+            <span class="badge badge--weapon">${weaponIconHTML(char.weapon)} ${WEAPONS[char.weapon] || char.weapon}</span>
             ${char.region ? `<span class="badge badge--region">🗺️ ${char.region}</span>` : ''}
           </div>
           ${char.description ? `<p class="char-info__description">${char.description}</p>` : ''}
