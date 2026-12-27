@@ -432,6 +432,41 @@ button { cursor: pointer; font-family: inherit; }
 .constellation-card__effect { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.75; }
 
 /* ============================================================
+   18.5 武器・聖遺物
+   ============================================================ */
+.item-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding-top: 8px; border-top: 1px solid var(--border-faint); }
+.item-search {
+  width: 100%; max-width: 320px; padding: 7px 14px;
+  background: var(--bg-input); color: var(--text-primary);
+  border: 1px solid var(--border-light); border-radius: var(--radius-pill);
+  font-family: inherit; font-size: 0.85rem;
+}
+.item-search:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.item-count { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 12px; }
+.item-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; }
+.item-placeholder[hidden] { display: none; }
+.item-card .char-card__image { aspect-ratio: 4 / 3; }
+.item-card .char-card__image img, .item-portrait img { object-fit: contain; object-position: center; }
+.item-card .char-card__name { white-space: normal; line-height: 1.45; min-height: 2.9em; }
+.item-card__meta { font-size: 0.7rem; color: var(--text-secondary); }
+.char-card[data-rarity="3"] .char-card__stars, .char-rarity--3 { color: #6fa8d6; }
+.char-card[data-rarity="2"] .char-card__stars, .char-rarity--2 { color: #78b08a; }
+.char-card[data-rarity="1"] .char-card__stars, .char-rarity--1 { color: var(--text-secondary); }
+.item-portrait { aspect-ratio: 1 / 1; }
+.item-portrait .item-placeholder { font-size: 5rem; }
+.item-stats { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); margin-bottom: 14px; }
+.item-note { margin-top: 8px; font-size: 0.75rem; color: var(--text-secondary); }
+.item-effect { margin-bottom: 0; }
+.item-effect b { color: var(--text-gold-light); }
+.item-set-effect + .item-set-effect { margin-top: 10px; }
+.item-set-effect .constellation-card__num { min-width: 58px; }
+.item-piece { display: flex; gap: 16px; align-items: flex-start; }
+.item-piece__image { width: 72px; height: 72px; flex-shrink: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-card); }
+.item-piece__image .item-placeholder { font-size: 2rem; }
+.item-piece__slot { font-size: 0.72rem; color: var(--text-secondary); }
+.item-piece .passive-card__name { margin-bottom: 4px; }
+
+/* ============================================================
    19. レスポンシブ
    ============================================================ */
 @media (max-width: 900px) {
@@ -446,8 +481,9 @@ button { cursor: pointer; font-family: inherit; }
 
 @media (max-width: 600px) {
   .site-main { padding: 20px 14px; }
-  .header-inner { padding: 0 14px; }
-  .header-nav { display: none; }
+  .header-inner { padding: 8px 14px; height: auto; flex-wrap: wrap; gap: 4px 24px; }
+  .header-nav { width: 100%; margin-left: -10px; overflow-x: auto; }
+  .header-nav .nav-link { padding: 5px 10px; white-space: nowrap; }
   .char-hero-card__inner { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
   .char-portrait { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: start; }
   .char-info__name-ja { font-size: 1.35rem; }

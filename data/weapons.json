@@ -1,0 +1,2574 @@
+{
+  "weapons": [
+    {
+      "id": "torrentsofspring",
+      "name": "春の水",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 741,
+      "subMax": "16.5%"
+    },
+    {
+      "id": "silverdawn",
+      "name": "白銀の夜明け",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 674,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "starsealededict",
+      "name": "秘星の聖典",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "beyondthechrysalis",
+      "name": "蝶の羽化",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 674,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "hymnofthemaelstrom",
+      "name": "旋流の讃美歌",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 542,
+      "subMax": "66.2%"
+    },
+    {
+      "id": "whitelakefrostfeather",
+      "name": "白銀の湖を舞う翼",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 674,
+      "subMax": "22.1%"
+    },
+    {
+      "id": "exaiphanesblade",
+      "name": "星鋒の剣",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 608,
+      "subMax": "33.1%"
+    },
+    {
+      "id": "ateaspoonoftranscendence",
+      "name": "超越の鍵",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 674,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "disasterandremorse",
+      "name": "災憾",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 674,
+      "subMax": "22.1%"
+    },
+    {
+      "id": "angelosheptades",
+      "name": "塵と光の七つの誓約",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 741,
+      "subMax": "16.5%"
+    },
+    {
+      "id": "goldenfrostboundoath",
+      "name": "霜契の金枝",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "gestofthemightywolf",
+      "name": "狼の武勲詩",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 608,
+      "subMax": "33.1%"
+    },
+    {
+      "id": "lightbearingmoonshard",
+      "name": "三日月の含光",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "nocturnescurtaincall",
+      "name": "帳の夜曲",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "athameartis",
+      "name": "黒蝕",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 608,
+      "subMax": "33.1%"
+    },
+    {
+      "id": "thedaybreakchronicles",
+      "name": "暁を告げる歴史",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 674,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "reliquaryoftruth",
+      "name": "真言の匣",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "bloodsoakedruins",
+      "name": "血染めの荒れ地",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 674,
+      "subMax": "22.1%"
+    },
+    {
+      "id": "nightweaverslookingglass",
+      "name": "夜を紡ぐ天鏡",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 542,
+      "subMax": "265"
+    },
+    {
+      "id": "fracturedhalo",
+      "name": "砕け散る光輪",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 608,
+      "subMax": "66.2%"
+    },
+    {
+      "id": "azurelight",
+      "name": "蒼耀",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 674,
+      "subMax": "22.1%"
+    },
+    {
+      "id": "symphonistofscents",
+      "name": "香りのシンフォニスト",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 608,
+      "subMax": "66.2%"
+    },
+    {
+      "id": "vividnotions",
+      "name": "ヴィヴィッド・ハート",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 674,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "sunnymorningsleepin",
+      "name": "寝正月の初晴",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 542,
+      "subMax": "265"
+    },
+    {
+      "id": "athousandblazingsuns",
+      "name": "千烈の日輪",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 741,
+      "subMax": "11.0%"
+    },
+    {
+      "id": "starcallerswatch",
+      "name": "祭星者の眺め",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 542,
+      "subMax": "265"
+    },
+    {
+      "id": "astralvulturescrimsonplumage",
+      "name": "星鷲の紅き羽",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 608,
+      "subMax": "66.2%"
+    },
+    {
+      "id": "peakpatrolsong",
+      "name": "岩峰を巡る歌",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "防御力",
+      "atkMax": 542,
+      "subMax": "82.7%"
+    },
+    {
+      "id": "fangofthemountainking",
+      "name": "山の王の長牙",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 741,
+      "subMax": "11.0%"
+    },
+    {
+      "id": "surfsup",
+      "name": "サーフィンタイム",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "lumidouceelegy",
+      "name": "ルミドゥースの挽歌",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 608,
+      "subMax": "33.1%"
+    },
+    {
+      "id": "absolution",
+      "name": "赦罪",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 674,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "silvershowerheartstrings",
+      "name": "白雨心弦",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 542,
+      "subMax": "66.2%"
+    },
+    {
+      "id": "crimsonmoonssemblance",
+      "name": "赤月のシルエット",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 674,
+      "subMax": "22.1%"
+    },
+    {
+      "id": "urakumisugiri",
+      "name": "有楽御簾切",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "cranesechoingcall",
+      "name": "鶴鳴の余韻",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 741,
+      "subMax": "16.5%"
+    },
+    {
+      "id": "verdict",
+      "name": "裁断",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 674,
+      "subMax": "22.1%"
+    },
+    {
+      "id": "splendoroftranquilwaters",
+      "name": "静水流転の輝き",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "cashflowsupervision",
+      "name": "凛流の監視者",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 674,
+      "subMax": "22.1%"
+    },
+    {
+      "id": "tomeoftheeternalflow",
+      "name": "久遠流転の大典",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "thefirstgreatmagic",
+      "name": "始まりの大魔術",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 608,
+      "subMax": "66.2%"
+    },
+    {
+      "id": "jadefallssplendor",
+      "name": "碧落の瓏",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 608,
+      "subMax": "49.6%"
+    },
+    {
+      "id": "beaconofthereedsea",
+      "name": "葦海の標",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 608,
+      "subMax": "33.1%"
+    },
+    {
+      "id": "lightoffoliarincision",
+      "name": "萃光の裁葉",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "tulaytullahsremembrance",
+      "name": "トゥライトゥーラの記憶",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 674,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "athousandfloatingdreams",
+      "name": "千夜に浮かぶ夢",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 542,
+      "subMax": "265"
+    },
+    {
+      "id": "keyofkhajnisut",
+      "name": "聖顕の鍵",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 542,
+      "subMax": "66.2%"
+    },
+    {
+      "id": "staffofthescarletsands",
+      "name": "赤砂の杖",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 542,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "hunterspath",
+      "name": "狩人の道",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 542,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "aquasimulacra",
+      "name": "若水",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "harangeppakufutsu",
+      "name": "波乱月白経津",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 608,
+      "subMax": "33.1%"
+    },
+    {
+      "id": "kagurasverity",
+      "name": "神楽の真意",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 608,
+      "subMax": "66.2%"
+    },
+    {
+      "id": "calamityqueller",
+      "name": "息災",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 741,
+      "subMax": "16.5%"
+    },
+    {
+      "id": "redhornstonethresher",
+      "name": "赤角石塵滅砕",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 542,
+      "subMax": "88.2%"
+    },
+    {
+      "id": "polarstar",
+      "name": "冬極の白星",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 608,
+      "subMax": "33.1%"
+    },
+    {
+      "id": "engulfinglightning",
+      "name": "草薙の稲光",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 608,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "everlastingmoonglow",
+      "name": "不滅の月華",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 608,
+      "subMax": "49.6%"
+    },
+    {
+      "id": "mistsplitterreforged",
+      "name": "霧切の廻光",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 674,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "thunderingpulse",
+      "name": "飛雷の鳴弦",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 608,
+      "subMax": "66.2%"
+    },
+    {
+      "id": "freedomsworn",
+      "name": "蒼古なる自由への誓い",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 608,
+      "subMax": "198"
+    },
+    {
+      "id": "songofbrokenpines",
+      "name": "松韻の響く頃",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "物理ダメージ",
+      "atkMax": 741,
+      "subMax": "20.7%"
+    },
+    {
+      "id": "elegyfortheend",
+      "name": "終焉を嘆く詩",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 608,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "primordialjadecutter",
+      "name": "磐岩結緑",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 542,
+      "subMax": "44.1%"
+    },
+    {
+      "id": "staffofhoma",
+      "name": "護摩の杖",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 608,
+      "subMax": "66.2%"
+    },
+    {
+      "id": "summitshaper",
+      "name": "斬山の刃",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 608,
+      "subMax": "49.6%"
+    },
+    {
+      "id": "theunforged",
+      "name": "無工の剣",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 608,
+      "subMax": "49.6%"
+    },
+    {
+      "id": "vortexvanquisher",
+      "name": "破天の槍",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 608,
+      "subMax": "49.6%"
+    },
+    {
+      "id": "memoryofdust",
+      "name": "浮世の錠",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 608,
+      "subMax": "49.6%"
+    },
+    {
+      "id": "aquilafavonia",
+      "name": "風鷹剣",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "物理ダメージ",
+      "atkMax": 674,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "skywardblade",
+      "name": "天空の刃",
+      "type": "sword",
+      "rarity": 5,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 608,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "skywardpride",
+      "name": "天空の傲",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 674,
+      "subMax": "36.8%"
+    },
+    {
+      "id": "wolfsgravestone",
+      "name": "狼の末路",
+      "type": "claymore",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 608,
+      "subMax": "49.6%"
+    },
+    {
+      "id": "skywardspine",
+      "name": "天空の脊",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 674,
+      "subMax": "36.8%"
+    },
+    {
+      "id": "primordialjadewingedspear",
+      "name": "和璞鳶",
+      "type": "polearm",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 674,
+      "subMax": "22.1%"
+    },
+    {
+      "id": "skywardatlas",
+      "name": "天空の巻",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 674,
+      "subMax": "33.1%"
+    },
+    {
+      "id": "lostprayertothesacredwinds",
+      "name": "四風原典",
+      "type": "catalyst",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 608,
+      "subMax": "33.1%"
+    },
+    {
+      "id": "skywardharp",
+      "name": "天空の翼",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 674,
+      "subMax": "22.1%"
+    },
+    {
+      "id": "amosbow",
+      "name": "アモスの弓",
+      "type": "bow",
+      "rarity": 5,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 608,
+      "subMax": "49.6%"
+    },
+    {
+      "id": "blazinglionfang",
+      "name": "炎烈獅牙",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "newbough",
+      "name": "新たなる枝",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 510,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "silverlight",
+      "name": "銀灯",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "wintersheavyheart",
+      "name": "雪に沈む心",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 510,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "breezebornerefrain",
+      "name": "風に遊ぶ弦",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "hereticsmoltenblade",
+      "name": "異端を狩る熔刃",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "emberwell",
+      "name": "導炎の源",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "forgedbythegoldenmelody",
+      "name": "シンフォニーの鋳影",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "bladeofatonement",
+      "name": "救済の剣",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "frostbreath",
+      "name": "氷の吐息",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "songofthevigil",
+      "name": "遠望の歌",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 565,
+      "subMax": "110"
+    },
+    {
+      "id": "clashofkings",
+      "name": "諸王の対局",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "echoesoftheheart",
+      "name": "胸中の谺",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "jadevista",
+      "name": "千鈞懸黎",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "covenantoffrostandsnow",
+      "name": "霜雪の契",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "防御力",
+      "atkMax": 510,
+      "subMax": "51.7%"
+    },
+    {
+      "id": "rainbowserpentsrainbow",
+      "name": "虹蛇の雨弦",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "sacrificersstaff",
+      "name": "聖祭者の輝杖",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 620,
+      "subMax": "9.2%"
+    },
+    {
+      "id": "dawningfrost",
+      "name": "霜辰",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 510,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "serenityscall",
+      "name": "静謐の笛",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 454,
+      "subMax": "61.3%"
+    },
+    {
+      "id": "moonweaversdawn",
+      "name": "月紡ぎの曙光",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "masterkey",
+      "name": "万能の鍵",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 454,
+      "subMax": "61.3%"
+    },
+    {
+      "id": "prospectorsshovel",
+      "name": "金掘りのシャベル",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "etherlightspindlelute",
+      "name": "天光のリュート",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "blackmarrowlantern",
+      "name": "烏髄の孤灯",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 454,
+      "subMax": "221"
+    },
+    {
+      "id": "snarehook",
+      "name": "羅網の針",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 454,
+      "subMax": "61.3%"
+    },
+    {
+      "id": "flameforgedinsight",
+      "name": "知恵の溶炎",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "sequenceofsolitude",
+      "name": "冷寂の音",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "tamayurateinoohanashi",
+      "name": "玉響停の御噺",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "calamityofeshu",
+      "name": "厄水の災い",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "waveridingwhirl",
+      "name": "波乗りの旋回",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 454,
+      "subMax": "61.3%"
+    },
+    {
+      "id": "flowerwreathedfeathers",
+      "name": "花飾りの羽",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "sturdybone",
+      "name": "ストロング・ボーン",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "fruitfulhook",
+      "name": "実りの鉤鉈",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "mountainbracingbolt",
+      "name": "鎮山の釘",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "fluteofezpitzal",
+      "name": "エズピツァルの笛",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "防御力",
+      "atkMax": 454,
+      "subMax": "69.0%"
+    },
+    {
+      "id": "earthshaker",
+      "name": "アースシェイカー",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "footprintoftherainbow",
+      "name": "虹の行方",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "防御力",
+      "atkMax": 510,
+      "subMax": "51.7%"
+    },
+    {
+      "id": "ashgravendrinkinghorn",
+      "name": "蒼紋の角杯",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "ringofyaxche",
+      "name": "ヤシュチェの環",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "chainbreaker",
+      "name": "チェーンブレイカー",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "cloudforged",
+      "name": "築雲",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "dialoguesofthedesertsages",
+      "name": "砂中の賢者達の問答",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "ultimateoverlordsmegamagicsword",
+      "name": "「スーパーアルティメット覇王魔剣」",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "swordofnarzissenkreuz",
+      "name": "水仙十字の剣",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "thedockhandsassistant",
+      "name": "船渠剣",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "portablepowersaw",
+      "name": "携帯型チェーンソー",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 454,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "prospectorsdrill",
+      "name": "プロスペクタードリル",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "balladoftheboundlessblue",
+      "name": "果てなき紺碧の唄",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "rangegauge",
+      "name": "レンジゲージ",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "wolffang",
+      "name": "狼牙",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "finaleofthedeep",
+      "name": "海淵のフィナーレ",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "fleuvecendreferryman",
+      "name": "サーンドルの渡し守",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "talkingstick",
+      "name": "話死合い棒",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 565,
+      "subMax": "18.4%"
+    },
+    {
+      "id": "tidalshadow",
+      "name": "タイダル·シャドー",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "balladofthefjords",
+      "name": "フィヨルドの歌",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "rightfulreward",
+      "name": "正義の報酬",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "sacrificialjade",
+      "name": "古祠の瓏",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 454,
+      "subMax": "36.8%"
+    },
+    {
+      "id": "flowingpurity",
+      "name": "純水流華",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "scionoftheblazingsun",
+      "name": "烈日の後嗣",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 565,
+      "subMax": "18.4%"
+    },
+    {
+      "id": "songofstillness",
+      "name": "静寂の唄",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "ibispiercer",
+      "name": "トキの嘴",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "mailedflower",
+      "name": "鉄彩の花",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 565,
+      "subMax": "110"
+    },
+    {
+      "id": "toukaboushigure",
+      "name": "東花坊時雨",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "xiphosmoonlight",
+      "name": "サイフォスの月明かり",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "makhairaaquamarine",
+      "name": "マカイラの水色",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "missivewindspear",
+      "name": "風信の矛",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "wanderingevenstar",
+      "name": "彷徨える星",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "sapwoodblade",
+      "name": "原木刀",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "forestregalia",
+      "name": "森林のレガリア",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "moonpiercer",
+      "name": "ムーンピアサー",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 565,
+      "subMax": "110"
+    },
+    {
+      "id": "fruitoffulfillment",
+      "name": "満悦の実",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "kingssquire",
+      "name": "王の近侍",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 454,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "endoftheline",
+      "name": "竭沢",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "kagotsurubeisshin",
+      "name": "籠釣瓶一心",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "prizedisshinblade",
+      "name": "「一心伝」名刀",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "fadingtwilight",
+      "name": "落霞",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "oathsworneye",
+      "name": "誓いの明瞳",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "cinnabarspindle",
+      "name": "シナバースピンドル",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "防御力",
+      "atkMax": 454,
+      "subMax": "69.0%"
+    },
+    {
+      "id": "akuoumaru",
+      "name": "惡王丸",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "wavebreakersfin",
+      "name": "斬波のひれ長",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 620,
+      "subMax": "13.8%"
+    },
+    {
+      "id": "mouunsmoon",
+      "name": "曚雲の月",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "luxurioussealord",
+      "name": "銜玉の海皇",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 454,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "thecatch",
+      "name": "「漁獲」",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "predator",
+      "name": "プレデター",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "amenomakageuchi",
+      "name": "天目影打",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 454,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "katsuragikirinagamasa",
+      "name": "桂木斬長正",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "kitaincrossspear",
+      "name": "喜多院十文字槍",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 565,
+      "subMax": "110"
+    },
+    {
+      "id": "hakushinring",
+      "name": "白辰の輪",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "hamayumi",
+      "name": "破魔の弓",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 454,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "dodocotales",
+      "name": "ドドコの物語",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 454,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "mitternachtswaltz",
+      "name": "幽夜のワルツ",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "物理ダメージ",
+      "atkMax": 510,
+      "subMax": "51.7%"
+    },
+    {
+      "id": "thealleyflash",
+      "name": "ダークアレイの閃光",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 620,
+      "subMax": "55"
+    },
+    {
+      "id": "wineandsong",
+      "name": "ダークアレイの酒と詩",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "alleyhunter",
+      "name": "ダークアレイの狩人",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "windblumeode",
+      "name": "風花の頌歌",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "lithicblade",
+      "name": "千岩古剣",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "lithicspear",
+      "name": "千岩長槍",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "festeringdesire",
+      "name": "腐植の剣",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "snowtombedstarsilver",
+      "name": "雪葬の星銀",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "物理ダメージ",
+      "atkMax": 565,
+      "subMax": "34.5%"
+    },
+    {
+      "id": "dragonspinespear",
+      "name": "ドラゴンスピア",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "物理ダメージ",
+      "atkMax": 454,
+      "subMax": "69.0%"
+    },
+    {
+      "id": "frostbearer",
+      "name": "冬忍びの実",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "royalspear",
+      "name": "旧貴族猟槍",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "favoniussword",
+      "name": "西風剣",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 454,
+      "subMax": "61.3%"
+    },
+    {
+      "id": "theflute",
+      "name": "笛の剣",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "sacrificialsword",
+      "name": "祭礼の剣",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 454,
+      "subMax": "61.3%"
+    },
+    {
+      "id": "royallongsword",
+      "name": "旧貴族長剣",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "lionsroar",
+      "name": "匣中龍吟",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "prototyperancour",
+      "name": "斬岩·試作",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "物理ダメージ",
+      "atkMax": 565,
+      "subMax": "34.5%"
+    },
+    {
+      "id": "ironsting",
+      "name": "鉄蜂の刺し",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "blackclifflongsword",
+      "name": "黒岩の長剣",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 565,
+      "subMax": "36.8%"
+    },
+    {
+      "id": "theblacksword",
+      "name": "黒剣",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "swordofdescension",
+      "name": "降臨の剣",
+      "type": "sword",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 440,
+      "subMax": "35.2%"
+    },
+    {
+      "id": "favoniusgreatsword",
+      "name": "西風大剣",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 454,
+      "subMax": "61.3%"
+    },
+    {
+      "id": "thebell",
+      "name": "鐘の剣",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "sacrificialgreatsword",
+      "name": "祭礼の大剣",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "royalgreatsword",
+      "name": "旧貴族大剣",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "rainslasher",
+      "name": "雨裁",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "prototypearchaic",
+      "name": "古華·試作",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "whiteblind",
+      "name": "白影の剣",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "防御力",
+      "atkMax": 510,
+      "subMax": "51.7%"
+    },
+    {
+      "id": "blackcliffslasher",
+      "name": "黒岩の斬刀",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 510,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "serpentspine",
+      "name": "螭龍の剣",
+      "type": "claymore",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "dragonsbane",
+      "name": "匣中滅龍",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 454,
+      "subMax": "221"
+    },
+    {
+      "id": "prototypestarglitter",
+      "name": "星鎌·試作",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "crescentpike",
+      "name": "流月の針",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "物理ダメージ",
+      "atkMax": 565,
+      "subMax": "34.5%"
+    },
+    {
+      "id": "blackcliffpole",
+      "name": "黒岩の突槍",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 510,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "deathmatch",
+      "name": "死闘の槍",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 454,
+      "subMax": "36.8%"
+    },
+    {
+      "id": "favoniuslance",
+      "name": "西風長槍",
+      "type": "polearm",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "favoniuscodex",
+      "name": "西風秘典",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 510,
+      "subMax": "45.9%"
+    },
+    {
+      "id": "thewidsith",
+      "name": "流浪楽章",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 510,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "sacrificialfragments",
+      "name": "祭礼の断片",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 454,
+      "subMax": "221"
+    },
+    {
+      "id": "royalgrimoire",
+      "name": "旧貴族秘法録",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 565,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "solarpearl",
+      "name": "匣中日月",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "prototypeamber",
+      "name": "金珀·試作",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "mappamare",
+      "name": "万国諸海の図譜",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 565,
+      "subMax": "110"
+    },
+    {
+      "id": "blackcliffagate",
+      "name": "黒岩の緋玉",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 510,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "eyeofperception",
+      "name": "昭心",
+      "type": "catalyst",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 454,
+      "subMax": "55.1%"
+    },
+    {
+      "id": "favoniuswarbow",
+      "name": "西風猟弓",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 454,
+      "subMax": "61.3%"
+    },
+    {
+      "id": "thestringless",
+      "name": "絶弦",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 510,
+      "subMax": "165"
+    },
+    {
+      "id": "sacrificialbow",
+      "name": "祭礼の弓",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 565,
+      "subMax": "30.6%"
+    },
+    {
+      "id": "royalbow",
+      "name": "旧貴族長弓",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "rust",
+      "name": "弓蔵",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "prototypecrescent",
+      "name": "澹月·試作",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 510,
+      "subMax": "41.3%"
+    },
+    {
+      "id": "compoundbow",
+      "name": "リングボウ",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "物理ダメージ",
+      "atkMax": 454,
+      "subMax": "69.0%"
+    },
+    {
+      "id": "blackcliffwarbow",
+      "name": "黒岩の戦弓",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 565,
+      "subMax": "36.8%"
+    },
+    {
+      "id": "theviridescenthunt",
+      "name": "蒼翠の狩猟弓",
+      "type": "bow",
+      "rarity": 4,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 510,
+      "subMax": "27.6%"
+    },
+    {
+      "id": "coolsteel",
+      "name": "冷刃",
+      "type": "sword",
+      "rarity": 3,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 401,
+      "subMax": "35.2%"
+    },
+    {
+      "id": "harbingerofdawn",
+      "name": "黎明の神剣",
+      "type": "sword",
+      "rarity": 3,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 401,
+      "subMax": "46.9%"
+    },
+    {
+      "id": "travelershandysword",
+      "name": "旅道の剣",
+      "type": "sword",
+      "rarity": 3,
+      "image": null,
+      "subStat": "防御力",
+      "atkMax": 448,
+      "subMax": "29.3%"
+    },
+    {
+      "id": "darkironsword",
+      "name": "暗鉄剣",
+      "type": "sword",
+      "rarity": 3,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 401,
+      "subMax": "141"
+    },
+    {
+      "id": "filletblade",
+      "name": "チ虎魚の刀",
+      "type": "sword",
+      "rarity": 3,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 401,
+      "subMax": "35.2%"
+    },
+    {
+      "id": "skyridersword",
+      "name": "飛天御剣",
+      "type": "sword",
+      "rarity": 3,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 354,
+      "subMax": "52.1%"
+    },
+    {
+      "id": "ferrousshadow",
+      "name": "鉄影段平",
+      "type": "claymore",
+      "rarity": 3,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 401,
+      "subMax": "35.2%"
+    },
+    {
+      "id": "bloodtaintedgreatsword",
+      "name": "龍血を浴びた剣",
+      "type": "claymore",
+      "rarity": 3,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 354,
+      "subMax": "187"
+    },
+    {
+      "id": "whiteirongreatsword",
+      "name": "白鉄の大剣",
+      "type": "claymore",
+      "rarity": 3,
+      "image": null,
+      "subStat": "防御力",
+      "atkMax": 401,
+      "subMax": "43.9%"
+    },
+    {
+      "id": "debateclub",
+      "name": "理屈責め",
+      "type": "claymore",
+      "rarity": 3,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 401,
+      "subMax": "35.2%"
+    },
+    {
+      "id": "skyridergreatsword",
+      "name": "飛天大御剣",
+      "type": "claymore",
+      "rarity": 3,
+      "image": null,
+      "subStat": "物理ダメージ",
+      "atkMax": 401,
+      "subMax": "43.9%"
+    },
+    {
+      "id": "whitetassel",
+      "name": "白纓槍",
+      "type": "polearm",
+      "rarity": 3,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 401,
+      "subMax": "23.4%"
+    },
+    {
+      "id": "halberd",
+      "name": "鉾槍",
+      "type": "polearm",
+      "rarity": 3,
+      "image": null,
+      "subStat": "攻撃力",
+      "atkMax": 448,
+      "subMax": "23.5%"
+    },
+    {
+      "id": "blacktassel",
+      "name": "黒纓槍",
+      "type": "polearm",
+      "rarity": 3,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 354,
+      "subMax": "46.9%"
+    },
+    {
+      "id": "magicguide",
+      "name": "魔導緒論",
+      "type": "catalyst",
+      "rarity": 3,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 354,
+      "subMax": "187"
+    },
+    {
+      "id": "thrillingtalesofdragonslayers",
+      "name": "龍殺しの英傑譚",
+      "type": "catalyst",
+      "rarity": 3,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 401,
+      "subMax": "35.2%"
+    },
+    {
+      "id": "otherworldlystory",
+      "name": "異世界旅行記",
+      "type": "catalyst",
+      "rarity": 3,
+      "image": null,
+      "subStat": "元素チャージ効率",
+      "atkMax": 401,
+      "subMax": "39.0%"
+    },
+    {
+      "id": "emeraldorb",
+      "name": "翡玉法珠",
+      "type": "catalyst",
+      "rarity": 3,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 448,
+      "subMax": "94"
+    },
+    {
+      "id": "twinnephrite",
+      "name": "特級の宝玉",
+      "type": "catalyst",
+      "rarity": 3,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 448,
+      "subMax": "15.6%"
+    },
+    {
+      "id": "ravenbow",
+      "name": "鴉羽の弓",
+      "type": "bow",
+      "rarity": 3,
+      "image": null,
+      "subStat": "元素熟知",
+      "atkMax": 448,
+      "subMax": "94"
+    },
+    {
+      "id": "sharpshootersoath",
+      "name": "シャープシューターの誓い",
+      "type": "bow",
+      "rarity": 3,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 401,
+      "subMax": "46.9%"
+    },
+    {
+      "id": "recurvebow",
+      "name": "リカーブボウ",
+      "type": "bow",
+      "rarity": 3,
+      "image": null,
+      "subStat": "HP",
+      "atkMax": 354,
+      "subMax": "46.9%"
+    },
+    {
+      "id": "slingshot",
+      "name": "弾弓",
+      "type": "bow",
+      "rarity": 3,
+      "image": null,
+      "subStat": "会心率",
+      "atkMax": 354,
+      "subMax": "31.2%"
+    },
+    {
+      "id": "messenger",
+      "name": "文使い",
+      "type": "bow",
+      "rarity": 3,
+      "image": null,
+      "subStat": "会心ダメージ",
+      "atkMax": 448,
+      "subMax": "31.2%"
+    },
+    {
+      "id": "silversword",
+      "name": "銀の剣",
+      "type": "sword",
+      "rarity": 2,
+      "image": null,
+      "subStat": null,
+      "atkMax": 243,
+      "subMax": null
+    },
+    {
+      "id": "oldmercspal",
+      "name": "傭兵の重剣",
+      "type": "claymore",
+      "rarity": 2,
+      "image": null,
+      "subStat": null,
+      "atkMax": 243,
+      "subMax": null
+    },
+    {
+      "id": "ironpoint",
+      "name": "鉄尖槍",
+      "type": "polearm",
+      "rarity": 2,
+      "image": null,
+      "subStat": null,
+      "atkMax": 243,
+      "subMax": null
+    },
+    {
+      "id": "pocketgrimoire",
+      "name": "ポケット魔導書",
+      "type": "catalyst",
+      "rarity": 2,
+      "image": null,
+      "subStat": null,
+      "atkMax": 243,
+      "subMax": null
+    },
+    {
+      "id": "seasonedhuntersbow",
+      "name": "歴戦の狩猟弓",
+      "type": "bow",
+      "rarity": 2,
+      "image": null,
+      "subStat": null,
+      "atkMax": 243,
+      "subMax": null
+    },
+    {
+      "id": "dullblade",
+      "name": "無鋒の剣",
+      "type": "sword",
+      "rarity": 1,
+      "image": null,
+      "subStat": null,
+      "atkMax": 185,
+      "subMax": null
+    },
+    {
+      "id": "wastergreatsword",
+      "name": "訓練用大剣",
+      "type": "claymore",
+      "rarity": 1,
+      "image": null,
+      "subStat": null,
+      "atkMax": 185,
+      "subMax": null
+    },
+    {
+      "id": "beginnersprotector",
+      "name": "新米の長槍",
+      "type": "polearm",
+      "rarity": 1,
+      "image": null,
+      "subStat": null,
+      "atkMax": 185,
+      "subMax": null
+    },
+    {
+      "id": "apprenticesnotes",
+      "name": "生徒ノート",
+      "type": "catalyst",
+      "rarity": 1,
+      "image": null,
+      "subStat": null,
+      "atkMax": 185,
+      "subMax": null
+    },
+    {
+      "id": "huntersbow",
+      "name": "狩猟弓",
+      "type": "bow",
+      "rarity": 1,
+      "image": null,
+      "subStat": null,
+      "atkMax": 185,
+      "subMax": null
+    }
+  ]
+}

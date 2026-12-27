@@ -1,0 +1,30 @@
+{
+  "id": "beginnersprotector",
+  "name": "新米の長槍",
+  "nameEn": "Beginner's Protector",
+  "type": "polearm",
+  "rarity": 1,
+  "version": "1.0",
+  "image": null,
+  "description": "旗竿のように真っすぐで、舞うと勢いがある。多くの状況に対応できる。",
+  "subStat": null,
+  "levels": [
+    1,
+    20,
+    40,
+    50,
+    60,
+    70
+  ],
+  "atk": [
+    23,
+    56,
+    102,
+    130,
+    158,
+    185
+  ],
+  "sub": null,
+  "effectName": null,
+  "effects": []
+}

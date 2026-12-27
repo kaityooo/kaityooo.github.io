@@ -1,0 +1,30 @@
+{
+  "id": "silversword",
+  "name": "銀の剣",
+  "nameEn": "Silver Sword",
+  "type": "sword",
+  "rarity": 2,
+  "version": "1.0",
+  "image": null,
+  "description": "退魔の力を持つ銀の剣。素材は純銀ではなく銀合金であることは誰もが知っている。",
+  "subStat": null,
+  "levels": [
+    1,
+    20,
+    40,
+    50,
+    60,
+    70
+  ],
+  "atk": [
+    33,
+    80,
+    139,
+    174,
+    209,
+    243
+  ],
+  "sub": null,
+  "effectName": null,
+  "effects": []
+}

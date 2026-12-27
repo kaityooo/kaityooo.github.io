@@ -1,0 +1,30 @@
+{
+  "id": "apprenticesnotes",
+  "name": "生徒ノート",
+  "nameEn": "Apprentice's Notes",
+  "type": "catalyst",
+  "rarity": 1,
+  "version": "1.0",
+  "image": null,
+  "description": "ある優等生が残したノート。字がとても綺麗。実用性のあるまじないがたくさん記されている。",
+  "subStat": null,
+  "levels": [
+    1,
+    20,
+    40,
+    50,
+    60,
+    70
+  ],
+  "atk": [
+    23,
+    56,
+    102,
+    130,
+    158,
+    185
+  ],
+  "sub": null,
+  "effectName": null,
+  "effects": []
+}
