@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       items: weapons,
       noun: '武器',
       filters: [
-        { key: 'type',    label: '武器種',     options: WEAPON_TYPES.map(t => ({ value: t.value, label: t.name })) },
+        { key: 'type',    label: '武器種',     options: WEAPON_TYPES.map(t => ({ value: t.value, label: `${t.icon} ${t.name}` })) },
         { key: 'rarity',  label: 'レアリティ', options: rarityOptions(weapons) },
         { key: 'subStat', label: 'サブステータス', options: subStats.map(s => ({ value: s, label: s })) },
       ],

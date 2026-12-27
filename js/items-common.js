@@ -2,12 +2,16 @@
  * items-common.js — 武器・聖遺物ページの共通処理
  */
 
+/** 武器種アイコン（ゲーム内の画像）の <img> HTMLを返す。横に武器種名を出すので alt は空 */
+const weaponIconHTML = type =>
+  `<img src="images/weapontypes/${type}.webp" alt="" class="weapon-icon" onerror="this.remove()">`;
+
 const WEAPON_TYPES = [
-  { value: 'sword',    name: '片手剣',   icon: '⚔️' },
-  { value: 'claymore', name: '両手剣',   icon: '🗡️' },
-  { value: 'polearm',  name: '長柄武器', icon: '🔱' },
-  { value: 'bow',      name: '弓',       icon: '🏹' },
-  { value: 'catalyst', name: '法器',     icon: '📖' },
+  { value: 'sword',    name: '片手剣',   icon: weaponIconHTML('sword') },
+  { value: 'claymore', name: '両手剣',   icon: weaponIconHTML('claymore') },
+  { value: 'polearm',  name: '長柄武器', icon: weaponIconHTML('polearm') },
+  { value: 'bow',      name: '弓',       icon: weaponIconHTML('bow') },
+  { value: 'catalyst', name: '法器',     icon: weaponIconHTML('catalyst') },
 ];
 
 const PIECE_SLOTS = {
@@ -89,7 +93,7 @@ function initItemList({ items, filters, toCard, noun }) {
       const btn = document.createElement('button');
       btn.className = `filter-btn ${o.className || ''}`;
       btn.dataset.value = o.value;
-      btn.textContent = o.label;
+      btn.innerHTML = o.label;
       btn.addEventListener('click', () => { state[key] = o.value; apply(); });
       row.appendChild(btn);
     });
