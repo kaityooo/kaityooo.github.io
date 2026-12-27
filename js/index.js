@@ -3,13 +3,15 @@
  * ============================================================
  * データ読み込みフロー:
  *   1. data/index.json からキャラクターID一覧を取得
- *   2. 各IDに対して data/{id}.json を並行fetch
+ *   2. data/characters.json（一覧用の要約）にあるキャラはそれを使い、
+ *      ないキャラだけ data/{id}.json を並行fetch
  *   3. 成功分のみ統合してグリッド表示（一部失敗しても継続）
  *
  * フィルター仕様:
  *   - 元素   : 7元素を固定リストで「常に全種類表示」
  *   - 武器   : 全5種類を常時表示
  *   - レアリティ: データ内に存在する値を動的生成（★4 / ★5 など）
+ *   - 名前   : 部分一致（ひらがなでもカタカナの名前に一致）
  *   - 全条件 : AND で結合
  * ============================================================
  */
@@ -39,6 +41,7 @@ const filterState = {
   element: 'all',
   weapon:  'all',
   rarity:  'all',
+  word:    '',
 };
 
 /* ── キャッシュ ── */
@@ -61,10 +64,11 @@ async function init() {
       throw new Error('data/index.json に有効な characters 配列がありません');
     }
 
-    // Step 2: 各 {id}.json を並行fetch（失敗した個別ファイルはスキップ）
+    // Step 2: 要約にないキャラだけ {id}.json を並行fetch（失敗した個別ファイルはスキップ）
+    const summaries = await fetchSummaries();
     const results = await Promise.allSettled(
       indexData.characters.map(id =>
-        fetch(`data/${id}.json`).then(r => {
+        summaries.get(id) || fetch(`data/${id}.json`).then(r => {
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           return r.json();
         })
@@ -90,6 +94,18 @@ async function init() {
   }
 }
 
+/** 一覧用の要約を id → データ の Map で返す（読めなければ空。個別ファイルで補う） */
+async function fetchSummaries() {
+  try {
+    const res = await fetch('data/characters.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return new Map((await res.json()).characters.map(c => [c.id, c]));
+  } catch (e) {
+    console.warn('[index.js] data/characters.json を読み込めませんでした', e.message);
+    return new Map();
+  }
+}
+
 /* ============================================================
    フィルターUI構築
    ============================================================ */
@@ -97,6 +113,20 @@ async function init() {
 function buildFilters() {
   const bar = document.getElementById('filterBar');
   bar.innerHTML = '';
+
+  /* ── 名前検索 ─────────────────────────────────────── */
+  const search = document.createElement('input');
+  search.type = 'search';
+  search.id = 'nameSearch';
+  search.className = 'item-search';
+  search.placeholder = 'キャラ名で検索';
+  search.setAttribute('aria-label', 'キャラ名で検索');
+  search.addEventListener('input', () => {
+    filterState.word = toSearchText(search.value);
+    applyFilters();
+  });
+  bar.appendChild(search);
+  bar.appendChild(makeSeparator());
 
   /* ── 元素（固定7種、常時表示） ─────────────────────── */
   bar.appendChild(createLabel('元素'));
@@ -211,14 +241,21 @@ function onFilterClick(type, value, clickedBtn) {
    フィルター適用（AND条件）
    ============================================================ */
 
-/** filterState の3条件をすべてANDで適用してグリッドを再描画 */
+/** 検索用に、空白を除いて小文字にし、ひらがなをカタカナにそろえる */
+function toSearchText(s) {
+  return s.normalize('NFKC').replace(/\s/g, '').toLowerCase()
+    .replace(/[ぁ-ゖ]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+}
+
+/** filterState の条件をすべてANDで適用してグリッドを再描画 */
 function applyFilters() {
   const filtered = allCharacters.filter(c => {
     const elOk = filterState.element === 'all' || c.element === filterState.element;
     const wpOk = filterState.weapon  === 'all' || c.weapon  === filterState.weapon;
     const raOk = filterState.rarity  === 'all' || String(c.rarity) === filterState.rarity;
-    return elOk && wpOk && raOk;
+    return elOk && wpOk && raOk && toSearchText(c.name).includes(filterState.word);
   });
+  document.getElementById('itemCount').textContent = `${filtered.length}件 / 全${allCharacters.length}件`;
   renderGrid(filtered);
 }
 
@@ -230,13 +267,15 @@ function resetFilters() {
   filterState.element = 'all';
   filterState.weapon  = 'all';
   filterState.rarity  = 'all';
+  filterState.word    = '';
+  document.getElementById('nameSearch').value = '';
 
   // 全「全て」ボタンをアクティブに、他を非アクティブに
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.toggle('is-active', btn.dataset.filterValue === 'all');
   });
 
-  renderGrid(allCharacters);
+  applyFilters();
 }
 
 /* ============================================================
@@ -285,8 +324,8 @@ function makeCard(c) {
 
   const imageHTML = c.image
     ? `<img src="${c.image}" alt="${c.name}" loading="lazy"
-         onerror="this.parentElement.innerHTML='<div class=\\'char-card__placeholder\\'>${elIconHTML(c.element, 56)}</div>`
-    : `<div class="char-card__placeholder">${elIconHTML(c.element, 56)}</div>`;
+         onerror="this.outerHTML=placeholderHTML('${c.element}')">`
+    : placeholderHTML(c.element);
 
   const a = document.createElement('a');
   a.href = `character.html?id=${c.id}`;
@@ -327,6 +366,11 @@ function elIconHTML(element, size = 18) {
                alt="${info.name}" width="${size}" height="${size}"
                style="object-fit:contain;vertical-align:middle"
                onerror="this.style.display='none'">`;
+}
+
+/** 画像がないカードに出す、大きな元素アイコン */
+function placeholderHTML(element) {
+  return `<div class="char-card__placeholder">${elIconHTML(element, 56)}</div>`;
 }
 
 /** グリッドにエラーメッセージを表示 */

@@ -14,6 +14,8 @@ const TALENT_TYPES = [
   { value: 'normal', label: '通常攻撃' },
   { value: 'skill',  label: '元素スキル' },
   { value: 'burst',  label: '元素爆発' },
+  { value: 'sprint', label: '特殊ダッシュ' },
+  { value: 'jump',   label: '特殊ジャンプ' },
 ];
 
 const WEAPONS = {
@@ -226,8 +228,8 @@ function addMultRow(tid) {
     const lv = i + 1;
     return `<div class="mult-level-group">
         <div class="mult-level-group__label">Lv.${lv}</div>
-        <input type="number" class="mult-level-group__input"
-               data-lv="${lv}" min="0" max="9999" step="0.1" placeholder="-">
+        <input type="text" class="mult-level-group__input"
+               data-lv="${lv}" placeholder="-">
       </div>`;
   }).join('');
 
@@ -560,8 +562,8 @@ function collectMultipliers(block) {
     const values = Array.from({length: 15}, (_, i) => {
       const raw = row.querySelector(`[data-lv="${i + 1}"]`)?.value?.trim();
       if (!raw) return null;
-      const n = parseFloat(raw);
-      return isNaN(n) ? null : n;
+      const n = Number(raw);
+      return isNaN(n) ? raw : n; // 「33.3%+35.2%」「15秒」などは文字のまま残す
     });
     return { label, usePercent, values };
   }).filter(m => m.label || m.values.some(v => v !== null));
