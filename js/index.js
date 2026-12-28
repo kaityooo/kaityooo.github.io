@@ -55,7 +55,8 @@ document.addEventListener('DOMContentLoaded', init);
 
 async function init() {
   try {
-    // Step 1: data/index.json からID一覧取得
+    // Step 1: data/index.json からID一覧取得（要約も同時に取得を始める）
+    const summariesReady = fetchSummaries();
     const indexRes = await fetch('data/index.json');
     if (!indexRes.ok) throw new Error(`data/index.json の取得失敗 (HTTP ${indexRes.status})`);
 
@@ -65,7 +66,7 @@ async function init() {
     }
 
     // Step 2: 要約にないキャラだけ {id}.json を並行fetch（失敗した個別ファイルはスキップ）
-    const summaries = await fetchSummaries();
+    const summaries = await summariesReady;
     const results = await Promise.allSettled(
       indexData.characters.map(id =>
         summaries.get(id) || fetch(`data/${id}.json`).then(r => {
@@ -345,7 +346,7 @@ function makeCard(c) {
     <div class="char-card__image" data-element="${c.element}">
       ${imageHTML}
       <div class="char-card__element-icon">
-        <img src="images/elements/${c.element}.png"
+        <img src="images/elements/${c.element}.webp"
              alt="${elInfo.name}" width="18" height="18"
              style="object-fit:contain"
              onerror="this.style.display='none'">
@@ -374,7 +375,7 @@ const weaponIconHTML = type =>
 /** 元素アイコン <img> HTML を返す */
 function elIconHTML(element, size = 18) {
   const info = ALL_ELEMENTS.find(e => e.value === element) || { name: element };
-  return `<img src="images/elements/${element}.png"
+  return `<img src="images/elements/${element}.webp"
                alt="${info.name}" width="${size}" height="${size}"
                style="object-fit:contain;vertical-align:middle"
                onerror="this.style.display='none'">`;
