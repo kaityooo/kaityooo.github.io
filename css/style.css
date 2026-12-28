@@ -435,6 +435,28 @@ button { cursor: pointer; font-family: inherit; }
 .constellation-card__effect { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.75; }
 
 /* ============================================================
+   18.2 解放後の効果のオンオフ
+   ============================================================ */
+.upgrade-toggle { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.upgrade-toggle__name { font-size: 0.95rem; font-weight: 700; color: var(--text-gold-light); font-family: var(--font-ja); }
+.upgrade-toggle__unlock, .upgrade-toggle__note { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+.upgrade-switch {
+  position: relative; flex-shrink: 0; width: 52px; height: 30px; padding: 0;
+  border: 1px solid var(--border-medium); border-radius: var(--radius-pill);
+  background: var(--bg-input); transition: background var(--tr), border-color var(--tr);
+}
+.upgrade-switch::before {
+  content: ''; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--text-secondary); transition: transform var(--tr), background var(--tr);
+}
+.upgrade-switch::after { content: ''; position: absolute; inset: -8px; } /* 指で押しやすい大きさにする */
+.upgrade-switch[aria-checked="true"] { background: var(--gold); border-color: var(--gold); }
+.upgrade-switch[aria-checked="true"]::before { transform: translateX(22px); background: var(--bg-root); }
+.upgrade-switch:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.upgrade-mark { display: inline-block; flex-shrink: 0; padding: 0 8px; border-radius: var(--radius-pill); font-size: 0.66rem; font-weight: 700; line-height: 1.7; color: var(--bg-root); background: var(--gold-light); }
+.constellation-card__name .upgrade-mark { margin-left: 8px; }
+
+/* ============================================================
    18.5 武器・聖遺物
    ============================================================ */
 .item-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding-top: 8px; border-top: 1px solid var(--border-faint); }
