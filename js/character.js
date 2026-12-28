@@ -12,7 +12,7 @@ const ELEMENTS = {
 /** 元素アイコン画像の <img> HTMLを返す */
 function elIconHTML(element, size = 18) {
   const info = ELEMENTS[element] || { name: element };
-  return `<img src="images/elements/${element}.png"
+  return `<img src="images/elements/${element}.webp"
                alt="${info.name}"
                width="${size}" height="${size}"
                style="object-fit:contain;vertical-align:middle"
@@ -64,28 +64,36 @@ async function init() {
   if (!id) { showError('キャラクターIDが指定されていません。'); return; }
 
   try {
+    // 用語解説は表示に必要ないので、取得だけ始めて待たない
+    const terms = Promise.all([
+      fetchOptional('data/notes.json', {}),
+      fetchOptional('data/glossary.json', []),
+    ]);
+
     // data/{id}.json を直接取得（分割管理方式）
-    const [char, upgrades, notes, glossary] = await Promise.all([
+    const [char, upgrades] = await Promise.all([
       fetch(`data/${id}.json`).then(r => {
         if (!r.ok) throw new Error(`data/${id}.json の取得失敗 (HTTP ${r.status})`);
         return r.json();
       }),
       fetchOptional('data/upgrades.json', {}),
-      fetchOptional('data/notes.json', {}),
-      fetchOptional('data/glossary.json', []),
     ]);
 
     document.title = `${char.name} — 原神 Wiki`;
-    addTooltips = view => Tooltip.annotate(document.getElementById('charContent'), view, notes[id], glossary);
     render(char, upgrades[id]);
+
+    const [notes, glossary] = await terms;
+    addTooltips = view => Tooltip.annotate(document.getElementById('charContent'), view, notes[id], glossary);
+    addTooltips(shownView);
   } catch (e) {
     console.error(e);
     showError('データの読み込みに失敗しました。');
   }
 }
 
-/** 文中の用語に解説を付ける（表示中のキャラデータを渡す）。データの読み込み後に決まる */
-let addTooltips = () => {};
+/** 文中の用語に解説を付ける（表示中のキャラデータを渡す）。用語解説が届くまでは、渡されたデータを覚えておく */
+let shownView;
+let addTooltips = view => { shownView = view; };
 
 /** 解放後の効果や用語解説を取得する。失敗してもキャラの内容は表示できるので、空で続ける */
 async function fetchOptional(url, fallback) {
