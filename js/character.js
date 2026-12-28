@@ -170,9 +170,15 @@ function buildTalents(char) {
     </div>`;
 }
 
+/** 表示する天賦レベルの上限（値が入っている最後のレベル。到達できないレベルはデータに入れない） */
+function talentMaxLevel(talent) {
+  return Math.max(1, ...talent.multipliers.map(m => m.values.findLastIndex(v => v != null) + 1));
+}
+
 function buildTalentCard(talent) {
   const typeLabel = TALENT_TYPES[talent.type] || talent.type;
   const hasMultipliers = talent.multipliers?.length > 0;
+  const max = hasMultipliers ? talentMaxLevel(talent) : 0;
 
   return `
     <div class="talent-card">
@@ -183,18 +189,19 @@ function buildTalentCard(talent) {
       <div class="talent-card__body">
         <p class="talent-card__description">${talent.description || ''}</p>
         ${hasMultipliers ? `
+          ${max > 1 ? `
           <!-- スライダー -->
           <div class="talent-level-control">
             <span class="talent-level-control__label">天賦 Lv.</span>
             <span class="talent-level-control__current" id="lv_${talent.id}">1</span>
-            <input type="range" min="1" max="15" value="1"
+            <input type="range" min="1" max="${max}" value="1"
               class="level-slider"
               id="slider_${talent.id}"
               data-talent-id="${talent.id}"
               style="--pct:0%"
               aria-label="天賦レベル" />
-          </div>
-          <!-- 倍率テーブル（Lv1〜15 全列） -->
+          </div>` : ''}
+          <!-- 倍率テーブル（到達できるレベルの全列） -->
           ${buildMultiplierTable(talent)}
         ` : ''}
       </div>
@@ -202,14 +209,15 @@ function buildTalentCard(talent) {
 }
 
 /* ============================================================
-   4. 倍率テーブル（Lv.1〜15 全列横並び）
+   4. 倍率テーブル（Lv.1〜上限 全列横並び）
    ============================================================ */
 function buildMultiplierTable(talent) {
-  const LEVELS = Array.from({length: 15}, (_, i) => i + 1); // [1,2,...,15]
+  const max    = talentMaxLevel(talent);
+  const LEVELS = Array.from({length: max}, (_, i) => i + 1);
 
   // ヘッダー行
   const headerCells = LEVELS.map(lv =>
-    `<th data-lv="${lv}" class="${lv === 1 ? 'is-active-level' : ''}" id="th_${talent.id}_${lv}">Lv.${lv}</th>`
+    `<th data-lv="${lv}" class="${lv === 1 ? 'is-active-level' : ''}" id="th_${talent.id}_${lv}">${max > 1 ? `Lv.${lv}` : '数値'}</th>`
   ).join('');
 
   // データ行（倍率ごと）
@@ -256,7 +264,7 @@ function initSliders(char) {
       if (display) display.textContent = lv;
 
       // スライダーの塗り（CSSカスタムプロパティ）
-      slider.style.setProperty('--pct', `${((lv - 1) / 14) * 100}%`);
+      slider.style.setProperty('--pct', `${((lv - 1) / (slider.max - 1)) * 100}%`);
 
       // テーブルのハイライト列を切り替える
       const tableWrap = slider.closest('.talent-card__body').querySelector('.multiplier-table-wrap');
