@@ -81,6 +81,36 @@ function toNumber(v, format) {
   return format.endsWith('P') ? round(v * 100, digits) : round(v, digits);
 }
 
+/**
+ * ゲーム内で実際に到達できる天賦レベルの上限。
+ * genshin-db には Lv.15 まで入っているが、到達できない倍率は載せない。
+ *   基本        … 10
+ *   命ノ星座    … 第3重・第5重の対象なら +3
+ *   タルタリヤ  … チーム全員の通常攻撃 +1
+ *   スカーク    … 水・氷元素だけのチームで、元素スキル +1
+ *   ローエン    … 自身の元素スキル +1
+ * 天賦レベルを上げる新しい固有天賦が増えたら、ここに足す。
+ */
+const plain = s => s.replace(/[*·・]/g, ''); // 強調記号と中黒の表記ゆれをそろえる
+function boostedSlots(key) {
+  const slots = ['c3', 'c5'].flatMap(c => {
+    const [target, rest] = plain(ja.constellations[key][c].description).split('スキルLv.+3');
+    return rest === undefined ? []
+      : ['combat1', 'combat2', 'combat3'].filter(slot => target.includes(plain(ja.talents[key][slot].name)));
+  });
+  // アーロイだけは命ノ星座に効果がない
+  if (key !== 'aloy' && new Set(slots).size !== 2) throw new Error(`${key}: 命ノ星座で上がる天賦を特定できません`);
+  return slots;
+}
+
+function maxLevel(key, slot, element) {
+  let max = 10 + (boostedSlots(key).includes(slot) ? 3 : 0);
+  if (slot === 'combat1') max += 1;
+  if (slot === 'combat2' && ['hydro', 'cryo'].includes(element)) max += 1;
+  if (slot === 'combat2' && key === 'lohen') max += 1;
+  return max;
+}
+
 /** 「ラベル|書式」1行を、倍率テーブルの行に変換する */
 function buildRow(label, format, params) {
   const levels = Math.max(...[...format.matchAll(PARAM)].map(m => params[m[1]].length));
@@ -111,15 +141,17 @@ function buildRows(line, params) {
   return [buildRow(label, format, params)];
 }
 
-function buildTalents(key) {
+function buildTalents(key, element) {
   const t = ja.talents[key];
+  const paramsUpTo = (slot, max) => Object.fromEntries(
+    Object.entries(db.stats.talents[key][slot]).map(([name, values]) => [name, values.slice(0, max)]));
   return TALENTS.filter(([slot]) => t[slot]?.name).map(([slot, type], i) => ({
     id: `${type}_${i + 1}`,
     type,
     name: t[slot].name,
     description: [t[slot].description, t[slot].flavorText].filter(Boolean).map(html).join('<br><br>'),
     multipliers: (t[slot].attributes?.labels || [])
-      .flatMap(line => buildRows(line, db.stats.talents[key][slot])),
+      .flatMap(line => buildRows(line, paramsUpTo(slot, maxLevel(key, slot, element)))),
   }));
 }
 
@@ -167,7 +199,7 @@ function buildCharacter({ key, talentKey = key, id, name, nameEn, element, image
     image:  fs.existsSync(abs(img)) ? img : '',
     description: html(c.description),
     stats:          buildStats(key),
-    talents:        buildTalents(talentKey),
+    talents:        buildTalents(talentKey, element),
     passiveTalents: buildPassives(talentKey),
     constellations: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'].map(n => ({
       name:   ja.constellations[talentKey][n].name,
