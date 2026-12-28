@@ -14,7 +14,9 @@
   "baseATK": 344,
   "baseDEF": 799,
   "ascensionStat": "会心ダメージ",
-  "ascensionValue": "38.4%"
+  "ascensionValue": "38.4%",
+  "specialStat": "元素熟知",
+  "specialValue": "100"
  },
  "talents": [
   {

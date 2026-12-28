@@ -55,6 +55,14 @@ const TALENTS = [
 // 以前から使っているIDを優先する（genshin-db のキー → サイトのID）
 const SITE_IDS = { raidenshogun: 'raiden', kaedeharakazuha: 'kazuha' };
 
+// 突破ステータスとは別に、Lv.1から持っているステータス。genshin-db に無いため手で書く
+// 出典: https://game8.jp/genshin/364799 （新キャラが増えたら確認する）
+const INNATE_STATS = {
+  lauma: ['元素熟知', '200'],
+  nefer: ['元素熟知', '100'],
+  mitya: ['元素熟知', '100'],
+};
+
 const html = s => (s || '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .trim().replace(/\n/g, '<br>');
@@ -130,6 +138,7 @@ function buildStats(key) {
   const s     = db.stats.characters[key];
   const last  = s.promotion.find(p => p.maxlevel === 90);
   const curve = db.curve.characters[90];
+  const [specialStat, specialValue] = INNATE_STATS[key] || [];
   const base  = stat => Math.round(s.base[stat] * curve[s.curve[stat]] + last[stat]);
   return {
     baseHP:  base('hp'),
@@ -138,6 +147,7 @@ function buildStats(key) {
     ascensionStat: ja.characters[key].substatText,
     ascensionValue: s.specialized === 'FIGHT_PROP_ELEMENT_MASTERY'
       ? String(Math.round(last.specialized)) : `${round(last.specialized * 100, 1)}%`,
+    ...(specialStat && { specialStat, specialValue }),
   };
 }
 

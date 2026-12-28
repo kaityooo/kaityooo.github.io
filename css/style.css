@@ -331,7 +331,6 @@ button { cursor: pointer; font-family: inherit; }
 .stat-cell--special:hover { background: var(--gold-bg-h); }
 .stat-cell__label { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
 .stat-cell__value { font-size: 1.3rem; font-weight: 700; color: var(--bo); line-height: 1; font-feature-settings: "tnum"; }
-.stat-cell--special .stat-cell__value { font-size: 0.93rem; }
 .stat-cell__unit { font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px; }
 
 /* ============================================================
