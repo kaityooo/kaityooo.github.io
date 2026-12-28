@@ -408,6 +408,11 @@ button { cursor: pointer; font-family: inherit; }
 .multiplier-table td { padding: 7px 9px; text-align: center; color: var(--text-secondary); white-space: nowrap; font-feature-settings: "tnum"; }
 .multiplier-table td:first-child { text-align: left; padding-left: 14px; color: var(--text-primary); font-weight: 500; font-size: 0.9rem; }
 
+/* 横に動かしても項目名が見えるように、左端の列を固定する */
+.multiplier-table th:first-child, .multiplier-table td:first-child {
+  position: sticky; left: 0; z-index: 1; background: var(--bg-card);
+}
+
 /* 現在レベルハイライト */
 .multiplier-table th.is-active-level { color: var(--text-gold-light) !important; background: var(--gold-bg); border-bottom: 2px solid var(--gold); }
 .multiplier-table td.is-active-level { color: var(--text-gold-light) !important; font-weight: 700; background: var(--gold-bg); }
@@ -490,7 +495,7 @@ button { cursor: pointer; font-family: inherit; }
   width: 100%; max-width: 320px; padding: 7px 14px;
   background: var(--bg-input); color: var(--text-primary);
   border: 1px solid var(--border-light); border-radius: var(--radius-pill);
-  font-family: inherit; font-size: 0.85rem;
+  font-family: inherit; font-size: 16px; /* 16px未満だと、iPhoneで押したときに画面が拡大される */
 }
 .item-search:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .item-count { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 12px; }
@@ -546,6 +551,7 @@ button { cursor: pointer; font-family: inherit; }
   .character-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .multiplier-table th, .multiplier-table td { padding: 6px 7px; font-size: 0.7rem; }
+  .multiplier-table th:first-child, .multiplier-table td:first-child { width: 120px; min-width: 120px; max-width: 120px; padding-left: 10px; white-space: normal; }
   .passives-grid, .constellation-list { grid-template-columns: 1fr; }
 }
 

@@ -5,12 +5,8 @@
  *   data/weapons.json        … 武器一覧用の要約
  *   data/weapons/{id}.json   … 武器の詳細
  *   data/artifacts.json      … 聖遺物（一覧・詳細共用）
- * を作り直します。ゲームの更新後に再実行してください。
+ * を作り直します。ふだんは update-all.js から実行します（未実装のものを除くため）。
  * 手で直した内容は上書きされるので注意してください。
- *
- * 使い方（リポジトリの一番上で実行）:
- *   npm pack genshin-db && tar xzf genshin-db-*.tgz -C /tmp
- *   node tools/update-items.js /tmp/package/src/min/data.min.json
  *
  * 画像: images/weapons/{id}.webp と images/artifacts/{id}_{部位}.webp が
  *       ある場合だけ、データに画像パスを書き込みます。

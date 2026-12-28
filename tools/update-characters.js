@@ -5,16 +5,11 @@
  *   data/{id}.json        … キャラの詳細
  *   data/characters.json  … 一覧用の要約（一覧ページの読み込みを速くする）
  *   data/index.json       … キャラIDの一覧
- * を作り直します。ゲームの更新後に再実行してください。
+ * を作り直します。ふだんは update-all.js から実行します（未実装のキャラを除くため）。
  *
  * このツールが書いたファイルには "generated": true が付きます。
- * 付いていないファイル（手書き、または作成ツールで書き出したもの）は
- * 上書きしません。生成したデータを直したいときは、作成ツールで読み込んで
- * 書き出すか、"generated" の行を消してから編集してください。
- *
- * 使い方（リポジトリの一番上で実行）:
- *   npm pack genshin-db && tar xzf genshin-db-*.tgz -C /tmp
- *   node tools/update-characters.js /tmp/package/src/min/data.min.json
+ * 付いていないファイル（手書き）は上書きしません。生成したデータを手で
+ * 直したいときは、"generated" の行を消してから編集してください。
  *
  * 画像: images/charactericon/{id}.webp がある場合だけ、画像パスを書き込みます。
  *       旅人は全元素で traveler.webp を使います。
@@ -56,7 +51,9 @@ const TALENTS = [
 const SITE_IDS = { raidenshogun: 'raiden', kaedeharakazuha: 'kazuha' };
 
 // 突破ステータスとは別に、Lv.1から持っているステータス。genshin-db に無いため手で書く
-// 出典: https://game8.jp/genshin/364799 （新キャラが増えたら確認する）
+// 出典: https://game8.jp/genshin/364799
+// 新キャラを確認したら INNATE_CHECKED を上げる。それより新しいキャラがいる間は「要確認」と表示する
+const INNATE_CHECKED = '7.3';
 const INNATE_STATS = {
   lauma: ['元素熟知', '200'],
   nefer: ['元素熟知', '100'],
@@ -90,8 +87,22 @@ function toNumber(v, format) {
  *   タルタリヤ  … チーム全員の通常攻撃 +1
  *   スカーク    … 水・氷元素だけのチームで、元素スキル +1
  *   ローエン    … 自身の元素スキル +1
- * 天賦レベルを上げる新しい固有天賦が増えたら、ここに足す。
+ * 天賦レベルを上げる新しい効果が増えると checkLevelBoosts がエラーで止めるので、
+ * maxLevel に足したうえで KNOWN_BOOSTS に加える。
  */
+const KNOWN_BOOSTS = new Set(['tartaglia passive3', 'skirk passive3', 'lohen passive3']);
+function checkLevelBoosts() {
+  const unknown = [];
+  const check = (key, slot, text) => {
+    if (/(?:Lv\.?|レベル)[+＋]\d/.test(text || '') && !KNOWN_BOOSTS.has(`${key} ${slot}`)) unknown.push(`${key} ${slot}`);
+  };
+  Object.entries(ja.talents).forEach(([key, t]) =>
+    Object.entries(t).forEach(([slot, v]) => check(key, slot, v?.description)));
+  Object.entries(ja.constellations).forEach(([key, c]) =>
+    ['c1', 'c2', 'c4', 'c6'].forEach(slot => check(key, slot, c[slot].description)));
+  if (unknown.length) throw new Error(`天賦レベルを上げる未対応の効果があります: ${unknown.join(', ')}`);
+}
+
 const plain = s => s.replace(/[*·・]/g, ''); // 強調記号と中黒の表記ゆれをそろえる
 function boostedSlots(key) {
   const slots = ['c3', 'c5'].flatMap(c => {
@@ -209,6 +220,8 @@ function buildCharacter({ key, talentKey = key, id, name, nameEn, element, image
   };
 }
 
+checkLevelBoosts();
+
 const entries = Object.keys(ja.talents).map(key => {
   const traveler = key.match(/^traveler(\w+)$/)?.[1];
   const base     = traveler ? 'aether' : key;
@@ -240,8 +253,17 @@ entries.forEach(({ char }) => {
 });
 
 const ids    = entries.map(e => e.char.id);
-const custom = readOr('data/index.json', { characters: [] }).characters.filter(id => !ids.includes(id));
+// 元データにいない手書きのキャラは一覧に残す（生成したファイルは、元データから外れたら一覧からも外す）
+const custom = readOr('data/index.json', { characters: [] }).characters
+  .filter(id => !ids.includes(id) && !readOr(`data/${id}.json`, { generated: true }).generated);
 fs.writeFileSync(abs('data/index.json'), JSON.stringify({ characters: [...ids, ...custom] }, null, 2) + '\n');
 write('data/characters.json', { characters: summaries });
 
 console.log(`${summaries.length} 件を書き出しました。手書きのため残したもの: ${kept.join(', ') || 'なし'}`);
+
+const newer = (a, b) => a.localeCompare(b, 'en', { numeric: true }) > 0;
+const unchecked = Object.keys(ja.talents)
+  .filter(key => newer(db.version.characters[key] || '0', INNATE_CHECKED)).map(key => ja.characters[key].name);
+if (unchecked.length) {
+  console.log(`要確認: 基礎元素熟知などを持つか調べ、INNATE_STATS と INNATE_CHECKED を更新してください: ${unchecked.join(', ')}`);
+}

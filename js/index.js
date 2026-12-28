@@ -86,6 +86,7 @@ async function init() {
 
     // Step 3: フィルターUI構築 → 初期表示
     buildFilters();
+    restoreFilters();
     applyFilters();
 
   } catch (e) {
@@ -122,7 +123,7 @@ function buildFilters() {
   search.placeholder = 'キャラ名で検索';
   search.setAttribute('aria-label', 'キャラ名で検索');
   search.addEventListener('input', () => {
-    filterState.word = toSearchText(search.value);
+    filterState.word = search.value;
     applyFilters();
   });
   bar.appendChild(search);
@@ -138,7 +139,7 @@ function buildFilters() {
     btn.dataset.filterValue = el.value;
     btn.dataset.element     = el.value; // 元素カラー用
     btn.innerHTML = `${elIconHTML(el.value, 15)} ${el.name}`;
-    btn.addEventListener('click', () => onFilterClick('element', el.value, btn));
+    btn.addEventListener('click', () => onFilterClick('element', el.value));
     bar.appendChild(btn);
   });
 
@@ -153,7 +154,7 @@ function buildFilters() {
     btn.dataset.filterType  = 'weapon';
     btn.dataset.filterValue = w.value;
     btn.innerHTML = `${weaponIconHTML(w.value)} ${w.name}`;
-    btn.addEventListener('click', () => onFilterClick('weapon', w.value, btn));
+    btn.addEventListener('click', () => onFilterClick('weapon', w.value));
     bar.appendChild(btn);
   });
 
@@ -174,7 +175,7 @@ function buildFilters() {
     btn.dataset.filterType  = 'rarity';
     btn.dataset.filterValue = String(r);
     btn.textContent = stars;
-    btn.addEventListener('click', () => onFilterClick('rarity', String(r), btn));
+    btn.addEventListener('click', () => onFilterClick('rarity', String(r)));
     bar.appendChild(btn);
   });
 }
@@ -213,7 +214,7 @@ function makeFilterBtn(type, value, label, isActive = false) {
   btn.textContent = label;
   btn.dataset.filterType  = type;
   btn.dataset.filterValue = value;
-  btn.addEventListener('click', () => onFilterClick(type, value, btn));
+  btn.addEventListener('click', () => onFilterClick(type, value));
   return btn;
 }
 
@@ -223,37 +224,47 @@ function makeFilterBtn(type, value, label, isActive = false) {
 
 /**
  * ボタンのアクティブ状態を切り替えて filterState を更新し再描画する
- * @param {string}      type       - フィルター種別
- * @param {string}      value      - 選択値
- * @param {HTMLElement} clickedBtn - クリックされたボタン
+ * @param {string} type  - フィルター種別
+ * @param {string} value - 選択値
  */
-function onFilterClick(type, value, clickedBtn) {
-  // 同種のボタンをすべて非アクティブにしてから選択ボタンだけ ON
-  document.querySelectorAll(`.filter-btn[data-filter-type="${type}"]`)
-    .forEach(b => b.classList.remove('is-active'));
-  clickedBtn.classList.add('is-active');
-
+function onFilterClick(type, value) {
   filterState[type] = value;
+  syncFilterButtons();
   applyFilters();
+}
+
+/** ボタンの見た目を filterState に合わせる */
+function syncFilterButtons() {
+  document.querySelectorAll('.filter-btn[data-filter-type]').forEach(btn => {
+    btn.classList.toggle('is-active', filterState[btn.dataset.filterType] === btn.dataset.filterValue);
+  });
+}
+
+/** 詳細ページから戻ったときに、前の検索と絞り込みに戻す */
+function restoreFilters() {
+  const saved = loadListState();
+  ['element', 'weapon', 'rarity'].forEach(type => {
+    const values = [...document.querySelectorAll(`.filter-btn[data-filter-type="${type}"]`)].map(b => b.dataset.filterValue);
+    if (values.includes(saved[type])) filterState[type] = saved[type];
+  });
+  filterState.word = saved.word || '';
+  document.getElementById('nameSearch').value = filterState.word;
+  syncFilterButtons();
 }
 
 /* ============================================================
    フィルター適用（AND条件）
    ============================================================ */
 
-/** 検索用に、空白を除いて小文字にし、ひらがなをカタカナにそろえる */
-function toSearchText(s) {
-  return s.normalize('NFKC').replace(/\s/g, '').toLowerCase()
-    .replace(/[ぁ-ゖ]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
-}
-
 /** filterState の条件をすべてANDで適用してグリッドを再描画 */
 function applyFilters() {
+  const word = toSearchText(filterState.word);
+  saveListState(filterState);
   const filtered = allCharacters.filter(c => {
     const elOk = filterState.element === 'all' || c.element === filterState.element;
     const wpOk = filterState.weapon  === 'all' || c.weapon  === filterState.weapon;
     const raOk = filterState.rarity  === 'all' || String(c.rarity) === filterState.rarity;
-    return elOk && wpOk && raOk && toSearchText(c.name).includes(filterState.word);
+    return elOk && wpOk && raOk && toSearchText(c.name).includes(word);
   });
   document.getElementById('itemCount').textContent = `${filtered.length}件 / 全${allCharacters.length}件`;
   renderGrid(filtered);
@@ -270,10 +281,7 @@ function resetFilters() {
   filterState.word    = '';
   document.getElementById('nameSearch').value = '';
 
-  // 全「全て」ボタンをアクティブに、他を非アクティブに
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.classList.toggle('is-active', btn.dataset.filterValue === 'all');
-  });
+  syncFilterButtons();
 
   applyFilters();
 }
