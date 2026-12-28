@@ -64,6 +64,7 @@ const INNATE_STATS = {
 };
 
 const html = s => (s || '')
+  .replace(/\*\*/g, '') // 一部のキャラの文章に入っている強調記号。そのままだと画面に出てしまう
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .trim().replace(/\n/g, '<br>');
 

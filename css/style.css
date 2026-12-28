@@ -457,6 +457,32 @@ button { cursor: pointer; font-family: inherit; }
 .constellation-card__name .upgrade-mark { margin-left: 8px; }
 
 /* ============================================================
+   18.3 用語の解説（ツールチップ）
+   ============================================================ */
+.term { color: var(--text-gold-light); text-decoration: underline dotted; text-decoration-color: var(--gold); text-underline-offset: 4px; cursor: pointer; border-radius: 3px; -webkit-tap-highlight-color: transparent; }
+.term:hover, .term[aria-expanded="true"] { background: var(--gold-bg-h); }
+.term:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.term-panel {
+  position: absolute; z-index: 200; display: flex; flex-direction: column;
+  width: 380px; max-width: calc(100vw - 24px); max-height: min(360px, 60vh);
+  background: var(--bg-hover); border: 1px solid var(--border-gold); border-radius: var(--radius-md);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+}
+.term-panel[hidden] { display: none; }
+.term-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 0 16px; }
+.term-panel__name { font-size: 0.92rem; font-weight: 700; color: var(--text-gold-light); font-family: var(--font-ja); }
+.term-panel__close { flex-shrink: 0; width: 40px; height: 40px; border: 0; background: transparent; color: var(--text-secondary); font-size: 1.2rem; line-height: 1; }
+.term-panel__close:hover { color: var(--text-primary); }
+.term-panel__text { padding: 0 16px 14px; overflow-y: auto; overscroll-behavior: contain; font-size: 0.88rem; line-height: 1.75; color: var(--text-primary); }
+@media (max-width: 640px) {
+  .term-panel {
+    position: fixed; left: 0; right: 0; bottom: 0; width: auto; max-width: none; max-height: 45vh;
+    border-width: 1px 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ============================================================
    18.5 武器・聖遺物
    ============================================================ */
 .item-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding-top: 8px; border-top: 1px solid var(--border-faint); }

@@ -1,12 +1,16 @@
 /**
- * update-upgrades.js — 任務などで解放される効果のデータ生成ツール
+ * update-upgrades.js — 任務などで解放される効果と、用語解説のデータ生成ツール
  * ============================================================
  * 次の3種類の「解放後の効果」を data/upgrades.json にまとめます。
  *   hexerei  … 魔導（魔女の課題）
  *   oracle   … 魔女の諭示
  *   traveler … 旅人の強化（異邦の〜）
  *
- * genshin-db には解放後の文章が入っていないため、Project Amber
+ * また、天賦や命ノ星座の文中でゲーム内の解説が付いている用語を、
+ * キャラごとに data/notes.json へまとめます（ツールチップ用）。
+ * 共通の用語は手書きの data/glossary.json にあり、このツールは触りません。
+ *
+ * genshin-db には解放後の文章と用語解説が入っていないため、Project Amber
  * （https://gi.yatta.moe/jp）のゲームデータから取得します。
  * 先に update-characters.js を実行し、data/{id}.json を最新にしてください。
  *
@@ -48,6 +52,39 @@ async function get(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url} の取得失敗 (HTTP ${res.status})`);
   return (await res.json()).data;
+}
+
+/** 用語解説の {PARAM#…} を、実際の数値に置き換える */
+function fillParams(note) {
+  return note.description.replace(/\{PARAM#([^}:]*)(?::\w+)?\}/g, (_m, key) => {
+    const found = (note.params || []).find(p => p.skillFull === key)?.skillParam;
+    if (!found) throw new Error(`用語「${note.name}」の数値 ${key} が見つかりません`);
+    return String(Number((found.paramValue * found.paramMultiplier).toFixed(4)));
+  });
+}
+
+/**
+ * 文中の {LINK#…}用語{/LINK} のうち、解説があるものを { 文中の語: { name, text } } にまとめる。
+ * 天賦へのリンクは解説がなく、ページ側が天賦名で探すので、ここでは文中の語が天賦名と違うものだけ入れる
+ */
+function buildNotes(game) {
+  const info  = game.dictionary?.effectsInfo || {};
+  const notes = {};
+  [...Object.values(game.talent), ...Object.values(game.constellation)]
+    .flatMap(t => [t.description, t.descriptionBuff])
+    .forEach(text => {
+      for (const [, id, inner] of (text || '').matchAll(/\{LINK#([^}]*)\}(.*?)\{\/LINK\}/g)) {
+        const word = html(inner).replace(/^「(.*)」$/, '$1');
+        if (!word || notes[word]) continue;
+        if (info[id]) {
+          notes[word] = { name: info[id].name.replace(/^「(.*)」$/, '$1'), text: html(fillParams(info[id])) };
+        } else {
+          const talent = Object.values(game.talent).find(t => id === `S${t.skillId}`);
+          if (talent && plain(talent.name) !== plain(word)) notes[word] = { talent: talent.name };
+        }
+      }
+    });
+  return notes;
 }
 
 function upgradeType(id, name) {
@@ -94,18 +131,23 @@ async function main() {
   const { items } = await get(API);
 
   const upgrades = {};
+  const allNotes = {};
   for (const site of sites) {
     const traveler = site.id.startsWith('traveler');
     const item = Object.values(items).find(i => (traveler
       ? String(i.id).startsWith('10000005-') && ELEMENTS[i.element] === site.element
       : i.name === site.name));
     if (!item) { console.warn(`Project Amber に見つからないため飛ばしました: ${site.name}`); continue; }
-    const upgrade = buildUpgrade(site, await get(`${API}/${item.id}`));
+    const game    = await get(`${API}/${item.id}`);
+    const upgrade = buildUpgrade(site, game);
     if (upgrade) upgrades[site.id] = upgrade;
+    const notes = buildNotes(game);
+    if (Object.keys(notes).length) allNotes[site.id] = notes;
   }
 
   fs.writeFileSync(path.join(DATA, 'upgrades.json'), JSON.stringify(upgrades, null, 1) + '\n');
-  console.log(`${Object.keys(upgrades).length} 件を書き出しました`);
+  fs.writeFileSync(path.join(DATA, 'notes.json'), JSON.stringify(allNotes, null, 1) + '\n');
+  console.log(`解放後の効果 ${Object.keys(upgrades).length} 件、用語解説 ${Object.keys(allNotes).length} 件を書き出しました`);
 }
 
 main().catch(e => { console.error(e.message); process.exit(1); });

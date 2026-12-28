@@ -65,15 +65,18 @@ async function init() {
 
   try {
     // data/{id}.json を直接取得（分割管理方式）
-    const [char, upgrades] = await Promise.all([
+    const [char, upgrades, notes, glossary] = await Promise.all([
       fetch(`data/${id}.json`).then(r => {
         if (!r.ok) throw new Error(`data/${id}.json の取得失敗 (HTTP ${r.status})`);
         return r.json();
       }),
-      fetchUpgrades(),
+      fetchOptional('data/upgrades.json', {}),
+      fetchOptional('data/notes.json', {}),
+      fetchOptional('data/glossary.json', []),
     ]);
 
     document.title = `${char.name} — 原神 Wiki`;
+    addTooltips = view => Tooltip.annotate(document.getElementById('charContent'), view, notes[id], glossary);
     render(char, upgrades[id]);
   } catch (e) {
     console.error(e);
@@ -81,15 +84,18 @@ async function init() {
   }
 }
 
-/** 解放後の効果を取得する。失敗しても解放前の内容は表示できるので、空で続ける */
-async function fetchUpgrades() {
+/** 文中の用語に解説を付ける（表示中のキャラデータを渡す）。データの読み込み後に決まる */
+let addTooltips = () => {};
+
+/** 解放後の効果や用語解説を取得する。失敗してもキャラの内容は表示できるので、空で続ける */
+async function fetchOptional(url, fallback) {
   try {
-    const res = await fetch('data/upgrades.json');
+    const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (e) {
-    console.warn('[character.js] data/upgrades.json の読み込み失敗:', e.message);
-    return {};
+    console.warn(`[character.js] ${url} の読み込み失敗:`, e.message);
+    return fallback;
   }
 }
 
@@ -114,6 +120,7 @@ function render(char, upgrade) {
 
   // スライダー初期化（DOM生成後）
   initSliders(char);
+  addTooltips(view);
   if (upgrade) initUpgradeToggle(char, upgrade);
 }
 
@@ -177,6 +184,7 @@ function initUpgradeToggle(char, upgrade) {
     document.querySelector('.passives-section').outerHTML       = buildPassives(view);
     document.querySelector('.constellations-section').outerHTML = buildConstellations(view);
     initSliders(char);
+    addTooltips(view);
     levels.forEach(([id, value]) => {
       const slider = document.getElementById(id);
       slider.value = value;
