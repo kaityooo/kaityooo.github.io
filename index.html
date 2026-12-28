@@ -44,7 +44,14 @@
       <span class="filter-bar__label">FILTER</span>
     </div>
 
-    <p class="item-count" id="itemCount" aria-live="polite"></p>
+    <div class="count-row">
+      <p class="item-count" id="itemCount" aria-live="polite"></p>
+      <!-- 全データの保存（js/offline.js が表示する） -->
+      <p class="offline-panel" id="offlinePanel" hidden>
+        <span class="offline-panel__text" role="status"></span>
+        <button type="button" class="offline-panel__button"></button>
+      </p>
+    </div>
 
     <!-- キャラクターグリッド（JS で動的生成） -->
     <div class="character-grid" id="characterGrid">
@@ -64,5 +71,6 @@
 
 <script src="js/list-common.js"></script>
 <script src="js/index.js"></script>
+<script src="js/offline.js"></script>
 </body>
 </html>

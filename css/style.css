@@ -557,3 +557,14 @@ button { cursor: pointer; font-family: inherit; }
 @media (max-width: 380px) {
   .character-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* 件数の横に置く、全データの保存（キャラ図鑑） */
+.count-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.count-row .item-count { flex-shrink: 0; }
+.offline-panel { font-size: 0.7rem; color: var(--text-muted); text-align: right; }
+.offline-panel__button {
+  padding: 6px 0; border: none; background: none; color: inherit; font-size: inherit;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.offline-panel__text { display: inline-block; padding: 6px 0; }
+.offline-panel__button:hover { color: var(--text-secondary); }

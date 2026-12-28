@@ -12,6 +12,7 @@
  *   2. 指定より新しいバージョンのものを取り除く
  *   3. 足りない画像だけを取得し、images/ に webp で保存する
  *   4. update-items.js、update-characters.js、update-upgrades.js を順に実行する
+ *   5. update-files.js で「全データを保存」用のファイル一覧を作り直す
  *
  * 終わったら「要確認」の表示を見て、git diff で変更を確かめてください。
  * ============================================================
@@ -126,6 +127,7 @@ async function main() {
     run('update-items.js')(dbFile);
     run('update-characters.js')(dbFile);
     run('update-upgrades.js')();
+    run('update-files.js')();
 
     console.log(`\n── Ver.${latest} までの更新結果 ──`);
     Object.entries(LISTS).forEach(([label, file]) => {
