@@ -11,7 +11,7 @@
  *   1. genshin-db（データ）と sharp（画像の変換）を一時フォルダーに入れる
  *   2. 指定より新しいバージョンのものを取り除く
  *   3. 足りない画像だけを取得し、images/ に webp で保存する
- *   4. update-items.js、update-characters.js、update-upgrades.js を順に実行する
+ *   4. update-items.js、update-characters.js、update-upgrades.js、update-materials.js を順に実行する
  *   5. update-files.js で「全データを保存」用のファイル一覧を作り直す
  *
  * 終わったら「要確認」の表示を見て、git diff で変更を確かめてください。
@@ -59,7 +59,9 @@ const PIECES   = ['flower', 'plume', 'sands', 'goblet', 'circlet'];
 
 /** 必要な画像の一覧（保存先と、ゲーム内の画像名） */
 function listImages(db) {
-  const { characters, talents, weapons, artifacts } = db.data.Japanese;
+  const { characters, talents, weapons, artifacts, materials } = db.data.Japanese;
+  const used = new Set([characters, talents, weapons]
+    .flatMap(Object.values).flatMap(item => Object.values(item.costs || {}).flat()).map(cost => cost.id));
   return [
     ...Object.keys(characters).filter(key => talents[key] || key === 'aether').map(key => ({
       file: `images/charactericon/${SITE_IDS[key] || key}.webp`,
@@ -73,22 +75,27 @@ function listImages(db) {
       file: `images/artifacts/${key}_${p}.webp`,
       name: db.image.artifacts[key]?.[`filename_${p}`], folder: 'equip',
     }))),
+    ...Object.keys(materials).filter(key => used.has(materials[key].id)).map(key => ({
+      file: `images/materials/${key}.webp`,
+      name: db.image.materials[key]?.filename_icon, folder: 'equip', size: 128,
+    })),
   ];
 }
 
-/** 公式の画像置き場を先に試し、なければ enka.network から取得する。取得できなければ false */
-async function fetchImage({ file, name, folder }, sharp) {
+/** 公式の画像置き場を先に試し、なければ enka.network、gi.yatta.moe の順に試す。取得できなければ false */
+async function fetchImage({ file, name, folder, size = 256 }, sharp) {
   if (!name) return false;
   const urls = [
     `https://upload-os-bbs.mihoyo.com/game_record/genshin/${folder}/${name}.png`,
     `https://enka.network/ui/${name}.png`,
+    `https://gi.yatta.moe/assets/UI/${name}.png`,
   ];
   for (const url of urls) {
     try {
       const res = await fetch(url);
       if (!res.ok) continue;
       const webp = await sharp(Buffer.from(await res.arrayBuffer()))
-        .resize(256, 256, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 90 }).toBuffer();
+        .resize(size, size, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 90 }).toBuffer();
       fs.writeFileSync(path.join(ROOT, file), webp);
       return true;
     } catch (e) {
@@ -104,7 +111,7 @@ const listed = file => {
   const [items] = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', file), 'utf8')));
   return items.map(item => item.id || item);
 };
-const LISTS = { キャラ: 'index.json', 武器: 'weapons.json', 聖遺物: 'artifacts.json' };
+const LISTS = { キャラ: 'index.json', 武器: 'weapons.json', 聖遺物: 'artifacts.json', 育成素材: 'materials.json' };
 
 async function main() {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'genshin-update-'));
@@ -120,13 +127,20 @@ async function main() {
     const sharp   = require(path.join(temp, 'node_modules/sharp'));
     const missing = listImages(db).filter(({ file }) => !fs.existsSync(path.join(ROOT, file)));
     const failed  = [];
-    for (const image of missing) if (!await fetchImage(image, sharp)) failed.push(image.file);
+    const queue   = [...missing];
+    await Promise.all(Array.from({ length: 6 }, async () => { // 6枚ずつ同時に取得する
+      while (queue.length) {
+        const image = queue.shift();
+        if (!await fetchImage(image, sharp)) failed.push(image.file);
+      }
+    }));
     console.log(`画像: 不足 ${missing.length} 枚のうち ${missing.length - failed.length} 枚を追加しました`);
 
     const before = Object.fromEntries(Object.entries(LISTS).map(([label, file]) => [label, new Set(listed(file))]));
     run('update-items.js')(dbFile);
     run('update-characters.js')(dbFile);
     run('update-upgrades.js')();
+    run('update-materials.js')(dbFile);
     run('update-files.js')();
 
     console.log(`\n── Ver.${latest} までの更新結果 ──`);

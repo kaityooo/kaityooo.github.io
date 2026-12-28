@@ -55,7 +55,7 @@ function makeItemCard({ href, image, icon, name, rarity, badge, meta }) {
       <div class="char-card__name" title="${name}">${name}</div>
       <div class="char-card__meta">
         <span class="item-card__meta">${meta}</span>
-        <span class="char-card__stars" aria-label="★${rarity}">${'★'.repeat(rarity)}</span>
+        ${rarity ? `<span class="char-card__stars" aria-label="★${rarity}">${'★'.repeat(rarity)}</span>` : ''}
       </div>
     </div>`;
   return a;
@@ -68,8 +68,10 @@ function makeItemCard({ href, image, icon, name, rarity, badge, meta }) {
  * @param {Array}    opt.filters - [{ key, label, options: [{ value, label, className }] }]
  * @param {Function} opt.toCard  - 1件分のデータから makeItemCard の引数を作る
  * @param {string}   opt.noun    - 「武器」など、件数表示に使う名前
+ * @param {string}   opt.searchLabel - 検索欄の案内（省略すると「武器名で検索」など）
+ * データに searchText があれば、name の代わりに検索に使う
  */
-function initItemList({ items, filters, toCard, noun }) {
+function initItemList({ items, filters, toCard, noun, searchLabel = `${noun}名で検索` }) {
   const bar   = document.getElementById('filterBar');
   const grid  = document.getElementById('itemGrid');
   const count = document.getElementById('itemCount');
@@ -80,8 +82,8 @@ function initItemList({ items, filters, toCard, noun }) {
   const search = document.createElement('input');
   search.type = 'search';
   search.className = 'item-search';
-  search.placeholder = `${noun}名で検索`;
-  search.setAttribute('aria-label', `${noun}名で検索`);
+  search.placeholder = searchLabel;
+  search.setAttribute('aria-label', searchLabel);
   search.value = saved.word || '';
   search.addEventListener('input', apply);
   bar.appendChild(search);
@@ -113,7 +115,7 @@ function initItemList({ items, filters, toCard, noun }) {
     const word = toSearchText(search.value);
     saveListState({ ...state, word: search.value });
     const hits = items.filter(item =>
-      toSearchText(item.name).includes(word) &&
+      toSearchText(item.searchText || item.name).includes(word) &&
       filters.every(({ key }) => state[key] === 'all' || String(item[key]) === state[key]));
 
     count.textContent = `${hits.length}件 / 全${items.length}件`;

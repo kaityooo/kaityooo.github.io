@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>素材詳細 — 原神 Wiki</title>
+  <link rel="preload" href="data/materials.json" as="fetch" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- フォントは後から読み込み、届くまで端末の文字で表示する -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&amp;family=M+PLUS+1:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'" />
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">
+        <span class="logo-main">原神 Wiki</span>
+        <span class="logo-sub">キャラクター図鑑</span>
+      </a>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">キャラ図鑑</a>
+        <a href="weapons.html" class="nav-link">武器</a>
+        <a href="artifacts.html" class="nav-link">聖遺物</a>
+        <a href="materials.html" class="nav-link active">育成素材</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メイン -->
+  <main class="site-main">
+
+    <!-- 戻るボタン -->
+    <a href="materials.html" class="back-btn">← 育成素材に戻る</a>
+
+    <!-- 詳細コンテンツ（JS で動的生成） -->
+    <div id="itemContent">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>読み込み中...</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>はらかみwiki — 上方修正キャラクター図鑑</p>
+  </footer>
+
+</div>
+
+<script src="js/items-common.js"></script>
+<script src="js/materials-common.js"></script>
+<script src="js/material.js"></script>
+<script src="js/offline.js"></script>
+</body>
+</html>
