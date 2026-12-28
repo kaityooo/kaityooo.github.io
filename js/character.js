@@ -39,6 +39,23 @@ const WEAPONS = {
 const weaponIconHTML = type =>
   `<img src="images/weapontypes/${type}.webp" alt="" class="weapon-icon" onerror="this.remove()">`;
 
+/** 任務などで解放される効果の種類（data/upgrades.json の type） */
+const UPGRADE_TYPES = {
+  hexerei: {
+    name: '魔導',
+    unlock: 'キャラLv.70以上で「魔女の課題」をクリアすると解放',
+    note: '「魔導秘儀」の効果は、魔導キャラを2人以上編成すると発動します。',
+  },
+  oracle: {
+    name: '魔女の諭示',
+    unlock: 'キャラLv.70以上で専用の任務をクリアすると解放',
+  },
+  traveler: {
+    name: '旅人の強化',
+    unlock: '魔神任務「空月の歌」第8幕の終盤まで進めると解放',
+  },
+};
+
 /* --- 初期化 --- */
 document.addEventListener('DOMContentLoaded', init);
 
@@ -48,38 +65,128 @@ async function init() {
 
   try {
     // data/{id}.json を直接取得（分割管理方式）
-    const char = await fetch(`data/${id}.json`).then(r => {
-      if (!r.ok) throw new Error(`data/${id}.json の取得失敗 (HTTP ${r.status})`);
-      return r.json();
-    });
+    const [char, upgrades] = await Promise.all([
+      fetch(`data/${id}.json`).then(r => {
+        if (!r.ok) throw new Error(`data/${id}.json の取得失敗 (HTTP ${r.status})`);
+        return r.json();
+      }),
+      fetchUpgrades(),
+    ]);
 
     document.title = `${char.name} — 原神 Wiki`;
-    render(char);
+    render(char, upgrades[id]);
   } catch (e) {
     console.error(e);
     showError('データの読み込みに失敗しました。');
   }
 }
 
+/** 解放後の効果を取得する。失敗しても解放前の内容は表示できるので、空で続ける */
+async function fetchUpgrades() {
+  try {
+    const res = await fetch('data/upgrades.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (e) {
+    console.warn('[character.js] data/upgrades.json の読み込み失敗:', e.message);
+    return {};
+  }
+}
+
 /* ============================================================
    メイン描画
    ============================================================ */
-function render(char) {
+function render(char, upgrade) {
   const el = ELEMENTS[char.element] || { name: char.element };
   const container = document.getElementById('charContent');
+  const isOn = Boolean(upgrade) && loadUpgradeState(upgrade.type);
+  const view = isOn ? applyUpgrade(char, upgrade) : char;
 
   container.innerHTML = `
     <div class="char-detail-layout">
       ${buildHero(char, el)}
       ${buildStats(char)}
-      ${buildTalents(char)}
-      ${buildPassives(char)}
-      ${buildConstellations(char)}
+      ${upgrade ? buildUpgradeToggle(upgrade, isOn) : ''}
+      ${buildTalents(view)}
+      ${buildPassives(view)}
+      ${buildConstellations(view)}
     </div>`;
 
   // スライダー初期化（DOM生成後）
   initSliders(char);
+  if (upgrade) initUpgradeToggle(char, upgrade);
 }
+
+/* ============================================================
+   解放後の効果のオンオフ
+   ============================================================ */
+
+/** オンオフは種類ごとに保存し、同じ種類のほかのキャラにも使う（最初はオフ） */
+const upgradeKey = type => `gw_upgrade_${type}`;
+
+function loadUpgradeState(type) {
+  try { return localStorage.getItem(upgradeKey(type)) === '1'; } catch { return false; }
+}
+
+function saveUpgradeState(type, isOn) {
+  try { localStorage.setItem(upgradeKey(type), isOn ? '1' : '0'); } catch { /* 保存できなくても切り替えはできる */ }
+}
+
+/** 解放後の文章に差し替え、追加の固有天賦を足したキャラデータを返す（元のデータは変えない） */
+function applyUpgrade(char, upgrade) {
+  const swap = t => (upgrade.talents[t.name]
+    ? { ...t, description: upgrade.talents[t.name], mark: '強化' } : t);
+  return {
+    ...char,
+    talents: char.talents?.map(swap),
+    passiveTalents: [
+      ...(char.passiveTalents || []).map(swap),
+      { ...upgrade.passive, mark: '追加' },
+    ],
+    constellations: char.constellations?.map((c, i) => (upgrade.constellations[i + 1]
+      ? { ...c, effect: upgrade.constellations[i + 1], mark: '強化' } : c)),
+  };
+}
+
+function buildUpgradeToggle(upgrade, isOn) {
+  const { name, unlock, note } = UPGRADE_TYPES[upgrade.type];
+  return `
+    <div class="upgrade-toggle">
+      <div class="upgrade-toggle__text">
+        <div class="upgrade-toggle__name" id="upgradeName">${name}</div>
+        <div class="upgrade-toggle__unlock">${unlock}</div>
+        ${note ? `<div class="upgrade-toggle__note" id="upgradeNote" ${isOn ? '' : 'hidden'}>${note}</div>` : ''}
+      </div>
+      <button type="button" class="upgrade-switch" id="upgradeSwitch"
+        role="switch" aria-checked="${isOn}" aria-labelledby="upgradeName"></button>
+    </div>`;
+}
+
+function initUpgradeToggle(char, upgrade) {
+  const button = document.getElementById('upgradeSwitch');
+  button.addEventListener('click', () => {
+    const isOn = button.getAttribute('aria-checked') !== 'true';
+    button.setAttribute('aria-checked', String(isOn));
+    document.getElementById('upgradeNote')?.toggleAttribute('hidden', !isOn);
+    saveUpgradeState(upgrade.type, isOn);
+
+    // 選択中の天賦レベルを残したまま、文章が変わる3つのセクションだけ描き直す
+    const levels = [...document.querySelectorAll('.level-slider')].map(s => [s.id, s.value]);
+    const view = isOn ? applyUpgrade(char, upgrade) : char;
+    document.querySelector('.talents-section').outerHTML        = buildTalents(view);
+    document.querySelector('.passives-section').outerHTML       = buildPassives(view);
+    document.querySelector('.constellations-section').outerHTML = buildConstellations(view);
+    initSliders(char);
+    levels.forEach(([id, value]) => {
+      const slider = document.getElementById(id);
+      slider.value = value;
+      slider.dispatchEvent(new Event('input'));
+    });
+  });
+}
+
+/** 解放で追加・変更された項目に付ける印 */
+const markHTML = item => (item.mark ? `<span class="upgrade-mark">${item.mark}</span>` : '');
 
 /* ============================================================
    1. ヒーローカード
@@ -185,6 +292,7 @@ function buildTalentCard(talent) {
       <div class="talent-card__header">
         <span class="talent-type-badge talent-type-badge--${talent.type}">${typeLabel}</span>
         <span class="talent-card__name">${talent.name}</span>
+        ${markHTML(talent)}
       </div>
       <div class="talent-card__body">
         <p class="talent-card__description">${talent.description || ''}</p>
@@ -292,7 +400,7 @@ function buildPassives(char) {
       <div class="passives-grid">
         ${char.passiveTalents.map(p => `
           <div class="passive-card">
-            <div class="passive-card__name">${p.name}</div>
+            <div class="passive-card__name">${p.name}${markHTML(p)}</div>
             <div class="passive-card__desc">${p.description}</div>
           </div>`).join('')}
       </div>
@@ -312,7 +420,7 @@ function buildConstellations(char) {
           <div class="constellation-card">
             <div class="constellation-card__num">C${i + 1}</div>
             <div class="constellation-card__content">
-              <div class="constellation-card__name">${c.name}</div>
+              <div class="constellation-card__name">${c.name}${markHTML(c)}</div>
               <div class="constellation-card__effect">${c.effect}</div>
             </div>
           </div>`).join('')}
