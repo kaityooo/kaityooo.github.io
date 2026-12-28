@@ -12,6 +12,7 @@
  *
  * genshin-db には解放後の文章と用語解説が入っていないため、Project Amber
  * （https://gi.yatta.moe/jp）のゲームデータから取得します。
+ * ふだんは update-all.js から実行します。単独で使うときは、
  * 先に update-characters.js を実行し、data/{id}.json を最新にしてください。
  *
  * 使い方（リポジトリの一番上で実行。Node.js 18 以上）:

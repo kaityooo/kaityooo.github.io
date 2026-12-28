@@ -74,6 +74,7 @@ function initItemList({ items, filters, toCard, noun }) {
   const grid  = document.getElementById('itemGrid');
   const count = document.getElementById('itemCount');
   const state = {};
+  const saved = loadListState(); // 詳細ページから戻ったときは、前の検索と絞り込みに戻す
 
   bar.innerHTML = '';
   const search = document.createElement('input');
@@ -81,11 +82,12 @@ function initItemList({ items, filters, toCard, noun }) {
   search.className = 'item-search';
   search.placeholder = `${noun}名で検索`;
   search.setAttribute('aria-label', `${noun}名で検索`);
+  search.value = saved.word || '';
   search.addEventListener('input', apply);
   bar.appendChild(search);
 
   filters.forEach(({ key, label, options }) => {
-    state[key] = 'all';
+    state[key] = options.some(o => o.value === saved[key]) ? saved[key] : 'all';
     const row = document.createElement('div');
     row.className = 'item-filter-row';
     row.innerHTML = `<span class="filter-bar__label">${label}</span>`;
@@ -108,9 +110,10 @@ function initItemList({ items, filters, toCard, noun }) {
       btn.setAttribute('aria-pressed', active);
     });
 
-    const word = search.value.trim().toLowerCase();
+    const word = toSearchText(search.value);
+    saveListState({ ...state, word: search.value });
     const hits = items.filter(item =>
-      item.name.toLowerCase().includes(word) &&
+      toSearchText(item.name).includes(word) &&
       filters.every(({ key }) => state[key] === 'all' || String(item[key]) === state[key]));
 
     count.textContent = `${hits.length}件 / 全${items.length}件`;

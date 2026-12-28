@@ -393,8 +393,18 @@ function initSliders(char) {
       tableWrap.querySelectorAll(`th[data-lv="${lv}"], td[data-lv="${lv}"]`).forEach(el => {
         el.classList.add('is-active-level');
       });
+      scrollToLevel(tableWrap, lv);
     });
   });
+}
+
+/** 選んだレベルの列が、固定された項目名の右側の中央に来るように表を横へ動かす */
+function scrollToLevel(wrap, lv) {
+  const label = wrap.querySelector('th').getBoundingClientRect();
+  const cell  = wrap.querySelector(`th[data-lv="${lv}"]`).getBoundingClientRect();
+  const view  = wrap.getBoundingClientRect();
+  const left  = view.left + label.width;
+  wrap.scrollLeft += (cell.left + cell.right) / 2 - (left + view.right) / 2;
 }
 
 /* ============================================================
