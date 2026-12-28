@@ -527,6 +527,46 @@ button { cursor: pointer; font-family: inherit; }
 .item-piece .passive-card__name { margin-bottom: 4px; }
 
 /* ============================================================
+   18.6 育成素材
+   ============================================================ */
+.view-tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--border-light); }
+.view-tab { padding: 10px 16px; font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color var(--tr); }
+.view-tab:hover { color: var(--text-primary); }
+.view-tab.is-active { color: var(--text-gold-light); font-weight: 700; border-bottom-color: var(--gold); }
+.day-bar { margin-bottom: 16px; }
+.day-btn { justify-content: center; min-width: 48px; min-height: 36px; }
+.day-btn__today { font-size: 0.66rem; }
+.daily-title { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; }
+.daily-section { margin-bottom: 32px; }
+.daily-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.daily-card { background: var(--bg-card); border: 1px solid var(--border-faint); border-radius: var(--radius-lg); padding: 14px; }
+.daily-card__head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.daily-card__head:hover .daily-card__name { color: var(--text-gold-light); }
+.daily-card__image { width: 52px; height: 52px; flex-shrink: 0; }
+.daily-card__name { display: block; font-size: 0.95rem; font-weight: 700; line-height: 1.45; transition: color var(--tr); }
+.daily-card__place { display: block; font-size: 0.75rem; color: var(--text-secondary); }
+.user-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; }
+.user-icon { aspect-ratio: 1 / 1; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-faint); transition: border-color var(--tr); }
+.user-icon:hover { border-color: var(--gold); }
+.user-icon img, .user-card__image img, .daily-card__image img, .tier__image img { width: 100%; height: 100%; object-fit: contain; }
+.user-icon .item-placeholder, .user-card__image .item-placeholder, .daily-card__image .item-placeholder, .tier__image .item-placeholder { font-size: 1.4rem; }
+.view-tab:focus-visible, .day-btn:focus-visible, .daily-card__head:focus-visible, .user-icon:focus-visible, .user-card:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.char-hero-card__inner.material-hero { grid-template-columns: 128px 1fr; }
+.material-hero .item-portrait .item-placeholder { font-size: 3.5rem; }
+.material-info { display: grid; gap: 6px; font-size: 0.88rem; }
+.material-info > div { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.material-info dt { min-width: 7.5em; color: var(--text-secondary); }
+.tier-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.tier { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--bg-surface); border: 1px solid var(--border-faint); border-radius: var(--radius-md); font-size: 0.72rem; }
+.tier__image { width: 48px; height: 48px; flex-shrink: 0; }
+.tier__name { font-size: 0.86rem; font-weight: 700; line-height: 1.45; }
+.user-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px 10px; }
+.user-card { text-align: center; }
+.user-card__image { display: block; aspect-ratio: 1 / 1; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-faint); transition: border-color var(--tr); }
+.user-card:hover .user-card__image { border-color: var(--gold); }
+.user-card__name { display: block; margin-top: 4px; font-size: 0.74rem; line-height: 1.45; overflow-wrap: anywhere; }
+
+/* ============================================================
    19. レスポンシブ
    ============================================================ */
 @media (max-width: 900px) {
@@ -552,6 +592,11 @@ button { cursor: pointer; font-family: inherit; }
   .multiplier-table th, .multiplier-table td { padding: 6px 7px; font-size: 0.7rem; }
   .multiplier-table th:first-child, .multiplier-table td:first-child { width: 120px; min-width: 120px; max-width: 120px; padding-left: 10px; white-space: normal; }
   .passives-grid, .constellation-list { grid-template-columns: 1fr; }
+  .char-hero-card__inner.material-hero { grid-template-columns: 84px 1fr; }
+  .daily-grid { grid-template-columns: 1fr; }
+  .day-bar { flex-wrap: nowrap; gap: 5px; padding: 10px; }
+  .day-btn { flex: 1; min-width: 0; min-height: 48px; padding: 4px 2px; flex-direction: column; gap: 0; line-height: 1.4; border-radius: var(--radius-md); }
+  .user-list { grid-template-columns: repeat(4, 1fr); }
 }
 
 @media (max-width: 380px) {

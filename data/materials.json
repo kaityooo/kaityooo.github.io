@@ -1,0 +1,8711 @@
+{
+ "materials": [
+  {
+   "id": "philosophiesoffreedom",
+   "kind": "talent",
+   "region": "モンド",
+   "place": "忘却の峡谷",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「自由」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesoffreedom.webp"
+    },
+    {
+     "name": "「自由」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetofreedom.webp"
+    },
+    {
+     "name": "「自由」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsoffreedom.webp"
+    }
+   ],
+   "characters": [
+    "varka",
+    "aloy",
+    "tartaglia",
+    "traveleranemo",
+    "travelergeo",
+    "klee",
+    "diona",
+    "barbara",
+    "amber",
+    "sucrose"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofresistance",
+   "kind": "talent",
+   "region": "モンド",
+   "place": "忘却の峡谷",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「抗争」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofresistance.webp"
+    },
+    {
+     "name": "「抗争」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoresistance.webp"
+    },
+    {
+     "name": "「抗争」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofresistance.webp"
+    }
+   ],
+   "characters": [
+    "lohen",
+    "eula",
+    "jean",
+    "traveleranemo",
+    "travelergeo",
+    "diluc",
+    "mona",
+    "prune",
+    "razor",
+    "bennett",
+    "noelle"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofballad",
+   "kind": "talent",
+   "region": "モンド",
+   "place": "忘却の峡谷",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「詩文」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofballad.webp"
+    },
+    {
+     "name": "「詩文」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoballad.webp"
+    },
+    {
+     "name": "「詩文」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofballad.webp"
+    }
+   ],
+   "characters": [
+    "durin",
+    "albedo",
+    "traveleranemo",
+    "travelergeo",
+    "venti",
+    "dahlia",
+    "mika",
+    "rosaria",
+    "lisa",
+    "kaeya",
+    "fischl"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofprosperity",
+   "kind": "talent",
+   "region": "璃月",
+   "place": "太山府",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「繁栄」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofprosperity.webp"
+    },
+    {
+     "name": "「繁栄」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoprosperity.webp"
+    },
+    {
+     "name": "「繁栄」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofprosperity.webp"
+    }
+   ],
+   "characters": [
+    "yelan",
+    "shenhe",
+    "xiao",
+    "travelergeo",
+    "qiqi",
+    "keqing",
+    "gaming",
+    "ningguang"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofdiligence",
+   "kind": "talent",
+   "region": "璃月",
+   "place": "太山府",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「勤労」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofdiligence.webp"
+    },
+    {
+     "name": "「勤労」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetodiligence.webp"
+    },
+    {
+     "name": "「勤労」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofdiligence.webp"
+    }
+   ],
+   "characters": [
+    "kazuha",
+    "hutao",
+    "ganyu",
+    "travelergeo",
+    "lanyan",
+    "yaoyao",
+    "yunjin",
+    "xiangling",
+    "chongyun"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofgold",
+   "kind": "talent",
+   "region": "璃月",
+   "place": "太山府",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「黄金」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofgold.webp"
+    },
+    {
+     "name": "「黄金」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetogold.webp"
+    },
+    {
+     "name": "「黄金」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofgold.webp"
+    }
+   ],
+   "characters": [
+    "zibai",
+    "xianyun",
+    "baizhu",
+    "zhongli",
+    "travelergeo",
+    "yanfei",
+    "xinyan",
+    "beidou",
+    "xingqiu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesoftransience",
+   "kind": "talent",
+   "region": "稲妻",
+   "place": "菫色ノ庭",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「浮世」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesoftransience.webp"
+    },
+    {
+     "name": "「浮世」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetotransience.webp"
+    },
+    {
+     "name": "「浮世」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsoftransience.webp"
+    }
+   ],
+   "characters": [
+    "yumemizukimizuki",
+    "sangonomiyakokomi",
+    "yoimiya",
+    "travelerelectro",
+    "kirara",
+    "shikanoinheizou",
+    "thoma"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofelegance",
+   "kind": "talent",
+   "region": "稲妻",
+   "place": "菫色ノ庭",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「風雅」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofelegance.webp"
+    },
+    {
+     "name": "「風雅」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoelegance.webp"
+    },
+    {
+     "name": "「風雅」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofelegance.webp"
+    }
+   ],
+   "characters": [
+    "kamisatoayato",
+    "aratakiitto",
+    "kamisatoayaka",
+    "travelerelectro",
+    "kukishinobu",
+    "kujousara"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesoflight",
+   "kind": "talent",
+   "region": "稲妻",
+   "place": "菫色ノ庭",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「天光」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesoflight.webp"
+    },
+    {
+     "name": "「天光」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetolight.webp"
+    },
+    {
+     "name": "「天光」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsoflight.webp"
+    }
+   ],
+   "characters": [
+    "chiori",
+    "yaemiko",
+    "raiden",
+    "travelerelectro",
+    "gorou",
+    "sayu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofadmonition",
+   "kind": "talent",
+   "region": "スメール",
+   "place": "無学の塔",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「忠言」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofadmonition.webp"
+    },
+    {
+     "name": "「忠言」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoadmonition.webp"
+    },
+    {
+     "name": "「忠言」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofadmonition.webp"
+    }
+   ],
+   "characters": [
+    "cyno",
+    "tighnari",
+    "travelerdendro",
+    "faruzan",
+    "candace"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofingenuity",
+   "kind": "talent",
+   "region": "スメール",
+   "place": "無学の塔",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「創意」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofingenuity.webp"
+    },
+    {
+     "name": "「創意」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoingenuity.webp"
+    },
+    {
+     "name": "「創意」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofingenuity.webp"
+    }
+   ],
+   "characters": [
+    "alhaitham",
+    "nahida",
+    "travelerdendro",
+    "kaveh",
+    "layla",
+    "dori"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofpraxis",
+   "kind": "talent",
+   "region": "スメール",
+   "place": "無学の塔",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「篤行」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofpraxis.webp"
+    },
+    {
+     "name": "「篤行」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetopraxis.webp"
+    },
+    {
+     "name": "「篤行」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofpraxis.webp"
+    }
+   ],
+   "characters": [
+    "dehya",
+    "wanderer",
+    "nilou",
+    "travelerdendro",
+    "sethos",
+    "collei"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofequity",
+   "kind": "talent",
+   "region": "フォンテーヌ",
+   "place": "蒼白の遺栄",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「公平」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofequity.webp"
+    },
+    {
+     "name": "「公平」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoequity.webp"
+    },
+    {
+     "name": "「公平」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofequity.webp"
+    }
+   ],
+   "characters": [
+    "sigewinne",
+    "navia",
+    "neuvillette",
+    "lyney",
+    "travelerhydro"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofjustice",
+   "kind": "talent",
+   "region": "フォンテーヌ",
+   "place": "蒼白の遺栄",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「正義」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofjustice.webp"
+    },
+    {
+     "name": "「正義」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetojustice.webp"
+    },
+    {
+     "name": "「正義」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofjustice.webp"
+    }
+   ],
+   "characters": [
+    "escoffier",
+    "clorinde",
+    "furina",
+    "travelerhydro",
+    "charlotte",
+    "freminet"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesoforder",
+   "kind": "talent",
+   "region": "フォンテーヌ",
+   "place": "蒼白の遺栄",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「秩序」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesoforder.webp"
+    },
+    {
+     "name": "「秩序」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoorder.webp"
+    },
+    {
+     "name": "「秩序」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsoforder.webp"
+    }
+   ],
+   "characters": [
+    "emilie",
+    "arlecchino",
+    "wriothesley",
+    "travelerhydro",
+    "chevreuse",
+    "lynette"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofcontention",
+   "kind": "talent",
+   "region": "ナタ",
+   "place": "秘炎の幽墟",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「角逐」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofcontention.webp"
+    },
+    {
+     "name": "「角逐」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetocontention.webp"
+    },
+    {
+     "name": "「角逐」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofcontention.webp"
+    }
+   ],
+   "characters": [
+    "skirk",
+    "mavuika",
+    "mualani",
+    "travelerpyro",
+    "iansan"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofkindling",
+   "kind": "talent",
+   "region": "ナタ",
+   "place": "秘炎の幽墟",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「焚燼」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofkindling.webp"
+    },
+    {
+     "name": "「焚燼」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetokindling.webp"
+    },
+    {
+     "name": "「焚燼」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofkindling.webp"
+    }
+   ],
+   "characters": [
+    "citlali",
+    "xilonen",
+    "kinich",
+    "travelerpyro",
+    "ororon"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofconflict",
+   "kind": "talent",
+   "region": "ナタ",
+   "place": "秘炎の幽墟",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「紛争」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofconflict.webp"
+    },
+    {
+     "name": "「紛争」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoconflict.webp"
+    },
+    {
+     "name": "「紛争」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofconflict.webp"
+    }
+   ],
+   "characters": [
+    "ineffa",
+    "varesa",
+    "chasca",
+    "travelerpyro",
+    "ifa",
+    "kachina"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofmoonlight",
+   "kind": "talent",
+   "region": "ナド・クライ",
+   "place": "光なき深都",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「月光」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofmoonlight.webp"
+    },
+    {
+     "name": "「月光」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetomoonlight.webp"
+    },
+    {
+     "name": "「月光」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofmoonlight.webp"
+    }
+   ],
+   "characters": [
+    "columbina",
+    "lauma"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofelysium",
+   "kind": "talent",
+   "region": "ナド・クライ",
+   "place": "光なき深都",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「楽園」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofelysium.webp"
+    },
+    {
+     "name": "「楽園」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoelysium.webp"
+    },
+    {
+     "name": "「楽園」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofelysium.webp"
+    }
+   ],
+   "characters": [
+    "nicole",
+    "nefer",
+    "illuga",
+    "aino"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofvagrancy",
+   "kind": "talent",
+   "region": "ナド・クライ",
+   "place": "光なき深都",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「流浪」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofvagrancy.webp"
+    },
+    {
+     "name": "「流浪」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetovagrancy.webp"
+    },
+    {
+     "name": "「流浪」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofvagrancy.webp"
+    }
+   ],
+   "characters": [
+    "sandrone",
+    "linnea",
+    "flins",
+    "jahoda"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofcharity",
+   "kind": "talent",
+   "region": "スネージナヤ",
+   "place": "荒れ果てた聖跡",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「慈愛」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofcharity.webp"
+    },
+    {
+     "name": "「慈愛」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetocharity.webp"
+    },
+    {
+     "name": "「慈愛」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofcharity.webp"
+    }
+   ],
+   "characters": [
+    "anastasya",
+    "mitya",
+    "odette",
+    "travelercryo"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesoffortitude",
+   "kind": "talent",
+   "region": "スネージナヤ",
+   "place": "荒れ果てた聖跡",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「不屈」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesoffortitude.webp"
+    },
+    {
+     "name": "「不屈」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetofortitude.webp"
+    },
+    {
+     "name": "「不屈」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsoffortitude.webp"
+    }
+   ],
+   "characters": [
+    "vodyanitsa",
+    "travelercryo",
+    "alyosha"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philosophiesofglory",
+   "kind": "talent",
+   "region": "スネージナヤ",
+   "place": "荒れ果てた聖跡",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "「栄光」の哲学",
+     "rarity": 4,
+     "image": "images/materials/philosophiesofglory.webp"
+    },
+    {
+     "name": "「栄光」の導き",
+     "rarity": 3,
+     "image": "images/materials/guidetoglory.webp"
+    },
+    {
+     "name": "「栄光」の教え",
+     "rarity": 2,
+     "image": "images/materials/teachingsofglory.webp"
+    }
+   ],
+   "characters": [
+    "danica",
+    "vesna",
+    "travelercryo",
+    "valeriy"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "scatteredpieceofdecarabiansdream",
+   "kind": "weapon",
+   "region": "モンド",
+   "place": "セシリアの苗床",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "高塔の王の砕けた夢",
+     "rarity": 5,
+     "image": "images/materials/scatteredpieceofdecarabiansdream.webp"
+    },
+    {
+     "name": "高塔の王の断片",
+     "rarity": 4,
+     "image": "images/materials/fragmentofdecarabiansepic.webp"
+    },
+    {
+     "name": "高塔の王の残壁",
+     "rarity": 3,
+     "image": "images/materials/debrisofdecarabianscity.webp"
+    },
+    {
+     "name": "高塔の王の瓦",
+     "rarity": 2,
+     "image": "images/materials/tileofdecarabianstower.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "disasterandremorse",
+    "athameartis",
+    "songofbrokenpines",
+    "aquilafavonia",
+    "wolffang",
+    "cinnabarspindle",
+    "mitternachtswaltz",
+    "thealleyflash",
+    "snowtombedstarsilver",
+    "favoniussword",
+    "royallongsword",
+    "thebell",
+    "favoniuscodex",
+    "royalgrimoire",
+    "thestringless",
+    "theviridescenthunt",
+    "coolsteel",
+    "ferrousshadow",
+    "magicguide",
+    "ravenbow",
+    "silversword",
+    "pocketgrimoire",
+    "dullblade",
+    "apprenticesnotes"
+   ]
+  },
+  {
+   "id": "borealwolfsnostalgia",
+   "kind": "weapon",
+   "region": "モンド",
+   "place": "セシリアの苗床",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "凛風奔狼の郷愁",
+     "rarity": 5,
+     "image": "images/materials/borealwolfsnostalgia.webp"
+    },
+    {
+     "name": "凛風奔狼の断牙",
+     "rarity": 4,
+     "image": "images/materials/borealwolfsbrokenfang.webp"
+    },
+    {
+     "name": "凛風奔狼の砕牙",
+     "rarity": 3,
+     "image": "images/materials/borealwolfscrackedtooth.webp"
+    },
+    {
+     "name": "凛風奔狼の乳歯",
+     "rarity": 2,
+     "image": "images/materials/borealwolfsmilktooth.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "gestofthemightywolf",
+    "elegyfortheend",
+    "skywardblade",
+    "skywardpride",
+    "skywardatlas",
+    "skywardharp",
+    "balladoftheboundlessblue",
+    "missivewindspear",
+    "dodocotales",
+    "wineandsong",
+    "dragonspinespear",
+    "theflute",
+    "theblacksword",
+    "swordofdescension",
+    "sacrificialgreatsword",
+    "deathmatch",
+    "thewidsith",
+    "sacrificialbow",
+    "harbingerofdawn",
+    "bloodtaintedgreatsword",
+    "thrillingtalesofdragonslayers",
+    "sharpshootersoath",
+    "oldmercspal",
+    "seasonedhuntersbow",
+    "wastergreatsword",
+    "huntersbow"
+   ]
+  },
+  {
+   "id": "dreamofthedandeliongladiator",
+   "kind": "weapon",
+   "region": "モンド",
+   "place": "セシリアの苗床",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "獅牙戦士の理想",
+     "rarity": 5,
+     "image": "images/materials/dreamofthedandeliongladiator.webp"
+    },
+    {
+     "name": "獅牙戦士の手錠",
+     "rarity": 4,
+     "image": "images/materials/shacklesofthedandeliongladiator.webp"
+    },
+    {
+     "name": "獅牙戦士の鎖",
+     "rarity": 3,
+     "image": "images/materials/chainsofthedandeliongladiator.webp"
+    },
+    {
+     "name": "獅牙戦士の枷",
+     "rarity": 2,
+     "image": "images/materials/fettersofthedandeliongladiator.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "thedaybreakchronicles",
+    "freedomsworn",
+    "wolfsgravestone",
+    "skywardspine",
+    "lostprayertothesacredwinds",
+    "amosbow",
+    "mailedflower",
+    "alleyhunter",
+    "windblumeode",
+    "festeringdesire",
+    "frostbearer",
+    "sacrificialsword",
+    "favoniusgreatsword",
+    "royalgreatsword",
+    "favoniuslance",
+    "sacrificialfragments",
+    "favoniuswarbow",
+    "royalbow",
+    "travelershandysword",
+    "whiteirongreatsword",
+    "otherworldlystory",
+    "recurvebow",
+    "ironpoint",
+    "beginnersprotector"
+   ]
+  },
+  {
+   "id": "divinebodyfromguyun",
+   "kind": "weapon",
+   "region": "璃月",
+   "place": "震雷連山密宮",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "孤雲寒林の神体",
+     "rarity": 5,
+     "image": "images/materials/divinebodyfromguyun.webp"
+    },
+    {
+     "name": "孤雲寒林の聖骸",
+     "rarity": 4,
+     "image": "images/materials/relicfromguyun.webp"
+    },
+    {
+     "name": "孤雲寒林の輝岩",
+     "rarity": 3,
+     "image": "images/materials/lustrousstonefromguyun.webp"
+    },
+    {
+     "name": "孤雲寒林の光砂",
+     "rarity": 2,
+     "image": "images/materials/luminoussandsfromguyun.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "jadefallssplendor",
+    "aquasimulacra",
+    "summitshaper",
+    "primordialjadewingedspear",
+    "sacrificialjade",
+    "lithicblade",
+    "lionsroar",
+    "blackclifflongsword",
+    "whiteblind",
+    "crescentpike",
+    "solarpearl",
+    "blackcliffagate",
+    "rust",
+    "blackcliffwarbow",
+    "darkironsword",
+    "whitetassel",
+    "emeraldorb",
+    "slingshot"
+   ]
+  },
+  {
+   "id": "mistveiledprimoelixir",
+   "kind": "weapon",
+   "region": "璃月",
+   "place": "震雷連山密宮",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "霧海雲間の転還",
+     "rarity": 5,
+     "image": "images/materials/mistveiledprimoelixir.webp"
+    },
+    {
+     "name": "霧海雲間の金丹",
+     "rarity": 4,
+     "image": "images/materials/mistveiledgoldelixir.webp"
+    },
+    {
+     "name": "霧海雲間の水銀",
+     "rarity": 3,
+     "image": "images/materials/mistveiledmercuryelixir.webp"
+    },
+    {
+     "name": "霧海雲間の鉛丹",
+     "rarity": 2,
+     "image": "images/materials/mistveiledleadelixir.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "cranesechoingcall",
+    "calamityqueller",
+    "primordialjadecutter",
+    "theunforged",
+    "royalspear",
+    "prototyperancour",
+    "rainslasher",
+    "blackcliffslasher",
+    "dragonsbane",
+    "blackcliffpole",
+    "prototypeamber",
+    "eyeofperception",
+    "prototypecrescent",
+    "filletblade",
+    "debateclub",
+    "halberd",
+    "twinnephrite",
+    "messenger"
+   ]
+  },
+  {
+   "id": "chunkofaerosiderite",
+   "kind": "weapon",
+   "region": "璃月",
+   "place": "震雷連山密宮",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "漆黒の隕鉄の塊",
+     "rarity": 5,
+     "image": "images/materials/chunkofaerosiderite.webp"
+    },
+    {
+     "name": "漆黒の隕鉄の一角",
+     "rarity": 4,
+     "image": "images/materials/bitofaerosiderite.webp"
+    },
+    {
+     "name": "漆黒の隕鉄の一片",
+     "rarity": 3,
+     "image": "images/materials/pieceofaerosiderite.webp"
+    },
+    {
+     "name": "漆黒の隕鉄の一粒",
+     "rarity": 2,
+     "image": "images/materials/grainofaerosiderite.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "lightbearingmoonshard",
+    "staffofhoma",
+    "vortexvanquisher",
+    "memoryofdust",
+    "silverlight",
+    "jadevista",
+    "cloudforged",
+    "fadingtwilight",
+    "luxurioussealord",
+    "lithicspear",
+    "ironsting",
+    "prototypearchaic",
+    "serpentspine",
+    "prototypestarglitter",
+    "mappamare",
+    "compoundbow",
+    "skyridersword",
+    "skyridergreatsword",
+    "blacktassel"
+   ]
+  },
+  {
+   "id": "goldenbranchofadistantsea",
+   "kind": "weapon",
+   "region": "稲妻",
+   "place": "砂流ノ庭",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "遠海夷地の金枝",
+     "rarity": 5,
+     "image": "images/materials/goldenbranchofadistantsea.webp"
+    },
+    {
+     "name": "遠海夷地の玉枝",
+     "rarity": 4,
+     "image": "images/materials/jadebranchofadistantsea.webp"
+    },
+    {
+     "name": "遠海夷地の石枝",
+     "rarity": 3,
+     "image": "images/materials/jeweledbranchofadistantsea.webp"
+    },
+    {
+     "name": "遠海夷地の瑚枝",
+     "rarity": 2,
+     "image": "images/materials/coralbranchofadistantsea.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "urakumisugiri",
+    "everlastingmoonglow",
+    "mistsplitterreforged",
+    "oathsworneye",
+    "akuoumaru",
+    "amenomakageuchi",
+    "hakushinring"
+   ]
+  },
+  {
+   "id": "narukamisvalor",
+   "kind": "weapon",
+   "region": "稲妻",
+   "place": "砂流ノ庭",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "鳴神御霊の勇武",
+     "rarity": 5,
+     "image": "images/materials/narukamisvalor.webp"
+    },
+    {
+     "name": "鳴神御霊の親愛",
+     "rarity": 4,
+     "image": "images/materials/narukamisaffection.webp"
+    },
+    {
+     "name": "鳴神御霊の歓喜",
+     "rarity": 3,
+     "image": "images/materials/narukamisjoy.webp"
+    },
+    {
+     "name": "鳴神御霊の恩恵",
+     "rarity": 2,
+     "image": "images/materials/narukamiswisdom.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "sunnymorningsleepin",
+    "harangeppakufutsu",
+    "redhornstonethresher",
+    "thunderingpulse",
+    "toukaboushigure",
+    "mouunsmoon",
+    "predator",
+    "katsuragikirinagamasa",
+    "hamayumi"
+   ]
+  },
+  {
+   "id": "maskofthekijin",
+   "kind": "weapon",
+   "region": "稲妻",
+   "place": "砂流ノ庭",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "今昔劇画の鬼人",
+     "rarity": 5,
+     "image": "images/materials/maskofthekijin.webp"
+    },
+    {
+     "name": "今昔劇画の隻角",
+     "rarity": 4,
+     "image": "images/materials/maskoftheonehorned.webp"
+    },
+    {
+     "name": "今昔劇画の虎牙",
+     "rarity": 3,
+     "image": "images/materials/maskofthetigersbite.webp"
+    },
+    {
+     "name": "今昔劇画の悪尉",
+     "rarity": 2,
+     "image": "images/materials/maskofthewickedlieutenant.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "kagurasverity",
+    "polarstar",
+    "engulfinglightning",
+    "tamayurateinoohanashi",
+    "kagotsurubeisshin",
+    "wavebreakersfin",
+    "thecatch",
+    "kitaincrossspear"
+   ]
+  },
+  {
+   "id": "goldentalismanoftheforestdew",
+   "kind": "weapon",
+   "region": "スメール",
+   "place": "有頂の塔",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "静謐な森のしずくの金符",
+     "rarity": 5,
+     "image": "images/materials/goldentalismanoftheforestdew.webp"
+    },
+    {
+     "name": "静謐な森のしずくの銀符",
+     "rarity": 4,
+     "image": "images/materials/silvertalismanoftheforestdew.webp"
+    },
+    {
+     "name": "静謐な森のしずくの鉄符",
+     "rarity": 3,
+     "image": "images/materials/irontalismanoftheforestdew.webp"
+    },
+    {
+     "name": "静謐な森のしずくの銅符",
+     "rarity": 2,
+     "image": "images/materials/coppertalismanoftheforestdew.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "lightoffoliarincision",
+    "keyofkhajnisut",
+    "clashofkings",
+    "dialoguesofthedesertsages",
+    "ibispiercer",
+    "xiphosmoonlight",
+    "sapwoodblade",
+    "forestregalia"
+   ]
+  },
+  {
+   "id": "oasisgardenstruth",
+   "kind": "weapon",
+   "region": "スメール",
+   "place": "有頂の塔",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "オアシスガーデンの真諦",
+     "rarity": 5,
+     "image": "images/materials/oasisgardenstruth.webp"
+    },
+    {
+     "name": "オアシスガーデンの哀思",
+     "rarity": 4,
+     "image": "images/materials/oasisgardensmourning.webp"
+    },
+    {
+     "name": "オアシスガーデンの恩恵",
+     "rarity": 3,
+     "image": "images/materials/oasisgardenskindness.webp"
+    },
+    {
+     "name": "オアシスガーデンの追憶",
+     "rarity": 2,
+     "image": "images/materials/oasisgardensreminiscence.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "reliquaryoftruth",
+    "athousandfloatingdreams",
+    "staffofthescarletsands",
+    "talkingstick",
+    "wanderingevenstar",
+    "moonpiercer",
+    "fruitoffulfillment"
+   ]
+  },
+  {
+   "id": "oldendaysofscorchingmight",
+   "kind": "weapon",
+   "region": "スメール",
+   "place": "有頂の塔",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "烈日権威の往日",
+     "rarity": 5,
+     "image": "images/materials/oldendaysofscorchingmight.webp"
+    },
+    {
+     "name": "烈日権威の夢想",
+     "rarity": 4,
+     "image": "images/materials/dreamofscorchingmight.webp"
+    },
+    {
+     "name": "烈日権威の残光",
+     "rarity": 3,
+     "image": "images/materials/remnantglowofscorchingmight.webp"
+    },
+    {
+     "name": "烈日権威の残響",
+     "rarity": 2,
+     "image": "images/materials/echoofscorchingmight.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "beaconofthereedsea",
+    "tulaytullahsremembrance",
+    "hunterspath",
+    "scionoftheblazingsun",
+    "makhairaaquamarine",
+    "kingssquire",
+    "endoftheline"
+   ]
+  },
+  {
+   "id": "echoofanancientchord",
+   "kind": "weapon",
+   "region": "フォンテーヌ",
+   "place": "深潮の余韻",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "悠久の弦の響き",
+     "rarity": 5,
+     "image": "images/materials/echoofanancientchord.webp"
+    },
+    {
+     "name": "悠久の弦の楽章",
+     "rarity": 4,
+     "image": "images/materials/movementofanancientchord.webp"
+    },
+    {
+     "name": "悠久の弦の断章",
+     "rarity": 3,
+     "image": "images/materials/chapterofanancientchord.webp"
+    },
+    {
+     "name": "悠久の弦の残章",
+     "rarity": 2,
+     "image": "images/materials/fragmentofanancientchord.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "absolution",
+    "verdict",
+    "thefirstgreatmagic",
+    "sequenceofsolitude",
+    "swordofnarzissenkreuz",
+    "prospectorsdrill",
+    "rangegauge",
+    "fleuvecendreferryman",
+    "songofstillness"
+   ]
+  },
+  {
+   "id": "essenceofpuresacreddewdrop",
+   "kind": "weapon",
+   "region": "フォンテーヌ",
+   "place": "深潮の余韻",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "純聖な雫の精髄",
+     "rarity": 5,
+     "image": "images/materials/essenceofpuresacreddewdrop.webp"
+    },
+    {
+     "name": "純聖な雫の甘泉",
+     "rarity": 4,
+     "image": "images/materials/springofpuresacreddewdrop.webp"
+    },
+    {
+     "name": "純聖な雫の昇華",
+     "rarity": 3,
+     "image": "images/materials/sublimationofpuresacreddewdrop.webp"
+    },
+    {
+     "name": "純聖な雫の濾滓",
+     "rarity": 2,
+     "image": "images/materials/drossofpuresacreddewdrop.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "symphonistofscents",
+    "silvershowerheartstrings",
+    "splendoroftranquilwaters",
+    "tomeoftheeternalflow",
+    "forgedbythegoldenmelody",
+    "thedockhandsassistant",
+    "finaleofthedeep",
+    "flowingpurity"
+   ]
+  },
+  {
+   "id": "goldengobletofthepristinesea",
+   "kind": "weapon",
+   "region": "フォンテーヌ",
+   "place": "深潮の余韻",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "無垢な海の金盃",
+     "rarity": 5,
+     "image": "images/materials/goldengobletofthepristinesea.webp"
+    },
+    {
+     "name": "無垢な海の銀盃",
+     "rarity": 4,
+     "image": "images/materials/silvergobletofthepristinesea.webp"
+    },
+    {
+     "name": "無垢な海の酒盃",
+     "rarity": 3,
+     "image": "images/materials/winegobletofthepristinesea.webp"
+    },
+    {
+     "name": "無垢な海の苦杯",
+     "rarity": 2,
+     "image": "images/materials/brokengobletofthepristinesea.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "lumidouceelegy",
+    "crimsonmoonssemblance",
+    "cashflowsupervision",
+    "ultimateoverlordsmegamagicsword",
+    "portablepowersaw",
+    "tidalshadow",
+    "balladofthefjords",
+    "rightfulreward"
+   ]
+  },
+  {
+   "id": "blazingsacrificialheartssplendor",
+   "kind": "weapon",
+   "region": "ナタ",
+   "place": "古の眺望台",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "灼心を捧げる栄光",
+     "rarity": 5,
+     "image": "images/materials/blazingsacrificialheartssplendor.webp"
+    },
+    {
+     "name": "灼心を捧げる決意",
+     "rarity": 4,
+     "image": "images/materials/blazingsacrificialheartsresolve.webp"
+    },
+    {
+     "name": "灼心を捧げる躊躇",
+     "rarity": 3,
+     "image": "images/materials/blazingsacrificialheartshesitance.webp"
+    },
+    {
+     "name": "灼心を捧げる恐怖",
+     "rarity": 2,
+     "image": "images/materials/blazingsacrificialheartsterror.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "fracturedhalo",
+    "athousandblazingsuns",
+    "surfsup",
+    "blazinglionfang",
+    "hereticsmoltenblade",
+    "waveridingwhirl",
+    "sturdybone",
+    "fluteofezpitzal",
+    "earthshaker"
+   ]
+  },
+  {
+   "id": "deliriousdivinityofthesacredlord",
+   "kind": "weapon",
+   "region": "ナタ",
+   "place": "古の眺望台",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "狂乱の聖主の神面",
+     "rarity": 5,
+     "image": "images/materials/deliriousdivinityofthesacredlord.webp"
+    },
+    {
+     "name": "狂乱の聖主の容貌",
+     "rarity": 4,
+     "image": "images/materials/deliriousdemeanorofthesacredlord.webp"
+    },
+    {
+     "name": "狂乱の聖主の哀れ",
+     "rarity": 3,
+     "image": "images/materials/deliriousdesolationofthesacredlord.webp"
+    },
+    {
+     "name": "狂乱の聖主の腐敗",
+     "rarity": 2,
+     "image": "images/materials/deliriousdecadenceofthesacredlord.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "vividnotions",
+    "starcallerswatch",
+    "fangofthemountainking",
+    "flameforgedinsight",
+    "calamityofeshu",
+    "mountainbracingbolt",
+    "footprintoftherainbow",
+    "ringofyaxche"
+   ]
+  },
+  {
+   "id": "nightwindsmysticrevelation",
+   "kind": "weapon",
+   "region": "ナタ",
+   "place": "古の眺望台",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "神秘なる煙の啓示",
+     "rarity": 5,
+     "image": "images/materials/nightwindsmysticrevelation.webp"
+    },
+    {
+     "name": "神秘なる煙の予兆",
+     "rarity": 4,
+     "image": "images/materials/nightwindsmysticaugury.webp"
+    },
+    {
+     "name": "神秘なる煙の予感",
+     "rarity": 3,
+     "image": "images/materials/nightwindsmysticpremonition.webp"
+    },
+    {
+     "name": "神秘なる煙の思考",
+     "rarity": 2,
+     "image": "images/materials/nightwindsmysticconsideration.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "azurelight",
+    "astralvulturescrimsonplumage",
+    "peakpatrolsong",
+    "rainbowserpentsrainbow",
+    "flowerwreathedfeathers",
+    "fruitfulhook",
+    "ashgravendrinkinghorn",
+    "chainbreaker"
+   ]
+  },
+  {
+   "id": "artfuldevicewish",
+   "kind": "weapon",
+   "region": "ナド・クライ",
+   "place": "失われた月の庭",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "奇妙な装置の宿願",
+     "rarity": 5,
+     "image": "images/materials/artfuldevicewish.webp"
+    },
+    {
+     "name": "奇妙な装置の継承",
+     "rarity": 4,
+     "image": "images/materials/artfuldeviceinheritance.webp"
+    },
+    {
+     "name": "奇妙な装置の複製",
+     "rarity": 3,
+     "image": "images/materials/artfuldevicereplica.webp"
+    },
+    {
+     "name": "奇妙な装置の欠片",
+     "rarity": 2,
+     "image": "images/materials/artfuldevicefragment.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "angelosheptades",
+    "nightweaverslookingglass",
+    "dawningfrost",
+    "serenityscall",
+    "blackmarrowlantern"
+   ]
+  },
+  {
+   "id": "blazeoflongnightflint",
+   "kind": "weapon",
+   "region": "ナド・クライ",
+   "place": "失われた月の庭",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "長夜の灯火の輝光",
+     "rarity": 5,
+     "image": "images/materials/blazeoflongnightflint.webp"
+    },
+    {
+     "name": "長夜の灯火の紫炎",
+     "rarity": 4,
+     "image": "images/materials/flareoflongnightflint.webp"
+    },
+    {
+     "name": "長夜の灯火の残照",
+     "rarity": 3,
+     "image": "images/materials/afterglowoflongnightflint.webp"
+    },
+    {
+     "name": "長夜の灯火の余燼",
+     "rarity": 2,
+     "image": "images/materials/emberoflongnightflint.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "goldenfrostboundoath",
+    "bloodsoakedruins",
+    "sacrificersstaff",
+    "prospectorsshovel",
+    "snarehook"
+   ]
+  },
+  {
+   "id": "aureateradianceofthefarnorthscions",
+   "kind": "weapon",
+   "region": "ナド・クライ",
+   "place": "失われた月の庭",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "極北の末裔の煌光",
+     "rarity": 5,
+     "image": "images/materials/aureateradianceofthefarnorthscions.webp"
+    },
+    {
+     "name": "極北の末裔の奉献",
+     "rarity": 4,
+     "image": "images/materials/oblationofthefarnorthscions.webp"
+    },
+    {
+     "name": "極北の末裔の妄執",
+     "rarity": 3,
+     "image": "images/materials/unyieldingdelusionofthefarnorthscions.webp"
+    },
+    {
+     "name": "極北の末裔の零落",
+     "rarity": 2,
+     "image": "images/materials/sunderedgloryofthefarnorthscions.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "ateaspoonoftranscendence",
+    "nocturnescurtaincall",
+    "moonweaversdawn",
+    "masterkey",
+    "etherlightspindlelute"
+   ]
+  },
+  {
+   "id": "triumphofthepalestararmy",
+   "kind": "weapon",
+   "region": "スネージナヤ",
+   "place": "妄執の傷跡",
+   "days": [
+    1,
+    4,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "蒼星軍勢の征服",
+     "rarity": 5,
+     "image": "images/materials/triumphofthepalestararmy.webp"
+    },
+    {
+     "name": "蒼星軍勢の清響",
+     "rarity": 4,
+     "image": "images/materials/clarionofthepalestararmy.webp"
+    },
+    {
+     "name": "蒼星軍勢の集結",
+     "rarity": 3,
+     "image": "images/materials/musterofthepalestararmy.webp"
+    },
+    {
+     "name": "蒼星軍勢の始動",
+     "rarity": 2,
+     "image": "images/materials/riseofthepalestararmy.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "torrentsofspring",
+    "beyondthechrysalis",
+    "emberwell",
+    "bladeofatonement",
+    "echoesoftheheart",
+    "covenantoffrostandsnow"
+   ]
+  },
+  {
+   "id": "revelryofthecellaredspiritualnectar",
+   "kind": "weapon",
+   "region": "スネージナヤ",
+   "place": "妄執の傷跡",
+   "days": [
+    2,
+    5,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "蔵に眠る霊薬の狂宴",
+     "rarity": 5,
+     "image": "images/materials/revelryofthecellaredspiritualnectar.webp"
+    },
+    {
+     "name": "蔵に眠る霊薬の高揚",
+     "rarity": 4,
+     "image": "images/materials/exhilarationofthecellaredspiritualnectar.webp"
+    },
+    {
+     "name": "蔵に眠る霊薬の酩酊",
+     "rarity": 3,
+     "image": "images/materials/intoxicationofthecellaredspiritualnectar.webp"
+    },
+    {
+     "name": "蔵に眠る霊薬の酌量",
+     "rarity": 2,
+     "image": "images/materials/measuredpourofthecellaredspiritualnectar.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "hymnofthemaelstrom",
+    "whitelakefrostfeather",
+    "newbough",
+    "frostbreath"
+   ]
+  },
+  {
+   "id": "thefrostemperorsfarewell",
+   "kind": "weapon",
+   "region": "スネージナヤ",
+   "place": "妄執の傷跡",
+   "days": [
+    3,
+    6,
+    0
+   ],
+   "tiers": [
+    {
+     "name": "氷の皇帝の訣別",
+     "rarity": 5,
+     "image": "images/materials/thefrostemperorsfarewell.webp"
+    },
+    {
+     "name": "氷の皇帝の憐憫",
+     "rarity": 4,
+     "image": "images/materials/thefrostemperorslament.webp"
+    },
+    {
+     "name": "氷の皇帝の祝儀",
+     "rarity": 3,
+     "image": "images/materials/thefrostemperorsceremony.webp"
+    },
+    {
+     "name": "氷の皇帝の復活",
+     "rarity": 2,
+     "image": "images/materials/thefrostemperorsrevival.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "silverdawn",
+    "starsealededict",
+    "wintersheavyheart",
+    "breezebornerefrain",
+    "songofthevigil"
+   ]
+  },
+  {
+   "id": "wolfhook",
+   "kind": "specialty",
+   "region": "モンド",
+   "source": "推奨：奔狼領で採集",
+   "tiers": [
+    {
+     "name": "ググプラム",
+     "rarity": 0,
+     "image": "images/materials/wolfhook.webp"
+    }
+   ],
+   "characters": [
+    "varka",
+    "mika",
+    "razor"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "valberry",
+   "kind": "specialty",
+   "region": "モンド",
+   "source": "推奨：望風山地で採集",
+   "tiers": [
+    {
+     "name": "ヴァルベリー",
+     "rarity": 0,
+     "image": "images/materials/valberry.webp"
+    }
+   ],
+   "characters": [
+    "rosaria",
+    "lisa",
+    "noelle"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "cecilia",
+   "kind": "specialty",
+   "region": "モンド",
+   "source": "推奨：星拾いの崖で採集",
+   "tiers": [
+    {
+     "name": "セシリアの花",
+     "rarity": 0,
+     "image": "images/materials/cecilia.webp"
+    }
+   ],
+   "characters": [
+    "albedo",
+    "venti"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "windwheelaster",
+   "kind": "specialty",
+   "region": "モンド",
+   "source": "風立ちの地の七天神像付近で採集",
+   "tiers": [
+    {
+     "name": "風車アスター",
+     "rarity": 0,
+     "image": "images/materials/windwheelaster.webp"
+    }
+   ],
+   "characters": [
+    "traveler",
+    "bennett",
+    "sucrose"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "philanemomushroom",
+   "kind": "specialty",
+   "region": "モンド",
+   "source": "屋根の下で採集",
+   "tiers": [
+    {
+     "name": "慕風のマッシュルーム",
+     "rarity": 0,
+     "image": "images/materials/philanemomushroom.webp"
+    }
+   ],
+   "characters": [
+    "klee",
+    "mona",
+    "barbara"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "jueyunchili",
+   "kind": "specialty",
+   "region": "璃月",
+   "source": "推奨：軽策荘で採集",
+   "tiers": [
+    {
+     "name": "絶雲の唐辛子",
+     "rarity": 0,
+     "image": "images/materials/jueyunchili.webp"
+    }
+   ],
+   "characters": [
+    "yaoyao",
+    "xiangling"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "noctilucousjade",
+   "kind": "specialty",
+   "region": "璃月",
+   "source": "璃月の洞窟内で採集",
+   "tiers": [
+    {
+     "name": "夜泊石",
+     "rarity": 0,
+     "image": "images/materials/noctilucousjade.webp"
+    }
+   ],
+   "characters": [
+    "yanfei",
+    "beidou"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "silkflower",
+   "kind": "specialty",
+   "region": "璃月",
+   "source": "璃月港の玉京台付近で採集",
+   "tiers": [
+    {
+     "name": "霓裳花",
+     "rarity": 0,
+     "image": "images/materials/silkflower.webp"
+    }
+   ],
+   "characters": [
+    "hutao",
+    "xingqiu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "glazelily",
+   "kind": "specialty",
+   "region": "璃月",
+   "source": "推奨：璃月港の玉京台付近で採集",
+   "tiers": [
+    {
+     "name": "琉璃百合",
+     "rarity": 0,
+     "image": "images/materials/glazelily.webp"
+    }
+   ],
+   "characters": [
+    "zibai",
+    "yunjin",
+    "ningguang"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "qingxin",
+   "kind": "specialty",
+   "region": "璃月",
+   "source": "推奨：絶雲の間で採集",
+   "tiers": [
+    {
+     "name": "清心",
+     "rarity": 0,
+     "image": "images/materials/qingxin.webp"
+    }
+   ],
+   "characters": [
+    "shenhe",
+    "xiao",
+    "ganyu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "starconch",
+   "kind": "specialty",
+   "region": "璃月",
+   "source": "璃月の海辺で採集",
+   "tiers": [
+    {
+     "name": "星螺",
+     "rarity": 0,
+     "image": "images/materials/starconch.webp"
+    }
+   ],
+   "characters": [
+    "yelan",
+    "tartaglia",
+    "gaming"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "violetgrass",
+   "kind": "specialty",
+   "region": "璃月",
+   "source": "璃月の崖で採集",
+   "tiers": [
+    {
+     "name": "琉璃袋",
+     "rarity": 0,
+     "image": "images/materials/violetgrass.webp"
+    }
+   ],
+   "characters": [
+    "baizhu",
+    "qiqi",
+    "xinyan"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "smalllampgrass",
+   "kind": "specialty",
+   "region": "モンド",
+   "source": "推奨：奔狼領で採集",
+   "tiers": [
+    {
+     "name": "イグサ",
+     "rarity": 0,
+     "image": "images/materials/smalllampgrass.webp"
+    }
+   ],
+   "characters": [
+    "diluc",
+    "amber",
+    "fischl"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "callalily",
+   "kind": "specialty",
+   "region": "モンド",
+   "source": "湖岸で採集",
+   "tiers": [
+    {
+     "name": "ドドリアン",
+     "rarity": 0,
+     "image": "images/materials/callalily.webp"
+    }
+   ],
+   "characters": [
+    "dahlia",
+    "diona",
+    "kaeya"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "dandelionseed",
+   "kind": "specialty",
+   "region": "モンド",
+   "source": "推奨：モンド城門で採集",
+   "tiers": [
+    {
+     "name": "蒲公英の種",
+     "rarity": 0,
+     "image": "images/materials/dandelionseed.webp"
+    }
+   ],
+   "characters": [
+    "eula",
+    "jean"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "corlapis",
+   "kind": "specialty",
+   "region": "璃月",
+   "source": "璃月の崖の下で採集",
+   "tiers": [
+    {
+     "name": "石珀",
+     "rarity": 0,
+     "image": "images/materials/corlapis.webp"
+    }
+   ],
+   "characters": [
+    "zhongli",
+    "keqing",
+    "chongyun"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "onikabuto",
+   "kind": "specialty",
+   "region": "稲妻",
+   "source": "推奨：鳴神島で採集",
+   "tiers": [
+    {
+     "name": "オニカブトムシ",
+     "rarity": 0,
+     "image": "images/materials/onikabuto.webp"
+    }
+   ],
+   "characters": [
+    "aratakiitto",
+    "shikanoinheizou"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "sakurabloom",
+   "kind": "specialty",
+   "region": "稲妻",
+   "source": "推奨：鳴神島で採集",
+   "tiers": [
+    {
+     "name": "緋櫻毬",
+     "rarity": 0,
+     "image": "images/materials/sakurabloom.webp"
+    }
+   ],
+   "characters": [
+    "kamisatoayato",
+    "kamisatoayaka"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "crystalmarrow",
+   "kind": "specialty",
+   "region": "稲妻",
+   "source": "推奨：ヤシオリ島で採集",
+   "tiers": [
+    {
+     "name": "晶化骨髄",
+     "rarity": 0,
+     "image": "images/materials/crystalmarrow.webp"
+    }
+   ],
+   "characters": [
+    "aloy",
+    "sayu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "dendrobium",
+   "kind": "specialty",
+   "region": "稲妻",
+   "source": "推奨：名椎の浜で採集",
+   "tiers": [
+    {
+     "name": "血石華",
+     "rarity": 0,
+     "image": "images/materials/dendrobium.webp"
+    }
+   ],
+   "characters": [
+    "chiori",
+    "kujousara"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "nakuweed",
+   "kind": "specialty",
+   "region": "稲妻",
+   "source": "推奨：たたら砂で採集",
+   "tiers": [
+    {
+     "name": "鳴草",
+     "rarity": 0,
+     "image": "images/materials/nakuweed.webp"
+    }
+   ],
+   "characters": [
+    "yoimiya",
+    "kukishinobu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "seaganoderma",
+   "kind": "specialty",
+   "region": "稲妻",
+   "source": "稲妻海域で採集",
+   "tiers": [
+    {
+     "name": "ウミレイシ",
+     "rarity": 0,
+     "image": "images/materials/seaganoderma.webp"
+    }
+   ],
+   "characters": [
+    "yumemizukimizuki",
+    "yaemiko",
+    "kazuha"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "sangopearl",
+   "kind": "specialty",
+   "region": "稲妻",
+   "source": "推奨：海祇島で採集",
+   "tiers": [
+    {
+     "name": "珊瑚真珠",
+     "rarity": 0,
+     "image": "images/materials/sangopearl.webp"
+    }
+   ],
+   "characters": [
+    "sangonomiyakokomi",
+    "gorou"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "amakumofruit",
+   "kind": "specialty",
+   "region": "稲妻",
+   "source": "推奨：セイライ島で採集",
+   "tiers": [
+    {
+     "name": "天雲草の実",
+     "rarity": 0,
+     "image": "images/materials/amakumofruit.webp"
+    }
+   ],
+   "characters": [
+    "raiden",
+    "kirara"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "fluorescentfungus",
+   "kind": "specialty",
+   "region": "稲妻",
+   "source": "推奨：鶴観で採集",
+   "tiers": [
+    {
+     "name": "ユウトウタケ",
+     "rarity": 0,
+     "image": "images/materials/fluorescentfungus.webp"
+    }
+   ],
+   "characters": [
+    "thoma"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "rukkhashavamushrooms",
+   "kind": "specialty",
+   "region": "スメール",
+   "source": "推奨：アシャヴァンレルムで採集",
+   "tiers": [
+    {
+     "name": "ルッカデヴァータダケ",
+     "rarity": 0,
+     "image": "images/materials/rukkhashavamushrooms.webp"
+    }
+   ],
+   "characters": [
+    "wanderer",
+    "collei"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "padisarah",
+   "kind": "specialty",
+   "region": "スメール",
+   "source": "スメールシティ付近で採集",
+   "tiers": [
+    {
+     "name": "パティサラ",
+     "rarity": 0,
+     "image": "images/materials/padisarah.webp"
+    }
+   ],
+   "characters": [
+    "nilou"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "nilotpalalotus",
+   "kind": "specialty",
+   "region": "スメール",
+   "source": "スメールの水域で採集",
+   "tiers": [
+    {
+     "name": "サウマラタ蓮",
+     "rarity": 0,
+     "image": "images/materials/nilotpalalotus.webp"
+    }
+   ],
+   "characters": [
+    "tighnari",
+    "layla"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "kalpalatalotus",
+   "kind": "specialty",
+   "region": "スメール",
+   "source": "スメールの山で採集",
+   "tiers": [
+    {
+     "name": "カルパラタ蓮",
+     "rarity": 0,
+     "image": "images/materials/kalpalatalotus.webp"
+    }
+   ],
+   "characters": [
+    "nahida",
+    "dori"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "hennaberry",
+   "kind": "specialty",
+   "region": "スメール",
+   "source": "スメールの砂漠で採集",
+   "tiers": [
+    {
+     "name": "赤念の実",
+     "rarity": 0,
+     "image": "images/materials/hennaberry.webp"
+    }
+   ],
+   "characters": [
+    "faruzan",
+    "candace"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "sandgreasepupa",
+   "kind": "specialty",
+   "region": "スメール",
+   "source": "スメールの砂漠で採集",
+   "tiers": [
+    {
+     "name": "砂脂蛹",
+     "rarity": 0,
+     "image": "images/materials/sandgreasepupa.webp"
+    }
+   ],
+   "characters": [
+    "dehya",
+    "alhaitham"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "mourningflower",
+   "kind": "specialty",
+   "region": "スメール",
+   "source": "スメールの砂漠で採集",
+   "tiers": [
+    {
+     "name": "悼霊花",
+     "rarity": 0,
+     "image": "images/materials/mourningflower.webp"
+    }
+   ],
+   "characters": [
+    "kaveh"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "trishiraite",
+   "kind": "specialty",
+   "region": "スメール",
+   "source": "スメールの砂漠で採集",
+   "tiers": [
+    {
+     "name": "サングイト",
+     "rarity": 0,
+     "image": "images/materials/trishiraite.webp"
+    }
+   ],
+   "characters": [
+    "sethos"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "scarab",
+   "kind": "specialty",
+   "region": "スメール",
+   "source": "スメールの砂漠にある遺跡で採集",
+   "tiers": [
+    {
+     "name": "聖金虫",
+     "rarity": 0,
+     "image": "images/materials/scarab.webp"
+    }
+   ],
+   "characters": [
+    "cyno"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "berylconch",
+   "kind": "specialty",
+   "region": "フォンテーヌ",
+   "source": "推奨：サラシア海原で採集",
+   "tiers": [
+    {
+     "name": "蒼晶螺",
+     "rarity": 0,
+     "image": "images/materials/berylconch.webp"
+    }
+   ],
+   "characters": [
+    "escoffier",
+    "charlotte"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "romaritimeflower",
+   "kind": "specialty",
+   "region": "フォンテーヌ",
+   "source": "推奨：サラシア海原で採集",
+   "tiers": [
+    {
+     "name": "ロマリタイムフラワー",
+     "rarity": 0,
+     "image": "images/materials/romaritimeflower.webp"
+    }
+   ],
+   "characters": [
+    "sigewinne",
+    "freminet"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "lumidoucebell",
+   "kind": "specialty",
+   "region": "フォンテーヌ",
+   "source": "フォンテーヌ廷の北部で採集",
+   "tiers": [
+    {
+     "name": "ルミドゥースベル",
+     "rarity": 0,
+     "image": "images/materials/lumidoucebell.webp"
+    }
+   ],
+   "characters": [
+    "chevreuse",
+    "lynette"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "rainbowrose",
+   "kind": "specialty",
+   "region": "フォンテーヌ",
+   "source": "推奨：ベリル地区で採集",
+   "tiers": [
+    {
+     "name": "レインボーローズ",
+     "rarity": 0,
+     "image": "images/materials/rainbowrose.webp"
+    }
+   ],
+   "characters": [
+    "arlecchino",
+    "lyney"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "lumitoile",
+   "kind": "specialty",
+   "region": "フォンテーヌ",
+   "source": "推奨：リフィー地区で採集",
+   "tiers": [
+    {
+     "name": "ルエトワール",
+     "rarity": 0,
+     "image": "images/materials/lumitoile.webp"
+    }
+   ],
+   "characters": [
+    "clorinde",
+    "neuvillette"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "lakelightlily",
+   "kind": "specialty",
+   "region": "フォンテーヌ",
+   "source": "推奨：エリニュス山林地区で採集",
+   "tiers": [
+    {
+     "name": "湖光の鈴蘭",
+     "rarity": 0,
+     "image": "images/materials/lakelightlily.webp"
+    }
+   ],
+   "characters": [
+    "emilie",
+    "furina"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "subdetectionunit",
+   "kind": "specialty",
+   "region": "フォンテーヌ",
+   "source": "推奨：フォンテーヌ運動エネルギー工学科学研究院地区で採集",
+   "tiers": [
+    {
+     "name": "探測ユニット·子機",
+     "rarity": 0,
+     "image": "images/materials/subdetectionunit.webp"
+    }
+   ],
+   "characters": [
+    "sandrone",
+    "wriothesley"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "springofthefirstdewdrop",
+   "kind": "specialty",
+   "region": "フォンテーヌ",
+   "source": "推奨：モルテ地区の水中で採集",
+   "tiers": [
+    {
+     "name": "初露の源",
+     "rarity": 0,
+     "image": "images/materials/springofthefirstdewdrop.webp"
+    }
+   ],
+   "characters": [
+    "navia"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "clearwaterjade",
+   "kind": "specialty",
+   "region": "璃月",
+   "source": "野外で採集",
+   "tiers": [
+    {
+     "name": "清水玉",
+     "rarity": 0,
+     "image": "images/materials/clearwaterjade.webp"
+    }
+   ],
+   "characters": [
+    "xianyun",
+    "lanyan"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "sprayfeathergill",
+   "kind": "specialty",
+   "region": "ナタ",
+   "source": "推奨：トヤック源泉地で採集",
+   "tiers": [
+    {
+     "name": "波しぶきのエラ",
+     "rarity": 0,
+     "image": "images/materials/sprayfeathergill.webp"
+    }
+   ],
+   "characters": [
+    "mualani"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "brilliantchrysanthemum",
+   "kind": "specialty",
+   "region": "ナタ",
+   "source": "推奨：ウィッツトリの丘で採集",
+   "tiers": [
+    {
+     "name": "シャクギク",
+     "rarity": 0,
+     "image": "images/materials/brilliantchrysanthemum.webp"
+    }
+   ],
+   "characters": [
+    "xilonen"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "quenepaberry",
+   "kind": "specialty",
+   "region": "ナタ",
+   "source": "推奨：コアテペック山で採集",
+   "tiers": [
+    {
+     "name": "ケネパベリー",
+     "rarity": 0,
+     "image": "images/materials/quenepaberry.webp"
+    }
+   ],
+   "characters": [
+    "citlali",
+    "kachina"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "saurianclawsucculent",
+   "kind": "specialty",
+   "region": "ナタ",
+   "source": "推奨：硫晶の支脈で採集",
+   "tiers": [
+    {
+     "name": "サウリアンサキュレント",
+     "rarity": 0,
+     "image": "images/materials/saurianclawsucculent.webp"
+    }
+   ],
+   "characters": [
+    "kinich",
+    "ifa"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "glowinghornshroom",
+   "kind": "specialty",
+   "region": "ナタ",
+   "source": "推奨：テスカテペトン山脈で採集",
+   "tiers": [
+    {
+     "name": "蛍光ツノキノコ",
+     "rarity": 0,
+     "image": "images/materials/glowinghornshroom.webp"
+    }
+   ],
+   "characters": [
+    "ineffa",
+    "ororon"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "witheringpurpurbloom",
+   "kind": "specialty",
+   "region": "ナタ",
+   "source": "推奨：オシカ・ナタで採集",
+   "tiers": [
+    {
+     "name": "枯れ紫菖",
+     "rarity": 0,
+     "image": "images/materials/witheringpurpurbloom.webp"
+    }
+   ],
+   "characters": [
+    "mavuika",
+    "chasca"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "skysplitgembloom",
+   "kind": "specialty",
+   "region": "ナタ",
+   "source": "推奨：アトクパンの大地で採集",
+   "tiers": [
+    {
+     "name": "岩裂の花",
+     "rarity": 0,
+     "image": "images/materials/skysplitgembloom.webp"
+    }
+   ],
+   "characters": [
+    "skirk",
+    "varesa"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "dracolite",
+   "kind": "specialty",
+   "region": "ナタ",
+   "source": "推奨：アトクパンの大地で採集",
+   "tiers": [
+    {
+     "name": "琉鱗石",
+     "rarity": 0,
+     "image": "images/materials/dracolite.webp"
+    }
+   ],
+   "characters": [
+    "iansan"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "portablebearing",
+   "kind": "specialty",
+   "region": "ナド・クライ",
+   "source": "青い琥珀付近で採集",
+   "tiers": [
+    {
+     "name": "携行型ベアリング",
+     "rarity": 0,
+     "image": "images/materials/portablebearing.webp"
+    }
+   ],
+   "characters": [
+    "jahoda",
+    "aino"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "frostlampflower",
+   "kind": "specialty",
+   "region": "ナド・クライ",
+   "source": "推奨：夜明かしの墓で採集",
+   "tiers": [
+    {
+     "name": "フロストランプ",
+     "rarity": 0,
+     "image": "images/materials/frostlampflower.webp"
+    }
+   ],
+   "characters": [
+    "durin",
+    "flins"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "moonfallsilver",
+   "kind": "specialty",
+   "region": "ナド・クライ",
+   "source": "ヒーシ島で採集",
+   "tiers": [
+    {
+     "name": "月落銀",
+     "rarity": 0,
+     "image": "images/materials/moonfallsilver.webp"
+    }
+   ],
+   "characters": [
+    "nefer",
+    "lauma"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "wintericelea",
+   "kind": "specialty",
+   "region": "ナド・クライ",
+   "source": "エンブラの柱で採集",
+   "tiers": [
+    {
+     "name": "ヴィンテル草",
+     "rarity": 0,
+     "image": "images/materials/wintericelea.webp"
+    }
+   ],
+   "characters": [
+    "columbina",
+    "prune"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "pineamber",
+   "kind": "specialty",
+   "region": "ナド・クライ",
+   "source": "厄影の沼地で採集",
+   "tiers": [
+    {
+     "name": "琥珀香",
+     "rarity": 0,
+     "image": "images/materials/pineamber.webp"
+    }
+   ],
+   "characters": [
+    "nicole",
+    "illuga"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "etherwingmoth",
+   "kind": "specialty",
+   "region": "モンド",
+   "source": "推奨：風止みの山、空の神殿で採集",
+   "tiers": [
+    {
+     "name": "フェザーモス",
+     "rarity": 0,
+     "image": "images/materials/etherwingmoth.webp"
+    }
+   ],
+   "characters": [
+    "lohen",
+    "linnea"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "fairywormwood",
+   "kind": "specialty",
+   "region": "スネージナヤ",
+   "source": "推奨：テプロオアシスで採集",
+   "tiers": [
+    {
+     "name": "フェイヨモギ",
+     "rarity": 0,
+     "image": "images/materials/fairywormwood.webp"
+    }
+   ],
+   "characters": [
+    "anastasya",
+    "valeriy"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "kristallfold",
+   "kind": "specialty",
+   "region": "スネージナヤ",
+   "source": "推奨：ノヴォキッチェヴ市街地で採集",
+   "tiers": [
+    {
+     "name": "晶石カサキノコ",
+     "rarity": 0,
+     "image": "images/materials/kristallfold.webp"
+    }
+   ],
+   "characters": [
+    "mitya"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "frostfairyflower",
+   "kind": "specialty",
+   "region": "スネージナヤ",
+   "source": "推奨：スネージナヤ・グラード付近で採集",
+   "tiers": [
+    {
+     "name": "フロストフラワー",
+     "rarity": 0,
+     "image": "images/materials/frostfairyflower.webp"
+    }
+   ],
+   "characters": [
+    "vodyanitsa",
+    "odette"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "flockingweed",
+   "kind": "specialty",
+   "region": "スネージナヤ",
+   "source": "推奨：霜つく峰で採集",
+   "tiers": [
+    {
+     "name": "フロック草",
+     "rarity": 0,
+     "image": "images/materials/flockingweed.webp"
+    }
+   ],
+   "characters": [
+    "danica",
+    "alyosha"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "goldenfern",
+   "kind": "specialty",
+   "region": "スネージナヤ",
+   "source": "推奨：焔翼の谷で採集",
+   "tiers": [
+    {
+     "name": "ザラトイアリャーク",
+     "rarity": 0,
+     "image": "images/materials/goldenfern.webp"
+    }
+   ],
+   "characters": [
+    "vesna"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "hurricaneseed",
+   "kind": "boss",
+   "source": "無相の風（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "暴風の種",
+     "rarity": 4,
+     "image": "images/materials/hurricaneseed.webp"
+    }
+   ],
+   "characters": [
+    "jean",
+    "venti",
+    "sucrose"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "lightningprism",
+   "kind": "boss",
+   "source": "無相の雷（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "雷光のプリズム",
+     "rarity": 4,
+     "image": "images/materials/lightningprism.webp"
+    }
+   ],
+   "characters": [
+    "keqing",
+    "lisa",
+    "razor",
+    "beidou",
+    "fischl"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "basaltpillar",
+   "kind": "boss",
+   "source": "無相の岩（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "玄岩の塔",
+     "rarity": 4,
+     "image": "images/materials/basaltpillar.webp"
+    }
+   ],
+   "characters": [
+    "albedo",
+    "zhongli",
+    "ningguang",
+    "noelle"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "hoarfrostcore",
+   "kind": "boss",
+   "source": "急凍樹（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "極寒のコア",
+     "rarity": 4,
+     "image": "images/materials/hoarfrostcore.webp"
+    }
+   ],
+   "characters": [
+    "ganyu",
+    "qiqi",
+    "rosaria",
+    "diona",
+    "kaeya",
+    "chongyun"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "everflameseed",
+   "kind": "boss",
+   "source": "爆炎樹（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "常燃の火種",
+     "rarity": 4,
+     "image": "images/materials/everflameseed.webp"
+    }
+   ],
+   "characters": [
+    "diluc",
+    "klee",
+    "xinyan",
+    "amber",
+    "xiangling",
+    "bennett"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "cleansingheart",
+   "kind": "boss",
+   "source": "純水精霊（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "浄水の心",
+     "rarity": 4,
+     "image": "images/materials/cleansingheart.webp"
+    }
+   ],
+   "characters": [
+    "tartaglia",
+    "mona",
+    "barbara",
+    "xingqiu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "juvenilejade",
+   "kind": "boss",
+   "source": "エンシェントヴィシャップ·岩（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "未熟の玉石",
+     "rarity": 4,
+     "image": "images/materials/juvenilejade.webp"
+    }
+   ],
+   "characters": [
+    "xiao",
+    "hutao",
+    "yanfei"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "crystallinebloom",
+   "kind": "boss",
+   "source": "無相の氷（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "凝結の華",
+     "rarity": 4,
+     "image": "images/materials/crystallinebloom.webp"
+    }
+   ],
+   "characters": [
+    "aloy",
+    "eula"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "marionettecore",
+   "kind": "boss",
+   "source": "魔偶剣鬼（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "魔偶の芯",
+     "rarity": 4,
+     "image": "images/materials/marionettecore.webp"
+    }
+   ],
+   "characters": [
+    "kazuha",
+    "sayu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "perpetualheart",
+   "kind": "boss",
+   "source": "恒常からくり陣形（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "恒常からくりの芯",
+     "rarity": 4,
+     "image": "images/materials/perpetualheart.webp"
+    }
+   ],
+   "characters": [
+    "kamisatoayaka",
+    "gorou"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "smolderingpearl",
+   "kind": "boss",
+   "source": "無相の炎（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "陰燃の珠",
+     "rarity": 4,
+     "image": "images/materials/smolderingpearl.webp"
+    }
+   ],
+   "characters": [
+    "yoimiya",
+    "thoma"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "dewofrepudiation",
+   "kind": "boss",
+   "source": "無相の水（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "排他の露",
+     "rarity": 4,
+     "image": "images/materials/dewofrepudiation.webp"
+    }
+   ],
+   "characters": [
+    "kamisatoayato",
+    "sangonomiyakokomi"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "stormbeads",
+   "kind": "boss",
+   "source": "雷音権現（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "雷霆の念珠",
+     "rarity": 4,
+     "image": "images/materials/stormbeads.webp"
+    }
+   ],
+   "characters": [
+    "raiden",
+    "kujousara"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "riftbornregalia",
+   "kind": "boss",
+   "source": "黄金王獣（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "獣域王器",
+     "rarity": 4,
+     "image": "images/materials/riftbornregalia.webp"
+    }
+   ],
+   "characters": [
+    "aratakiitto",
+    "yunjin"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "dragonheirsfalsefin",
+   "kind": "boss",
+   "source": "アビサルヴィシャップの群れ（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "ドラゴエアのニセヒレ",
+     "rarity": 4,
+     "image": "images/materials/dragonheirsfalsefin.webp"
+    }
+   ],
+   "characters": [
+    "yaemiko",
+    "shenhe"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "runicfang",
+   "kind": "boss",
+   "source": "遺跡サーペント（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "符文の歯車",
+     "rarity": 4,
+     "image": "images/materials/runicfang.webp"
+    }
+   ],
+   "characters": [
+    "yelan",
+    "shikanoinheizou",
+    "kukishinobu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "majestichookedbeak",
+   "kind": "boss",
+   "source": "マッシュラプトル（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "茸王の鉤状のくちばし",
+     "rarity": 4,
+     "image": "images/materials/majestichookedbeak.webp"
+    }
+   ],
+   "characters": [
+    "tighnari",
+    "collei"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "thunderclapfruitcore",
+   "kind": "boss",
+   "source": "迅電樹（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "隠雷の実",
+     "rarity": 4,
+     "image": "images/materials/thunderclapfruitcore.webp"
+    }
+   ],
+   "characters": [
+    "cyno",
+    "dori"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "perpetualcaliber",
+   "kind": "boss",
+   "source": "兆載永劫ドレイク（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "永続コア",
+     "rarity": 4,
+     "image": "images/materials/perpetualcaliber.webp"
+    }
+   ],
+   "characters": [
+    "wanderer",
+    "nilou",
+    "layla"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "lightguidingtetrahedron",
+   "kind": "boss",
+   "source": "半永久統制マトリックス（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "導光四面体",
+     "rarity": 4,
+     "image": "images/materials/lightguidingtetrahedron.webp"
+    }
+   ],
+   "characters": [
+    "dehya",
+    "faruzan",
+    "candace"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "quelledcreeper",
+   "kind": "boss",
+   "source": "無相の草（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "滅諍の蔓",
+     "rarity": 4,
+     "image": "images/materials/quelledcreeper.webp"
+    }
+   ],
+   "characters": [
+    "nahida",
+    "kaveh",
+    "yaoyao"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "pseudostamens",
+   "kind": "boss",
+   "source": "風蝕ウェネト（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "蒼礫蕊羽",
+     "rarity": 4,
+     "image": "images/materials/pseudostamens.webp"
+    }
+   ],
+   "characters": [
+    "alhaitham",
+    "mika"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "evergloomring",
+   "kind": "boss",
+   "source": "深罪の浸礼者（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "常闇の輪",
+     "rarity": 4,
+     "image": "images/materials/evergloomring.webp"
+    }
+   ],
+   "characters": [
+    "baizhu",
+    "kirara"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "artificedspareclockworkcomponentcoppelia",
+   "kind": "boss",
+   "source": "「氷風組曲」（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "奇械部品·コッペリア",
+     "rarity": 4,
+     "image": "images/materials/artificedspareclockworkcomponentcoppelia.webp"
+    }
+   ],
+   "characters": [
+    "chiori",
+    "lynette"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "artificedspareclockworkcomponentcoppelius",
+   "kind": "boss",
+   "source": "「氷風組曲」（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "奇械部品·コペリウス",
+     "rarity": 4,
+     "image": "images/materials/artificedspareclockworkcomponentcoppelius.webp"
+    }
+   ],
+   "characters": [
+    "navia",
+    "freminet"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "emperorsresolution",
+   "kind": "boss",
+   "source": "鉄甲熔炎帝王（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "帝王の決断",
+     "rarity": 4,
+     "image": "images/materials/emperorsresolution.webp"
+    }
+   ],
+   "characters": [
+    "lyney",
+    "gaming"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "tourbillondevice",
+   "kind": "boss",
+   "source": "実験用フィールド生成装置（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "「トゥールビヨン装置」",
+     "rarity": 4,
+     "image": "images/materials/tourbillondevice.webp"
+    }
+   ],
+   "characters": [
+    "wriothesley",
+    "charlotte"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "fontemerunihorn",
+   "kind": "boss",
+   "source": "千年真珠の海駿（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "原海駿の角",
+     "rarity": 4,
+     "image": "images/materials/fontemerunihorn.webp"
+    }
+   ],
+   "characters": [
+    "clorinde",
+    "neuvillette",
+    "chevreuse"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "waterthatfailedtotranscend",
+   "kind": "boss",
+   "source": "水形タルパ（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "超越に至らぬ水",
+     "rarity": 4,
+     "image": "images/materials/waterthatfailedtotranscend.webp"
+    }
+   ],
+   "characters": [
+    "sigewinne",
+    "furina"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "cloudseamscale",
+   "kind": "boss",
+   "source": "山隠れの猊獣（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "凝雲の鱗甲",
+     "rarity": 4,
+     "image": "images/materials/cloudseamscale.webp"
+    }
+   ],
+   "characters": [
+    "xianyun",
+    "sethos"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "fragmentofagoldenmelody",
+   "kind": "boss",
+   "source": "魔像レガトゥス（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "金色の旋律の断章",
+     "rarity": 4,
+     "image": "images/materials/fragmentofagoldenmelody.webp"
+    }
+   ],
+   "characters": [
+    "emilie",
+    "arlecchino"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "markofthebindingblessing",
+   "kind": "boss",
+   "source": "暴君·金焔のクク竜（Lv.30以上）からドロップ",
+   "tiers": [
+    {
+     "name": "祝福の縛印",
+     "rarity": 4,
+     "image": "images/materials/markofthebindingblessing.webp"
+    }
+   ],
+   "characters": [
+    "mualani",
+    "ororon"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "overripeflamegranate",
+   "kind": "boss",
+   "source": "山の王·貪食のユムカ竜（Lv.30以上）からドロップ",
+   "tiers": [
+    {
+     "name": "フレイムグレネード·爛熟",
+     "rarity": 4,
+     "image": "images/materials/overripeflamegranate.webp"
+    }
+   ],
+   "characters": [
+    "kinich",
+    "kachina"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "goldinscribedsecretsourcecore",
+   "kind": "boss",
+   "source": "秘源機兵・機巧デバイス（Lv.30以上）からドロップ",
+   "tiers": [
+    {
+     "name": "金紋の刻まれた源核",
+     "rarity": 4,
+     "image": "images/materials/goldinscribedsecretsourcecore.webp"
+    }
+   ],
+   "characters": [
+    "mavuika",
+    "xilonen",
+    "lanyan"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "ensnaringgaze",
+   "kind": "boss",
+   "source": "深遠なるミミックパピラ（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "深遠と絡み合う眼差し",
+     "rarity": 4,
+     "image": "images/materials/ensnaringgaze.webp"
+    }
+   ],
+   "characters": [
+    "skirk",
+    "chasca",
+    "iansan"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "talismanoftheenigmaticland",
+   "kind": "boss",
+   "source": "迷える霊覚の修験者（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "謎土の護符",
+     "rarity": 4,
+     "image": "images/materials/talismanoftheenigmaticland.webp"
+    }
+   ],
+   "characters": [
+    "yumemizukimizuki",
+    "citlali"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "sparklessstatuecore",
+   "kind": "boss",
+   "source": "輝ける溶岩の龍像（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "龍像の無智なるコア",
+     "rarity": 4,
+     "image": "images/materials/sparklessstatuecore.webp"
+    }
+   ],
+   "characters": [
+    "varesa",
+    "ifa"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "secretsourceairflowaccumulator",
+   "kind": "boss",
+   "source": "秘源機兵・統御デバイス（Lv.30以上）からドロップ",
+   "tiers": [
+    {
+     "name": "秘源の蓄圧機",
+     "rarity": 4,
+     "image": "images/materials/secretsourceairflowaccumulator.webp"
+    }
+   ],
+   "characters": [
+    "ineffa",
+    "escoffier",
+    "dahlia"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "precisionkuuvahkistampingdie",
+   "kind": "boss",
+   "source": "ボコボコダック（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "精密クーヴァキダック金型",
+     "rarity": 4,
+     "image": "images/materials/precisionkuuvahkistampingdie.webp"
+    }
+   ],
+   "characters": [
+    "flins",
+    "aino"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "lightbearingscalefeather",
+   "kind": "boss",
+   "source": "集光の幻月蝶（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "採光の鱗羽",
+     "rarity": 4,
+     "image": "images/materials/lightbearingscalefeather.webp"
+    }
+   ],
+   "characters": [
+    "lauma",
+    "jahoda"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "radiantantler",
+   "kind": "boss",
+   "source": "霜夜の空を巡る霊主（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "万照の輝角",
+     "rarity": 4,
+     "image": "images/materials/radiantantler.webp"
+    }
+   ],
+   "characters": [
+    "columbina",
+    "nefer",
+    "prune"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "cyclicmilitarykuuvahkicore",
+   "kind": "boss",
+   "source": "重量級陸巡艦「バトルシップ」（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "軍用循環式クーヴァキコア",
+     "rarity": 4,
+     "image": "images/materials/cyclicmilitarykuuvahkicore.webp"
+    }
+   ],
+   "characters": [
+    "durin",
+    "illuga"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "remnantofthedreadwing",
+   "kind": "boss",
+   "source": "昏き魘夢の主（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "悪夢の枯骸",
+     "rarity": 4,
+     "image": "images/materials/remnantofthedreadwing.webp"
+    }
+   ],
+   "characters": [
+    "nicole",
+    "zibai"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "prismaticseveredtail",
+   "kind": "boss",
+   "source": "集光の月ヤモリ（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "稜光の断尾",
+     "rarity": 4,
+     "image": "images/materials/prismaticseveredtail.webp"
+    }
+   ],
+   "characters": [
+    "lohen",
+    "varka"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "plumeofthefallenwatcher",
+   "kind": "boss",
+   "source": "Lv.30以上の守護者・堕天がドロップ",
+   "tiers": [
+    {
+     "name": "堕天の羽",
+     "rarity": 4,
+     "image": "images/materials/plumeofthefallenwatcher.webp"
+    }
+   ],
+   "characters": [
+    "sandrone",
+    "linnea"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "unscorchedblossombranch",
+   "kind": "boss",
+   "source": "不滅の副産物（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "炎中不滅の枝",
+     "rarity": 4,
+     "image": "images/materials/unscorchedblossombranch.webp"
+    }
+   ],
+   "characters": [
+    "vodyanitsa",
+    "odette"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "severedtailoftheskyroamer",
+   "kind": "boss",
+   "source": "合成獣・フリューゲルレーヴェ（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "空を泳ぐものの尾",
+     "rarity": 4,
+     "image": "images/materials/severedtailoftheskyroamer.webp"
+    }
+   ],
+   "characters": [
+    "valeriy",
+    "alyosha"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "vagabondscrackedarmor",
+   "kind": "boss",
+   "source": "游雪のブレードガーディアン（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "さすらう者のひび割れた鎧",
+     "rarity": 4,
+     "image": "images/materials/vagabondscrackedarmor.webp"
+    }
+   ],
+   "characters": [
+    "vesna"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "shatteredstabilityanchor",
+   "kind": "boss",
+   "source": "波濤の投錨者（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "砕けたアンカー",
+     "rarity": 4,
+     "image": "images/materials/shatteredstabilityanchor.webp"
+    }
+   ],
+   "characters": [
+    "anastasya",
+    "mitya"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "damagedflint",
+   "kind": "boss",
+   "source": "合成獣・シェルスピナー（Lv.30以上）がドロップ",
+   "tiers": [
+    {
+     "name": "欠けた燧石",
+     "rarity": 4,
+     "image": "images/materials/damagedflint.webp"
+    }
+   ],
+   "characters": [
+    "danica"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "dvalinsplume",
+   "kind": "weekly",
+   "source": "風魔龍（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "東風の羽根",
+     "rarity": 5,
+     "image": "images/materials/dvalinsplume.webp"
+    }
+   ],
+   "characters": [
+    "jean",
+    "diluc",
+    "bennett"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "dvalinsclaw",
+   "kind": "weekly",
+   "source": "風魔龍（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "東風の爪",
+     "rarity": 5,
+     "image": "images/materials/dvalinsclaw.webp"
+    }
+   ],
+   "characters": [
+    "lisa",
+    "razor",
+    "xiangling",
+    "noelle"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "dvalinssigh",
+   "kind": "weekly",
+   "source": "風魔龍（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "東風の吐息",
+     "rarity": 5,
+     "image": "images/materials/dvalinssigh.webp"
+    }
+   ],
+   "characters": [
+    "traveleranemo",
+    "travelergeo",
+    "amber",
+    "beidou",
+    "chongyun"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "tailofboreas",
+   "kind": "weekly",
+   "source": "北風の狼（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "北風のしっぽ",
+     "rarity": 5,
+     "image": "images/materials/tailofboreas.webp"
+    }
+   ],
+   "characters": [
+    "travelergeo",
+    "venti",
+    "qiqi",
+    "xingqiu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "ringofboreas",
+   "kind": "weekly",
+   "source": "北風の狼（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "北風のリング",
+     "rarity": 5,
+     "image": "images/materials/ringofboreas.webp"
+    }
+   ],
+   "characters": [
+    "klee",
+    "mona",
+    "keqing",
+    "barbara"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "spiritlocketofboreas",
+   "kind": "weekly",
+   "source": "北風の狼（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "北風の魂箱",
+     "rarity": 5,
+     "image": "images/materials/spiritlocketofboreas.webp"
+    }
+   ],
+   "characters": [
+    "kaeya",
+    "ningguang",
+    "fischl",
+    "sucrose"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "tuskofmonoceroscaeli",
+   "kind": "weekly",
+   "source": "「公子」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "呑天の鯨·只角",
+     "rarity": 5,
+     "image": "images/materials/tuskofmonoceroscaeli.webp"
+    }
+   ],
+   "characters": [
+    "albedo",
+    "zhongli",
+    "xinyan"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "shardofafoullegacy",
+   "kind": "weekly",
+   "source": "「公子」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "魔王の刃·残片",
+     "rarity": 5,
+     "image": "images/materials/shardofafoullegacy.webp"
+    }
+   ],
+   "characters": [
+    "hutao",
+    "tartaglia",
+    "diona"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "shadowofthewarrior",
+   "kind": "weekly",
+   "source": "「公子」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "武煉の魂·孤影",
+     "rarity": 5,
+     "image": "images/materials/shadowofthewarrior.webp"
+    }
+   ],
+   "characters": [
+    "xiao",
+    "ganyu",
+    "rosaria"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "dragonlordscrown",
+   "kind": "weekly",
+   "source": "若陀龍王（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "龍王の冠",
+     "rarity": 5,
+     "image": "images/materials/dragonlordscrown.webp"
+    }
+   ],
+   "characters": [
+    "yoimiya",
+    "eula",
+    "travelerelectro"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "bloodjadebranch",
+   "kind": "weekly",
+   "source": "若陀龍王（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "血玉の枝",
+     "rarity": 5,
+     "image": "images/materials/bloodjadebranch.webp"
+    }
+   ],
+   "characters": [
+    "kamisatoayaka",
+    "dori",
+    "yanfei"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "gildedscale",
+   "kind": "weekly",
+   "source": "若陀龍王（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "鍍金の鱗",
+     "rarity": 5,
+     "image": "images/materials/gildedscale.webp"
+    }
+   ],
+   "characters": [
+    "yelan",
+    "kazuha",
+    "sayu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "moltenmoment",
+   "kind": "weekly",
+   "source": "「淑女」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "溶滅の刻",
+     "rarity": 5,
+     "image": "images/materials/moltenmoment.webp"
+    }
+   ],
+   "characters": [
+    "raiden",
+    "aloy",
+    "gorou"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "hellfirebutterfly",
+   "kind": "weekly",
+   "source": "「淑女」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "獄炎の蝶",
+     "rarity": 5,
+     "image": "images/materials/hellfirebutterfly.webp"
+    }
+   ],
+   "characters": [
+    "shenhe",
+    "sangonomiyakokomi",
+    "thoma"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "ashenheart",
+   "kind": "weekly",
+   "source": "「淑女」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "灰燼の心",
+     "rarity": 5,
+     "image": "images/materials/ashenheart.webp"
+    }
+   ],
+   "characters": [
+    "aratakiitto",
+    "yunjin",
+    "kujousara"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "mudraofthemaleficgeneral",
+   "kind": "weekly",
+   "source": "永遠の守護者（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "凶将の手眼",
+     "rarity": 5,
+     "image": "images/materials/mudraofthemaleficgeneral.webp"
+    }
+   ],
+   "characters": [
+    "cyno",
+    "kamisatoayato",
+    "travelerdendro"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "tearsofthecalamitousgod",
+   "kind": "weekly",
+   "source": "永遠の守護者（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "禍神の禊涙",
+     "rarity": 5,
+     "image": "images/materials/tearsofthecalamitousgod.webp"
+    }
+   ],
+   "characters": [
+    "nilou",
+    "candace",
+    "collei",
+    "kukishinobu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "themeaningofaeons",
+   "kind": "weekly",
+   "source": "永遠の守護者（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "万劫の真意",
+     "rarity": 5,
+     "image": "images/materials/themeaningofaeons.webp"
+    }
+   ],
+   "characters": [
+    "tighnari",
+    "yaemiko",
+    "shikanoinheizou"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "puppetstrings",
+   "kind": "weekly",
+   "source": "正機の神（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "傀儡の糸",
+     "rarity": 5,
+     "image": "images/materials/puppetstrings.webp"
+    }
+   ],
+   "characters": [
+    "dehya",
+    "nahida",
+    "faruzan"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "mirrorofmushin",
+   "kind": "weekly",
+   "source": "正機の神（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "無心の淵鏡",
+     "rarity": 5,
+     "image": "images/materials/mirrorofmushin.webp"
+    }
+   ],
+   "characters": [
+    "xilonen",
+    "alhaitham",
+    "mika",
+    "layla"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "dakasbell",
+   "kind": "weekly",
+   "source": "正機の神（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "空行の虚鈴",
+     "rarity": 5,
+     "image": "images/materials/dakasbell.webp"
+    }
+   ],
+   "characters": [
+    "wanderer",
+    "sethos",
+    "yaoyao"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "worldspanfern",
+   "kind": "weekly",
+   "source": "アペプのオアシス守護者（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "天地に生える蕨",
+     "rarity": 5,
+     "image": "images/materials/worldspanfern.webp"
+    }
+   ],
+   "characters": [
+    "baizhu",
+    "travelerhydro",
+    "freminet"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "primordialgreenbloom",
+   "kind": "weekly",
+   "source": "アペプのオアシス守護者（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "原初のオアシスの初咲き",
+     "rarity": 5,
+     "image": "images/materials/primordialgreenbloom.webp"
+    }
+   ],
+   "characters": [
+    "wriothesley",
+    "lyney",
+    "kaveh"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "everamber",
+   "kind": "weekly",
+   "source": "アペプのオアシス守護者（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "太古の樹海の一瞬",
+     "rarity": 5,
+     "image": "images/materials/everamber.webp"
+    }
+   ],
+   "characters": [
+    "clorinde",
+    "neuvillette",
+    "lynette",
+    "kirara"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "lightlesssilkstring",
+   "kind": "weekly",
+   "source": "呑星の鯨（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "光なき糸",
+     "rarity": 5,
+     "image": "images/materials/lightlesssilkstring.webp"
+    }
+   ],
+   "characters": [
+    "chiori",
+    "navia",
+    "ororon",
+    "charlotte"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "lightlesseyeofthemaelstrom",
+   "kind": "weekly",
+   "source": "呑星の鯨（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "光なき渦の眼",
+     "rarity": 5,
+     "image": "images/materials/lightlesseyeofthemaelstrom.webp"
+    }
+   ],
+   "characters": [
+    "sigewinne",
+    "xianyun",
+    "chevreuse"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "lightlessmass",
+   "kind": "weekly",
+   "source": "呑星の鯨（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "光なき一塊",
+     "rarity": 5,
+     "image": "images/materials/lightlessmass.webp"
+    }
+   ],
+   "characters": [
+    "mualani",
+    "furina",
+    "gaming"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "fadingcandle",
+   "kind": "weekly",
+   "source": "「召使」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "残火の灯燭",
+     "rarity": 5,
+     "image": "images/materials/fadingcandle.webp"
+    }
+   ],
+   "characters": [
+    "yumemizukimizuki",
+    "arlecchino",
+    "kachina"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "silkenfeather",
+   "kind": "weekly",
+   "source": "「召使」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "絹織りの羽",
+     "rarity": 5,
+     "image": "images/materials/silkenfeather.webp"
+    }
+   ],
+   "characters": [
+    "chasca",
+    "emilie",
+    "aino"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "denialandjudgment",
+   "kind": "weekly",
+   "source": "「召使」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "否定と裁決",
+     "rarity": 5,
+     "image": "images/materials/denialandjudgment.webp"
+    }
+   ],
+   "characters": [
+    "citlali",
+    "kinich",
+    "iansan"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "thecornerstoneofstarsandflames",
+   "kind": "weekly",
+   "source": "ナタ地域の任務をクリアした後に獲得",
+   "tiers": [
+    {
+     "name": "星と炎の礎石",
+     "rarity": 5,
+     "image": "images/materials/thecornerstoneofstarsandflames.webp"
+    }
+   ],
+   "characters": [
+    "travelerpyro"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "erodedhorn",
+   "kind": "weekly",
+   "source": "蝕まれし源焔の主（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "蝕滅の焔角",
+     "rarity": 5,
+     "image": "images/materials/erodedhorn.webp"
+    }
+   ],
+   "characters": [
+    "escoffier",
+    "mavuika",
+    "illuga"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "erodedsunfire",
+   "kind": "weekly",
+   "source": "蝕まれし源焔の主（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "蝕滅の陽炎",
+     "rarity": 5,
+     "image": "images/materials/erodedsunfire.webp"
+    }
+   ],
+   "characters": [
+    "durin",
+    "ineffa",
+    "lanyan"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "erodedscalefeather",
+   "kind": "weekly",
+   "source": "蝕まれし源焔の主（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "蝕滅の羽鱗",
+     "rarity": 5,
+     "image": "images/materials/erodedscalefeather.webp"
+    }
+   ],
+   "characters": [
+    "lauma",
+    "varesa",
+    "dahlia"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "ascendedsampleknight",
+   "kind": "weekly",
+   "source": "扉に通ずる対局（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "昇揚のサンプル「ナイト」",
+     "rarity": 5,
+     "image": "images/materials/ascendedsampleknight.webp"
+    }
+   ],
+   "characters": [
+    "lohen",
+    "skirk",
+    "jahoda"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "ascendedsamplerook",
+   "kind": "weekly",
+   "source": "扉に通ずる対局（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "昇揚のサンプル「ルーク」",
+     "rarity": 5,
+     "image": "images/materials/ascendedsamplerook.webp"
+    }
+   ],
+   "characters": [
+    "varka",
+    "nefer",
+    "ifa"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "ascendedsamplequeen",
+   "kind": "weekly",
+   "source": "扉に通ずる対局（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "昇揚のサンプル「王族」",
+     "rarity": 5,
+     "image": "images/materials/ascendedsamplequeen.webp"
+    }
+   ],
+   "characters": [
+    "zibai",
+    "flins",
+    "travelercryo"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "maskofthevirtuousdoctor",
+   "kind": "weekly",
+   "source": "「博士」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "賢医の仮面",
+     "rarity": 5,
+     "image": "images/materials/maskofthevirtuousdoctor.webp"
+    }
+   ],
+   "characters": [
+    "mitya",
+    "columbina",
+    "prune"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "madmansrestraint",
+   "kind": "weekly",
+   "source": "「博士」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "狂人の束縛",
+     "rarity": 5,
+     "image": "images/materials/madmansrestraint.webp"
+    }
+   ],
+   "characters": [
+    "vodyanitsa",
+    "sandrone"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "elixiroftheheretic",
+   "kind": "weekly",
+   "source": "「博士」（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "異端の薬瓶",
+     "rarity": 5,
+     "image": "images/materials/elixiroftheheretic.webp"
+    }
+   ],
+   "characters": [
+    "linnea",
+    "alyosha"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "counterfeitresin",
+   "kind": "weekly",
+   "source": "ドットーレ（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "偽りの樹脂",
+     "rarity": 5,
+     "image": "images/materials/counterfeitresin.webp"
+    }
+   ],
+   "characters": [
+    "nicole",
+    "valeriy"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "twistedwitheredbranch",
+   "kind": "weekly",
+   "source": "ドットーレ（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "歪曲した枯れ枝",
+     "rarity": 5,
+     "image": "images/materials/twistedwitheredbranch.webp"
+    }
+   ],
+   "characters": [
+    "danica",
+    "odette"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "profanedsprout",
+   "kind": "weekly",
+   "source": "ドットーレ（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "冒涜の新芽",
+     "rarity": 5,
+     "image": "images/materials/profanedsprout.webp"
+    }
+   ],
+   "characters": [
+    "vesna"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "effulgentillusionscrown",
+   "kind": "weekly",
+   "source": "永久超越統制マトリックス（Lv.70以上）挑戦報酬",
+   "tiers": [
+    {
+     "name": "光溢れる幻影の冠",
+     "rarity": 5,
+     "image": "images/materials/effulgentillusionscrown.webp"
+    }
+   ],
+   "characters": [
+    "anastasya"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "slimeconcentrate",
+   "kind": "enemy",
+   "source": "スライムがドロップ",
+   "tiers": [
+    {
+     "name": "スライムのピュレ",
+     "rarity": 3,
+     "image": "images/materials/slimeconcentrate.webp"
+    },
+    {
+     "name": "スライムの分泌物",
+     "rarity": 2,
+     "image": "images/materials/slimesecretions.webp"
+    },
+    {
+     "name": "スライムの液体",
+     "rarity": 1,
+     "image": "images/materials/slimecondensate.webp"
+    }
+   ],
+   "characters": [
+    "columbina",
+    "aratakiitto",
+    "xiao",
+    "zhongli",
+    "venti",
+    "gaming",
+    "yaoyao",
+    "lisa",
+    "xiangling"
+   ],
+   "weapons": [
+    "staffofhoma",
+    "skywardblade",
+    "skywardpride",
+    "lostprayertothesacredwinds",
+    "amosbow",
+    "talkingstick",
+    "missivewindspear",
+    "luxurioussealord",
+    "alleyhunter",
+    "snowtombedstarsilver",
+    "theflute",
+    "theblacksword",
+    "royalgreatsword",
+    "favoniuslance",
+    "mappamare",
+    "sacrificialbow",
+    "harbingerofdawn",
+    "whiteirongreatsword",
+    "magicguide",
+    "sharpshootersoath",
+    "oldmercspal",
+    "wastergreatsword"
+   ]
+  },
+  {
+   "id": "ominousmask",
+   "kind": "enemy",
+   "source": "ヒルチャールがドロップ",
+   "tiers": [
+    {
+     "name": "不吉な仮面",
+     "rarity": 3,
+     "image": "images/materials/ominousmask.webp"
+    },
+    {
+     "name": "汚れた仮面",
+     "rarity": 2,
+     "image": "images/materials/stainedmask.webp"
+    },
+    {
+     "name": "破損した仮面",
+     "rarity": 1,
+     "image": "images/materials/damagedmask.webp"
+    }
+   ],
+   "characters": [
+    "eula",
+    "jean",
+    "traveler",
+    "yunjin",
+    "kujousara",
+    "razor",
+    "xingqiu",
+    "noelle",
+    "chongyun"
+   ],
+   "weapons": [
+    "songofbrokenpines",
+    "summitshaper",
+    "memoryofdust",
+    "ringofyaxche",
+    "wolffang",
+    "cinnabarspindle",
+    "dodocotales",
+    "royallongsword",
+    "prototypearchaic",
+    "prototypestarglitter",
+    "thewidsith",
+    "eyeofperception",
+    "rust",
+    "darkironsword",
+    "debateclub",
+    "otherworldlystory",
+    "slingshot",
+    "pocketgrimoire",
+    "apprenticesnotes"
+   ]
+  },
+  {
+   "id": "forbiddencursescroll",
+   "kind": "enemy",
+   "source": "ヒルチャールシャーマンがドロップ",
+   "tiers": [
+    {
+     "name": "禁呪の絵巻",
+     "rarity": 3,
+     "image": "images/materials/forbiddencursescroll.webp"
+    },
+    {
+     "name": "封魔の絵巻",
+     "rarity": 2,
+     "image": "images/materials/sealedscroll.webp"
+    },
+    {
+     "name": "占いの絵巻",
+     "rarity": 1,
+     "image": "images/materials/diviningscroll.webp"
+    }
+   ],
+   "characters": [
+    "xianyun",
+    "cyno",
+    "yoimiya",
+    "albedo",
+    "traveleranemo",
+    "travelergeo",
+    "klee",
+    "qiqi",
+    "layla",
+    "barbara"
+   ],
+   "weapons": [
+    "cranesechoingcall",
+    "freedomsworn",
+    "wolfsgravestone",
+    "skywardspine",
+    "sacrificialjade",
+    "fadingtwilight",
+    "hakushinring",
+    "thealleyflash",
+    "sacrificialsword",
+    "rainslasher",
+    "dragonsbane",
+    "favoniuscodex",
+    "blackcliffagate",
+    "royalbow",
+    "travelershandysword",
+    "thrillingtalesofdragonslayers",
+    "recurvebow",
+    "ironpoint",
+    "beginnersprotector"
+   ]
+  },
+  {
+   "id": "weatheredarrowhead",
+   "kind": "enemy",
+   "source": "ヒルチャール·射手がドロップ",
+   "tiers": [
+    {
+     "name": "歴戦の矢先",
+     "rarity": 3,
+     "image": "images/materials/weatheredarrowhead.webp"
+    },
+    {
+     "name": "鋭利な矢先",
+     "rarity": 2,
+     "image": "images/materials/sharparrowhead.webp"
+    },
+    {
+     "name": "牢固な矢先",
+     "rarity": 1,
+     "image": "images/materials/firmarrowhead.webp"
+    }
+   ],
+   "characters": [
+    "lohen",
+    "travelergeo",
+    "dahlia",
+    "collei",
+    "diona",
+    "amber",
+    "fischl"
+   ],
+   "weapons": [
+    "thunderingpulse",
+    "aquilafavonia",
+    "skywardatlas",
+    "skywardharp",
+    "snarehook",
+    "songofstillness",
+    "kingssquire",
+    "predator",
+    "hamayumi",
+    "lithicblade",
+    "lithicspear",
+    "favoniussword",
+    "blackclifflongsword",
+    "sacrificialgreatsword",
+    "prototypeamber",
+    "thestringless",
+    "theviridescenthunt",
+    "coolsteel",
+    "bloodtaintedgreatsword",
+    "blacktassel",
+    "ravenbow",
+    "silversword",
+    "dullblade"
+   ]
+  },
+  {
+   "id": "blackcrystalhorn",
+   "kind": "enemy",
+   "source": "ヒルチャール暴徒がドロップ",
+   "tiers": [
+    {
+     "name": "黒晶の角笛",
+     "rarity": 4,
+     "image": "images/materials/blackcrystalhorn.webp"
+    },
+    {
+     "name": "黒銅の角笛",
+     "rarity": 3,
+     "image": "images/materials/blackbronzehorn.webp"
+    },
+    {
+     "name": "重い角笛",
+     "rarity": 2,
+     "image": "images/materials/heavyhorn.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "thedaybreakchronicles",
+    "songofbrokenpines",
+    "elegyfortheend",
+    "aquilafavonia",
+    "mitternachtswaltz",
+    "thealleyflash",
+    "festeringdesire",
+    "snowtombedstarsilver",
+    "favoniussword",
+    "royallongsword",
+    "thebell",
+    "favoniuscodex",
+    "royalgrimoire",
+    "thestringless",
+    "theviridescenthunt",
+    "coolsteel",
+    "ferrousshadow",
+    "magicguide",
+    "ravenbow",
+    "silversword",
+    "pocketgrimoire",
+    "dullblade",
+    "apprenticesnotes"
+   ]
+  },
+  {
+   "id": "deathlystatuette",
+   "kind": "enemy",
+   "source": "黒蛇衆がドロップ",
+   "tiers": [
+    {
+     "name": "幽邃なる彫刻",
+     "rarity": 4,
+     "image": "images/materials/deathlystatuette.webp"
+    },
+    {
+     "name": "黒夜の彫刻",
+     "rarity": 3,
+     "image": "images/materials/darkstatuette.webp"
+    },
+    {
+     "name": "暗晦の彫刻",
+     "rarity": 2,
+     "image": "images/materials/gloomystatuette.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "aquasimulacra",
+    "harangeppakufutsu",
+    "missivewindspear",
+    "fruitoffulfillment",
+    "kagotsurubeisshin"
+   ]
+  },
+  {
+   "id": "leylinesprout",
+   "kind": "enemy",
+   "source": "アビスの魔術師がドロップ",
+   "tiers": [
+    {
+     "name": "地脈の新芽",
+     "rarity": 4,
+     "image": "images/materials/leylinesprout.webp"
+    },
+    {
+     "name": "地脈の枯れ葉",
+     "rarity": 3,
+     "image": "images/materials/deadleylineleaves.webp"
+    },
+    {
+     "name": "地脈の旧枝",
+     "rarity": 2,
+     "image": "images/materials/deadleylinebranch.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "staffofhoma",
+    "skywardblade",
+    "skywardpride",
+    "skywardatlas",
+    "skywardharp",
+    "dodocotales",
+    "wineandsong",
+    "windblumeode",
+    "theflute",
+    "theblacksword",
+    "swordofdescension",
+    "sacrificialgreatsword",
+    "deathmatch",
+    "thewidsith",
+    "sacrificialbow",
+    "harbingerofdawn",
+    "bloodtaintedgreatsword",
+    "thrillingtalesofdragonslayers",
+    "sharpshootersoath",
+    "oldmercspal",
+    "seasonedhuntersbow",
+    "wastergreatsword",
+    "huntersbow"
+   ]
+  },
+  {
+   "id": "chaoscore",
+   "kind": "enemy",
+   "source": "遺跡守衛がドロップ",
+   "tiers": [
+    {
+     "name": "混沌の炉心",
+     "rarity": 4,
+     "image": "images/materials/chaoscore.webp"
+    },
+    {
+     "name": "混沌の回路",
+     "rarity": 3,
+     "image": "images/materials/chaoscircuit.webp"
+    },
+    {
+     "name": "混沌の装置",
+     "rarity": 2,
+     "image": "images/materials/chaosdevice.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "freedomsworn",
+    "wolfsgravestone",
+    "skywardspine",
+    "lostprayertothesacredwinds",
+    "amosbow",
+    "wolffang",
+    "cinnabarspindle",
+    "alleyhunter",
+    "frostbearer",
+    "sacrificialsword",
+    "favoniusgreatsword",
+    "royalgreatsword",
+    "favoniuslance",
+    "sacrificialfragments",
+    "favoniuswarbow",
+    "royalbow",
+    "travelershandysword",
+    "whiteirongreatsword",
+    "otherworldlystory",
+    "recurvebow",
+    "ironpoint",
+    "beginnersprotector"
+   ]
+  },
+  {
+   "id": "mistgrasswick",
+   "kind": "enemy",
+   "source": "ファデュイ·蛍術師がドロップ",
+   "tiers": [
+    {
+     "name": "霧虚ろの灯芯",
+     "rarity": 4,
+     "image": "images/materials/mistgrasswick.webp"
+    },
+    {
+     "name": "霧虚ろの草嚢",
+     "rarity": 3,
+     "image": "images/materials/mistgrass.webp"
+    },
+    {
+     "name": "霧虚ろの花粉",
+     "rarity": 2,
+     "image": "images/materials/mistgrasspollen.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "calamityqueller",
+    "primordialjadecutter",
+    "theunforged",
+    "sacrificialjade",
+    "dragonspinespear",
+    "royalspear",
+    "prototyperancour",
+    "rainslasher",
+    "blackcliffslasher",
+    "dragonsbane",
+    "blackcliffpole",
+    "prototypeamber",
+    "eyeofperception",
+    "prototypecrescent",
+    "filletblade",
+    "debateclub",
+    "halberd",
+    "twinnephrite",
+    "messenger"
+   ]
+  },
+  {
+   "id": "inspectorssacrificialknife",
+   "kind": "enemy",
+   "source": "ファデュイ·デットエージェントがドロップ",
+   "tiers": [
+    {
+     "name": "検査官の刀",
+     "rarity": 4,
+     "image": "images/materials/inspectorssacrificialknife.webp"
+    },
+    {
+     "name": "エージェントの刀",
+     "rarity": 3,
+     "image": "images/materials/agentssacrificialknife.webp"
+    },
+    {
+     "name": "猟兵の刀",
+     "rarity": 2,
+     "image": "images/materials/hunterssacrificialknife.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "summitshaper",
+    "primordialjadewingedspear",
+    "fadingtwilight",
+    "lithicblade",
+    "lionsroar",
+    "blackclifflongsword",
+    "whiteblind",
+    "crescentpike",
+    "solarpearl",
+    "blackcliffagate",
+    "rust",
+    "blackcliffwarbow",
+    "darkironsword",
+    "whitetassel",
+    "emeraldorb",
+    "slingshot"
+   ]
+  },
+  {
+   "id": "lieutenantsinsignia",
+   "kind": "enemy",
+   "source": "ファデュイ·先遣隊がドロップ",
+   "tiers": [
+    {
+     "name": "尉官の記章",
+     "rarity": 3,
+     "image": "images/materials/lieutenantsinsignia.webp"
+    },
+    {
+     "name": "士官の記章",
+     "rarity": 2,
+     "image": "images/materials/sergeantsinsignia.webp"
+    },
+    {
+     "name": "新兵の記章",
+     "rarity": 1,
+     "image": "images/materials/recruitsinsignia.webp"
+    }
+   ],
+   "characters": [
+    "arlecchino",
+    "lyney",
+    "yelan",
+    "tartaglia",
+    "diluc",
+    "mika",
+    "rosaria",
+    "ningguang"
+   ],
+   "weapons": [
+    "gestofthemightywolf",
+    "elegyfortheend",
+    "primordialjadewingedspear",
+    "silverlight",
+    "jadevista",
+    "cloudforged",
+    "moonpiercer",
+    "festeringdesire",
+    "dragonspinespear",
+    "royalspear",
+    "prototyperancour",
+    "favoniusgreatsword",
+    "blackcliffslasher",
+    "blackcliffpole",
+    "royalgrimoire",
+    "compoundbow",
+    "skyridersword",
+    "whitetassel",
+    "twinnephrite"
+   ]
+  },
+  {
+   "id": "goldenraveninsignia",
+   "kind": "enemy",
+   "source": "宝盗団がドロップ",
+   "tiers": [
+    {
+     "name": "ゴールドの鴉マーク",
+     "rarity": 3,
+     "image": "images/materials/goldenraveninsignia.webp"
+    },
+    {
+     "name": "シルバーの鴉マーク",
+     "rarity": 2,
+     "image": "images/materials/silverraveninsignia.webp"
+    },
+    {
+     "name": "宝探しの鴉マーク",
+     "rarity": 1,
+     "image": "images/materials/treasurehoarderinsignia.webp"
+    }
+   ],
+   "characters": [
+    "kazuha",
+    "prune",
+    "shikanoinheizou",
+    "thoma",
+    "yanfei",
+    "xinyan",
+    "kaeya",
+    "beidou",
+    "bennett"
+   ],
+   "weapons": [
+    "thedaybreakchronicles",
+    "primordialjadecutter",
+    "theunforged",
+    "vortexvanquisher",
+    "balladoftheboundlessblue",
+    "makhairaaquamarine",
+    "kitaincrossspear",
+    "mitternachtswaltz",
+    "wineandsong",
+    "lionsroar",
+    "swordofdescension",
+    "whiteblind",
+    "crescentpike",
+    "sacrificialfragments",
+    "prototypecrescent",
+    "filletblade",
+    "skyridergreatsword",
+    "emeraldorb",
+    "messenger",
+    "seasonedhuntersbow",
+    "huntersbow"
+   ]
+  },
+  {
+   "id": "energynectar",
+   "kind": "enemy",
+   "source": "トリックフラワーがドロップ",
+   "tiers": [
+    {
+     "name": "原素花の蜜",
+     "rarity": 3,
+     "image": "images/materials/energynectar.webp"
+    },
+    {
+     "name": "微光花の蜜",
+     "rarity": 2,
+     "image": "images/materials/shimmeringnectar.webp"
+    },
+    {
+     "name": "トリックフラワーの蜜",
+     "rarity": 1,
+     "image": "images/materials/whopperflowernectar.webp"
+    }
+   ],
+   "characters": [
+    "furina",
+    "shenhe",
+    "hutao",
+    "ganyu",
+    "mona",
+    "keqing",
+    "lanyan",
+    "sayu",
+    "sucrose"
+   ],
+   "weapons": [
+    "disasterandremorse",
+    "lumidouceelegy",
+    "calamityqueller",
+    "mountainbracingbolt",
+    "balladofthefjords",
+    "windblumeode",
+    "frostbearer",
+    "ironsting",
+    "thebell",
+    "serpentspine",
+    "deathmatch",
+    "solarpearl",
+    "favoniuswarbow",
+    "blackcliffwarbow",
+    "ferrousshadow",
+    "halberd"
+   ]
+  },
+  {
+   "id": "fossilizedboneshard",
+   "kind": "enemy",
+   "source": "ベビーヴィシャップ·岩がドロップ",
+   "tiers": [
+    {
+     "name": "石化した骨片",
+     "rarity": 4,
+     "image": "images/materials/fossilizedboneshard.webp"
+    },
+    {
+     "name": "丈夫な骨片",
+     "rarity": 3,
+     "image": "images/materials/sturdyboneshard.webp"
+    },
+    {
+     "name": "脆い骨片",
+     "rarity": 2,
+     "image": "images/materials/fragileboneshard.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "vortexvanquisher",
+    "memoryofdust",
+    "silverlight",
+    "jadevista",
+    "balladoftheboundlessblue",
+    "luxurioussealord",
+    "lithicspear",
+    "ironsting",
+    "prototypearchaic",
+    "serpentspine",
+    "prototypestarglitter",
+    "mappamare",
+    "compoundbow",
+    "skyridersword",
+    "skyridergreatsword",
+    "blacktassel"
+   ]
+  },
+  {
+   "id": "famedhandguard",
+   "kind": "enemy",
+   "source": "野伏衆がドロップ",
+   "tiers": [
+    {
+     "name": "名刀の鍔",
+     "rarity": 3,
+     "image": "images/materials/famedhandguard.webp"
+    },
+    {
+     "name": "影打の鍔",
+     "rarity": 2,
+     "image": "images/materials/kageuchihandguard.webp"
+    },
+    {
+     "name": "古びた鍔",
+     "rarity": 1,
+     "image": "images/materials/oldhandguard.webp"
+    }
+   ],
+   "characters": [
+    "yumemizukimizuki",
+    "wanderer",
+    "kamisatoayato",
+    "yaemiko",
+    "raiden",
+    "kamisatoayaka",
+    "travelerelectro"
+   ],
+   "weapons": [
+    "urakumisugiri",
+    "harangeppakufutsu",
+    "redhornstonethresher",
+    "engulfinglightning",
+    "mistsplitterreforged",
+    "tamayurateinoohanashi",
+    "finaleofthedeep",
+    "toukaboushigure",
+    "akuoumaru",
+    "wavebreakersfin",
+    "amenomakageuchi",
+    "katsuragikirinagamasa"
+   ]
+  },
+  {
+   "id": "chaosoculus",
+   "kind": "enemy",
+   "source": "遺跡機兵がドロップ",
+   "tiers": [
+    {
+     "name": "混沌の真眼",
+     "rarity": 4,
+     "image": "images/materials/chaosoculus.webp"
+    },
+    {
+     "name": "混沌の中枢",
+     "rarity": 3,
+     "image": "images/materials/chaosaxis.webp"
+    },
+    {
+     "name": "混沌の機関",
+     "rarity": 2,
+     "image": "images/materials/chaosgear.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "urakumisugiri",
+    "engulfinglightning",
+    "mistsplitterreforged",
+    "thecatch",
+    "amenomakageuchi",
+    "katsuragikirinagamasa",
+    "kitaincrossspear"
+   ]
+  },
+  {
+   "id": "polarizingprism",
+   "kind": "enemy",
+   "source": "ファデュイ·冬国の仕女がドロップ",
+   "tiers": [
+    {
+     "name": "偏光プリズム",
+     "rarity": 4,
+     "image": "images/materials/polarizingprism.webp"
+    },
+    {
+     "name": "水晶プリズム",
+     "rarity": 3,
+     "image": "images/materials/crystalprism.webp"
+    },
+    {
+     "name": "暗色プリズム",
+     "rarity": 2,
+     "image": "images/materials/dismalprism.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "everlastingmoonglow",
+    "thunderingpulse",
+    "mouunsmoon",
+    "predator",
+    "hakushinring",
+    "hamayumi"
+   ]
+  },
+  {
+   "id": "spectralnucleus",
+   "kind": "enemy",
+   "source": "フライムがドロップ",
+   "tiers": [
+    {
+     "name": "フライムの晶化核",
+     "rarity": 3,
+     "image": "images/materials/spectralnucleus.webp"
+    },
+    {
+     "name": "フライムの幽核",
+     "rarity": 2,
+     "image": "images/materials/spectralheart.webp"
+    },
+    {
+     "name": "フライムの乾核",
+     "rarity": 1,
+     "image": "images/materials/spectralhusk.webp"
+    }
+   ],
+   "characters": [
+    "chiori",
+    "sangonomiyakokomi",
+    "aloy",
+    "kirara",
+    "kukishinobu",
+    "gorou"
+   ],
+   "weapons": [
+    "sunnymorningsleepin",
+    "aquasimulacra",
+    "kagurasverity",
+    "polarstar",
+    "everlastingmoonglow",
+    "dialoguesofthedesertsages",
+    "mailedflower",
+    "kagotsurubeisshin",
+    "oathsworneye",
+    "mouunsmoon",
+    "thecatch"
+   ]
+  },
+  {
+   "id": "concealedtalon",
+   "kind": "enemy",
+   "source": "獣域ウルブズがドロップ",
+   "tiers": [
+    {
+     "name": "隠獣の鬼爪",
+     "rarity": 4,
+     "image": "images/materials/concealedtalon.webp"
+    },
+    {
+     "name": "隠獣の利爪",
+     "rarity": 3,
+     "image": "images/materials/concealedunguis.webp"
+    },
+    {
+     "name": "隠獣の指爪",
+     "rarity": 2,
+     "image": "images/materials/concealedclaw.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "kagurasverity",
+    "redhornstonethresher",
+    "polarstar",
+    "oathsworneye",
+    "akuoumaru",
+    "wavebreakersfin"
+   ]
+  },
+  {
+   "id": "crystallinecystdust",
+   "kind": "enemy",
+   "source": "キノコンがドロップ",
+   "tiers": [
+    {
+     "name": "キノコンの晶胞子",
+     "rarity": 3,
+     "image": "images/materials/crystallinecystdust.webp"
+    },
+    {
+     "name": "キノコンの蛍胞子",
+     "rarity": 2,
+     "image": "images/materials/luminescentpollen.webp"
+    },
+    {
+     "name": "キノコンの胞子",
+     "rarity": 1,
+     "image": "images/materials/fungalspores.webp"
+    }
+   ],
+   "characters": [
+    "baizhu",
+    "nahida",
+    "nilou",
+    "tighnari",
+    "travelerdendro",
+    "kaveh"
+   ],
+   "weapons": [
+    "reliquaryoftruth",
+    "jadefallssplendor",
+    "tulaytullahsremembrance",
+    "athousandfloatingdreams",
+    "staffofthescarletsands",
+    "scionoftheblazingsun",
+    "wanderingevenstar",
+    "fruitoffulfillment",
+    "endoftheline"
+   ]
+  },
+  {
+   "id": "robustfungalnucleus",
+   "kind": "enemy",
+   "source": "活発状態のキノコンがドロップ",
+   "tiers": [
+    {
+     "name": "キノコンの壮菌核",
+     "rarity": 4,
+     "image": "images/materials/robustfungalnucleus.webp"
+    },
+    {
+     "name": "キノコンの眠菌核",
+     "rarity": 3,
+     "image": "images/materials/dormantfungalnucleus.webp"
+    },
+    {
+     "name": "キノコンの衰菌核",
+     "rarity": 2,
+     "image": "images/materials/inactivatedfungalnucleus.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "tulaytullahsremembrance",
+    "hunterspath",
+    "wanderingevenstar",
+    "kingssquire",
+    "endoftheline"
+   ]
+  },
+  {
+   "id": "richredbrocade",
+   "kind": "enemy",
+   "source": "エルマイト旅団がドロップ",
+   "tiers": [
+    {
+     "name": "金織の赤い絹",
+     "rarity": 3,
+     "image": "images/materials/richredbrocade.webp"
+    },
+    {
+     "name": "縁飾の赤い絹",
+     "rarity": 2,
+     "image": "images/materials/trimmedredsilk.webp"
+    },
+    {
+     "name": "色褪せた赤い絹",
+     "rarity": 1,
+     "image": "images/materials/fadedredsatin.webp"
+    }
+   ],
+   "characters": [
+    "dehya",
+    "alhaitham",
+    "sethos",
+    "faruzan",
+    "candace",
+    "dori"
+   ],
+   "weapons": [
+    "beaconofthereedsea",
+    "lightoffoliarincision",
+    "keyofkhajnisut",
+    "hunterspath",
+    "clashofkings",
+    "ibispiercer",
+    "xiphosmoonlight",
+    "sapwoodblade",
+    "forestregalia"
+   ]
+  },
+  {
+   "id": "chaosbolt",
+   "kind": "enemy",
+   "source": "遺跡ドレイクがドロップ",
+   "tiers": [
+    {
+     "name": "混沌ボルト",
+     "rarity": 4,
+     "image": "images/materials/chaosbolt.webp"
+    },
+    {
+     "name": "混沌モジュール",
+     "rarity": 3,
+     "image": "images/materials/chaosmodule.webp"
+    },
+    {
+     "name": "混沌ストレージ",
+     "rarity": 2,
+     "image": "images/materials/chaosstorage.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "staffofthescarletsands",
+    "makhairaaquamarine",
+    "sapwoodblade",
+    "forestregalia",
+    "moonpiercer"
+   ]
+  },
+  {
+   "id": "radiantprism",
+   "kind": "enemy",
+   "source": "プライマル構造体がドロップ",
+   "tiers": [
+    {
+     "name": "輝くプリズム",
+     "rarity": 4,
+     "image": "images/materials/radiantprism.webp"
+    },
+    {
+     "name": "濁ったプリズム",
+     "rarity": 3,
+     "image": "images/materials/turbidprism.webp"
+    },
+    {
+     "name": "壊れたプリズム",
+     "rarity": 2,
+     "image": "images/materials/damagedprism.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "athousandfloatingdreams",
+    "keyofkhajnisut",
+    "clashofkings",
+    "toukaboushigure",
+    "xiphosmoonlight"
+   ]
+  },
+  {
+   "id": "markedshell",
+   "kind": "enemy",
+   "source": "聖骸獣がドロップ",
+   "tiers": [
+    {
+     "name": "刻紋の背骨",
+     "rarity": 4,
+     "image": "images/materials/markedshell.webp"
+    },
+    {
+     "name": "堅固な背骨",
+     "rarity": 3,
+     "image": "images/materials/sturdyshell.webp"
+    },
+    {
+     "name": "毀れた背骨",
+     "rarity": 2,
+     "image": "images/materials/desiccatedshell.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "beaconofthereedsea",
+    "lightoffoliarincision",
+    "talkingstick",
+    "mailedflower"
+   ]
+  },
+  {
+   "id": "wanderersbloomingflower",
+   "kind": "enemy",
+   "source": "ヒルチャールレンジャーがドロップ",
+   "tiers": [
+    {
+     "name": "流浪者の満開の花",
+     "rarity": 4,
+     "image": "images/materials/wanderersbloomingflower.webp"
+    },
+    {
+     "name": "誰かが大切にしていた花",
+     "rarity": 3,
+     "image": "images/materials/treasuredflower.webp"
+    },
+    {
+     "name": "何処かで摘まれた咲きかけの花",
+     "rarity": 2,
+     "image": "images/materials/afloweryettobloom.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "jadefallssplendor",
+    "balladofthefjords",
+    "scionoftheblazingsun",
+    "ibispiercer"
+   ]
+  },
+  {
+   "id": "xenochromaticcrystal",
+   "kind": "enemy",
+   "source": "原海アベラントがドロップ",
+   "tiers": [
+    {
+     "name": "色変わりの結晶",
+     "rarity": 3,
+     "image": "images/materials/xenochromaticcrystal.webp"
+    },
+    {
+     "name": "異海の塊",
+     "rarity": 2,
+     "image": "images/materials/transoceanicchunk.webp"
+    },
+    {
+     "name": "異海の露",
+     "rarity": 1,
+     "image": "images/materials/transoceanicpearl.webp"
+    }
+   ],
+   "characters": [
+    "sigewinne",
+    "clorinde",
+    "navia",
+    "neuvillette",
+    "travelerhydro",
+    "freminet"
+   ],
+   "weapons": [
+    "symphonistofscents",
+    "silvershowerheartstrings",
+    "splendoroftranquilwaters",
+    "cashflowsupervision",
+    "thefirstgreatmagic",
+    "forgedbythegoldenmelody",
+    "flameforgedinsight",
+    "swordofnarzissenkreuz",
+    "thedockhandsassistant",
+    "rangegauge",
+    "fleuvecendreferryman",
+    "flowingpurity"
+   ]
+  },
+  {
+   "id": "artificeddynamicgear",
+   "kind": "enemy",
+   "source": "クロックワーク·マシナリーがドロップ",
+   "tiers": [
+    {
+     "name": "奇械のコア歯車",
+     "rarity": 3,
+     "image": "images/materials/artificeddynamicgear.webp"
+    },
+    {
+     "name": "機構の平歯車",
+     "rarity": 2,
+     "image": "images/materials/mechanicalspurgear.webp"
+    },
+    {
+     "name": "整合の歯車",
+     "rarity": 1,
+     "image": "images/materials/meshinggear.webp"
+    }
+   ],
+   "characters": [
+    "skirk",
+    "escoffier",
+    "emilie",
+    "wriothesley",
+    "chevreuse",
+    "charlotte",
+    "lynette"
+   ],
+   "weapons": [
+    "absolution",
+    "crimsonmoonssemblance",
+    "verdict",
+    "tomeoftheeternalflow",
+    "sequenceofsolitude",
+    "ultimateoverlordsmegamagicsword",
+    "portablepowersaw",
+    "prospectorsdrill",
+    "tidalshadow",
+    "rightfulreward"
+   ]
+  },
+  {
+   "id": "newborntaintedhydrophantasm",
+   "kind": "enemy",
+   "source": "濁水幻霊がドロップ",
+   "tiers": [
+    {
+     "name": "生まれたての濁水幻霊",
+     "rarity": 4,
+     "image": "images/materials/newborntaintedhydrophantasm.webp"
+    },
+    {
+     "name": "濁水のひとすくい",
+     "rarity": 3,
+     "image": "images/materials/scoopoftaintedwater.webp"
+    },
+    {
+     "name": "濁水のひとしずく",
+     "rarity": 2,
+     "image": "images/materials/dropoftaintedwater.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "symphonistofscents",
+    "splendoroftranquilwaters",
+    "thefirstgreatmagic",
+    "rangegauge",
+    "finaleofthedeep",
+    "fleuvecendreferryman",
+    "songofstillness"
+   ]
+  },
+  {
+   "id": "alienlifecore",
+   "kind": "enemy",
+   "source": "ブリーチャープリムスがドロップ",
+   "tiers": [
+    {
+     "name": "異界生命体のコア",
+     "rarity": 4,
+     "image": "images/materials/alienlifecore.webp"
+    },
+    {
+     "name": "外界のシナプス",
+     "rarity": 3,
+     "image": "images/materials/foreignsynapse.webp"
+    },
+    {
+     "name": "隙間のコア",
+     "rarity": 2,
+     "image": "images/materials/riftcore.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "verdict",
+    "tomeoftheeternalflow",
+    "portablepowersaw",
+    "tidalshadow",
+    "rightfulreward",
+    "flowingpurity"
+   ]
+  },
+  {
+   "id": "operativesconstancy",
+   "kind": "enemy",
+   "source": "ファデュイ·従者がドロップ",
+   "tiers": [
+    {
+     "name": "従者の時々刻々",
+     "rarity": 4,
+     "image": "images/materials/operativesconstancy.webp"
+    },
+    {
+     "name": "従者の制式懐中時計",
+     "rarity": 3,
+     "image": "images/materials/operativesstandardpocketwatch.webp"
+    },
+    {
+     "name": "古びた従者の懐中時計",
+     "rarity": 2,
+     "image": "images/materials/oldoperativespocketwatch.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "absolution",
+    "cashflowsupervision",
+    "ultimateoverlordsmegamagicsword",
+    "swordofnarzissenkreuz",
+    "thedockhandsassistant",
+    "prospectorsdrill"
+   ]
+  },
+  {
+   "id": "chasmlightfin",
+   "kind": "enemy",
+   "source": "玄文獣からドロップ",
+   "tiers": [
+    {
+     "name": "淵光の羽鰭",
+     "rarity": 4,
+     "image": "images/materials/chasmlightfin.webp"
+    },
+    {
+     "name": "月光の羽鰭",
+     "rarity": 3,
+     "image": "images/materials/lunarfin.webp"
+    },
+    {
+     "name": "翼状の羽鰭",
+     "rarity": 2,
+     "image": "images/materials/featheryfin.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "silvershowerheartstrings",
+    "cranesechoingcall",
+    "chainbreaker",
+    "dialoguesofthedesertsages"
+   ]
+  },
+  {
+   "id": "stillsmolderinghilt",
+   "kind": "enemy",
+   "source": "魔像プラエトリアニがドロップ",
+   "tiers": [
+    {
+     "name": "光揺らぐ剣の柄",
+     "rarity": 4,
+     "image": "images/materials/stillsmolderinghilt.webp"
+    },
+    {
+     "name": "折れた剣の柄",
+     "rarity": 3,
+     "image": "images/materials/splinteredhilt.webp"
+    },
+    {
+     "name": "砕けた剣の柄",
+     "rarity": 2,
+     "image": "images/materials/ruinedhilt.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "lumidouceelegy",
+    "crimsonmoonssemblance",
+    "forgedbythegoldenmelody",
+    "fluteofezpitzal",
+    "cloudforged"
+   ]
+  },
+  {
+   "id": "tyrantsfang",
+   "kind": "enemy",
+   "source": "ナタの竜からドロップ",
+   "tiers": [
+    {
+     "name": "覇道の牙",
+     "rarity": 3,
+     "image": "images/materials/tyrantsfang.webp"
+    },
+    {
+     "name": "熟練の牙",
+     "rarity": 2,
+     "image": "images/materials/seasonedfang.webp"
+    },
+    {
+     "name": "未熟な牙",
+     "rarity": 1,
+     "image": "images/materials/juvenilefang.webp"
+    }
+   ],
+   "characters": [
+    "varesa",
+    "citlali",
+    "chasca",
+    "kinich",
+    "ifa",
+    "ororon"
+   ],
+   "weapons": [
+    "fracturedhalo",
+    "vividnotions",
+    "athousandblazingsuns",
+    "peakpatrolsong",
+    "surfsup",
+    "waveridingwhirl",
+    "fruitfulhook",
+    "fluteofezpitzal",
+    "ashgravendrinkinghorn",
+    "chainbreaker"
+   ]
+  },
+  {
+   "id": "sauriancrownedwarriorsgoldenwhistle",
+   "kind": "enemy",
+   "source": "部族竜戦士からドロップ",
+   "tiers": [
+    {
+     "name": "竜冠戦士の金笛",
+     "rarity": 3,
+     "image": "images/materials/sauriancrownedwarriorsgoldenwhistle.webp"
+    },
+    {
+     "name": "戦士の鉄笛",
+     "rarity": 2,
+     "image": "images/materials/warriorsmetalwhistle.webp"
+    },
+    {
+     "name": "従戦士の木笛",
+     "rarity": 1,
+     "image": "images/materials/sentryswoodenwhistle.webp"
+    }
+   ],
+   "characters": [
+    "ineffa",
+    "mavuika",
+    "xilonen",
+    "mualani",
+    "travelerpyro",
+    "iansan",
+    "kachina"
+   ],
+   "weapons": [
+    "azurelight",
+    "starcallerswatch",
+    "astralvulturescrimsonplumage",
+    "fangofthemountainking",
+    "hereticsmoltenblade",
+    "calamityofeshu",
+    "flowerwreathedfeathers",
+    "sturdybone",
+    "earthshaker",
+    "footprintoftherainbow"
+   ]
+  },
+  {
+   "id": "sigilofastridingwill",
+   "kind": "enemy",
+   "source": "大霊の化身からドロップ",
+   "tiers": [
+    {
+     "name": "巡る意志の偶像",
+     "rarity": 4,
+     "image": "images/materials/sigilofastridingwill.webp"
+    },
+    {
+     "name": "明瞭な意志の偶像",
+     "rarity": 3,
+     "image": "images/materials/locusofaclearwill.webp"
+    },
+    {
+     "name": "砕けた意志の欠片",
+     "rarity": 2,
+     "image": "images/materials/shardofashatteredwill.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "starcallerswatch",
+    "surfsup",
+    "waveridingwhirl",
+    "sturdybone",
+    "ringofyaxche"
+   ]
+  },
+  {
+   "id": "ignitedseeingeye",
+   "kind": "enemy",
+   "source": "溶岩の像からドロップ",
+   "tiers": [
+    {
+     "name": "燃え盛る遊像の眼",
+     "rarity": 4,
+     "image": "images/materials/ignitedseeingeye.webp"
+    },
+    {
+     "name": "燃え盛る命の種",
+     "rarity": 3,
+     "image": "images/materials/ignitedseedoflife.webp"
+    },
+    {
+     "name": "燃え盛る石",
+     "rarity": 2,
+     "image": "images/materials/ignitedstone.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "sunnymorningsleepin",
+    "fangofthemountainking",
+    "flowerwreathedfeathers",
+    "mountainbracingbolt",
+    "earthshaker"
+   ]
+  },
+  {
+   "id": "heartofthesecretsource",
+   "kind": "enemy",
+   "source": "秘源機兵·ハンターシーカーからドロップ",
+   "tiers": [
+    {
+     "name": "秘源のコア",
+     "rarity": 4,
+     "image": "images/materials/heartofthesecretsource.webp"
+    },
+    {
+     "name": "秘源のシース",
+     "rarity": 3,
+     "image": "images/materials/sheathofthesecretsource.webp"
+    },
+    {
+     "name": "秘源のベアリング",
+     "rarity": 2,
+     "image": "images/materials/axisofthesecretsource.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "athousandblazingsuns",
+    "peakpatrolsong",
+    "fruitfulhook",
+    "footprintoftherainbow",
+    "ashgravendrinkinghorn"
+   ]
+  },
+  {
+   "id": "illusoryleafcoil",
+   "kind": "enemy",
+   "source": "深遠なるミミックフローラがドロップ",
+   "tiers": [
+    {
+     "name": "光惑う渦葉のコア",
+     "rarity": 4,
+     "image": "images/materials/illusoryleafcoil.webp"
+    },
+    {
+     "name": "誘光の広葉",
+     "rarity": 3,
+     "image": "images/materials/bewilderingbroadleaf.webp"
+    },
+    {
+     "name": "折光の胚芽",
+     "rarity": 2,
+     "image": "images/materials/refractivebud.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "azurelight",
+    "astralvulturescrimsonplumage",
+    "rainbowserpentsrainbow",
+    "tamayurateinoohanashi",
+    "calamityofeshu"
+   ]
+  },
+  {
+   "id": "blazingprismshell",
+   "kind": "enemy",
+   "source": "マグマイタチがドロップ",
+   "tiers": [
+    {
+     "name": "燃える鱗甲のプリズム",
+     "rarity": 4,
+     "image": "images/materials/blazingprismshell.webp"
+    },
+    {
+     "name": "熱を秘めた鱗甲",
+     "rarity": 3,
+     "image": "images/materials/warmbackshell.webp"
+    },
+    {
+     "name": "冷えた鱗甲の欠片",
+     "rarity": 2,
+     "image": "images/materials/coldcrackedshellshard.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "fracturedhalo",
+    "vividnotions",
+    "hereticsmoltenblade",
+    "flameforgedinsight",
+    "sequenceofsolitude"
+   ]
+  },
+  {
+   "id": "precisiondriveshaft",
+   "kind": "enemy",
+   "source": "陸巡艇がドロップ",
+   "tiers": [
+    {
+     "name": "精巧な駆動軸",
+     "rarity": 3,
+     "image": "images/materials/precisiondriveshaft.webp"
+    },
+    {
+     "name": "強固な駆動軸",
+     "rarity": 2,
+     "image": "images/materials/reinforceddriveshaft.webp"
+    },
+    {
+     "name": "破損した駆動軸",
+     "rarity": 1,
+     "image": "images/materials/brokendriveshaft.webp"
+    }
+   ],
+   "characters": [
+    "sandrone",
+    "varka",
+    "flins",
+    "illuga",
+    "jahoda",
+    "aino"
+   ],
+   "weapons": [
+    "angelosheptades",
+    "lightbearingmoonshard",
+    "athameartis",
+    "nightweaverslookingglass",
+    "sacrificersstaff",
+    "moonweaversdawn",
+    "masterkey",
+    "prospectorsshovel"
+   ]
+  },
+  {
+   "id": "frostetchedwarrant",
+   "kind": "enemy",
+   "source": "ファデュイ特務隊がドロップ",
+   "tiers": [
+    {
+     "name": "霜刻の徽章",
+     "rarity": 3,
+     "image": "images/materials/frostetchedwarrant.webp"
+    },
+    {
+     "name": "精巧な徽章",
+     "rarity": 2,
+     "image": "images/materials/immaculatewarrant.webp"
+    },
+    {
+     "name": "破損した徽章",
+     "rarity": 1,
+     "image": "images/materials/tatteredwarrant.webp"
+    }
+   ],
+   "characters": [
+    "nicole",
+    "linnea",
+    "zibai",
+    "durin",
+    "nefer",
+    "lauma"
+   ],
+   "weapons": [
+    "ateaspoonoftranscendence",
+    "goldenfrostboundoath",
+    "nocturnescurtaincall",
+    "bloodsoakedruins",
+    "rainbowserpentsrainbow",
+    "dawningfrost",
+    "serenityscall",
+    "etherlightspindlelute",
+    "blackmarrowlantern"
+   ]
+  },
+  {
+   "id": "frostnightsglory",
+   "kind": "enemy",
+   "source": "霜夜の継霊者がドロップ",
+   "tiers": [
+    {
+     "name": "霜夜の栄華",
+     "rarity": 4,
+     "image": "images/materials/frostnightsglory.webp"
+    },
+    {
+     "name": "霜夜の柔光",
+     "rarity": 3,
+     "image": "images/materials/frostnightsglow.webp"
+    },
+    {
+     "name": "霜夜の残光",
+     "rarity": 2,
+     "image": "images/materials/frostnightsglimmer.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "athameartis",
+    "nightweaverslookingglass",
+    "dawningfrost",
+    "serenityscall",
+    "blackmarrowlantern"
+   ]
+  },
+  {
+   "id": "radiantexoskeleton",
+   "kind": "enemy",
+   "source": "集光の異獣がドロップ",
+   "tiers": [
+    {
+     "name": "輝光の外殻",
+     "rarity": 4,
+     "image": "images/materials/radiantexoskeleton.webp"
+    },
+    {
+     "name": "淡光の遺骨",
+     "rarity": 3,
+     "image": "images/materials/glowingremains.webp"
+    },
+    {
+     "name": "失光の骨片",
+     "rarity": 2,
+     "image": "images/materials/lightlessbone.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "disasterandremorse",
+    "reliquaryoftruth",
+    "moonweaversdawn",
+    "masterkey",
+    "etherlightspindlelute"
+   ]
+  },
+  {
+   "id": "mistshroudhelmet",
+   "kind": "enemy",
+   "source": "荒地のワイルドハントがドロップ",
+   "tiers": [
+    {
+     "name": "暗き霧の兜",
+     "rarity": 4,
+     "image": "images/materials/mistshroudhelmet.webp"
+    },
+    {
+     "name": "暗き霧の鎧",
+     "rarity": 3,
+     "image": "images/materials/mistshroudplate.webp"
+    },
+    {
+     "name": "暗き霧の欠片",
+     "rarity": 2,
+     "image": "images/materials/mistshroudmanifestation.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "lightbearingmoonshard",
+    "bloodsoakedruins",
+    "sacrificersstaff",
+    "prospectorsshovel",
+    "snarehook"
+   ]
+  },
+  {
+   "id": "hookedbeakofthedeepshadow",
+   "kind": "enemy",
+   "source": "闇の漁師がドロップ",
+   "tiers": [
+    {
+     "name": "暗黒のくちばし",
+     "rarity": 4,
+     "image": "images/materials/hookedbeakofthedeepshadow.webp"
+    },
+    {
+     "name": "暗黒の怪核",
+     "rarity": 3,
+     "image": "images/materials/aberrantcoreofthedeepshadow.webp"
+    },
+    {
+     "name": "暗黒の裂眼",
+     "rarity": 2,
+     "image": "images/materials/fracturedeyeofthedeepshadow.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "gestofthemightywolf",
+    "nocturnescurtaincall"
+   ]
+  },
+  {
+   "id": "jeweledflaminghilt",
+   "kind": "enemy",
+   "source": "領域の番人がドロップ",
+   "tiers": [
+    {
+     "name": "優美なる焔剣の柄",
+     "rarity": 4,
+     "image": "images/materials/jeweledflaminghilt.webp"
+    },
+    {
+     "name": "半壊した焔剣の柄",
+     "rarity": 3,
+     "image": "images/materials/fracturedflaminghilt.webp"
+    },
+    {
+     "name": "光を失った焔剣の柄",
+     "rarity": 2,
+     "image": "images/materials/fadedflaminghilt.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "angelosheptades",
+    "goldenfrostboundoath"
+   ]
+  },
+  {
+   "id": "unblemishedlunariron",
+   "kind": "enemy",
+   "source": "先駆秘源コマンダー陣形からドロップ",
+   "tiers": [
+    {
+     "name": "穢れなき月の鉄",
+     "rarity": 4,
+     "image": "images/materials/unblemishedlunariron.webp"
+    },
+    {
+     "name": "劣化した月の鉄",
+     "rarity": 3,
+     "image": "images/materials/depletedlunariron.webp"
+    },
+    {
+     "name": "欠損した月の鉄",
+     "rarity": 2,
+     "image": "images/materials/fracturedlunariron.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "ateaspoonoftranscendence"
+   ]
+  },
+  {
+   "id": "etherealcrystalscalestone",
+   "kind": "enemy",
+   "source": "晶石肌のフェイがドロップ",
+   "tiers": [
+    {
+     "name": "幻光の晶鱗石",
+     "rarity": 3,
+     "image": "images/materials/etherealcrystalscalestone.webp"
+    },
+    {
+     "name": "幻光の裂晶",
+     "rarity": 2,
+     "image": "images/materials/etherealcrystal.webp"
+    },
+    {
+     "name": "幻光の屑",
+     "rarity": 1,
+     "image": "images/materials/etherealglimmershard.webp"
+    }
+   ],
+   "characters": [
+    "danica",
+    "vesna",
+    "odette",
+    "valeriy"
+   ],
+   "weapons": [
+    "silverdawn",
+    "starsealededict",
+    "hymnofthemaelstrom",
+    "wintersheavyheart",
+    "emberwell",
+    "songofthevigil",
+    "echoesoftheheart"
+   ]
+  },
+  {
+   "id": "primechimericnexus",
+   "kind": "enemy",
+   "source": "異種合成獣がドロップ",
+   "tiers": [
+    {
+     "name": "合成獣の原生結合コア",
+     "rarity": 3,
+     "image": "images/materials/primechimericnexus.webp"
+    },
+    {
+     "name": "合成獣の共生コア",
+     "rarity": 2,
+     "image": "images/materials/symbioticchimericnucleus.webp"
+    },
+    {
+     "name": "合成獣のコア",
+     "rarity": 1,
+     "image": "images/materials/chimericcore.webp"
+    }
+   ],
+   "characters": [
+    "anastasya",
+    "mitya",
+    "vodyanitsa",
+    "travelercryo",
+    "alyosha"
+   ],
+   "weapons": [
+    "torrentsofspring",
+    "beyondthechrysalis",
+    "whitelakefrostfeather",
+    "blazinglionfang",
+    "newbough",
+    "breezebornerefrain",
+    "bladeofatonement",
+    "frostbreath",
+    "covenantoffrostandsnow"
+   ]
+  },
+  {
+   "id": "accretedgrowth",
+   "kind": "enemy",
+   "source": "無法の異怪の獣がドロップ",
+   "tiers": [
+    {
+     "name": "沈積増生物",
+     "rarity": 4,
+     "image": "images/materials/accretedgrowth.webp"
+    },
+    {
+     "name": "沈積結塊",
+     "rarity": 3,
+     "image": "images/materials/accretedmass.webp"
+    },
+    {
+     "name": "沈積片",
+     "rarity": 2,
+     "image": "images/materials/accretedfragment.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "torrentsofspring",
+    "hymnofthemaelstrom",
+    "breezebornerefrain",
+    "emberwell",
+    "frostbreath",
+    "echoesoftheheart"
+   ]
+  },
+  {
+   "id": "coiledcoreoflife",
+   "kind": "enemy",
+   "source": "荒地の木の精がドロップ",
+   "tiers": [
+    {
+     "name": "生命の絡み合う枝",
+     "rarity": 4,
+     "image": "images/materials/coiledcoreoflife.webp"
+    },
+    {
+     "name": "生命の分かれ枝",
+     "rarity": 3,
+     "image": "images/materials/sproutnodeoflife.webp"
+    },
+    {
+     "name": "生命の虚ろな根",
+     "rarity": 2,
+     "image": "images/materials/hollowrootoflife.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "beyondthechrysalis",
+    "whitelakefrostfeather",
+    "newbough",
+    "wintersheavyheart",
+    "bladeofatonement",
+    "songofthevigil",
+    "covenantoffrostandsnow"
+   ]
+  },
+  {
+   "id": "snowbornheartofignorance",
+   "kind": "enemy",
+   "source": "無智の凝氷体がドロップ",
+   "tiers": [
+    {
+     "name": "氷雪の無明心",
+     "rarity": 4,
+     "image": "images/materials/snowbornheartofignorance.webp"
+    },
+    {
+     "name": "氷雪の鏡像",
+     "rarity": 3,
+     "image": "images/materials/snowbornmirrorheart.webp"
+    },
+    {
+     "name": "氷雪の欠片",
+     "rarity": 2,
+     "image": "images/materials/snowbornheartshard.webp"
+    }
+   ],
+   "characters": [],
+   "weapons": [
+    "silverdawn",
+    "starsealededict",
+    "blazinglionfang"
+   ]
+  },
+  {
+   "id": "brilliantdiamondgemstone",
+   "kind": "gem",
+   "source": "冒険ランク報酬",
+   "tiers": [
+    {
+     "name": "輝くダイヤ",
+     "rarity": 5,
+     "image": "images/materials/brilliantdiamondgemstone.webp"
+    },
+    {
+     "name": "輝くダイヤ·塊",
+     "rarity": 4,
+     "image": "images/materials/brilliantdiamondchunk.webp"
+    },
+    {
+     "name": "輝くダイヤ·欠片",
+     "rarity": 3,
+     "image": "images/materials/brilliantdiamondfragment.webp"
+    },
+    {
+     "name": "輝くダイヤ·砕屑",
+     "rarity": 2,
+     "image": "images/materials/brilliantdiamondsliver.webp"
+    }
+   ],
+   "characters": [
+    "traveler"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "agnidusagategemstone",
+   "kind": "gem",
+   "source": "フィールドのボスや週ボスがドロップ",
+   "tiers": [
+    {
+     "name": "炎願のアゲート",
+     "rarity": 5,
+     "image": "images/materials/agnidusagategemstone.webp"
+    },
+    {
+     "name": "炎願のアゲート·塊",
+     "rarity": 4,
+     "image": "images/materials/agnidusagatechunk.webp"
+    },
+    {
+     "name": "炎願のアゲート·欠片",
+     "rarity": 3,
+     "image": "images/materials/agnidusagatefragment.webp"
+    },
+    {
+     "name": "炎願のアゲート·砕屑",
+     "rarity": 2,
+     "image": "images/materials/agnidusagatesliver.webp"
+    }
+   ],
+   "characters": [
+    "nicole",
+    "durin",
+    "mavuika",
+    "arlecchino",
+    "lyney",
+    "dehya",
+    "yoimiya",
+    "hutao",
+    "diluc",
+    "klee",
+    "gaming",
+    "chevreuse",
+    "thoma",
+    "yanfei",
+    "xinyan",
+    "amber",
+    "xiangling",
+    "bennett"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "varunadalazuritegemstone",
+   "kind": "gem",
+   "source": "フィールドのボスや週ボスがドロップ",
+   "tiers": [
+    {
+     "name": "澄明なラピスラズリ",
+     "rarity": 5,
+     "image": "images/materials/varunadalazuritegemstone.webp"
+    },
+    {
+     "name": "澄明なラピスラズリ·塊",
+     "rarity": 4,
+     "image": "images/materials/varunadalazuritechunk.webp"
+    },
+    {
+     "name": "澄明なラピスラズリ·欠片",
+     "rarity": 3,
+     "image": "images/materials/varunadalazuritefragment.webp"
+    },
+    {
+     "name": "澄明なラピスラズリ·砕屑",
+     "rarity": 2,
+     "image": "images/materials/varunadalazuritesliver.webp"
+    }
+   ],
+   "characters": [
+    "vodyanitsa",
+    "columbina",
+    "mualani",
+    "sigewinne",
+    "furina",
+    "neuvillette",
+    "nilou",
+    "yelan",
+    "kamisatoayato",
+    "sangonomiyakokomi",
+    "tartaglia",
+    "mona",
+    "aino",
+    "dahlia",
+    "candace",
+    "barbara",
+    "xingqiu"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "nagadusemeraldgemstone",
+   "kind": "gem",
+   "source": "フィールドのボスや週ボスがドロップ",
+   "tiers": [
+    {
+     "name": "成長のエメラルド",
+     "rarity": 5,
+     "image": "images/materials/nagadusemeraldgemstone.webp"
+    },
+    {
+     "name": "成長のエメラルド·塊",
+     "rarity": 4,
+     "image": "images/materials/nagadusemeraldchunk.webp"
+    },
+    {
+     "name": "成長のエメラルド·欠片",
+     "rarity": 3,
+     "image": "images/materials/nagadusemeraldfragment.webp"
+    },
+    {
+     "name": "成長のエメラルド·砕屑",
+     "rarity": 2,
+     "image": "images/materials/nagadusemeraldsliver.webp"
+    }
+   ],
+   "characters": [
+    "nefer",
+    "lauma",
+    "kinich",
+    "emilie",
+    "baizhu",
+    "alhaitham",
+    "nahida",
+    "tighnari",
+    "kirara",
+    "kaveh",
+    "yaoyao",
+    "collei"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "vajradaamethystgemstone",
+   "kind": "gem",
+   "source": "フィールドのボスや週ボスがドロップ",
+   "tiers": [
+    {
+     "name": "最勝のアメシスト",
+     "rarity": 5,
+     "image": "images/materials/vajradaamethystgemstone.webp"
+    },
+    {
+     "name": "最勝のアメシスト·塊",
+     "rarity": 4,
+     "image": "images/materials/vajradaamethystchunk.webp"
+    },
+    {
+     "name": "最勝のアメシスト·欠片",
+     "rarity": 3,
+     "image": "images/materials/vajradaamethystfragment.webp"
+    },
+    {
+     "name": "最勝のアメシスト·砕屑",
+     "rarity": 2,
+     "image": "images/materials/vajradaamethystsliver.webp"
+    }
+   ],
+   "characters": [
+    "danica",
+    "mitya",
+    "flins",
+    "ineffa",
+    "varesa",
+    "clorinde",
+    "cyno",
+    "yaemiko",
+    "raiden",
+    "keqing",
+    "valeriy",
+    "alyosha",
+    "iansan",
+    "ororon",
+    "sethos",
+    "dori",
+    "kukishinobu",
+    "kujousara",
+    "lisa",
+    "razor",
+    "beidou",
+    "fischl"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "vayudaturquoisegemstone",
+   "kind": "gem",
+   "source": "フィールドのボスや週ボスがドロップ",
+   "tiers": [
+    {
+     "name": "自由のターコイズ",
+     "rarity": 5,
+     "image": "images/materials/vayudaturquoisegemstone.webp"
+    },
+    {
+     "name": "自由のターコイズ·塊",
+     "rarity": 4,
+     "image": "images/materials/vayudaturquoisechunk.webp"
+    },
+    {
+     "name": "自由のターコイズ·欠片",
+     "rarity": 3,
+     "image": "images/materials/vayudaturquoisefragment.webp"
+    },
+    {
+     "name": "自由のターコイズ·砕屑",
+     "rarity": 2,
+     "image": "images/materials/vayudaturquoisesliver.webp"
+    }
+   ],
+   "characters": [
+    "vesna",
+    "varka",
+    "yumemizukimizuki",
+    "chasca",
+    "xianyun",
+    "wanderer",
+    "kazuha",
+    "xiao",
+    "jean",
+    "venti",
+    "prune",
+    "jahoda",
+    "ifa",
+    "lanyan",
+    "lynette",
+    "faruzan",
+    "shikanoinheizou",
+    "sayu",
+    "sucrose"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "shivadajadegemstone",
+   "kind": "gem",
+   "source": "フィールドのボスや週ボスがドロップ",
+   "tiers": [
+    {
+     "name": "哀切なアイスクリスタル",
+     "rarity": 5,
+     "image": "images/materials/shivadajadegemstone.webp"
+    },
+    {
+     "name": "哀切なアイスクリスタル·塊",
+     "rarity": 4,
+     "image": "images/materials/shivadajadechunk.webp"
+    },
+    {
+     "name": "哀切なアイスクリスタル·欠片",
+     "rarity": 3,
+     "image": "images/materials/shivadajadefragment.webp"
+    },
+    {
+     "name": "哀切なアイスクリスタル·砕屑",
+     "rarity": 2,
+     "image": "images/materials/shivadajadesliver.webp"
+    }
+   ],
+   "characters": [
+    "anastasya",
+    "odette",
+    "sandrone",
+    "lohen",
+    "skirk",
+    "escoffier",
+    "citlali",
+    "wriothesley",
+    "shenhe",
+    "aloy",
+    "kamisatoayaka",
+    "eula",
+    "ganyu",
+    "qiqi",
+    "charlotte",
+    "freminet",
+    "mika",
+    "layla",
+    "rosaria",
+    "diona",
+    "kaeya",
+    "chongyun"
+   ],
+   "weapons": []
+  },
+  {
+   "id": "prithivatopazgemstone",
+   "kind": "gem",
+   "source": "フィールドのボスや週ボスがドロップ",
+   "tiers": [
+    {
+     "name": "堅牢なトパーズ",
+     "rarity": 5,
+     "image": "images/materials/prithivatopazgemstone.webp"
+    },
+    {
+     "name": "堅牢なトパーズ·塊",
+     "rarity": 4,
+     "image": "images/materials/prithivatopazchunk.webp"
+    },
+    {
+     "name": "堅牢なトパーズ·欠片",
+     "rarity": 3,
+     "image": "images/materials/prithivatopazfragment.webp"
+    },
+    {
+     "name": "堅牢なトパーズ·砕屑",
+     "rarity": 2,
+     "image": "images/materials/prithivatopazsliver.webp"
+    }
+   ],
+   "characters": [
+    "linnea",
+    "zibai",
+    "xilonen",
+    "chiori",
+    "navia",
+    "aratakiitto",
+    "albedo",
+    "zhongli",
+    "illuga",
+    "kachina",
+    "yunjin",
+    "gorou",
+    "ningguang",
+    "noelle"
+   ],
+   "weapons": []
+  }
+ ],
+ "characters": {
+  "danica": {
+   "name": "ダニカ",
+   "image": "images/charactericon/danica.webp"
+  },
+  "anastasya": {
+   "name": "アナスターシャ",
+   "image": "images/charactericon/anastasya.webp"
+  },
+  "mitya": {
+   "name": "ミティヤ",
+   "image": "images/charactericon/mitya.webp"
+  },
+  "vodyanitsa": {
+   "name": "ヴォジャニーツァ",
+   "image": "images/charactericon/vodyanitsa.webp"
+  },
+  "vesna": {
+   "name": "ヴェスナ",
+   "image": "images/charactericon/vesna.webp"
+  },
+  "odette": {
+   "name": "オデット",
+   "image": "images/charactericon/odette.webp"
+  },
+  "sandrone": {
+   "name": "サンドローネ",
+   "image": "images/charactericon/sandrone.webp"
+  },
+  "lohen": {
+   "name": "ローエン",
+   "image": "images/charactericon/lohen.webp"
+  },
+  "nicole": {
+   "name": "ニコ",
+   "image": "images/charactericon/nicole.webp"
+  },
+  "linnea": {
+   "name": "リンネア",
+   "image": "images/charactericon/linnea.webp"
+  },
+  "varka": {
+   "name": "ファルカ",
+   "image": "images/charactericon/varka.webp"
+  },
+  "columbina": {
+   "name": "コロンビーナ",
+   "image": "images/charactericon/columbina.webp"
+  },
+  "zibai": {
+   "name": "兹白",
+   "image": "images/charactericon/zibai.webp"
+  },
+  "durin": {
+   "name": "ドゥリン",
+   "image": "images/charactericon/durin.webp"
+  },
+  "nefer": {
+   "name": "ネフェル",
+   "image": "images/charactericon/nefer.webp"
+  },
+  "lauma": {
+   "name": "ラウマ",
+   "image": "images/charactericon/lauma.webp"
+  },
+  "flins": {
+   "name": "フリンズ",
+   "image": "images/charactericon/flins.webp"
+  },
+  "ineffa": {
+   "name": "イネファ",
+   "image": "images/charactericon/ineffa.webp"
+  },
+  "skirk": {
+   "name": "スカーク",
+   "image": "images/charactericon/skirk.webp"
+  },
+  "escoffier": {
+   "name": "エスコフィエ",
+   "image": "images/charactericon/escoffier.webp"
+  },
+  "varesa": {
+   "name": "ヴァレサ",
+   "image": "images/charactericon/varesa.webp"
+  },
+  "yumemizukimizuki": {
+   "name": "夢見月瑞希",
+   "image": "images/charactericon/yumemizukimizuki.webp"
+  },
+  "mavuika": {
+   "name": "マーヴィカ",
+   "image": "images/charactericon/mavuika.webp"
+  },
+  "citlali": {
+   "name": "シトラリ",
+   "image": "images/charactericon/citlali.webp"
+  },
+  "chasca": {
+   "name": "チャスカ",
+   "image": "images/charactericon/chasca.webp"
+  },
+  "xilonen": {
+   "name": "シロネン",
+   "image": "images/charactericon/xilonen.webp"
+  },
+  "kinich": {
+   "name": "キィニチ",
+   "image": "images/charactericon/kinich.webp"
+  },
+  "mualani": {
+   "name": "ムアラニ",
+   "image": "images/charactericon/mualani.webp"
+  },
+  "emilie": {
+   "name": "エミリエ",
+   "image": "images/charactericon/emilie.webp"
+  },
+  "sigewinne": {
+   "name": "シグウィン",
+   "image": "images/charactericon/sigewinne.webp"
+  },
+  "clorinde": {
+   "name": "クロリンデ",
+   "image": "images/charactericon/clorinde.webp"
+  },
+  "arlecchino": {
+   "name": "アルレッキーノ",
+   "image": "images/charactericon/arlecchino.webp"
+  },
+  "chiori": {
+   "name": "千織",
+   "image": "images/charactericon/chiori.webp"
+  },
+  "xianyun": {
+   "name": "閑雲",
+   "image": "images/charactericon/xianyun.webp"
+  },
+  "navia": {
+   "name": "ナヴィア",
+   "image": "images/charactericon/navia.webp"
+  },
+  "furina": {
+   "name": "フリーナ",
+   "image": "images/charactericon/furina.webp"
+  },
+  "wriothesley": {
+   "name": "リオセスリ",
+   "image": "images/charactericon/wriothesley.webp"
+  },
+  "neuvillette": {
+   "name": "ヌヴィレット",
+   "image": "images/charactericon/neuvillette.webp"
+  },
+  "lyney": {
+   "name": "リネ",
+   "image": "images/charactericon/lyney.webp"
+  },
+  "baizhu": {
+   "name": "白朮",
+   "image": "images/charactericon/baizhu.webp"
+  },
+  "dehya": {
+   "name": "ディシア",
+   "image": "images/charactericon/dehya.webp"
+  },
+  "alhaitham": {
+   "name": "アルハイゼン",
+   "image": "images/charactericon/alhaitham.webp"
+  },
+  "wanderer": {
+   "name": "放浪者",
+   "image": "images/charactericon/wanderer.webp"
+  },
+  "nahida": {
+   "name": "ナヒーダ",
+   "image": "images/charactericon/nahida.webp"
+  },
+  "nilou": {
+   "name": "ニィロウ",
+   "image": "images/charactericon/nilou.webp"
+  },
+  "cyno": {
+   "name": "セノ",
+   "image": "images/charactericon/cyno.webp"
+  },
+  "tighnari": {
+   "name": "ティナリ",
+   "image": "images/charactericon/tighnari.webp"
+  },
+  "yelan": {
+   "name": "夜蘭",
+   "image": "images/charactericon/yelan.webp"
+  },
+  "kamisatoayato": {
+   "name": "神里綾人",
+   "image": "images/charactericon/kamisatoayato.webp"
+  },
+  "yaemiko": {
+   "name": "八重神子",
+   "image": "images/charactericon/yaemiko.webp"
+  },
+  "shenhe": {
+   "name": "申鶴",
+   "image": "images/charactericon/shenhe.webp"
+  },
+  "aratakiitto": {
+   "name": "荒瀧一斗",
+   "image": "images/charactericon/aratakiitto.webp"
+  },
+  "raiden": {
+   "name": "雷電将軍",
+   "image": "images/charactericon/raiden.webp"
+  },
+  "sangonomiyakokomi": {
+   "name": "珊瑚宮心海",
+   "image": "images/charactericon/sangonomiyakokomi.webp"
+  },
+  "aloy": {
+   "name": "アーロイ",
+   "image": "images/charactericon/aloy.webp"
+  },
+  "kamisatoayaka": {
+   "name": "神里綾華",
+   "image": "images/charactericon/kamisatoayaka.webp"
+  },
+  "yoimiya": {
+   "name": "宵宮",
+   "image": "images/charactericon/yoimiya.webp"
+  },
+  "kazuha": {
+   "name": "楓原万葉",
+   "image": "images/charactericon/kazuha.webp"
+  },
+  "eula": {
+   "name": "エウルア",
+   "image": "images/charactericon/eula.webp"
+  },
+  "xiao": {
+   "name": "魈",
+   "image": "images/charactericon/xiao.webp"
+  },
+  "hutao": {
+   "name": "胡桃",
+   "image": "images/charactericon/hutao.webp"
+  },
+  "ganyu": {
+   "name": "甘雨",
+   "image": "images/charactericon/ganyu.webp"
+  },
+  "albedo": {
+   "name": "アルベド",
+   "image": "images/charactericon/albedo.webp"
+  },
+  "zhongli": {
+   "name": "鍾離",
+   "image": "images/charactericon/zhongli.webp"
+  },
+  "tartaglia": {
+   "name": "タルタリヤ",
+   "image": "images/charactericon/tartaglia.webp"
+  },
+  "jean": {
+   "name": "ジン",
+   "image": "images/charactericon/jean.webp"
+  },
+  "traveleranemo": {
+   "name": "旅人（風）",
+   "image": "images/charactericon/traveler.webp"
+  },
+  "traveler": {
+   "name": "旅人",
+   "image": "images/charactericon/traveler.webp",
+   "page": "traveleranemo"
+  },
+  "travelercryo": {
+   "name": "旅人（氷）",
+   "image": "images/charactericon/traveler.webp"
+  },
+  "travelerdendro": {
+   "name": "旅人（草）",
+   "image": "images/charactericon/traveler.webp"
+  },
+  "travelerelectro": {
+   "name": "旅人（雷）",
+   "image": "images/charactericon/traveler.webp"
+  },
+  "travelergeo": {
+   "name": "旅人（岩）",
+   "image": "images/charactericon/traveler.webp"
+  },
+  "travelerhydro": {
+   "name": "旅人（水）",
+   "image": "images/charactericon/traveler.webp"
+  },
+  "travelerpyro": {
+   "name": "旅人（炎）",
+   "image": "images/charactericon/traveler.webp"
+  },
+  "diluc": {
+   "name": "ディルック",
+   "image": "images/charactericon/diluc.webp"
+  },
+  "venti": {
+   "name": "ウェンティ",
+   "image": "images/charactericon/venti.webp"
+  },
+  "klee": {
+   "name": "クレー",
+   "image": "images/charactericon/klee.webp"
+  },
+  "qiqi": {
+   "name": "七七",
+   "image": "images/charactericon/qiqi.webp"
+  },
+  "mona": {
+   "name": "モナ",
+   "image": "images/charactericon/mona.webp"
+  },
+  "keqing": {
+   "name": "刻晴",
+   "image": "images/charactericon/keqing.webp"
+  },
+  "valeriy": {
+   "name": "バレリー",
+   "image": "images/charactericon/valeriy.webp"
+  },
+  "alyosha": {
+   "name": "アリョーシャ",
+   "image": "images/charactericon/alyosha.webp"
+  },
+  "prune": {
+   "name": "プルーネ",
+   "image": "images/charactericon/prune.webp"
+  },
+  "illuga": {
+   "name": "イルーガ",
+   "image": "images/charactericon/illuga.webp"
+  },
+  "jahoda": {
+   "name": "ヤフォダ",
+   "image": "images/charactericon/jahoda.webp"
+  },
+  "aino": {
+   "name": "アイノ",
+   "image": "images/charactericon/aino.webp"
+  },
+  "dahlia": {
+   "name": "ダリア",
+   "image": "images/charactericon/dahlia.webp"
+  },
+  "ifa": {
+   "name": "イファ",
+   "image": "images/charactericon/ifa.webp"
+  },
+  "iansan": {
+   "name": "イアンサ",
+   "image": "images/charactericon/iansan.webp"
+  },
+  "lanyan": {
+   "name": "藍硯",
+   "image": "images/charactericon/lanyan.webp"
+  },
+  "ororon": {
+   "name": "オロルン",
+   "image": "images/charactericon/ororon.webp"
+  },
+  "kachina": {
+   "name": "カチーナ",
+   "image": "images/charactericon/kachina.webp"
+  },
+  "sethos": {
+   "name": "セトス",
+   "image": "images/charactericon/sethos.webp"
+  },
+  "gaming": {
+   "name": "嘉明",
+   "image": "images/charactericon/gaming.webp"
+  },
+  "chevreuse": {
+   "name": "シュヴルーズ",
+   "image": "images/charactericon/chevreuse.webp"
+  },
+  "charlotte": {
+   "name": "シャルロット",
+   "image": "images/charactericon/charlotte.webp"
+  },
+  "lynette": {
+   "name": "リネット",
+   "image": "images/charactericon/lynette.webp"
+  },
+  "freminet": {
+   "name": "フレミネ",
+   "image": "images/charactericon/freminet.webp"
+  },
+  "kirara": {
+   "name": "綺良々",
+   "image": "images/charactericon/kirara.webp"
+  },
+  "kaveh": {
+   "name": "カーヴェ",
+   "image": "images/charactericon/kaveh.webp"
+  },
+  "mika": {
+   "name": "ミカ",
+   "image": "images/charactericon/mika.webp"
+  },
+  "yaoyao": {
+   "name": "ヨォーヨ",
+   "image": "images/charactericon/yaoyao.webp"
+  },
+  "faruzan": {
+   "name": "ファルザン",
+   "image": "images/charactericon/faruzan.webp"
+  },
+  "layla": {
+   "name": "レイラ",
+   "image": "images/charactericon/layla.webp"
+  },
+  "candace": {
+   "name": "キャンディス",
+   "image": "images/charactericon/candace.webp"
+  },
+  "collei": {
+   "name": "コレイ",
+   "image": "images/charactericon/collei.webp"
+  },
+  "dori": {
+   "name": "ドリー",
+   "image": "images/charactericon/dori.webp"
+  },
+  "shikanoinheizou": {
+   "name": "鹿野院平蔵",
+   "image": "images/charactericon/shikanoinheizou.webp"
+  },
+  "kukishinobu": {
+   "name": "久岐忍",
+   "image": "images/charactericon/kukishinobu.webp"
+  },
+  "yunjin": {
+   "name": "雲菫",
+   "image": "images/charactericon/yunjin.webp"
+  },
+  "gorou": {
+   "name": "ゴロー",
+   "image": "images/charactericon/gorou.webp"
+  },
+  "thoma": {
+   "name": "トーマ",
+   "image": "images/charactericon/thoma.webp"
+  },
+  "kujousara": {
+   "name": "九条裟羅",
+   "image": "images/charactericon/kujousara.webp"
+  },
+  "sayu": {
+   "name": "早柚",
+   "image": "images/charactericon/sayu.webp"
+  },
+  "yanfei": {
+   "name": "煙緋",
+   "image": "images/charactericon/yanfei.webp"
+  },
+  "rosaria": {
+   "name": "ロサリア",
+   "image": "images/charactericon/rosaria.webp"
+  },
+  "diona": {
+   "name": "ディオナ",
+   "image": "images/charactericon/diona.webp"
+  },
+  "xinyan": {
+   "name": "辛炎",
+   "image": "images/charactericon/xinyan.webp"
+  },
+  "lisa": {
+   "name": "リサ",
+   "image": "images/charactericon/lisa.webp"
+  },
+  "barbara": {
+   "name": "バーバラ",
+   "image": "images/charactericon/barbara.webp"
+  },
+  "kaeya": {
+   "name": "ガイア",
+   "image": "images/charactericon/kaeya.webp"
+  },
+  "razor": {
+   "name": "レザー",
+   "image": "images/charactericon/razor.webp"
+  },
+  "amber": {
+   "name": "アンバー",
+   "image": "images/charactericon/amber.webp"
+  },
+  "xiangling": {
+   "name": "香菱",
+   "image": "images/charactericon/xiangling.webp"
+  },
+  "beidou": {
+   "name": "北斗",
+   "image": "images/charactericon/beidou.webp"
+  },
+  "xingqiu": {
+   "name": "行秋",
+   "image": "images/charactericon/xingqiu.webp"
+  },
+  "ningguang": {
+   "name": "凝光",
+   "image": "images/charactericon/ningguang.webp"
+  },
+  "fischl": {
+   "name": "フィッシュル",
+   "image": "images/charactericon/fischl.webp"
+  },
+  "bennett": {
+   "name": "ベネット",
+   "image": "images/charactericon/bennett.webp"
+  },
+  "noelle": {
+   "name": "ノエル",
+   "image": "images/charactericon/noelle.webp"
+  },
+  "chongyun": {
+   "name": "重雲",
+   "image": "images/charactericon/chongyun.webp"
+  },
+  "sucrose": {
+   "name": "スクロース",
+   "image": "images/charactericon/sucrose.webp"
+  }
+ },
+ "weapons": {
+  "torrentsofspring": {
+   "name": "春の水",
+   "image": "images/weapons/torrentsofspring.webp"
+  },
+  "silverdawn": {
+   "name": "白銀の夜明け",
+   "image": "images/weapons/silverdawn.webp"
+  },
+  "starsealededict": {
+   "name": "秘星の聖典",
+   "image": "images/weapons/starsealededict.webp"
+  },
+  "beyondthechrysalis": {
+   "name": "蝶の羽化",
+   "image": "images/weapons/beyondthechrysalis.webp"
+  },
+  "hymnofthemaelstrom": {
+   "name": "旋流の讃美歌",
+   "image": "images/weapons/hymnofthemaelstrom.webp"
+  },
+  "whitelakefrostfeather": {
+   "name": "白銀の湖を舞う翼",
+   "image": "images/weapons/whitelakefrostfeather.webp"
+  },
+  "exaiphanesblade": {
+   "name": "星鋒の剣",
+   "image": "images/weapons/exaiphanesblade.webp"
+  },
+  "ateaspoonoftranscendence": {
+   "name": "超越の鍵",
+   "image": "images/weapons/ateaspoonoftranscendence.webp"
+  },
+  "disasterandremorse": {
+   "name": "災憾",
+   "image": "images/weapons/disasterandremorse.webp"
+  },
+  "angelosheptades": {
+   "name": "塵と光の七つの誓約",
+   "image": "images/weapons/angelosheptades.webp"
+  },
+  "goldenfrostboundoath": {
+   "name": "霜契の金枝",
+   "image": "images/weapons/goldenfrostboundoath.webp"
+  },
+  "gestofthemightywolf": {
+   "name": "狼の武勲詩",
+   "image": "images/weapons/gestofthemightywolf.webp"
+  },
+  "lightbearingmoonshard": {
+   "name": "三日月の含光",
+   "image": "images/weapons/lightbearingmoonshard.webp"
+  },
+  "nocturnescurtaincall": {
+   "name": "帳の夜曲",
+   "image": "images/weapons/nocturnescurtaincall.webp"
+  },
+  "athameartis": {
+   "name": "黒蝕",
+   "image": "images/weapons/athameartis.webp"
+  },
+  "thedaybreakchronicles": {
+   "name": "暁を告げる歴史",
+   "image": "images/weapons/thedaybreakchronicles.webp"
+  },
+  "reliquaryoftruth": {
+   "name": "真言の匣",
+   "image": "images/weapons/reliquaryoftruth.webp"
+  },
+  "bloodsoakedruins": {
+   "name": "血染めの荒れ地",
+   "image": "images/weapons/bloodsoakedruins.webp"
+  },
+  "nightweaverslookingglass": {
+   "name": "夜を紡ぐ天鏡",
+   "image": "images/weapons/nightweaverslookingglass.webp"
+  },
+  "fracturedhalo": {
+   "name": "砕け散る光輪",
+   "image": "images/weapons/fracturedhalo.webp"
+  },
+  "azurelight": {
+   "name": "蒼耀",
+   "image": "images/weapons/azurelight.webp"
+  },
+  "symphonistofscents": {
+   "name": "香りのシンフォニスト",
+   "image": "images/weapons/symphonistofscents.webp"
+  },
+  "vividnotions": {
+   "name": "ヴィヴィッド・ハート",
+   "image": "images/weapons/vividnotions.webp"
+  },
+  "sunnymorningsleepin": {
+   "name": "寝正月の初晴",
+   "image": "images/weapons/sunnymorningsleepin.webp"
+  },
+  "athousandblazingsuns": {
+   "name": "千烈の日輪",
+   "image": "images/weapons/athousandblazingsuns.webp"
+  },
+  "starcallerswatch": {
+   "name": "祭星者の眺め",
+   "image": "images/weapons/starcallerswatch.webp"
+  },
+  "astralvulturescrimsonplumage": {
+   "name": "星鷲の紅き羽",
+   "image": "images/weapons/astralvulturescrimsonplumage.webp"
+  },
+  "peakpatrolsong": {
+   "name": "岩峰を巡る歌",
+   "image": "images/weapons/peakpatrolsong.webp"
+  },
+  "fangofthemountainking": {
+   "name": "山の王の長牙",
+   "image": "images/weapons/fangofthemountainking.webp"
+  },
+  "surfsup": {
+   "name": "サーフィンタイム",
+   "image": "images/weapons/surfsup.webp"
+  },
+  "lumidouceelegy": {
+   "name": "ルミドゥースの挽歌",
+   "image": "images/weapons/lumidouceelegy.webp"
+  },
+  "absolution": {
+   "name": "赦罪",
+   "image": "images/weapons/absolution.webp"
+  },
+  "silvershowerheartstrings": {
+   "name": "白雨心弦",
+   "image": "images/weapons/silvershowerheartstrings.webp"
+  },
+  "crimsonmoonssemblance": {
+   "name": "赤月のシルエット",
+   "image": "images/weapons/crimsonmoonssemblance.webp"
+  },
+  "urakumisugiri": {
+   "name": "有楽御簾切",
+   "image": "images/weapons/urakumisugiri.webp"
+  },
+  "cranesechoingcall": {
+   "name": "鶴鳴の余韻",
+   "image": "images/weapons/cranesechoingcall.webp"
+  },
+  "verdict": {
+   "name": "裁断",
+   "image": "images/weapons/verdict.webp"
+  },
+  "splendoroftranquilwaters": {
+   "name": "静水流転の輝き",
+   "image": "images/weapons/splendoroftranquilwaters.webp"
+  },
+  "cashflowsupervision": {
+   "name": "凛流の監視者",
+   "image": "images/weapons/cashflowsupervision.webp"
+  },
+  "tomeoftheeternalflow": {
+   "name": "久遠流転の大典",
+   "image": "images/weapons/tomeoftheeternalflow.webp"
+  },
+  "thefirstgreatmagic": {
+   "name": "始まりの大魔術",
+   "image": "images/weapons/thefirstgreatmagic.webp"
+  },
+  "jadefallssplendor": {
+   "name": "碧落の瓏",
+   "image": "images/weapons/jadefallssplendor.webp"
+  },
+  "beaconofthereedsea": {
+   "name": "葦海の標",
+   "image": "images/weapons/beaconofthereedsea.webp"
+  },
+  "lightoffoliarincision": {
+   "name": "萃光の裁葉",
+   "image": "images/weapons/lightoffoliarincision.webp"
+  },
+  "tulaytullahsremembrance": {
+   "name": "トゥライトゥーラの記憶",
+   "image": "images/weapons/tulaytullahsremembrance.webp"
+  },
+  "athousandfloatingdreams": {
+   "name": "千夜に浮かぶ夢",
+   "image": "images/weapons/athousandfloatingdreams.webp"
+  },
+  "keyofkhajnisut": {
+   "name": "聖顕の鍵",
+   "image": "images/weapons/keyofkhajnisut.webp"
+  },
+  "staffofthescarletsands": {
+   "name": "赤砂の杖",
+   "image": "images/weapons/staffofthescarletsands.webp"
+  },
+  "hunterspath": {
+   "name": "狩人の道",
+   "image": "images/weapons/hunterspath.webp"
+  },
+  "aquasimulacra": {
+   "name": "若水",
+   "image": "images/weapons/aquasimulacra.webp"
+  },
+  "harangeppakufutsu": {
+   "name": "波乱月白経津",
+   "image": "images/weapons/harangeppakufutsu.webp"
+  },
+  "kagurasverity": {
+   "name": "神楽の真意",
+   "image": "images/weapons/kagurasverity.webp"
+  },
+  "calamityqueller": {
+   "name": "息災",
+   "image": "images/weapons/calamityqueller.webp"
+  },
+  "redhornstonethresher": {
+   "name": "赤角石塵滅砕",
+   "image": "images/weapons/redhornstonethresher.webp"
+  },
+  "polarstar": {
+   "name": "冬極の白星",
+   "image": "images/weapons/polarstar.webp"
+  },
+  "engulfinglightning": {
+   "name": "草薙の稲光",
+   "image": "images/weapons/engulfinglightning.webp"
+  },
+  "everlastingmoonglow": {
+   "name": "不滅の月華",
+   "image": "images/weapons/everlastingmoonglow.webp"
+  },
+  "mistsplitterreforged": {
+   "name": "霧切の廻光",
+   "image": "images/weapons/mistsplitterreforged.webp"
+  },
+  "thunderingpulse": {
+   "name": "飛雷の鳴弦",
+   "image": "images/weapons/thunderingpulse.webp"
+  },
+  "freedomsworn": {
+   "name": "蒼古なる自由への誓い",
+   "image": "images/weapons/freedomsworn.webp"
+  },
+  "songofbrokenpines": {
+   "name": "松韻の響く頃",
+   "image": "images/weapons/songofbrokenpines.webp"
+  },
+  "elegyfortheend": {
+   "name": "終焉を嘆く詩",
+   "image": "images/weapons/elegyfortheend.webp"
+  },
+  "primordialjadecutter": {
+   "name": "磐岩結緑",
+   "image": "images/weapons/primordialjadecutter.webp"
+  },
+  "staffofhoma": {
+   "name": "護摩の杖",
+   "image": "images/weapons/staffofhoma.webp"
+  },
+  "summitshaper": {
+   "name": "斬山の刃",
+   "image": "images/weapons/summitshaper.webp"
+  },
+  "theunforged": {
+   "name": "無工の剣",
+   "image": "images/weapons/theunforged.webp"
+  },
+  "vortexvanquisher": {
+   "name": "破天の槍",
+   "image": "images/weapons/vortexvanquisher.webp"
+  },
+  "memoryofdust": {
+   "name": "浮世の錠",
+   "image": "images/weapons/memoryofdust.webp"
+  },
+  "aquilafavonia": {
+   "name": "風鷹剣",
+   "image": "images/weapons/aquilafavonia.webp"
+  },
+  "skywardblade": {
+   "name": "天空の刃",
+   "image": "images/weapons/skywardblade.webp"
+  },
+  "skywardpride": {
+   "name": "天空の傲",
+   "image": "images/weapons/skywardpride.webp"
+  },
+  "wolfsgravestone": {
+   "name": "狼の末路",
+   "image": "images/weapons/wolfsgravestone.webp"
+  },
+  "skywardspine": {
+   "name": "天空の脊",
+   "image": "images/weapons/skywardspine.webp"
+  },
+  "primordialjadewingedspear": {
+   "name": "和璞鳶",
+   "image": "images/weapons/primordialjadewingedspear.webp"
+  },
+  "skywardatlas": {
+   "name": "天空の巻",
+   "image": "images/weapons/skywardatlas.webp"
+  },
+  "lostprayertothesacredwinds": {
+   "name": "四風原典",
+   "image": "images/weapons/lostprayertothesacredwinds.webp"
+  },
+  "skywardharp": {
+   "name": "天空の翼",
+   "image": "images/weapons/skywardharp.webp"
+  },
+  "amosbow": {
+   "name": "アモスの弓",
+   "image": "images/weapons/amosbow.webp"
+  },
+  "blazinglionfang": {
+   "name": "炎烈獅牙",
+   "image": "images/weapons/blazinglionfang.webp"
+  },
+  "newbough": {
+   "name": "新たなる枝",
+   "image": "images/weapons/newbough.webp"
+  },
+  "silverlight": {
+   "name": "銀灯",
+   "image": "images/weapons/silverlight.webp"
+  },
+  "wintersheavyheart": {
+   "name": "雪に沈む心",
+   "image": "images/weapons/wintersheavyheart.webp"
+  },
+  "breezebornerefrain": {
+   "name": "風に遊ぶ弦",
+   "image": "images/weapons/breezebornerefrain.webp"
+  },
+  "hereticsmoltenblade": {
+   "name": "異端を狩る熔刃",
+   "image": "images/weapons/hereticsmoltenblade.webp"
+  },
+  "emberwell": {
+   "name": "導炎の源",
+   "image": "images/weapons/emberwell.webp"
+  },
+  "forgedbythegoldenmelody": {
+   "name": "シンフォニーの鋳影",
+   "image": "images/weapons/forgedbythegoldenmelody.webp"
+  },
+  "bladeofatonement": {
+   "name": "救済の剣",
+   "image": "images/weapons/bladeofatonement.webp"
+  },
+  "frostbreath": {
+   "name": "氷の吐息",
+   "image": "images/weapons/frostbreath.webp"
+  },
+  "songofthevigil": {
+   "name": "遠望の歌",
+   "image": "images/weapons/songofthevigil.webp"
+  },
+  "clashofkings": {
+   "name": "諸王の対局",
+   "image": "images/weapons/clashofkings.webp"
+  },
+  "echoesoftheheart": {
+   "name": "胸中の谺",
+   "image": "images/weapons/echoesoftheheart.webp"
+  },
+  "jadevista": {
+   "name": "千鈞懸黎",
+   "image": "images/weapons/jadevista.webp"
+  },
+  "covenantoffrostandsnow": {
+   "name": "霜雪の契",
+   "image": "images/weapons/covenantoffrostandsnow.webp"
+  },
+  "rainbowserpentsrainbow": {
+   "name": "虹蛇の雨弦",
+   "image": "images/weapons/rainbowserpentsrainbow.webp"
+  },
+  "sacrificersstaff": {
+   "name": "聖祭者の輝杖",
+   "image": "images/weapons/sacrificersstaff.webp"
+  },
+  "dawningfrost": {
+   "name": "霜辰",
+   "image": "images/weapons/dawningfrost.webp"
+  },
+  "serenityscall": {
+   "name": "静謐の笛",
+   "image": "images/weapons/serenityscall.webp"
+  },
+  "moonweaversdawn": {
+   "name": "月紡ぎの曙光",
+   "image": "images/weapons/moonweaversdawn.webp"
+  },
+  "masterkey": {
+   "name": "万能の鍵",
+   "image": "images/weapons/masterkey.webp"
+  },
+  "prospectorsshovel": {
+   "name": "金掘りのシャベル",
+   "image": "images/weapons/prospectorsshovel.webp"
+  },
+  "etherlightspindlelute": {
+   "name": "天光のリュート",
+   "image": "images/weapons/etherlightspindlelute.webp"
+  },
+  "blackmarrowlantern": {
+   "name": "烏髄の孤灯",
+   "image": "images/weapons/blackmarrowlantern.webp"
+  },
+  "snarehook": {
+   "name": "羅網の針",
+   "image": "images/weapons/snarehook.webp"
+  },
+  "flameforgedinsight": {
+   "name": "知恵の溶炎",
+   "image": "images/weapons/flameforgedinsight.webp"
+  },
+  "sequenceofsolitude": {
+   "name": "冷寂の音",
+   "image": "images/weapons/sequenceofsolitude.webp"
+  },
+  "tamayurateinoohanashi": {
+   "name": "玉響停の御噺",
+   "image": "images/weapons/tamayurateinoohanashi.webp"
+  },
+  "calamityofeshu": {
+   "name": "厄水の災い",
+   "image": "images/weapons/calamityofeshu.webp"
+  },
+  "waveridingwhirl": {
+   "name": "波乗りの旋回",
+   "image": "images/weapons/waveridingwhirl.webp"
+  },
+  "flowerwreathedfeathers": {
+   "name": "花飾りの羽",
+   "image": "images/weapons/flowerwreathedfeathers.webp"
+  },
+  "sturdybone": {
+   "name": "ストロング・ボーン",
+   "image": "images/weapons/sturdybone.webp"
+  },
+  "fruitfulhook": {
+   "name": "実りの鉤鉈",
+   "image": "images/weapons/fruitfulhook.webp"
+  },
+  "mountainbracingbolt": {
+   "name": "鎮山の釘",
+   "image": "images/weapons/mountainbracingbolt.webp"
+  },
+  "fluteofezpitzal": {
+   "name": "エズピツァルの笛",
+   "image": "images/weapons/fluteofezpitzal.webp"
+  },
+  "earthshaker": {
+   "name": "アースシェイカー",
+   "image": "images/weapons/earthshaker.webp"
+  },
+  "footprintoftherainbow": {
+   "name": "虹の行方",
+   "image": "images/weapons/footprintoftherainbow.webp"
+  },
+  "ashgravendrinkinghorn": {
+   "name": "蒼紋の角杯",
+   "image": "images/weapons/ashgravendrinkinghorn.webp"
+  },
+  "ringofyaxche": {
+   "name": "ヤシュチェの環",
+   "image": "images/weapons/ringofyaxche.webp"
+  },
+  "chainbreaker": {
+   "name": "チェーンブレイカー",
+   "image": "images/weapons/chainbreaker.webp"
+  },
+  "cloudforged": {
+   "name": "築雲",
+   "image": "images/weapons/cloudforged.webp"
+  },
+  "dialoguesofthedesertsages": {
+   "name": "砂中の賢者達の問答",
+   "image": "images/weapons/dialoguesofthedesertsages.webp"
+  },
+  "ultimateoverlordsmegamagicsword": {
+   "name": "「スーパーアルティメット覇王魔剣」",
+   "image": "images/weapons/ultimateoverlordsmegamagicsword.webp"
+  },
+  "swordofnarzissenkreuz": {
+   "name": "水仙十字の剣",
+   "image": "images/weapons/swordofnarzissenkreuz.webp"
+  },
+  "thedockhandsassistant": {
+   "name": "船渠剣",
+   "image": "images/weapons/thedockhandsassistant.webp"
+  },
+  "portablepowersaw": {
+   "name": "携帯型チェーンソー",
+   "image": "images/weapons/portablepowersaw.webp"
+  },
+  "prospectorsdrill": {
+   "name": "プロスペクタードリル",
+   "image": "images/weapons/prospectorsdrill.webp"
+  },
+  "balladoftheboundlessblue": {
+   "name": "果てなき紺碧の唄",
+   "image": "images/weapons/balladoftheboundlessblue.webp"
+  },
+  "rangegauge": {
+   "name": "レンジゲージ",
+   "image": "images/weapons/rangegauge.webp"
+  },
+  "wolffang": {
+   "name": "狼牙",
+   "image": "images/weapons/wolffang.webp"
+  },
+  "finaleofthedeep": {
+   "name": "海淵のフィナーレ",
+   "image": "images/weapons/finaleofthedeep.webp"
+  },
+  "fleuvecendreferryman": {
+   "name": "サーンドルの渡し守",
+   "image": "images/weapons/fleuvecendreferryman.webp"
+  },
+  "talkingstick": {
+   "name": "話死合い棒",
+   "image": "images/weapons/talkingstick.webp"
+  },
+  "tidalshadow": {
+   "name": "タイダル·シャドー",
+   "image": "images/weapons/tidalshadow.webp"
+  },
+  "balladofthefjords": {
+   "name": "フィヨルドの歌",
+   "image": "images/weapons/balladofthefjords.webp"
+  },
+  "rightfulreward": {
+   "name": "正義の報酬",
+   "image": "images/weapons/rightfulreward.webp"
+  },
+  "sacrificialjade": {
+   "name": "古祠の瓏",
+   "image": "images/weapons/sacrificialjade.webp"
+  },
+  "flowingpurity": {
+   "name": "純水流華",
+   "image": "images/weapons/flowingpurity.webp"
+  },
+  "scionoftheblazingsun": {
+   "name": "烈日の後嗣",
+   "image": "images/weapons/scionoftheblazingsun.webp"
+  },
+  "songofstillness": {
+   "name": "静寂の唄",
+   "image": "images/weapons/songofstillness.webp"
+  },
+  "ibispiercer": {
+   "name": "トキの嘴",
+   "image": "images/weapons/ibispiercer.webp"
+  },
+  "mailedflower": {
+   "name": "鉄彩の花",
+   "image": "images/weapons/mailedflower.webp"
+  },
+  "toukaboushigure": {
+   "name": "東花坊時雨",
+   "image": "images/weapons/toukaboushigure.webp"
+  },
+  "xiphosmoonlight": {
+   "name": "サイフォスの月明かり",
+   "image": "images/weapons/xiphosmoonlight.webp"
+  },
+  "makhairaaquamarine": {
+   "name": "マカイラの水色",
+   "image": "images/weapons/makhairaaquamarine.webp"
+  },
+  "missivewindspear": {
+   "name": "風信の矛",
+   "image": "images/weapons/missivewindspear.webp"
+  },
+  "wanderingevenstar": {
+   "name": "彷徨える星",
+   "image": "images/weapons/wanderingevenstar.webp"
+  },
+  "sapwoodblade": {
+   "name": "原木刀",
+   "image": "images/weapons/sapwoodblade.webp"
+  },
+  "forestregalia": {
+   "name": "森林のレガリア",
+   "image": "images/weapons/forestregalia.webp"
+  },
+  "moonpiercer": {
+   "name": "ムーンピアサー",
+   "image": "images/weapons/moonpiercer.webp"
+  },
+  "fruitoffulfillment": {
+   "name": "満悦の実",
+   "image": "images/weapons/fruitoffulfillment.webp"
+  },
+  "kingssquire": {
+   "name": "王の近侍",
+   "image": "images/weapons/kingssquire.webp"
+  },
+  "endoftheline": {
+   "name": "竭沢",
+   "image": "images/weapons/endoftheline.webp"
+  },
+  "kagotsurubeisshin": {
+   "name": "籠釣瓶一心",
+   "image": "images/weapons/kagotsurubeisshin.webp"
+  },
+  "prizedisshinblade": {
+   "name": "「一心伝」名刀",
+   "image": "images/weapons/prizedisshinblade.webp"
+  },
+  "fadingtwilight": {
+   "name": "落霞",
+   "image": "images/weapons/fadingtwilight.webp"
+  },
+  "oathsworneye": {
+   "name": "誓いの明瞳",
+   "image": "images/weapons/oathsworneye.webp"
+  },
+  "cinnabarspindle": {
+   "name": "シナバースピンドル",
+   "image": "images/weapons/cinnabarspindle.webp"
+  },
+  "akuoumaru": {
+   "name": "惡王丸",
+   "image": "images/weapons/akuoumaru.webp"
+  },
+  "wavebreakersfin": {
+   "name": "斬波のひれ長",
+   "image": "images/weapons/wavebreakersfin.webp"
+  },
+  "mouunsmoon": {
+   "name": "曚雲の月",
+   "image": "images/weapons/mouunsmoon.webp"
+  },
+  "luxurioussealord": {
+   "name": "銜玉の海皇",
+   "image": "images/weapons/luxurioussealord.webp"
+  },
+  "thecatch": {
+   "name": "「漁獲」",
+   "image": "images/weapons/thecatch.webp"
+  },
+  "predator": {
+   "name": "プレデター",
+   "image": "images/weapons/predator.webp"
+  },
+  "amenomakageuchi": {
+   "name": "天目影打",
+   "image": "images/weapons/amenomakageuchi.webp"
+  },
+  "katsuragikirinagamasa": {
+   "name": "桂木斬長正",
+   "image": "images/weapons/katsuragikirinagamasa.webp"
+  },
+  "kitaincrossspear": {
+   "name": "喜多院十文字槍",
+   "image": "images/weapons/kitaincrossspear.webp"
+  },
+  "hakushinring": {
+   "name": "白辰の輪",
+   "image": "images/weapons/hakushinring.webp"
+  },
+  "hamayumi": {
+   "name": "破魔の弓",
+   "image": "images/weapons/hamayumi.webp"
+  },
+  "dodocotales": {
+   "name": "ドドコの物語",
+   "image": "images/weapons/dodocotales.webp"
+  },
+  "mitternachtswaltz": {
+   "name": "幽夜のワルツ",
+   "image": "images/weapons/mitternachtswaltz.webp"
+  },
+  "thealleyflash": {
+   "name": "ダークアレイの閃光",
+   "image": "images/weapons/thealleyflash.webp"
+  },
+  "wineandsong": {
+   "name": "ダークアレイの酒と詩",
+   "image": "images/weapons/wineandsong.webp"
+  },
+  "alleyhunter": {
+   "name": "ダークアレイの狩人",
+   "image": "images/weapons/alleyhunter.webp"
+  },
+  "windblumeode": {
+   "name": "風花の頌歌",
+   "image": "images/weapons/windblumeode.webp"
+  },
+  "lithicblade": {
+   "name": "千岩古剣",
+   "image": "images/weapons/lithicblade.webp"
+  },
+  "lithicspear": {
+   "name": "千岩長槍",
+   "image": "images/weapons/lithicspear.webp"
+  },
+  "festeringdesire": {
+   "name": "腐植の剣",
+   "image": "images/weapons/festeringdesire.webp"
+  },
+  "snowtombedstarsilver": {
+   "name": "雪葬の星銀",
+   "image": "images/weapons/snowtombedstarsilver.webp"
+  },
+  "dragonspinespear": {
+   "name": "ドラゴンスピア",
+   "image": "images/weapons/dragonspinespear.webp"
+  },
+  "frostbearer": {
+   "name": "冬忍びの実",
+   "image": "images/weapons/frostbearer.webp"
+  },
+  "royalspear": {
+   "name": "旧貴族猟槍",
+   "image": "images/weapons/royalspear.webp"
+  },
+  "favoniussword": {
+   "name": "西風剣",
+   "image": "images/weapons/favoniussword.webp"
+  },
+  "theflute": {
+   "name": "笛の剣",
+   "image": "images/weapons/theflute.webp"
+  },
+  "sacrificialsword": {
+   "name": "祭礼の剣",
+   "image": "images/weapons/sacrificialsword.webp"
+  },
+  "royallongsword": {
+   "name": "旧貴族長剣",
+   "image": "images/weapons/royallongsword.webp"
+  },
+  "lionsroar": {
+   "name": "匣中龍吟",
+   "image": "images/weapons/lionsroar.webp"
+  },
+  "prototyperancour": {
+   "name": "斬岩·試作",
+   "image": "images/weapons/prototyperancour.webp"
+  },
+  "ironsting": {
+   "name": "鉄蜂の刺し",
+   "image": "images/weapons/ironsting.webp"
+  },
+  "blackclifflongsword": {
+   "name": "黒岩の長剣",
+   "image": "images/weapons/blackclifflongsword.webp"
+  },
+  "theblacksword": {
+   "name": "黒剣",
+   "image": "images/weapons/theblacksword.webp"
+  },
+  "swordofdescension": {
+   "name": "降臨の剣",
+   "image": "images/weapons/swordofdescension.webp"
+  },
+  "favoniusgreatsword": {
+   "name": "西風大剣",
+   "image": "images/weapons/favoniusgreatsword.webp"
+  },
+  "thebell": {
+   "name": "鐘の剣",
+   "image": "images/weapons/thebell.webp"
+  },
+  "sacrificialgreatsword": {
+   "name": "祭礼の大剣",
+   "image": "images/weapons/sacrificialgreatsword.webp"
+  },
+  "royalgreatsword": {
+   "name": "旧貴族大剣",
+   "image": "images/weapons/royalgreatsword.webp"
+  },
+  "rainslasher": {
+   "name": "雨裁",
+   "image": "images/weapons/rainslasher.webp"
+  },
+  "prototypearchaic": {
+   "name": "古華·試作",
+   "image": "images/weapons/prototypearchaic.webp"
+  },
+  "whiteblind": {
+   "name": "白影の剣",
+   "image": "images/weapons/whiteblind.webp"
+  },
+  "blackcliffslasher": {
+   "name": "黒岩の斬刀",
+   "image": "images/weapons/blackcliffslasher.webp"
+  },
+  "serpentspine": {
+   "name": "螭龍の剣",
+   "image": "images/weapons/serpentspine.webp"
+  },
+  "dragonsbane": {
+   "name": "匣中滅龍",
+   "image": "images/weapons/dragonsbane.webp"
+  },
+  "prototypestarglitter": {
+   "name": "星鎌·試作",
+   "image": "images/weapons/prototypestarglitter.webp"
+  },
+  "crescentpike": {
+   "name": "流月の針",
+   "image": "images/weapons/crescentpike.webp"
+  },
+  "blackcliffpole": {
+   "name": "黒岩の突槍",
+   "image": "images/weapons/blackcliffpole.webp"
+  },
+  "deathmatch": {
+   "name": "死闘の槍",
+   "image": "images/weapons/deathmatch.webp"
+  },
+  "favoniuslance": {
+   "name": "西風長槍",
+   "image": "images/weapons/favoniuslance.webp"
+  },
+  "favoniuscodex": {
+   "name": "西風秘典",
+   "image": "images/weapons/favoniuscodex.webp"
+  },
+  "thewidsith": {
+   "name": "流浪楽章",
+   "image": "images/weapons/thewidsith.webp"
+  },
+  "sacrificialfragments": {
+   "name": "祭礼の断片",
+   "image": "images/weapons/sacrificialfragments.webp"
+  },
+  "royalgrimoire": {
+   "name": "旧貴族秘法録",
+   "image": "images/weapons/royalgrimoire.webp"
+  },
+  "solarpearl": {
+   "name": "匣中日月",
+   "image": "images/weapons/solarpearl.webp"
+  },
+  "prototypeamber": {
+   "name": "金珀·試作",
+   "image": "images/weapons/prototypeamber.webp"
+  },
+  "mappamare": {
+   "name": "万国諸海の図譜",
+   "image": "images/weapons/mappamare.webp"
+  },
+  "blackcliffagate": {
+   "name": "黒岩の緋玉",
+   "image": "images/weapons/blackcliffagate.webp"
+  },
+  "eyeofperception": {
+   "name": "昭心",
+   "image": "images/weapons/eyeofperception.webp"
+  },
+  "favoniuswarbow": {
+   "name": "西風猟弓",
+   "image": "images/weapons/favoniuswarbow.webp"
+  },
+  "thestringless": {
+   "name": "絶弦",
+   "image": "images/weapons/thestringless.webp"
+  },
+  "sacrificialbow": {
+   "name": "祭礼の弓",
+   "image": "images/weapons/sacrificialbow.webp"
+  },
+  "royalbow": {
+   "name": "旧貴族長弓",
+   "image": "images/weapons/royalbow.webp"
+  },
+  "rust": {
+   "name": "弓蔵",
+   "image": "images/weapons/rust.webp"
+  },
+  "prototypecrescent": {
+   "name": "澹月·試作",
+   "image": "images/weapons/prototypecrescent.webp"
+  },
+  "compoundbow": {
+   "name": "リングボウ",
+   "image": "images/weapons/compoundbow.webp"
+  },
+  "blackcliffwarbow": {
+   "name": "黒岩の戦弓",
+   "image": "images/weapons/blackcliffwarbow.webp"
+  },
+  "theviridescenthunt": {
+   "name": "蒼翠の狩猟弓",
+   "image": "images/weapons/theviridescenthunt.webp"
+  },
+  "coolsteel": {
+   "name": "冷刃",
+   "image": "images/weapons/coolsteel.webp"
+  },
+  "harbingerofdawn": {
+   "name": "黎明の神剣",
+   "image": "images/weapons/harbingerofdawn.webp"
+  },
+  "travelershandysword": {
+   "name": "旅道の剣",
+   "image": "images/weapons/travelershandysword.webp"
+  },
+  "darkironsword": {
+   "name": "暗鉄剣",
+   "image": "images/weapons/darkironsword.webp"
+  },
+  "filletblade": {
+   "name": "チ虎魚の刀",
+   "image": "images/weapons/filletblade.webp"
+  },
+  "skyridersword": {
+   "name": "飛天御剣",
+   "image": "images/weapons/skyridersword.webp"
+  },
+  "ferrousshadow": {
+   "name": "鉄影段平",
+   "image": "images/weapons/ferrousshadow.webp"
+  },
+  "bloodtaintedgreatsword": {
+   "name": "龍血を浴びた剣",
+   "image": "images/weapons/bloodtaintedgreatsword.webp"
+  },
+  "whiteirongreatsword": {
+   "name": "白鉄の大剣",
+   "image": "images/weapons/whiteirongreatsword.webp"
+  },
+  "debateclub": {
+   "name": "理屈責め",
+   "image": "images/weapons/debateclub.webp"
+  },
+  "skyridergreatsword": {
+   "name": "飛天大御剣",
+   "image": "images/weapons/skyridergreatsword.webp"
+  },
+  "whitetassel": {
+   "name": "白纓槍",
+   "image": "images/weapons/whitetassel.webp"
+  },
+  "halberd": {
+   "name": "鉾槍",
+   "image": "images/weapons/halberd.webp"
+  },
+  "blacktassel": {
+   "name": "黒纓槍",
+   "image": "images/weapons/blacktassel.webp"
+  },
+  "magicguide": {
+   "name": "魔導緒論",
+   "image": "images/weapons/magicguide.webp"
+  },
+  "thrillingtalesofdragonslayers": {
+   "name": "龍殺しの英傑譚",
+   "image": "images/weapons/thrillingtalesofdragonslayers.webp"
+  },
+  "otherworldlystory": {
+   "name": "異世界旅行記",
+   "image": "images/weapons/otherworldlystory.webp"
+  },
+  "emeraldorb": {
+   "name": "翡玉法珠",
+   "image": "images/weapons/emeraldorb.webp"
+  },
+  "twinnephrite": {
+   "name": "特級の宝玉",
+   "image": "images/weapons/twinnephrite.webp"
+  },
+  "ravenbow": {
+   "name": "鴉羽の弓",
+   "image": "images/weapons/ravenbow.webp"
+  },
+  "sharpshootersoath": {
+   "name": "シャープシューターの誓い",
+   "image": "images/weapons/sharpshootersoath.webp"
+  },
+  "recurvebow": {
+   "name": "リカーブボウ",
+   "image": "images/weapons/recurvebow.webp"
+  },
+  "slingshot": {
+   "name": "弾弓",
+   "image": "images/weapons/slingshot.webp"
+  },
+  "messenger": {
+   "name": "文使い",
+   "image": "images/weapons/messenger.webp"
+  },
+  "silversword": {
+   "name": "銀の剣",
+   "image": "images/weapons/silversword.webp"
+  },
+  "oldmercspal": {
+   "name": "傭兵の重剣",
+   "image": "images/weapons/oldmercspal.webp"
+  },
+  "ironpoint": {
+   "name": "鉄尖槍",
+   "image": "images/weapons/ironpoint.webp"
+  },
+  "pocketgrimoire": {
+   "name": "ポケット魔導書",
+   "image": "images/weapons/pocketgrimoire.webp"
+  },
+  "seasonedhuntersbow": {
+   "name": "歴戦の狩猟弓",
+   "image": "images/weapons/seasonedhuntersbow.webp"
+  },
+  "dullblade": {
+   "name": "無鋒の剣",
+   "image": "images/weapons/dullblade.webp"
+  },
+  "wastergreatsword": {
+   "name": "訓練用大剣",
+   "image": "images/weapons/wastergreatsword.webp"
+  },
+  "beginnersprotector": {
+   "name": "新米の長槍",
+   "image": "images/weapons/beginnersprotector.webp"
+  },
+  "apprenticesnotes": {
+   "name": "生徒ノート",
+   "image": "images/weapons/apprenticesnotes.webp"
+  },
+  "huntersbow": {
+   "name": "狩猟弓",
+   "image": "images/weapons/huntersbow.webp"
+  }
+ }
+}
