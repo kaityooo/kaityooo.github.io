@@ -12,7 +12,7 @@
   const CACHE_NAME  = 'gw-offline'; // sw.js と同じ名前
   const LIST_PATH   = '/data/files.json';
   const CHECKED_KEY = 'gw_offline_checked';
-  const PARALLEL    = 6;   // 同時に取得する数
+  const PARALLEL    = 48;  // 同時に取得する数
   const RECORD_EACH = 100; // この数ごとに途中経過を記録する（中断しても続きから始めるため）
 
   if (!('serviceWorker' in navigator) || !('caches' in window)) return;
