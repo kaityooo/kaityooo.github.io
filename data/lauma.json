@@ -14,7 +14,9 @@
   "baseATK": 255,
   "baseDEF": 669,
   "ascensionStat": "元素熟知",
-  "ascensionValue": "115"
+  "ascensionValue": "115",
+  "specialStat": "元素熟知",
+  "specialValue": "200"
  },
  "talents": [
   {

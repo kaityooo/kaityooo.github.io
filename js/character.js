@@ -151,9 +151,8 @@ function buildStats(char) {
         </div>` : ''}
         ${s.specialStat ? `
         <div class="stat-cell stat-cell--special">
-          <div class="stat-cell__label">基礎ステータス</div>
-          <div class="stat-cell__value">${s.specialStat}</div>
-          <div class="stat-cell__unit">${s.specialValue || ''}</div>
+          <div class="stat-cell__label">基礎${s.specialStat}</div>
+          <div class="stat-cell__value">${s.specialValue || '—'}</div>
         </div>` : ''}
       </div>
     </div>`;
