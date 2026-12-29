@@ -37,10 +37,11 @@ const RESONANCES = {
 /* ── 仲間の読み込みと保存 ── */
 const mateKey = id => `gw_damage_mate_${id}`;
 
-async function loadMate(id, index) {
+/** read は、保存した内容を読む関数。保存したチームを計算するときは、そのチームの内容から読む（js/damage-saved.js） */
+async function loadMate(id, index, read = load) {
   if (!id || !characters.some(c => c.id === id)) return null;
-  const [char, data] = await Promise.all([fetchJSON(`data/${id}.json`), fetchJSON(`data/damage/${id}.json`)]);
-  const { effects, set2, ...own } = load(`gw_damage_${id}`) || {};
+  const [char, data] = await characterData(id);
+  const { effects, set2, ...own } = read(`gw_damage_${id}`) || {};
   // 本人のページで能力値を自動で計算していれば、その結果を使う
   const panel = own.statMode === 'auto' && panelOf({ char, data, input: { ...defaults(char), ...own, set2 } });
   const { base, level, raw, ...stats } = panel || {};
@@ -48,15 +49,15 @@ async function loadMate(id, index) {
   const worn = usesEquip({ ...defaults(char), ...own, statMode: own.statMode }) && { set1: equippedSets(own).four || '' };
   const rounded = Object.fromEntries(Object.entries(stats).map(([key, value]) => [key, Math.round(value * 10) / 10]));
   return {
-    index, char, data, base,
-    input: { ...defaults(char), ...own, ...rounded, ...(set2 && { set1: '' }), ...worn, effects: {}, spread: '', ...load(mateKey(id)) },
+    index, char, data, base, ownWeapon: own.weapon,
+    input: { ...defaults(char), ...own, ...rounded, ...(set2 && { set1: '' }), ...worn, effects: {}, spread: '', ...read(mateKey(id)) },
   };
 }
 
 /** 選んだ仲間を読み込む。読み込めなかった仲間は外す */
-async function loadMates(ids, mainId) {
+async function loadMates(ids, mainId, read) {
   const mates = await Promise.all(MATE_SLOTS.map(i => (ids[i] && ids[i] !== mainId && ids.indexOf(ids[i]) === i
-    ? loadMate(ids[i], i).catch(e => { console.error('[damage-team.js]', e); return null; }) : null)));
+    ? loadMate(ids[i], i, read).catch(e => { console.error('[damage-team.js]', e); return null; }) : null)));
   return mates.filter(Boolean);
 }
 
@@ -80,9 +81,8 @@ function mateWeapons(mate) {
 const teamSets = () => sets.filter(s => teamBuffsOf(s.four).length);
 
 /** 仲間の基礎攻撃力。本人のページのレベルで計算し、武器を選び直していればレベル上限の武器にする */
-function baseAtkOf({ char, base, input }, weapon) {
-  const own = load(`gw_damage_${char.id}`);
-  return base && own?.weapon === input.weapon ? base.atk : char.stats.baseATK + topAtk(weapon);
+function baseAtkOf({ char, base, input, ownWeapon }, weapon) {
+  return base && ownWeapon === input.weapon ? base.atk : char.stats.baseATK + topAtk(weapon);
 }
 
 /** 仲間ごとの、効果の計算に使う装備の一覧 */

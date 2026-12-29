@@ -17,15 +17,8 @@ const DamageOptimize = (() => {
   ];
   const KEEP = 5, SECONDS = 40;
 
-  /** 聖遺物とセットだけを変えて試す。終わったら、表示中の内容に戻す */
-  function attempt(input, trial, run) {
-    const shown = current;
-    current = { ...shown, trial, input: { ...shown.input, statMode: 'auto', ...input } };
-    try {
-      updateGear();
-      return run();
-    } finally { current = shown; }
-  }
+  /** 聖遺物とセットだけを変えて試す */
+  const attempt = (input, trial, run) => tryPage({ ...current, trial, input: { ...current.input, statMode: 'auto', ...input } }, run);
 
   /* ── 計算の手順を作る ── */
   /** 選んだ攻撃と、そのダメージ。raw は、元素変化を決める前の元素 */

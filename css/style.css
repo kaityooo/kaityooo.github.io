@@ -726,6 +726,34 @@ label.dmg-effect { cursor: pointer; }
 .relic-preview__box { margin-top: 16px; padding: 14px; border: 1px solid var(--border-gold); border-radius: var(--radius-md); background: var(--gold-bg); font-size: 0.86rem; line-height: 1.7; }
 .relic-preview__names { color: var(--text-secondary); font-size: 0.8rem; }
 .relic-preview__box .relic-btn { width: 100%; margin-top: 8px; }
+/* チームの保存と比較（js/damage-saved.js） */
+.team-open { margin: 10px 0 0; }
+.team-icons { display: flex; gap: 4px; margin-top: 4px; }
+.team-icon { width: 36px; height: 36px; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-hover); font-size: 1rem; }
+.team-icon img { width: 100%; height: 100%; object-fit: cover; }
+.team-save { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 10px; }
+.team-wide { width: 100%; margin-top: 8px; }
+.team-message { margin-top: 8px; font-size: 0.86rem; color: var(--text-gold-light); }
+.team-message:empty { display: none; }
+.team-list { display: grid; gap: 10px; margin-top: 8px; list-style: none; }
+.team-card { padding: 12px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface); }
+.team-card__head { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 0.92rem; }
+.team-card__head input, .team-panel .dmg-check input { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--gold); }
+.team-card__buttons { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 8px; margin-top: 10px; }
+.team-card__buttons .relic-btn { padding: 8px 4px; font-size: 0.8rem; }
+.team-bars { display: grid; gap: 18px; }
+.team-bar__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; font-size: 0.9rem; }
+.team-bar__head > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.team-bar__value { flex-shrink: 0; text-align: right; }
+.team-bar__value b { display: block; font-size: 1.2rem; color: var(--text-gold-light); }
+.team-bar__line { height: 8px; margin: 8px 0; border-radius: 4px; background: var(--bg-hover); overflow: hidden; }
+.team-bar__line span { display: block; height: 100%; border-radius: 4px; background: var(--gold); }
+.team-table { margin: 10px -20px 0; padding: 0 20px; overflow-x: auto; }
+.team-table th:first-child { min-width: 108px; }
+.team-table thead th { max-width: 96px; overflow-wrap: anywhere; white-space: normal; vertical-align: bottom; }
+.team-table td { white-space: nowrap; }
+.team-table td.is-best { color: var(--text-gold-light); font-weight: 700; }
+.team-table__group th { padding-top: 16px; color: var(--text-secondary); font-size: 0.76rem; font-weight: 700; }
 /* 聖遺物の最適化（js/damage-optimize.js） */
 .dmg-import + .dmg-import { margin-top: 8px; }
 .opt-more { margin-top: 14px; }

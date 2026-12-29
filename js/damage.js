@@ -130,6 +130,8 @@ function buildPage() {
           </div>
           <button type="button" class="relic-btn dmg-import" data-action="import">UIDからキャラと聖遺物を読み込む</button>
           <button type="button" class="relic-btn dmg-import" data-action="optimize">一番強い聖遺物の組み合わせを探す</button>
+          <button type="button" class="relic-btn dmg-import" data-action="teams">チームを保存・比べる</button>
+          <p class="dmg-hint team-open" id="dmgTeamName" hidden></p>
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">武器と聖遺物</h2>
@@ -206,6 +208,7 @@ function buildPage() {
     });
     if (action === 'import') ArtifactUI.openImport({ onDone: () => selectCharacter(current.char.id) });
     if (action === 'optimize') DamageOptimize.open();
+    if (action === 'teams') SavedTeams.open();
   });
   $('dmgReset').addEventListener('click', () => {
     save(`gw_damage_${current.char.id}`, null);
@@ -238,28 +241,46 @@ function initTabs() {
 }
 
 /* ── キャラの切り替え ── */
+const loadedData = new Map();
+/** キャラのデータと、ダメージ計算用のデータ */
+function characterData(id) {
+  if (!loadedData.has(id)) {
+    const wait = Promise.all([fetchJSON(`data/${id}.json`), fetchJSON(`data/damage/${id}.json`)]).then(([char, data]) => {
+      char.moonsign = Boolean(data.moonsign);
+      return [char, data];
+    });
+    wait.catch(() => loadedData.delete(id)); // 読み込めなかったときは、次にもう一度試す
+    loadedData.set(id, wait);
+  }
+  return loadedData.get(id);
+}
+
+/** キャラと入力内容を読み込んで、計算できる形にする。read は loadMate と同じ */
+async function openCharacter(id, read = load) {
+  const saved = read(`gw_damage_${id}`);
+  const [[char, data], mates] = await Promise.all([characterData(id), loadMates(saved?.team || [], id, read)]);
+  const has = element => data.hits.some(h => h.element === element);
+  const page = {
+    char, data, mates,
+    closedMates: new Set(), // 設定をたたんだ仲間
+    hasPhysical:  has('physical') || has('infusable'),
+    hasInfusable: has('infusable'),
+    hasConverted: has('converted'),
+    usesStat: stat => data.hits.some(h => h.terms.some(([name]) => name === stat)),
+    // 自動の計算ができる前に保存した内容は、入力した数値のまま使う
+    input: { ...defaults(char), ...DamagePanel.defaults(data, char.element), ...read('gw_damage_enemy'), ...(saved && { statMode: 'manual' }), ...saved },
+  };
+  if (!saved) wearOwned(page.input, id);
+  return page;
+}
+
 let request = 0;
 async function selectCharacter(id) {
   const mine = ++request;
   try {
-    const saved = load(`gw_damage_${id}`);
-    const [char, data, mates] = await Promise.all([
-      fetchJSON(`data/${id}.json`), fetchJSON(`data/damage/${id}.json`), loadMates(saved?.team || [], id),
-    ]);
+    const page = await openCharacter(id);
     if (mine !== request) return; // 読み込み中に別のキャラを選んだとき
-    char.moonsign = Boolean(data.moonsign);
-    const has = element => data.hits.some(h => h.element === element);
-    current = {
-      char, data, mates,
-      closedMates: new Set(), // 設定をたたんだ仲間
-      hasPhysical:  has('physical') || has('infusable'),
-      hasInfusable: has('infusable'),
-      hasConverted: has('converted'),
-      usesStat: stat => data.hits.some(h => h.terms.some(([name]) => name === stat)),
-      // 自動の計算ができる前に保存した内容は、入力した数値のまま使う
-      input: { ...defaults(char), ...DamagePanel.defaults(data, char.element), ...load('gw_damage_enemy'), ...(saved && { statMode: 'manual' }), ...saved },
-    };
-    if (!saved) wearOwned(current.input, id);
+    current = page;
   } catch (e) {
     if (mine !== request) return;
     console.error('[damage.js]', e);
@@ -273,6 +294,7 @@ async function selectCharacter(id) {
     label: `★${rarity}`, items: weapons.filter(w => w.type === current.char.weapon && w.rarity === rarity).map(w => [w.id, w.name]),
   })))}`;
   document.title = `${current.char.name}のダメージ計算 — 原神 Wiki`;
+  SavedTeams.showName();
   renderInputs();
   renderResults();
 }
@@ -560,10 +582,25 @@ function renderInputs() {
 
 const mateOf = el => current.mates.find(m => String(m.index) === el.dataset.mate);
 
+/** 入力内容を、キャラの分と敵の分に分ける。敵はキャラを変えても引き継ぐ */
+function splitInput({ enemy, enemyLevel, resistance, ...own }) {
+  return { own, foe: { enemy, enemyLevel, resistance } };
+}
+
 function saveInput() {
-  const { enemy, enemyLevel, resistance, ...own } = current.input;
-  save('gw_damage_enemy', { enemy, enemyLevel, resistance }); // 敵はキャラを変えても引き継ぐ
+  const { own, foe } = splitInput(current.input);
+  save('gw_damage_enemy', foe);
   save(`gw_damage_${current.char.id}`, own);
+}
+
+/** 別のキャラや装備での計算を試す。終わったら、表示中の内容に戻す */
+function tryPage(page, run) {
+  const shown = current;
+  current = page;
+  try {
+    updateGear();
+    return run();
+  } finally { current = shown; }
 }
 
 /** 自動で計算するときの、レベルとメインステータスとサブステータスの欄 */

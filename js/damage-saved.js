@@ -1,0 +1,334 @@
+/**
+ * damage-saved.js — ダメージ計算ページの、チームの保存と比較（js/damage.js の後に読み込む）
+ * ============================================================
+ * チーム1つには、4人それぞれのダメージ計算の入力（レベル、武器、聖遺物、効果のオンオフなど）、仲間としての設定、敵を保存する。
+ * 開くと、その内容を1人ずつの保存場所（gw_damage_{id} など）に書き戻す。聖遺物は、登録したものの id だけを持つ。
+ * 比べるときは、書き戻さずに、保存した内容から4人分のダメージを計算する。
+ * ============================================================
+ */
+const SavedTeams = (() => {
+  const KEY = 'gw_teams', OPEN = 'gw_team_open', UNDO = 'gw_team_undo';
+  const MAX_COMPARE = 4;
+  const escape = text => String(text).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const nameOf = id => characters.find(c => c.id === id)?.name || id;
+  const teams  = () => load(KEY) || [];
+  /** 開いているチーム。先頭のキャラのページか、同じ4人を選んでいる仲間のページのときだけ */
+  function opened() {
+    const now  = [current.char.id, ...current.mates.map(m => m.char.id)];
+    const team = teams().find(t => t.id === load(OPEN));
+    return team && (team.members[0] === now[0] || (now.length === team.members.length && now.every(id => team.members.includes(id)))) ? team : null;
+  }
+
+  function store(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch { return false; }
+  }
+
+  /** 今の画面の内容を、チームの形にする */
+  function snapshot() {
+    const { char, input, mates } = current;
+    const members = [char.id, ...mates.map(m => m.char.id)];
+    const { own, foe } = splitInput(input);
+    const buildOf = id => {
+      const saved = id === char.id ? own : load(`gw_damage_${id}`);
+      if (!saved) return null; // 自分のページをまだ開いていないキャラ
+      const { team, ...build } = saved;
+      return build;
+    };
+    return JSON.parse(JSON.stringify({
+      members, foe, builds: Object.fromEntries(members.map(id => [id, buildOf(id)])), mates: Object.fromEntries(members.map(id => [id, load(mateKey(id))])),
+    }));
+  }
+
+  /** 保存した内容と同じか。項目の順番は気にしない */
+  function isSame(a, b) {
+    const sorted = value => (value && typeof value === 'object' && !Array.isArray(value)
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, sorted(value[key])])) : value);
+    return [t => [...t.members].sort(), t => t.foe, t => t.builds, t => t.mates].every(part => JSON.stringify(sorted(part(a))) === JSON.stringify(sorted(part(b))));
+  }
+
+  /** キャラごとの保存場所の代わりに、チームの内容から読む関数。viewed は、ダメージを出すキャラ */
+  const readerOf = (team, viewed) => key => {
+    if (key === 'gw_damage_enemy') return team.foe;
+    const id = team.members.find(m => key === mateKey(m) || key === `gw_damage_${m}`);
+    if (!id) return null;
+    if (key === mateKey(id)) return team.mates[id];
+    return id === viewed ? inputOf(team, id) : team.builds[id];
+  };
+  /** チームの1人の、自分のページの入力 */
+  function inputOf(team, id) {
+    const build = { statMode: 'auto', ...team.builds[id], team: team.members.filter(m => m !== id) };
+    if (!team.builds[id]) wearOwned(build, id);
+    return build;
+  }
+
+  /* ── 保存と書き戻し ── */
+  function saveAs(name) {
+    const team = { id: Date.now().toString(36), name, ...snapshot() };
+    if (!store([...teams(), team])) return false;
+    save(OPEN, team.id);
+    return true;
+  }
+  function overwrite(id) {
+    return store(teams().map(t => {
+      if (t.id !== id) return t;
+      const now  = snapshot();
+      const main = t.members[0]; // 仲間のページから上書きしても、先頭のキャラは変えない
+      if (now.members.includes(main)) now.members = [main, ...now.members.filter(m => m !== main)];
+      return { ...t, ...now };
+    }));
+  }
+
+  /** 書き換える前の内容を取っておいてから、チームの内容を1人ずつの保存場所に書く */
+  async function openTeam(team) {
+    const values = {
+      gw_damage_enemy: team.foe, [OPEN]: team.id,
+      ...Object.fromEntries(team.members.flatMap(id => [[`gw_damage_${id}`, team.builds[id] && inputOf(team, id)], [mateKey(id), team.mates[id]]])),
+    };
+    // 先頭のキャラは、仲間を覚えておくために必ず書く
+    values[`gw_damage_${team.members[0]}`] = inputOf(team, team.members[0]);
+    save(UNDO, { char: current.char.id, name: team.name, values: Object.fromEntries(Object.keys(values).map(key => [key, load(key)])) });
+    Object.entries(values).forEach(([key, value]) => save(key, value));
+    await selectCharacter(team.members[0]);
+  }
+  async function undo({ char, values }) {
+    Object.entries(values).forEach(([key, value]) => save(key, value));
+    localStorage.removeItem(UNDO);
+    await selectCharacter(char);
+  }
+
+  /* ── 計算 ── */
+  /** チームの1人のダメージと能力値 */
+  async function resultOf(team, id) {
+    const page = await openCharacter(id, readerOf(team, id));
+    return tryPage(page, () => {
+      const { hits, specials, reactions } = calculate();
+      const row = (key, group, label, element, damage) => ({
+        key, group, label, element, ...(typeof damage === 'number' ? { average: damage, crit: damage } : { average: damage.average, crit: damage.crit }),
+      });
+      return {
+        id, sheet: page.sheet,
+        rows: [
+          ...hits.map((h, i) => row(`h${i}`, TYPE_NAMES[h.type], h.label, h.element, h.damage)),
+          ...specials.map(s => row(`s${s.label}`, '月反応・星反応のダメージ', s.label, s.element, s.damage)),
+          ...reactions.map(r => row(`r${r.id}`, '反応だけのダメージ', r.name, r.element, r.damage)),
+        ],
+      };
+    });
+  }
+  async function resultsOf(team) {
+    const members = team.members.filter(id => characters.some(c => c.id === id));
+    return Object.fromEntries((await Promise.all(members.map(id => resultOf(team, id)))).map(r => [r.id, r]));
+  }
+  const strongest = rows => rows.reduce((top, r) => (r.average > top.average ? r : top), rows[0]);
+
+  /* ── 画面: 保存したチームの一覧 ── */
+  const iconsHTML = members => `<span class="team-icons">${members.map(id => {
+    const { image } = characters.find(c => c.id === id) || {};
+    return `<span class="team-icon" title="${nameOf(id)}">${itemImageHTML(image?.replace('images/', 'images/small/'), nameOf(id), '👤')}</span>`;
+  }).join('')}</span>`;
+  const optionHTML = (value, label, selected) => `<option value="${value}"${value === selected ? ' selected' : ''}>${label}</option>`;
+
+  /** 保存していない変更があれば、「今の画面の内容」も比べられるようにする */
+  const NOW = 'now';
+  const nowTeam = () => ({ id: NOW, name: '今の画面の内容', ...snapshot() });
+
+  function open() {
+    const { body, close } = ArtifactUI.openPanel('チームの保存と比較', '<div class="team-panel"></div>');
+    const box = body.firstElementChild;
+    let chosen = new Set(), renaming = null, deleting = null;
+
+    function render(message = '') {
+      const list = teams();
+      const mine = opened();
+      const back = load(UNDO);
+      const now  = nowTeam();
+      const kept = list.find(t => isSame(t, now)); // 今の内容を、もう保存してあるチーム
+      chosen = new Set([...chosen].filter(id => (id === NOW ? !kept : list.some(t => t.id === id))));
+      if (!chosen.size) chosen.add(kept ? kept.id : NOW);
+      box.innerHTML = `
+        <section class="team-now">
+          <h3 class="dmg-effects__title">今のチーム</h3>
+          ${iconsHTML(now.members)}
+          <form class="team-save">
+            <input class="dmg-input" name="name" type="text" maxlength="30" aria-label="チームの名前" placeholder="チームの名前" value="${escape(freshName(list))}">
+            <button type="submit" class="relic-btn relic-btn--main">新しく保存</button>
+          </form>
+          ${mine && !isSame(mine, now) ? `<button type="button" class="relic-btn team-wide" data-do="overwrite">「${escape(mine.name)}」に上書き保存</button>` : ''}
+          ${back ? `<button type="button" class="relic-btn team-wide" data-do="undo">「${escape(back.name)}」を開く前の入力に戻す</button>` : ''}
+          <p class="team-message" role="status">${escape(message)}</p>
+        </section>
+        <h3 class="dmg-effects__title">保存したチーム</h3>
+        ${list.length ? `<p class="dmg-hint">選んだチームを、4つまで並べて比べられます。</p>
+        ${kept ? '' : `<label class="dmg-check"><input type="checkbox" value="${NOW}"${chosen.has(NOW) ? ' checked' : ''}> 今の画面の内容（まだ保存していない変更があります）</label>`}
+        <ul class="team-list">${list.map(t => `
+          <li class="team-card" data-id="${t.id}">
+            ${renaming === t.id ? `
+              <form class="team-save"><input class="dmg-input" name="name" type="text" maxlength="30" aria-label="新しい名前" value="${escape(t.name)}"><button type="submit" class="relic-btn relic-btn--main">変更</button></form>` : `
+              <label class="team-card__head"><input type="checkbox" value="${t.id}"${chosen.has(t.id) ? ' checked' : ''}>
+                <span><b>${escape(t.name)}</b>${mine?.id === t.id ? '<span class="dmg-tag">開いています</span>' : ''}${iconsHTML(t.members)}</span></label>
+              <div class="team-card__buttons">
+                <button type="button" class="relic-btn" data-do="open">開く</button>
+                <button type="button" class="relic-btn" data-do="rename">名前を変える</button>
+                <button type="button" class="relic-btn relic-btn--danger" data-do="delete">${deleting === t.id ? '本当に削除' : '削除'}</button>
+              </div>`}
+          </li>`).join('')}</ul>
+        <div class="relic-panel__foot"><button type="button" class="relic-btn relic-btn--main" data-do="compare"></button></div>`
+    : '<p class="dmg-hint">まだありません。今のチームに名前を付けて保存すると、武器や聖遺物を変えたときのダメージを比べられます。</p>'}`;
+      countUp();
+    }
+    function countUp() {
+      const button = box.querySelector('[data-do="compare"]');
+      if (!button) return;
+      button.textContent = chosen.size > 1 ? `選んだ${chosen.size}つを比べる` : '2つ以上選ぶと比べられます';
+      button.disabled = chosen.size < 2;
+      box.querySelectorAll('input[type="checkbox"]').forEach(el => { el.disabled = !el.checked && chosen.size >= MAX_COMPARE; });
+    }
+
+    box.addEventListener('change', e => {
+      if (e.target.type !== 'checkbox') return;
+      chosen[e.target.checked ? 'add' : 'delete'](e.target.value);
+      countUp();
+    });
+    box.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = e.target.elements.name.value.trim();
+      if (!name) { e.target.elements.name.focus(); return; }
+      const { id } = e.target.closest('[data-id]')?.dataset || {};
+      const done = id ? store(teams().map(t => (t.id === id ? { ...t, name } : t))) : saveAs(name);
+      renaming = null;
+      render(done ? (id ? '名前を変えました。' : `「${name}」を保存しました。`) : '端末の空きが足りないため、保存できませんでした。');
+      showName();
+    });
+    box.addEventListener('click', async e => {
+      const button = e.target.closest('[data-do]');
+      if (!button) return;
+      const { id } = button.closest('[data-id]')?.dataset || {};
+      const team   = teams().find(t => t.id === id);
+      const act    = button.dataset.do;
+      if (act !== 'delete') deleting = null;
+      if (act === 'overwrite') { const mine = opened(); render(overwrite(mine.id) ? `「${mine.name}」に上書きしました。` : '端末の空きが足りないため、保存できませんでした。'); }
+      if (act === 'rename') { renaming = id; render(); box.querySelector('.team-card input[name="name"]').focus(); }
+      if (act === 'delete') {
+        if (deleting !== id) { deleting = id; render(); return; } // 1回目は確かめるだけ
+        deleting = null;
+        store(teams().filter(t => t.id !== id));
+        render(`「${team.name}」を削除しました。`);
+        showName();
+      }
+      if (act === 'open') { close(); await openTeam(team); }
+      if (act === 'undo') { close(); await undo(load(UNDO)); }
+      if (act === 'compare') compare([...(chosen.has(NOW) ? [nowTeam()] : []), ...teams().filter(t => chosen.has(t.id))]);
+    });
+    render();
+  }
+
+  /** 「雷電将軍のチーム2」のような、まだ使っていない名前 */
+  function freshName(list) {
+    const base = `${current.char.name}のチーム`;
+    for (let n = 1; ; n++) {
+      const name = n > 1 ? `${base}${n}` : base;
+      if (!list.some(t => t.name === name)) return name;
+    }
+  }
+
+  /** ページに、開いているチームの名前を出す */
+  function showName() {
+    const team = opened();
+    $('dmgTeamName').hidden = !team;
+    $('dmgTeamName').textContent = team ? `開いているチーム: ${team.name}` : '';
+  }
+
+  /* ── 画面: 比較 ── */
+  async function compare(list) {
+    const { body } = ArtifactUI.openPanel('チームを比べる', '<div class="loading-state"><div class="spinner"></div><p>計算しています...</p></div>');
+    let results;
+    try {
+      results = await Promise.all(list.map(resultsOf));
+    } catch (e) {
+      console.error('[damage-saved.js]', e);
+      body.innerHTML = '<p class="relic-form__error" role="alert">データを読み込めませんでした。電波の状態を確かめて、もう一度試してください。</p>';
+      return;
+    }
+    let kind = 'average';
+    // 代表の攻撃。前に選んだものが無ければ、先頭のキャラの一番強い攻撃
+    const picks = list.map((team, i) => {
+      const { char, key } = team.pick || {};
+      if (results[i][char]?.rows.some(r => r.key === key)) return { char, key };
+      const id = Object.keys(results[i])[0];
+      return { char: id, key: strongest(results[i][id].rows).key };
+    });
+    const count  = id => results.filter(r => r[id]).length;
+    const shared = [...new Set(list.flatMap(t => t.members))].filter(id => count(id) > 1);
+    let focus = shared[0];
+
+    const rowOf  = i => results[i][picks[i].char].rows.find(r => r.key === picks[i].key);
+    const change = (value, base) => (Math.abs(value - base) < base * 5e-4 ? '基準と同じ' : base > 0 ? `${value < base ? '−' : '+'}${Math.abs((value / base - 1) * 100).toFixed(1)}%` : '');
+    const attackOptions = i => Object.values(results[i]).map(({ id, rows }) => `<optgroup label="${nameOf(id)}">${
+      rows.map(r => optionHTML(`${id}|${r.key}`, `${r.label}（${r.group}）`, `${picks[i].char}|${picks[i].key}`)).join('')}</optgroup>`).join('');
+
+    function bars() {
+      const values = list.map((_, i) => rowOf(i)[kind]);
+      const top    = Math.max(...values, 1);
+      return list.map((team, i) => `
+        <div class="team-bar">
+          <div class="team-bar__head"><span><b>${escape(team.name)}</b>${iconsHTML(team.members)}</span>
+            <span class="team-bar__value"><b>${number(values[i])}</b><span class="opt-result__gain${values[i] < values[0] ? ' is-down' : ''}">${i ? change(values[i], values[0]) : '基準'}</span></span></div>
+          <div class="team-bar__line"><span style="width:${(values[i] / top * 100).toFixed(1)}%"></span></div>
+          <label class="dmg-field"><span class="dmg-field__label">${nameOf(picks[i].char)}の攻撃</span>
+            <select class="dmg-input dmg-select" data-pick="${i}">${attackOptions(i)}</select></label>
+        </div>`).join('');
+    }
+
+    function table() {
+      const columns = list.map((team, i) => ({ team, result: results[i][focus] })).filter(c => c.result);
+      const first   = columns[0].result.rows;
+      const line    = (label, values, show) => {
+        const top = Math.max(...values.filter(v => v !== undefined));
+        const differs = values.some(v => v === undefined || Math.abs(v - top) > 1e-6 * Math.abs(top));
+        return `<tr><th scope="row">${label}</th>${values.map(v => `<td${differs && v === top ? ' class="is-best"' : ''}>${v === undefined ? '—' : show(v)}</td>`).join('')}</tr>`;
+      };
+      const stats = STAT_FIELDS.filter(f => ['hp', 'atk', 'def', 'em', 'critRate', 'critDamage', 'er', 'bonus'].includes(f.key));
+      // 月反応などは、仲間によって出るチームと出ないチームがある
+      const all = [...new Map(columns.flatMap(c => c.result.rows).map(r => [r.key, r])).values()];
+      const groups = [...new Set([...first, ...all].map(r => r.group))];
+      return `<div class="team-table"><table class="dmg-table">
+        <thead><tr><th>攻撃</th>${columns.map(c => `<th>${escape(c.team.name)}</th>`).join('')}</tr></thead>
+        <tbody>${groups.map(group => `<tr class="team-table__group"><th colspan="${columns.length + 1}">${group}</th></tr>${
+          all.filter(r => r.group === group).map(r => line(`${elementIcon(r.element)}${r.label}`, columns.map(c => c.result.rows.find(x => x.key === r.key)?.[kind]), number)).join('')}`).join('')}
+          <tr class="team-table__group"><th colspan="${columns.length + 1}">キャラ画面の能力値</th></tr>
+          ${stats.map(f => line(f.label || `${ELEMENT_NAMES[characters.find(c => c.id === focus).element]}元素ダメージ`, columns.map(c => c.result.sheet[f.key]), v => (f.percent ? `${v.toFixed(1)}%` : number(v)))).join('')}
+        </tbody></table></div>`;
+    }
+
+    function render() {
+      const fresh = [...new Set(list.flatMap(t => t.members.filter(id => !t.builds[id])))];
+      body.innerHTML = `
+        <label class="dmg-field"><span class="dmg-field__label">比べる数値</span>
+          <select class="dmg-input dmg-select" data-kind>${optionHTML('average', '期待値（会心率を考えた平均）', kind)}${optionHTML('crit', '会心が出たとき', kind)}</select></label>
+        <h3 class="dmg-effects__title">1ヒットのダメージ</h3>
+        <div class="team-bars">${bars()}</div>
+        ${shared.length ? `
+          <h3 class="dmg-effects__title">同じキャラの攻撃を並べる</h3>
+          <select class="dmg-input dmg-select" data-focus aria-label="並べるキャラ">${shared.map(id => optionHTML(id, nameOf(id), focus)).join('')}</select>
+          ${table()}` : ''}
+        ${fresh.length ? `<p class="dmg-hint">${fresh.map(nameOf).join('、')}は、武器や聖遺物をまだ入れていないため、自分の攻撃は武器なしのダメージです。そのキャラのページで入力してから、上書き保存してください。</p>` : ''}`;
+    }
+    body.addEventListener('change', e => {
+      const { pick } = e.target.dataset;
+      if (pick !== undefined) {
+        const [char, key] = e.target.value.split('|');
+        picks[pick] = { char, key };
+        store(teams().map(t => (t.id === list[pick].id ? { ...t, pick: { char, key } } : t))); // 次に比べるときも同じ攻撃にする
+      } else if ('kind' in e.target.dataset) kind = e.target.value;
+      else focus = e.target.value;
+      const selector = pick !== undefined ? `[data-pick="${pick}"]` : 'kind' in e.target.dataset ? '[data-kind]' : '[data-focus]';
+      const { scrollTop } = body;
+      render();
+      body.scrollTop = scrollTop;
+      body.querySelector(selector).focus({ preventScroll: true });
+    });
+    render();
+  }
+
+  return { open, showName, snapshot, resultsOf, saveAs, openTeam };
+})();
