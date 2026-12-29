@@ -82,7 +82,10 @@ async function init() {
     document.title = `${char.name} — 原神 Wiki`;
     render(char, upgrades[id]);
 
-    fetchOptional('data/materials.json', null).then(data => showMaterials(id, data));
+    fetchOptional('data/materials.json', null).then(data => {
+      showMaterials(id, data);
+      restoreScroll();
+    });
     const [notes, glossary] = await terms;
     addTooltips = view => Tooltip.annotate(document.getElementById('charContent'), view, notes[id], glossary);
     addTooltips(shownView);
@@ -91,6 +94,16 @@ async function init() {
     showError('データの読み込みに失敗しました。');
   }
 }
+
+/**
+ * 素材のページなどから戻ったときに、見ていた位置に戻す
+ * 内容は開いてから作るので、ブラウザ任せだと一番上に戻ることがある
+ */
+function restoreScroll() {
+  const y = history.state?.scrollY;
+  if (y && scrollY === 0) scrollTo({ top: y, behavior: 'instant' });
+}
+addEventListener('pagehide', () => history.replaceState({ scrollY }, ''));
 
 /** 文中の用語に解説を付ける（表示中のキャラデータを渡す）。用語解説が届くまでは、渡されたデータを覚えておく */
 let shownView;
@@ -344,30 +357,61 @@ function buildMaterials() {
   return `
     <div class="materials-section">
       <h2 class="section-title">育成素材</h2>
-      <div class="material-grid">${'<div class="material-link"></div>'.repeat(MATERIAL_ORDER.length)}</div>
+      <p class="material-note">Lv.90、天賦3つをLv.10まで上げるときの合計</p>
+      <div class="material-grid">
+        ${'<div class="material-card"></div>'.repeat(MATERIAL_ORDER.length + 2)}
+        <div class="material-card material-card--wide"></div>
+      </div>
     </div>`;
 }
 
 function showMaterials(id, data) {
-  // 旅人の突破素材は全元素で同じなので、traveler にまとめてある
-  const names = id.startsWith('traveler') ? [id, 'traveler'] : [id];
-  const items = (data?.materials || [])
-    .filter(m => names.some(name => m.characters.includes(name)))
-    .sort((a, b) => MATERIAL_ORDER.indexOf(a.kind) - MATERIAL_ORDER.indexOf(b.kind));
-
-  const grid = document.querySelector('.material-grid');
-  if (!items.length) {
-    grid.outerHTML = '<p class="item-note">育成素材を読み込めませんでした。</p>';
+  const counts = data?.characters[id]?.counts;
+  if (!counts) {
+    document.querySelector('.material-note').remove();
+    document.querySelector('.material-grid').outerHTML = '<p class="item-note">育成素材を読み込めませんでした。</p>';
     return;
   }
-  grid.innerHTML = items.map(m => `
-    <a href="material.html?id=${m.id}" class="material-link">
-      ${m.tiers[0].image ? `<img src="${m.tiers[0].image}" alt="" width="48" height="48" loading="lazy">` : ''}
-      <span>
-        <span class="material-link__kind">${materialKind(m.kind)}${m.days ? `<span class="material-link__days">（${daysText(m.days)}）</span>` : ''}</span>
-        <span class="material-link__name">${materialName(m)}</span>
+
+  const cards = data.materials.filter(m => counts[m.id])
+    .sort((a, b) => MATERIAL_ORDER.indexOf(a.kind) - MATERIAL_ORDER.indexOf(b.kind))
+    .map(m => materialCard({
+      href:  `material.html?id=${m.id}&from=${id}`,
+      kind:  `${materialKind(m.kind)}${m.days ? `<span class="material-card__days">（${daysText(m.days)}）</span>` : ''}`,
+      name:  materialName(m),
+      items: m.tiers.map((t, i) => ({ ...t, count: counts[m.id][i] })).filter(t => t.count),
+    }));
+
+  const { crown, exp, mora } = data.shared;
+  const total = mora.level + mora.ascension + mora.talents;
+  document.querySelector('.material-grid').innerHTML = [
+    ...cards,
+    materialCard({ kind: '天賦素材', name: crown.name, items: [crown] }),
+    materialCard({ kind: '経験値本', name: exp.name, items: [exp] }),
+    materialCard({
+      kind:  `レベル ${mora.level.toLocaleString()}　突破 ${mora.ascension.toLocaleString()}　天賦 ${mora.talents.toLocaleString()}`,
+      name:  mora.name,
+      items: [{ ...mora, count: total }],
+      wide:  true,
+    }),
+  ].join('');
+}
+
+/** 素材1種類。段階のある素材は、段階ごとに画像と数を並べる。href が無いもの（モラなど）は押せない */
+function materialCard({ href, kind, name, items, wide = false }) {
+  const tag = href ? 'a' : 'div';
+  return `
+    <${tag} ${href ? `href="${href}"` : ''} class="material-card${wide ? ' material-card--wide' : ''}">
+      <span class="material-card__kind">${kind}</span>
+      <span class="material-card__name">${name}</span>
+      <span class="material-card__items">
+        ${items.map(item => `
+        <span class="material-count">
+          ${item.image ? `<img src="${item.image}" alt="${item.name}" title="${item.name}" width="40" height="40" loading="lazy">` : ''}
+          <span>×${item.count.toLocaleString()}</span>
+        </span>`).join('')}
       </span>
-    </a>`).join('');
+    </${tag}>`;
 }
 
 /* ============================================================

@@ -7,6 +7,7 @@
  * update-items.js と update-characters.js の後に実行してください。
  *
  * 「教え・導き・哲学」のように合成でつながる素材は、1件にまとめます。
+ * キャラには、Lv.90 と天賦3つの Lv.10 までに必要な数も書き込みます。
  * 画像: images/materials/{素材のキー}.webp がある場合だけ、画像パスを書き込みます。
  * ============================================================
  */
@@ -25,20 +26,22 @@ const ja   = db.data.Japanese;
 const read = rel => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 const DB_KEYS = { raiden: 'raidenshogun', kazuha: 'kaedeharakazuha' }; // サイトのID → genshin-db のキー
-const SKIP    = new Set(['モラ', '知恵の冠']); // ほぼ全員が使うので載せない
+const SKIP    = new Set(['モラ', '知恵の冠']); // ほぼ全員が使うので、素材のページは作らない
 const DAYS    = ['日曜', '月曜', '火曜', '水曜', '木曜', '金曜', '土曜']; // JavaScript の曜日番号の順
 const REGIONS = ['モンド', '璃月', '稲妻', 'スメール', 'フォンテーヌ', 'ナタ', 'ナド・クライ', 'スネージナヤ'];
 
-// 天賦ごとに素材が違うキャラのうち、genshin-db に片方しか入っていないもの（足りない分の素材名）
-// 旅人（岩）は、通常攻撃だけモンドの素材を使う。出典: https://gi.yatta.moe/api/v2/jp/avatar/10000007-geo
-const EXTRA_COSTS = {
-  travelergeo: ['「自由」の哲学', '「抗争」の哲学', '「詩文」の哲学', '禁呪の絵巻', '東風の吐息'],
-};
+// 通常攻撃だけ素材が違うのに、genshin-db には元素スキルなどの分しか入っていないキャラ（値は、同じ素材を使う天賦のキー）
+// 旅人（岩）の通常攻撃は、旅人（風）と同じ。出典: https://gi.yatta.moe/api/v2/jp/avatar/10000007-geo
+const NORMAL_ATTACK_COSTS = { travelergeo: 'traveleranemo' };
+
+// Lv.1→90 のキャラ経験値。genshin-db に無い。出典: ゲーム内データの AvatarLevelExcelConfigData（Lv.1〜89 の合計）
+const LEVEL_EXP    = 8362650;
+const EXP_PER_BOOK = 20000; // 大英雄の経験
+const EXP_PER_MORA = 5;
 
 /* ── 素材を、合成でつながるものごとにまとめる ── */
 const materials = Object.entries(ja.materials).map(([key, m]) => ({ ...m, key, typeText: m.typeText || '' }));
 const byId      = new Map(materials.map(m => [m.id, m]));
-const byName    = new Map(materials.map(m => [m.name, m]));
 
 /** 段階のある素材は並び順の番号が段階ごとに同じになっている。特産とボスの素材は1つずつ別のもの */
 const isTiered = m => !m.typeText.endsWith('の特産') && m.typeText !== 'キャラクター育成素材';
@@ -80,8 +83,18 @@ const costs = item => Object.values(item.costs).flat().map(c => {
   return byId.get(c.id);
 });
 
+/** 素材ID → 必要な数。lists は [costs, 何回分か] の組 */
+function countCosts(...lists) {
+  const counts = {};
+  lists.forEach(([item, times]) => Object.values(item.costs).flat().forEach(c => {
+    counts[c.id] = (counts[c.id] || 0) + c.count * times;
+  }));
+  return counts;
+}
+
 /* ── 使うキャラ・武器を集める（サイトの一覧と同じ順） ── */
 const characters = {};
+const required   = {}; // キャラのID → { talents, ascension }（それぞれ 素材ID → 必要な数）
 const weapons    = {};
 
 read('data/index.json').characters.forEach(id => {
@@ -90,8 +103,13 @@ read('data/index.json').characters.forEach(id => {
   if (!ja.talents[key]) return; // 元データにいない手書きのキャラ
   const { name, image } = read(`data/${id}.json`);
   characters[id] = { name, image };
-  const extra = (EXTRA_COSTS[id] || []).map(n => byName.get(n));
-  [...costs(ja.talents[key]), ...extra].forEach(m => addUser(m, 'characters', id));
+  const skill  = ja.talents[key];
+  const normal = ja.talents[NORMAL_ATTACK_COSTS[id]] || skill;
+  [...costs(skill), ...costs(normal)].forEach(m => addUser(m, 'characters', id));
+  required[id] = {
+    talents:   countCosts([normal, 1], [skill, 2]), // 通常攻撃と、元素スキル・元素爆発
+    ascension: countCosts([ja.characters[traveler ? 'aether' : key], 1]),
+  };
   if (!traveler) costs(ja.characters[key]).forEach(m => addUser(m, 'characters', id));
   // 旅人の突破素材は全元素で同じなので、1人にまとめる
   if (traveler && !characters.traveler) {
@@ -108,9 +126,11 @@ read('data/weapons.json').weapons.forEach(({ id, name, image }) => {
 const KINDS = ['talent', 'weapon', 'specialty', 'boss', 'weekly', 'enemy', 'gem'];
 const imageIfExists = rel => (fs.existsSync(path.join(ROOT, rel)) ? rel : null);
 
+const tiersOf = group => materials.filter(m => groupKey(m) === group).sort((a, b) => b.rarity - a.rarity);
+
 const result = [...groups].map(([group, { first, characters: chars, weapons: arms }]) => {
   const kind  = kindOf(first);
-  const tiers = materials.filter(m => groupKey(m) === group).sort((a, b) => b.rarity - a.rarity);
+  const tiers = tiersOf(group);
   const top   = tiers[0];
   const daily = kind === 'talent' || kind === 'weapon';
   if (daily && !top.daysOfWeek) throw new Error(`集められる曜日が分かりません: ${top.name}`);
@@ -130,7 +150,32 @@ const result = [...groups].map(([group, { first, characters: chars, weapons: arm
 const unknown = result.filter(m => m.region && !REGIONS.includes(m.region)).map(m => m.region);
 if (unknown.length) throw new Error(`未対応の地域です（js/materials-common.js の REGIONS にも追加）: ${[...new Set(unknown)].join(', ')}`);
 
+/* ── 必要な数。キャラごとに { 素材のキー: 段階ごとの数 }（段階は materials の tiers と同じ順） ── */
+Object.entries(required).forEach(([id, { talents, ascension }]) => {
+  const total = m => (talents[m.id] || 0) + (ascension[m.id] || 0);
+  characters[id].counts = Object.fromEntries([...groups.keys()].map(tiersOf)
+    .filter(tiers => tiers.some(total)).map(tiers => [tiers[0].key, tiers.map(total)]));
+});
+
+/** モラと知恵の冠の数。全キャラ同じなので1つにまとめる（違うキャラが出たら止める） */
+function sharedCount(name, part) {
+  const { id } = materials.find(m => m.name === name);
+  const values = [...new Set(Object.values(required).map(r => r[part][id] || 0))];
+  if (values.length !== 1) throw new Error(`${name}の必要な数がキャラによって違います: ${values.join(', ')}`);
+  return values[0];
+}
+const sharedItem = key => ({ name: ja.materials[key].name, image: imageIfExists(`images/materials/${key}.webp`) });
+
+const shared = {
+  crown: { ...sharedItem('crownofinsight'), count: sharedCount('知恵の冠', 'talents') },
+  exp:   { ...sharedItem('heroswit'), count: Math.ceil(LEVEL_EXP / EXP_PER_BOOK) },
+  mora:  {
+    ...sharedItem('mora'),
+    level: LEVEL_EXP / EXP_PER_MORA, ascension: sharedCount('モラ', 'ascension'), talents: sharedCount('モラ', 'talents'),
+  },
+};
+
 fs.writeFileSync(path.join(ROOT, 'data/materials.json'), `${JSON.stringify({
-  materials: result.map(({ sortId, ...m }) => m), characters, weapons,
-}, null, 1)}\n`);
+  materials: result.map(({ sortId, ...m }) => m), characters, weapons, shared,
+}, null, 1).replace(/\[[\d\s,]+\]/g, list => list.replace(/\s+/g, ''))}\n`);
 console.log(`育成素材 ${result.length} 件を書き出しました`);

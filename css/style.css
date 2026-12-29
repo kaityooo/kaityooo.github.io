@@ -145,6 +145,9 @@ button { cursor: pointer; font-family: inherit; }
   color: var(--text-secondary); font-size: 0.8rem;
   transition: all var(--tr); margin-bottom: 24px;
 }
+/* 戻る先が2つあるページ（育成素材） */
+.back-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.back-btns .back-btn { margin-bottom: 0; }
 .back-btn:hover { color: var(--text-primary); border-color: var(--border-medium); background: var(--bg-hover); }
 
 /* ロード */
@@ -342,13 +345,20 @@ button { cursor: pointer; font-family: inherit; }
    ============================================================ */
 .materials-section { background: var(--bg-card); border: 1px solid var(--border-faint); border-radius: var(--radius-lg); padding: 24px; }
 .material-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
-.material-link { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 10px 12px; background: var(--bg-surface); border: 1px solid var(--border-faint); border-radius: var(--radius-md); transition: border-color var(--tr), background var(--tr); }
-a.material-link:hover { border-color: var(--border-gold); background: var(--bg-hover); }
-a.material-link:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
-.material-link img { width: 48px; height: 48px; flex-shrink: 0; object-fit: contain; }
-.material-link__kind { display: block; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; }
-.material-link__days { display: inline-block; }
-.material-link__name { display: block; font-size: 0.86rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.material-note { margin: -4px 0 12px; font-size: 0.78rem; color: var(--text-secondary); }
+.material-card { display: flex; flex-direction: column; min-height: 124px; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-faint); border-radius: var(--radius-md); transition: border-color var(--tr), background var(--tr); }
+.material-card--wide { grid-column: 1 / -1; }
+a.material-card:hover { border-color: var(--border-gold); background: var(--bg-hover); }
+a.material-card:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.material-card__kind { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; }
+.material-card__days { display: inline-block; }
+.material-card__name { font-size: 0.86rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.material-card__items { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
+.material-count { display: flex; flex-direction: column; align-items: center; flex: 0 1 40px; min-width: 0; font-size: 0.8rem; font-weight: 700; line-height: 1.4; font-feature-settings: "tnum"; }
+.material-count img { width: 100%; max-width: 40px; height: 40px; object-fit: contain; }
+.material-card--wide { min-height: 0; }
+.material-card--wide .material-count { flex: none; flex-direction: row; gap: 8px; font-size: 1rem; }
+.material-card--wide .material-count img { width: 40px; }
 
 /* ============================================================
    14. 天賦
@@ -707,11 +717,13 @@ a.material-link:focus-visible { outline: 2px solid var(--gold-light); outline-of
   .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .item-stats { grid-template-columns: repeat(2, 1fr); }
   .stat-cell { padding: 10px 4px; }
-  .material-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .material-link { gap: 8px; min-height: 76px; padding: 8px; }
-  .material-link img { width: 40px; height: 40px; }
-  .material-link__kind { font-size: 0.68rem; }
-  .material-link__name { font-size: 0.8rem; }
+  .material-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .material-card { min-height: 108px; padding: 10px; }
+  .material-card__kind { font-size: 0.68rem; }
+  .material-card__name { font-size: 0.8rem; }
+  .material-card__items { gap: 2px; }
+  .material-count { flex-basis: 36px; font-size: 0.76rem; }
+  .material-count img { max-width: 36px; height: 36px; }
   .stat-cell__label { margin-bottom: 4px; font-size: 0.7rem; color: var(--text-secondary); letter-spacing: 0; }
   .stat-cell__value { font-size: 1.1rem; }
   .stat-cell__value--text { font-size: 0.8rem; line-height: 1.375; }
