@@ -1,7 +1,7 @@
 /**
  * damage-saved.js — ダメージ計算ページの、チームの保存と比較（js/damage.js の後に読み込む）
  * ============================================================
- * チーム1つには、4人それぞれのダメージ計算の入力（レベル、武器、聖遺物、効果のオンオフなど）、仲間としての設定、敵、ローテーションを保存する。
+ * チーム1つには、4人それぞれのダメージ計算の入力（レベル、武器、聖遺物、効果のオンオフなど）、仲間としての設定、敵、ローテーション、自分で足したバフを保存する。
  * 開くと、その内容を1人ずつの保存場所（gw_damage_{id} など）に書き戻す。聖遺物は、登録したものの id だけを持つ。
  * 比べるときは、書き戻さずに、保存した内容から4人分のダメージを計算する。
  * ============================================================
@@ -36,7 +36,7 @@ const SavedTeams = (() => {
     };
     return JSON.parse(JSON.stringify({
       members, foe, builds: Object.fromEntries(members.map(id => [id, buildOf(id)])), mates: Object.fromEntries(members.map(id => [id, load(mateKey(id))])),
-      rotation: DamageRotation.saved(members),
+      rotation: DamageRotation.saved(members), buffs: DamageBuffs.saved(members) || [],
     }));
   }
 
@@ -44,12 +44,13 @@ const SavedTeams = (() => {
   function isSame(a, b) {
     const sorted = value => (value && typeof value === 'object' && !Array.isArray(value)
       ? Object.fromEntries(Object.keys(value).sort().map(key => [key, sorted(value[key])])) : value);
-    return [t => [...t.members].sort(), t => t.foe, t => t.builds, t => t.mates, t => t.rotation || null].every(part => JSON.stringify(sorted(part(a))) === JSON.stringify(sorted(part(b))));
+    return [t => [...t.members].sort(), t => t.foe, t => t.builds, t => t.mates, t => t.rotation || null, t => t.buffs || []].every(part => JSON.stringify(sorted(part(a))) === JSON.stringify(sorted(part(b))));
   }
 
   /** キャラごとの保存場所の代わりに、チームの内容から読む関数。viewed は、ダメージを出すキャラ */
   const readerOf = (team, viewed) => key => {
     if (key === 'gw_damage_enemy') return team.foe;
+    if (key === DamageBuffs.keyOf(team.members)) return team.buffs;
     const id = team.members.find(m => key === mateKey(m) || key === `gw_damage_${m}`);
     if (!id) return null;
     if (key === mateKey(id)) return team.mates[id];
@@ -82,7 +83,7 @@ const SavedTeams = (() => {
   /** 書き換える前の内容を取っておいてから、チームの内容を1人ずつの保存場所に書く */
   async function openTeam(team) {
     const values = {
-      gw_damage_enemy: team.foe, [OPEN]: team.id, ...(team.rotation && { [DamageRotation.keyOf(team.members)]: team.rotation }),
+      gw_damage_enemy: team.foe, [OPEN]: team.id, [DamageBuffs.keyOf(team.members)]: team.buffs || [], ...(team.rotation && { [DamageRotation.keyOf(team.members)]: team.rotation }),
       ...Object.fromEntries(team.members.flatMap(id => [[`gw_damage_${id}`, team.builds[id] && inputOf(team, id)], [mateKey(id), team.mates[id]]])),
     };
     // 先頭のキャラは、仲間を覚えておくために必ず書く

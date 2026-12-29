@@ -276,6 +276,8 @@ async function onMateSelect(el) {
   const mates = await loadMates(team, page.char.id);
   if (mine !== mateRequest || page !== current) return; // 読み込み中に選び直したとき
   page.mates = mates;
+  DamageBuffs.onTeamChange();
+  saveInput();
   renderInputs();
   renderResults();
 }

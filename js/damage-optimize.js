@@ -49,7 +49,6 @@ const DamageOptimize = (() => {
     const { char, sheet, input } = current;
     const { list, base, cost } = activeBuffs();
     const { raw } = sheet;
-    const pct    = key => input[key] / 100;
     const isHit  = target.kind === 'h' && !target.react;
     const special = target.react || (target.kind === 's' && target.id);
     const wide   = { batk: base.atk, cost };
@@ -65,9 +64,10 @@ const DamageOptimize = (() => {
     const partsOf = buffs => {
       const { resDown, ...hit } = hitBuffs(buffs, special ? undefined : target.raw, target.element,
         isHit ? { type: target.type, label: target.label, category: categoryOf(target) } : {});
-      if (isHit) return { ...hit, resDown, reaction: buffs.add[input.reaction] || 0 };
+      const reaction = id => (buffs.add.react || 0) + (buffs.add[id] || 0);
+      if (isHit) return { ...hit, resDown, reaction: reaction(input.reaction) };
       if (special) return { ...DamageGear.forSpecial(buffs, [special, DamageCore.SPECIAL[special].group], { ...(target.react && target), element: target.element }), resDown };
-      return { resDown, flat: buffs.add[`+${target.id}`] || 0, reaction: buffs.add[target.id] || 0, multiplier: 1 };
+      return { resDown, flat: buffs.add[`+${target.id}`] || 0, reaction: reaction(target.id), multiplier: 1 };
     };
     const only = (b, value) => (b.hit ? { add: {}, targeted: [{ hit: b.hit, to: b.to, value }] } : { add: { [b.to]: value }, targeted: [] });
 
@@ -95,14 +95,6 @@ const DamageOptimize = (() => {
     const terms = new Float64Array(STATS.length);
     if (target.terms) termsOf(target).forEach(([stat, rate]) => { terms[FROM[stat]] += rate; });
     const extra = Float64Array.from(PARTS, name => parts[name] || 0);
-    const at = name => PARTS.indexOf(name);
-    if (isHit) {
-      extra[at('bonus')] += pct('extraBonus');
-      extra[at('flat')] += input.flat;
-      extra[at('defDown')] += pct('defDown');
-      extra[at('defIgnore')] += pct('defIgnore');
-    }
-    extra[at(special ? 'bonus' : 'reaction')] += pct('reactionBonus');
 
     const level    = limit(sheet.level, 1, 100);
     const reaction = isHit && DamageCore.REACTIONS[input.reaction];
