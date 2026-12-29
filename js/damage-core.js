@@ -56,7 +56,7 @@ const DamageCore = (() => {
 
   /**
    * 攻撃1ヒットのダメージ
-   * @param {object} hit   - { terms: [[能力値の名前, 倍率]], element, bonus: ダメージバフの合計 }
+   * @param {object} hit   - { terms: [[能力値の名前, 倍率]], element, bonus: ダメージバフの合計, multiplier: 「本来の○%」の倍率 }
    * @param {object} stats - { hp, atk, def, em, critRate, critDamage, level }
    * @param {object} env   - { enemyLevel, resistance, defDown, defIgnore, flat: 固定値, reaction, reactionBonus }
    * @returns {{ normal, crit, average }}
@@ -68,10 +68,12 @@ const DamageCore = (() => {
     const additive = reaction?.additive?.[hit.element];
     const reactionBonus = env.reactionBonus || 0;
 
-    let base = hit.terms.reduce((sum, [stat, rate]) => sum + stats[stat] * rate, 0) + (env.flat || 0);
+    let base = hit.terms.reduce((sum, [stat, rate]) => sum + stats[stat] * rate, 0)
+      * (hit.multiplier || 1) // 「本来の150%のダメージを与える」など。固定値や激化の分には掛からない
+      + (env.flat || 0);
     if (additive) base += additive * levelFactor(level) * (1 + 5 * em / (em + 1200) + reactionBonus);
 
-    const normal = base * (hit.multiplier || 1) * (1 + hit.bonus) // multiplier は「本来の150%のダメージを与える」など
+    const normal = base * (1 + hit.bonus)
       * (amplify ? amplify * (1 + 2.78 * em / (em + 1400) + reactionBonus) : 1)
       * defenseFactor({ level, ...env })
       * resistanceFactor(env.resistance);
