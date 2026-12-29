@@ -31,17 +31,17 @@ const DamageCore = (() => {
     spread:    { name: '草激化', additive: { dendro: 1.25 } },
   };
 
-  /** 単独でダメージが出る反応。element は与えるダメージの元素、by は反応を起こせる元素 */
+  /** 単独でダメージが出る反応。id は gear.json で使う名前、element は与えるダメージの元素、by は反応を起こせる元素 */
   const TRANSFORMATIVE = [
-    { name: '過負荷',   factor: 2.75, element: 'pyro',      by: ['pyro', 'electro'] },
-    { name: '感電',     factor: 2,    element: 'electro',   by: ['hydro', 'electro'] },
-    { name: '超電導',   factor: 1.5,  element: 'cryo',      by: ['cryo', 'electro'] },
-    { name: '拡散',     factor: 0.6,  element: 'converted', by: ['anemo'] },
-    { name: '開花',     factor: 2,    element: 'dendro',    by: ['hydro', 'dendro'] },
-    { name: '超開花',   factor: 3,    element: 'dendro',    by: ['electro'] },
-    { name: '烈開花',   factor: 3,    element: 'dendro',    by: ['pyro'] },
-    { name: '燃焼（1回）', factor: 0.25, element: 'pyro',   by: ['pyro', 'dendro'] },
-    { name: '氷砕き',   factor: 3,    element: 'physical',  by: ['geo'] },
+    { id: 'overloaded', name: '過負荷',   factor: 2.75, element: 'pyro',      by: ['pyro', 'electro'] },
+    { id: 'electrocharged', name: '感電',     factor: 2,    element: 'electro',   by: ['hydro', 'electro'] },
+    { id: 'superconduct', name: '超電導',   factor: 1.5,  element: 'cryo',      by: ['cryo', 'electro'] },
+    { id: 'swirl', name: '拡散',     factor: 0.6,  element: 'converted', by: ['anemo'] },
+    { id: 'bloom', name: '開花',     factor: 2,    element: 'dendro',    by: ['hydro', 'dendro'] },
+    { id: 'hyperbloom', name: '超開花',   factor: 3,    element: 'dendro',    by: ['electro'] },
+    { id: 'burgeon', name: '烈開花',   factor: 3,    element: 'dendro',    by: ['pyro'] },
+    { id: 'burning', name: '燃焼（1回）', factor: 0.25, element: 'pyro',   by: ['pyro', 'dendro'] },
+    { id: 'shattered', name: '氷砕き',   factor: 3,    element: 'physical',  by: ['geo'] },
   ];
 
   const defenseFactor = ({ level, enemyLevel, defDown = 0, defIgnore = 0 }) => {

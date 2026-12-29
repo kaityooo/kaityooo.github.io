@@ -4,12 +4,15 @@
  * npm パッケージ genshin-db のデータから
  *   data/damage/{id}.json … キャラごとの攻撃の倍率（丸める前の値）
  *   data/enemies.json     … 敵の元素耐性（すべて10%の敵は除く）
+ *   data/gear.json        … 武器と聖遺物の効果（gear-effects.js の表から作る。先に update-items.js を実行しておく）
  * を作り直します。ふだんは update-all.js から実行します。
  *
  * data/damage/{id}.json の形:
  *   hits    … 計算できる攻撃 [{ type, label, element, times, terms: [[参照する能力値, [Lv.1, Lv.2, …]]] }]
  *             element の無いものはキャラの元素。'physical' は物理、'infusable' は元素付与で変わる物理、
  *             'converted' は元素変化で決まる元素
+ *             cat は、ダメージバフの種類が type と違うもの（元素爆発中の通常攻撃など）。
+ *             'na' 通常攻撃、'ca' 重撃、'pa' 落下攻撃、'sk' 元素スキル、'bu' 元素爆発、'' はどれでもない
  *             scale は、さらに掛ける倍率（放浪者の元素スキル中の通常攻撃など） { type, values }
  *   skipped … 月反応、星反応など、まだ計算できない攻撃の名前
  *
@@ -20,6 +23,7 @@
 const fs   = require('fs');
 const path = require('path');
 const talentLevels = require('./talent-levels.js');
+const { WEAPONS, NO_EFFECT, SETS, parseLine } = require('./gear-effects.js');
 
 const src = process.argv[2];
 if (!src) {
@@ -77,6 +81,46 @@ const VARIANTS = {
   'nilou 水月/水輪ダメージ':          ['水月ダメージ', '水輪ダメージ'],
   'zhongli 岩柱ダメージ/共鳴ダメージ': ['岩柱ダメージ', '共鳴ダメージ'],
 };
+
+/**
+ * ダメージバフの種類（通常攻撃ダメージ、重撃ダメージなど）が、書かれている天賦と違うもの。
+ * BY_LABEL は、元素スキルや元素爆発の中の「1段ダメージ」「重撃ダメージ」などを、名前どおりの種類として扱うキャラ
+ */
+const TYPE_CATEGORY = { normal: 'na', skill: 'sk', burst: 'bu', sprint: '', jump: '' };
+const BY_LABEL = {
+  skill: /^(danica|flins|lohen|mavuika|kamisatoayato|skirk|tartaglia|varka|zibai)$/, burst: /^cyno$/,
+};
+const CATEGORY = {
+  chasca:   [[/^マルチ照準一回押し/, 'na'], [/^シャドウチェイサー弾/, 'ca']],
+  clorinde: [[/^(駆猟|穿夜)/, 'na'], [/^迸発の刃/, '']],
+  freminet: [[/^霊息の棘/, '']],
+  gaming:   [[/踏雲献瑞/, 'pa']],
+  mavuika:  [[/^双駆輪の突進/, '']],
+  mualani:  [[/^サメサメバイト/, 'na']],
+  nefer:    [[/^自身の幻の戯/, 'ca']],
+  razor:    [[/^狼の魂/, 'bu']],
+  varesa:   [[/^「大火山おろし」/, 'pa']],
+  varka:    [[/^蒼牙/, 'ca']],
+  xianyun:  [[/^閑雲衝撃波/, 'pa']],
+  zibai:    [[/^翔ける霊駒/, 'sk']],
+};
+const CATEGORY_CHECKED = new Set([...Object.keys(CATEGORY), 'raidenshogun', 'kaedeharakazuha', 'lyney', 'sethos']); // 説明にあるが、倍率の一覧に無い攻撃など
+const CHARGED = /^(.*・)?(重撃|連続重撃|自身の重撃)|重撃ダメージ|連続重撃|重撃終了|狙い撃ち|^(荒瀧|左一文字|霜華の矢|ライトニング・ステップ|召霊の祈り|プロップアロー|クラッカーバレット|段階的爆破|星璇|高負荷モード|重砲直射|貫影の矢|思いやりバブル|花筐の矢|蔵蘊の花矢|打破の矢|焔硝の矢)/;
+const PLUNGING = /落下/;
+const NORMAL   = /\d段|通常攻撃|^断流·/;
+
+function categoryOf(key, type, label) {
+  const special = CATEGORY[key]?.find(([pattern]) => pattern.test(label));
+  if (special) return special[1];
+  if (type !== 'normal' && !BY_LABEL[type]?.test(key)) return TYPE_CATEGORY[type];
+  if (PLUNGING.test(label)) return 'pa';
+  if (CHARGED.test(label)) return 'ca';
+  if (NORMAL.test(label) && !/^断流·斬/.test(label)) return 'na';
+  if (type === 'normal' && !/^(霊息の棘|迸発の刃)/.test(label)) {
+    warnings.push(`${ja.characters[key]?.name || key}: 「${label}」が通常攻撃か重撃か分かりません。CHARGED か CATEGORY に足してください`);
+  }
+  return type === 'normal' ? '' : TYPE_CATEGORY[type];
+}
 
 const REACTION = /月感電|月開花|月結晶|星電導|星拡散|星反応/;
 const NOT_DAMAGE = /アップ|軽減|カット|増加|変換率/;
@@ -167,6 +211,9 @@ function buildHits(key, slot, type, element, isCatalyst) {
   if (/反応(による)?ダメージと[見み]な|反応によるダメージと[見み]な/.test(text) && !REACTION_CHECKED.has(key)) {
     warn('月反応・星反応とみなされる攻撃があります。LUNAR と REACTION_CHECKED を確認してください');
   }
+  if (type !== 'normal' && !CATEGORY_CHECKED.has(key) && /(通常攻撃|重撃|落下攻撃)(による)?ダメージ(として|と)[見み]な/.test(text)) {
+    warn('通常攻撃などのダメージとみなされる攻撃があります。CATEGORY を確認してください');
+  }
   if (type !== 'normal' && /物理ダメージを与え/.test(text) && !PHYSICAL[key]) warn('物理ダメージの攻撃があります。PHYSICAL を確認してください');
   return out;
 }
@@ -195,7 +242,11 @@ Object.keys(ja.talents).forEach(key => {
   const merge  = name => parts.flatMap(p => p[name]);
   const hits   = merge('hits');
   const scaled = merge('scales').flatMap(scale => scaleHits(hits, scale));
-  write(`data/damage/${SITE_IDS[key] || key}.json`, { hits: [...hits, ...scaled], skipped: merge('skipped') });
+  const all = [...hits, ...scaled].map(({ type, label, ...hit }) => {
+    const cat = categoryOf(key, type, label);
+    return { type, label, ...(cat !== TYPE_CATEGORY[type] && { cat }), ...hit };
+  });
+  write(`data/damage/${SITE_IDS[key] || key}.json`, { hits: all, skipped: merge('skipped') });
   count += hits.length + scaled.length;
 });
 
@@ -212,6 +263,31 @@ const enemies = Object.keys(ja.enemies).flatMap(key => {
   return [{ name, group: GROUPS[enemyType], res }];
 }).sort((a, b) => a.name.localeCompare(b.name, 'ja'));
 write('data/enemies.json', { enemies });
+
+/* ── 武器と聖遺物 ── */
+const readList  = name => JSON.parse(fs.readFileSync(path.join(ROOT, `data/${name}.json`), 'utf8'))[name];
+const parseGear = (name, lines, ranks) => {
+  const effects = lines.map(line => parseLine(line, ranks));
+  const labels  = effects.map(e => e.label).filter(Boolean);
+  if (new Set(labels).size !== labels.length) throw new Error(`${name}: 同じ名前の条件があります`);
+  return effects;
+};
+const weapons = readList('weapons').map(({ id, name, type, rarity, atkMax }) => {
+  const source = ja.weapons[id];
+  const ranks  = [1, 2, 3, 4, 5].map(n => source[`r${n}`]?.values).filter(Boolean);
+  if (!WEAPONS[id] && !NO_EFFECT.has(id) && source.effectName) warnings.push(`武器「${name}」: 効果が gear-effects.js にありません`);
+  return {
+    id, name, type, rarity, atk: atkMax, ...(ranks.length < 5 && { single: true }),
+    effects: WEAPONS[id] ? parseGear(name, WEAPONS[id], ranks) : [],
+  };
+});
+const sets = readList('artifacts').flatMap(({ id, name, rarity }) => {
+  if (SETS[id] === null) return [];
+  if (!SETS[id]) warnings.push(`聖遺物「${name}」: 効果が gear-effects.js にありません`);
+  const of = count => parseGear(name, SETS[id]?.[count] || [], [[]]);
+  return [{ id, name, rarity, two: of(2), four: of(4) }];
+});
+write('data/gear.json', { weapons, sets });
 
 console.log(`ダメージ計算: ${Object.keys(ja.talents).length} キャラ、${count} 件の攻撃と、${enemies.length} 体の敵を書き出しました`);
 warnings.forEach(w => console.log(`要確認: ${w}`));
