@@ -71,7 +71,7 @@ function renderDaily(data, day) {
 function dailyCardHTML(data, m) {
   const users = materialUsers(data, m);
   const icons = [...users.characters, ...users.weapons].map(u => `
-    <a href="${u.href}" class="user-icon" title="${u.name}">${itemImageHTML(u.image, u.name, '？')}</a>`).join('');
+    <a href="${u.href}" class="user-icon" title="${u.name}">${itemImageHTML(smallImage(u.image), u.name, '？')}</a>`).join('');
   return `
     <article class="daily-card">
       <a href="material.html?id=${m.id}" class="daily-card__head">

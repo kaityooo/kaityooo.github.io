@@ -20,6 +20,46 @@ function saveListState(state) {
 }
 
 /**
+ * 一覧のカードを並べる処理を作る
+ * - 開いた直後は、最初に画面に入る分だけを出し、その画像が届いてから残りを出す（画像が一斉に始まると、見えている画像まで遅くなる）
+ * - 一度作ったカードは使い回す（絞り込みのたびに作り直すと、画像がちらつく）
+ * @param {HTMLElement} grid
+ * @param {Function} makeCard - (1件分のデータ, 先に読み込む画像か) からカードの要素を作る
+ * @returns {Function} show(データの配列) … grid の中身を入れ替える
+ */
+function initCardGrid(grid, makeCard) {
+  const FIRST    = matchMedia('(max-width: 600px)').matches ? 9 : 30;
+  const MAX_WAIT = 2000; // 画像がなかなか届かないときも、これ以上は待たない（ミリ秒）
+  const cards    = new Map();
+  let firstDone  = false;
+  let latest;
+
+  const cardOf = (item, isFirst) => {
+    if (!cards.has(item)) cards.set(item, makeCard(item, isFirst));
+    return cards.get(item);
+  };
+
+  return items => {
+    latest = items;
+    // 隠れている一覧（育成素材の「すべての素材」）は、画像の読み込みが始まらないので待たなくてよい
+    if (firstDone || !grid.offsetParent) {
+      grid.replaceChildren(...items.map(item => cardOf(item, false)));
+      return;
+    }
+    const first = items.slice(0, FIRST).map(item => cardOf(item, true));
+    grid.replaceChildren(...first);
+    const images = first.flatMap(card => [...card.querySelectorAll('img')]).map(img => img.decode());
+    Promise.race([
+      Promise.allSettled(images),
+      new Promise(resolve => setTimeout(resolve, MAX_WAIT)),
+    ]).then(() => {
+      firstDone = true;
+      if (latest === items) grid.append(...items.slice(FIRST).map(item => cardOf(item, false)));
+    });
+  };
+}
+
+/**
  * 絞り込みの欄を、スマホでは「絞り込み」ボタンで下から開く形にする（PCでは今までどおり並べる）
  * 検索欄だけは、スマホでも一覧の上に出したままにする
  * @param {HTMLElement} bar    - 検索欄と絞り込みボタンが入った欄

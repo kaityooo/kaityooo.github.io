@@ -21,6 +21,9 @@ const gameWeekday = () => new Date(Date.now() + 4 * 60 * 60 * 1000).getUTCDay();
 
 const daysText = days => days.map(d => WEEKDAYS[d]).join('・');
 
+/** キャラと武器の画像の、小さく並べる所で使う縮小版（tools/update-all.js が作る） */
+const smallImage = src => src?.replace('images/', 'images/small/');
+
 /** 合成でつながる素材をまとめて呼ぶ名前。「自由」の哲学・導き・教え → 「自由」 */
 function materialName({ kind, tiers }) {
   if (tiers.length === 1 || (kind !== 'talent' && kind !== 'weapon')) return tiers[0].name;
