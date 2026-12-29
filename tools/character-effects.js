@@ -229,7 +229,7 @@ const CONSTELLATIONS = {
   yumemizukimizuki: ['C1|二十三夜待ち|1|+swirl<em=1100%@team +ss<em=550%@team', 'C2|夢浮かみ状態|1|pyro<em/1=0.04%@others hydro<em/1=0.04%@others cryo<em/1=0.04%@others electro<em/1=0.04%@others',
     'C2U|夢浮かみ状態|1|res.pyro=20%@team res.hydro=20%@team res.cryo=20%@team res.electro=20%@team res.anemo=20%@team', 'C6|夢浮かみ状態|1|cr.ss=10%@team cd.ss=20%@team',
     'C6U|||cr<em>500/1=0.04%,max=20% cd<em>500/1=0.16%,max=80%'],
-  mavuika: ['C1|戦意を獲得した後|1|atk=40%', 'C2|夜魂の加護状態|1|fatk=200', 'C2<6|焚曜の輪|1|defdown=20%@team', 'C6|焚曜の輪・焚曜の輪・灼影|1|defdown=20%@team',
+  mavuika: ['C1|戦意を獲得した後|1|atk=40%', 'C2|夜魂の加護状態|1|fatk=200', 'C2<6|焚曜の輪|1|defdown=20%@team', 'C6|焚曜の輪（灼影を含む）|1|defdown=20%@team',
     'C2|||{s/双駆輪の通常攻撃}+<atk=60% {s/双駆輪の(連続重撃|重撃終了)}+<atk=90% {b/スキル}+<atk=120%', 'C4|元素爆発の後|1|dmg=10%@team'],
   citlali: ['C1|星の刃|1|+all<em=200%@others', 'C2|白曜シールド・イツパパがついている|1|em=250@others', 'C2|凍結・溶解反応の後|1|res.pyro=40%@team res.hydro=40%@team',
     'C6|秘律カウント|8*5|pyro=7.5%@team hydro=7.5%@team dmg=12.5%'],
