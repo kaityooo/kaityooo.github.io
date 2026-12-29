@@ -141,7 +141,7 @@ function buildPage() {
           <p class="dmg-hint">固有天賦はすべて解放したものとして計算します。最初は、条件をほぼすべて満たした状態です。合わない条件は外してください。</p>
           <div class="dmg-fields">
             ${selectHTML('constellation', '命ノ星座', [0, 1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${n ? `第${n}重まで解放` : 'なし（無凸）'}</option>`).join(''))}
-            <label class="dmg-check" id="dmgUpgrade"></label>
+            <div class="dmg-field--wide" id="dmgUpgrade"></div>
           </div>
           <div class="dmg-effect-lists" id="dmgTalents"></div>
         </section>
@@ -336,8 +336,12 @@ function renderEffects() {
       gearPending && pending,
     ])}`;
   $('dmgUpgrade').hidden = !data.effects.some(e => e.upgrade);
-  $('dmgUpgrade').innerHTML = `<input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる`;
+  $('dmgUpgrade').innerHTML = $('dmgUpgrade').hidden ? '' : `
+    <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>`;
+  // ダメージの無い天賦は結果に出ないので、レベルはここで選ぶ
+  const buffOnly = ['normal', 'skill', 'burst'].filter(type => !hasHits(type) && effects.some(e => e.buffs.some(b => b.lv === type)));
   $('dmgTalents').innerHTML = `
+    ${buffOnly.map(type => levelSelect(type, `${TYPE_NAMES[type]}の`)).join('')}
     <ul class="dmg-effects">${own.map(effectRow).join('')}</ul>
     ${hintsHTML([!own.length && '計算に足す効果はありません。', talentPending && pending])}`;
 }
@@ -426,8 +430,10 @@ const limit = (value, min, max) => Math.min(max, Math.max(min, value));
 
 /** 天賦レベルを選ぶ種類。特殊ダッシュとジャンプのレベルは、元素スキルなどと別に上げられないので Lv.1 の値だけを使う */
 const levelKey = type => ({ normal: 'normalLevel', skill: 'skillLevel', burst: 'burstLevel' }[type]);
-const maxOf    = type => Math.max(1, ...current.data.hits.filter(h => h.type === type)
-  .flatMap(h => h.terms.map(([, values]) => values.length)));
+const hasHits  = type => current.data.hits.some(h => h.type === type);
+const maxOf    = type => Math.max(1, ...(hasHits(type)
+  ? current.data.hits.filter(h => h.type === type).flatMap(h => h.terms.map(([, values]) => values.length))
+  : current.data.effects.flatMap(e => e.buffs.filter(b => b.lv === type).map(b => b.v.length)))); // 魈の元素爆発など、強化だけの天賦
 const levelOf  = type => (levelKey(type) ? limit(current.input[levelKey(type)], 1, maxOf(type)) : 1);
 const at       = (values, type) => values[Math.min(levelOf(type), values.length) - 1];
 
@@ -505,6 +511,13 @@ function calculate() {
 /* ── 結果 ── */
 const number = v => Math.max(0, Math.round(v)).toLocaleString('ja-JP');
 
+const levelSelect = (type, name = '') => `
+  <label class="dmg-level">${name}天賦Lv.
+    <select class="dmg-input dmg-select" data-key="${levelKey(type)}">
+      ${Array.from({ length: maxOf(type) }, (_, i) => `<option${i + 1 === levelOf(type) ? ' selected' : ''}>${i + 1}</option>`).join('')}
+    </select>
+  </label>`;
+
 function resultRow({ label, element, times, damage }) {
   return `
     <tr>
@@ -535,12 +548,7 @@ function renderResults(changedKey) {
       <section class="dmg-panel">
         <div class="dmg-result__head">
           <h2 class="section-title">${TYPE_NAMES[type]}</h2>
-          ${levelKey(type) ? `
-          <label class="dmg-level">天賦Lv.
-            <select class="dmg-input dmg-select" data-key="${levelKey(type)}">
-              ${Array.from({ length: maxOf(type) }, (_, i) => `<option${i + 1 === levelOf(type) ? ' selected' : ''}>${i + 1}</option>`).join('')}
-            </select>
-          </label>` : ''}
+          ${levelKey(type) ? levelSelect(type) : ''}
         </div>
         <table class="dmg-table">
           <thead><tr><th>攻撃</th><th>会心なし</th><th>会心</th><th>期待値</th></tr></thead>

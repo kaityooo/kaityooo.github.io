@@ -30,7 +30,7 @@ const { parseLine, toValue } = require('./gear-effects.js');
 /* ── 固有天賦と、元素スキル・元素爆発などの強化 ── */
 const TALENTS = {
   danica: ['P1|雷の錨の近くにいる敵|1|res.electro=15%@team', 'P1|~輝映・星電導のとき、雷の錨の近くにいる敵|1|res.electro=15%@team res.cryo=30%@team',
-    'P2|「護衛の侍女」状態|1|atk=20%', 'B|「護衛の侍女」状態|1|fatk<atk=&b攻撃力上昇率@team', 'B|「掃討の侍女」状態|1|{s/掃討の意思}dmg=&bダメージアップ',
+    'P2|「護衛の侍女」状態|1|atk=20%', 'B<1|「護衛の侍女」状態|1|fatk<atk=&b攻撃力上昇率@team', 'B|「掃討の侍女」状態|1|{s/掃討の意思}dmg=&bダメージアップ',
     'P3|||base.sc<atk/100=0.7%,max=14%@team'],
   anastasya: ['P1<4|勲功|1|cd=12%@team', 'B|元素爆発の間|1|stellar=&b星反応ダメージアップ@team', 'P3|||base.stellar<atk/100=0.7%,max=14%@team'],
   mitya: ['P1<1|変形ビーコンの獲得（安定状態）|3|em=30@team', 'P2|変形ビーコンを生成した後|4|cr=5%', 'P3|||base.sc<em/1=0.028%,max=14%@team'],
@@ -66,7 +66,7 @@ const TALENTS = {
     'PU|「廓然夢生」の強化を受けた攻撃|1|{s/継続攻撃}+<em=1000%', 'PU|夢浮かみ状態|1|em<em=10%@team'],
   mavuika: ['B|元素爆発で消費した戦意|20*10|{b/スキル}+<atk=&b墜陽斬ダメージ*10 {s/双駆輪の通常攻撃}+<atk=&b双駆輪の通常攻撃ダメージ*10 {s/双駆輪の(連続重撃|重撃終了)}+<atk=&b双駆輪の重撃ダメージ*10',
     'P2|元素爆発で消費した戦意|20*10|dmg=2%@team', 'P1|仲間が夜魂バーストを起こした後|1|atk=30%'],
-  citlali: ['P1|凍結・溶解反応の後|1|res.pyro=20%@team res.hydro=20%@team', 'P2|||{s/霜落の嵐}+<em=90% {b/氷晶の嵐}+<em=1200%'],
+  citlali: ['P1<2|凍結・溶解反応の後|1|res.pyro=20%@team res.hydro=20%@team', 'P2|||{s/霜落の嵐}+<em=90% {b/氷晶の嵐}+<em=1200%'],
   chasca: ['P1|炎・水・雷・氷元素の仲間の種類|0|{s/光輝}dmg=15%/35%/65%'],
   xilonen: ['S|サンプル音源がアクティブ|1|res.geo=&s元素耐性ダウン@team res.pyro=&s元素耐性ダウン@others res.hydro=&s元素耐性ダウン@others res.electro=&s元素耐性ダウン@others res.cryo=&s元素耐性ダウン@others',
     'P1|~元素変化した「サンプル音源」が2つ未満|1|na=30% pa=30%', 'P2|仲間が夜魂バーストを起こした後|1|def=20%'],
@@ -178,7 +178,7 @@ const TALENTS = {
   beidou: ['S|攻撃を受けた回数|2|{s/基礎}+<atk=&s被撃時ダメージアップ', 'P2|最大ダメージアップの浪追いの後|1|na=15% ca=15%'],
   xingqiu: [],
   ningguang: ['P2|璇璣屏を突き抜けた後|1|geo=12%@team'],
-  fischl: ['PU|過負荷反応の後（オズがいる）|1|atk=22.5%@team', 'PU|感電・月感電反応の後（オズがいる）|1|em=90@team'],
+  fischl: ['PU<6|過負荷反応の後（オズがいる）|1|atk=22.5%@team', 'PU<6|感電・月感電反応の後（オズがいる）|1|em=90@team'],
   bennett: ['B|素晴らしい旅のエリア内|1|fatk<batk=&b攻撃力上昇率@team'],
   noelle: ['B|大掃除|1|fatk<def=&b攻撃力アップ'],
   chongyun: ['P2|霊刃·重華積霜が消えた時の霊刃が命中|1|res.cryo=10%@team'],
@@ -187,7 +187,7 @@ const TALENTS = {
 
 /* ── 命ノ星座 ── */
 const CONSTELLATIONS = {
-  danica: ['C1|「護衛の侍女」状態|1|fatk<atk=&b攻撃力上昇率@team', 'C1|「掃討の侍女」状態|1|{s/掃討の意思}dmg=&bダメージアップ*1.2',
+  danica: ['C1|「護衛の侍女」状態|1|fatk<atk=&b攻撃力上昇率*2@team', 'C1|「掃討の侍女」状態|1|{s/掃討の意思}dmg=&bダメージアップ*1.2',
     'C2|「掃討命令」で発動|1|{s/掃討の意思}x=50%', 'C2|祝歌（通常/「掃討の侍女」）|0|+sc<atk=80%/500%', 'C2|祝歌|1|+sc<atk=80%@others',
     'C6|雷の錨が存在|1|up.sc=15%@team', 'C6|「護衛の侍女」状態|1|sc<atk/1000=10%,max=40%@team',
     'C6|「掃討の侍女」状態|1|{s/掃討の意思}cr<atk/500=2.5%,max=10% {s/掃討の意思}cd<atk/500=25%,max=100%'],
@@ -231,7 +231,7 @@ const CONSTELLATIONS = {
     'C6U|||cr<em>500/1=0.04%,max=20% cd<em>500/1=0.16%,max=80%'],
   mavuika: ['C1|戦意を獲得した後|1|atk=40%', 'C2|夜魂の加護状態|1|fatk=200', 'C2<6|焚曜の輪|1|defdown=20%@team', 'C6|焚曜の輪・焚曜の輪・灼影|1|defdown=20%@team',
     'C2|||{s/双駆輪の通常攻撃}+<atk=60% {s/双駆輪の(連続重撃|重撃終了)}+<atk=90% {b/スキル}+<atk=120%', 'C4|元素爆発の後|1|dmg=10%@team'],
-  citlali: ['C1|星の刃|1|+all<em=200%@others', 'C2|白曜シールド・イツパパがついている|1|em=250@others', 'C2|凍結・溶解反応の後|1|res.pyro=20%@team res.hydro=20%@team',
+  citlali: ['C1|星の刃|1|+all<em=200%@others', 'C2|白曜シールド・イツパパがついている|1|em=250@others', 'C2|凍結・溶解反応の後|1|res.pyro=40%@team res.hydro=40%@team',
     'C6|秘律カウント|8*5|pyro=7.5%@team hydro=7.5%@team dmg=12.5%'],
   chasca: ['C6|猛襲|1|{s/シャドウチェイサー弾}cd=120%'],
   xilonen: ['C2|サンプル音源がアクティブ|1|dmg=50%@team:geo atk=45%@team:pyro hp=45%@team:hydro cd=60%@team:cryo', 'C4|栄華の恵み|1|+na<def=65%@team +ca<def=65%@team +pa<def=65%@team',
@@ -269,7 +269,7 @@ const CONSTELLATIONS = {
   kamisatoayaka: ['C2|||{b/斬撃|咲き}x=40%', 'C4|元素爆発が命中|1|defdown=30%@team', 'C6|薄氷の舞|1|ca=298%'],
   yoimiya: ['C1|~琉金の炎の影響を受けた敵を倒した後|1|atk=20%', 'C2|会心が出た後|1|pyro=25%'],
   kazuha: ['C2|流風秋野|1|em=200@team', 'C6|元素スキル・元素爆発の後|1|na<em/1=0.2% ca<em/1=0.2% pa<em/1=0.2%'],
-  eula: ['C1|冷酷な心を消費した後|1|phys=30%', 'C4|~HP50%未満の敵|1|{b/光臨の剣}dmg=25%'],
+  eula: ['C1|冷酷な心を消費した後|1|phys=30%', 'C4|~HP50%未満の敵|1|{b/光臨の剣|エネルギー}dmg=25%'],
   xiao: ['C4|~HPが50%未満|1|def=100%'],
   hutao: ['C2|||{s/血梅香}+<hp=10%', 'C4|血梅香の敵を倒した後|1|cr=12%@others', 'C6|~HPが25%以下|1|cr=100%'],
   ganyu: ['C1|二段チャージ重撃が命中|1|res.cryo=15%@team', 'C4|元素爆発のエリアにいる敵|5|dmg=5%@team'],
@@ -338,7 +338,7 @@ const CONSTELLATIONS = {
   xiangling: ['C1|グゥオパァーの攻撃が命中|1|res.pyro=15%@team', 'C6|旋火輪の間|1|pyro=15%@team'],
   beidou: ['C6|元素爆発の間|1|res.electro=15%@team', 'C6U|~輝映・星電導（元素爆発の間）|1|res.cryo=15%@team em=200@team'],
   xingqiu: ['C2|剣雨が命中|1|res.hydro=15%@team', 'C4|元素爆発の間|1|{s/スキル}x=50%'],
-  ningguang: [], fischl: ['C6U|過負荷反応の後（オズがいる）|1|atk=22.5%@team', 'C6U|感電・月感電反応の後（オズがいる）|1|em=90@team'],
+  ningguang: [], fischl: ['C6U|過負荷反応の後（オズがいる）|1|atk=45%@team', 'C6U|感電・月感電反応の後（オズがいる）|1|em=180@team'],
   bennett: ['C1|素晴らしい旅のエリア内|1|fatk<batk=20%@team', 'C6|素晴らしい旅のエリア内|1|pyro=15%@team:sword,claymore,polearm'],
   noelle: ['C2|||ca=15%', 'C6|大掃除|1|fatk<def=50%'],
   chongyun: ['C6|自分よりHPの割合が低い敵|1|{b/スキル}dmg=15%'],

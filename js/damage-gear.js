@@ -41,8 +41,13 @@ const DamageGear = (() => {
   function targetName(target, hits) {
     const [kind, pattern] = target.split(/\/(.*)/);
     if (!pattern || pattern === '.') return CATEGORIES[kind] || TYPE_NAMES[kind];
-    const names = [...new Set(hits.filter(h => matches(target, h)).map(h => h.label.replace(/（\dヒット目）/, '').replace(/の?ダメージ/, '')))];
-    return `「${names.slice(0, 3).join('・')}」${names.length > 3 ? 'など' : ''}`;
+    const names = hits.filter(h => matches(target, h)).map(({ type, label }) => {
+      const name = label.replace(/（\dヒット目）/, '').replace(/の?ダメージ/, '');
+      const only = name.replace(/[「」]/g, '').replace(/・?\d段$/, '') || name; // 「瞬水剣1段」「瞬水剣2段」は「瞬水剣」にまとめる
+      return /^(スキル|爆発|\d段)/.test(only) ? `${TYPE_NAMES[type[0]]}の${only}` : only;
+    });
+    const list = [...new Set(names)];
+    return `「${list.slice(0, 3).join('・')}」${list.length > 3 ? 'など' : ''}`;
   }
 
   /**
@@ -187,9 +192,9 @@ const DamageGear = (() => {
     if (head === 'defdown') return `敵の防御力-${plain}`;
     if (head === 'x' && !from) return `${target}のダメージが本来の${plain}`;
 
-    const resName = { converted: '変化した元素の', own: '自分の元素の', all: '全元素・物理' }[tail] || ELEMENTS[tail];
+    const resName = { converted: '敵の変化した元素の', own: '自分の元素への敵の', all: '敵の全元素・物理' }[tail] || `敵の${ELEMENTS[tail]}`;
     const name = target ? `${target}の${STATS[head] || 'ダメージ'}`
-      : tail ? (head === 'res' ? `敵の${resName}耐性` : `${damage(tail)}${CATEGORIES[tail] ? '' : 'ダメージ'}の${STATS[head]}`)
+      : tail ? (head === 'res' ? `${resName}耐性` : `${damage(tail)}${CATEGORIES[tail] ? '' : 'ダメージ'}の${STATS[head]}`)
         : STATS[head] || `${damage(head)}ダメージ`;
     if (from) {
       const threshold = over && (from === 'er' ? percent(over) : over);
