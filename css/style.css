@@ -484,6 +484,9 @@ button { cursor: pointer; font-family: inherit; }
     border-width: 1px 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     padding-bottom: env(safe-area-inset-bottom);
   }
+  /* 下にスワイプして閉じられることを示すつまみ */
+  .term-panel::before { content: ''; position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: var(--radius-pill); background: var(--border-medium); }
+  .term-panel__head { padding-top: 14px; touch-action: none; }
 }
 
 /* ============================================================
