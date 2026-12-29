@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const material = data.materials.find(m => m.id === id);
     if (!material) throw new Error(`素材がありません: ${id}`);
     const users = materialUsers(data, material);
+    showCharacterBack(data);
     document.title = `${materialName(material)} — 原神 Wiki`;
     container.innerHTML = `
       <div class="char-detail-layout">
@@ -20,6 +21,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     showItemError(container, '素材が見つかりません', 'materials.html');
   }
 });
+
+/** キャラのページから来たときは、見ていたキャラに戻るボタンを出す */
+function showCharacterBack(data) {
+  const from = new URLSearchParams(location.search).get('from');
+  if (!from || !Object.hasOwn(data.characters, from)) return;
+  const href = `character.html?id=${from}`;
+  const a = document.createElement('a');
+  a.href = href;
+  a.className = 'back-btn';
+  a.textContent = `← ${data.characters[from].name}に戻る`;
+  a.addEventListener('click', e => {
+    // 直前のページがそのキャラなら、ブラウザの「戻る」と同じにして、見ていた位置に戻す
+    if (document.referrer !== new URL(href, location.href).href || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    history.back();
+  });
+  document.querySelector('.back-btns').prepend(a);
+}
 
 function buildHero(m) {
   const [top] = m.tiers;

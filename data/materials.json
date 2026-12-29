@@ -5,11 +5,7 @@
    "kind": "talent",
    "region": "モンド",
    "place": "忘却の峡谷",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "「自由」の哲学",
@@ -46,11 +42,7 @@
    "kind": "talent",
    "region": "モンド",
    "place": "忘却の峡谷",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "「抗争」の哲学",
@@ -88,11 +80,7 @@
    "kind": "talent",
    "region": "モンド",
    "place": "忘却の峡谷",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "「詩文」の哲学",
@@ -130,11 +118,7 @@
    "kind": "talent",
    "region": "璃月",
    "place": "太山府",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "「繁栄」の哲学",
@@ -169,11 +153,7 @@
    "kind": "talent",
    "region": "璃月",
    "place": "太山府",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "「勤労」の哲学",
@@ -209,11 +189,7 @@
    "kind": "talent",
    "region": "璃月",
    "place": "太山府",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "「黄金」の哲学",
@@ -249,11 +225,7 @@
    "kind": "talent",
    "region": "稲妻",
    "place": "菫色ノ庭",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "「浮世」の哲学",
@@ -287,11 +259,7 @@
    "kind": "talent",
    "region": "稲妻",
    "place": "菫色ノ庭",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "「風雅」の哲学",
@@ -324,11 +292,7 @@
    "kind": "talent",
    "region": "稲妻",
    "place": "菫色ノ庭",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "「天光」の哲学",
@@ -361,11 +325,7 @@
    "kind": "talent",
    "region": "スメール",
    "place": "無学の塔",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "「忠言」の哲学",
@@ -397,11 +357,7 @@
    "kind": "talent",
    "region": "スメール",
    "place": "無学の塔",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "「創意」の哲学",
@@ -434,11 +390,7 @@
    "kind": "talent",
    "region": "スメール",
    "place": "無学の塔",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "「篤行」の哲学",
@@ -471,11 +423,7 @@
    "kind": "talent",
    "region": "フォンテーヌ",
    "place": "蒼白の遺栄",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "「公平」の哲学",
@@ -507,11 +455,7 @@
    "kind": "talent",
    "region": "フォンテーヌ",
    "place": "蒼白の遺栄",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "「正義」の哲学",
@@ -544,11 +488,7 @@
    "kind": "talent",
    "region": "フォンテーヌ",
    "place": "蒼白の遺栄",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "「秩序」の哲学",
@@ -581,11 +521,7 @@
    "kind": "talent",
    "region": "ナタ",
    "place": "秘炎の幽墟",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "「角逐」の哲学",
@@ -617,11 +553,7 @@
    "kind": "talent",
    "region": "ナタ",
    "place": "秘炎の幽墟",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "「焚燼」の哲学",
@@ -653,11 +585,7 @@
    "kind": "talent",
    "region": "ナタ",
    "place": "秘炎の幽墟",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "「紛争」の哲学",
@@ -690,11 +618,7 @@
    "kind": "talent",
    "region": "ナド・クライ",
    "place": "光なき深都",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "「月光」の哲学",
@@ -723,11 +647,7 @@
    "kind": "talent",
    "region": "ナド・クライ",
    "place": "光なき深都",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "「楽園」の哲学",
@@ -758,11 +678,7 @@
    "kind": "talent",
    "region": "ナド・クライ",
    "place": "光なき深都",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "「流浪」の哲学",
@@ -793,11 +709,7 @@
    "kind": "talent",
    "region": "スネージナヤ",
    "place": "荒れ果てた聖跡",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "「慈愛」の哲学",
@@ -828,11 +740,7 @@
    "kind": "talent",
    "region": "スネージナヤ",
    "place": "荒れ果てた聖跡",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "「不屈」の哲学",
@@ -862,11 +770,7 @@
    "kind": "talent",
    "region": "スネージナヤ",
    "place": "荒れ果てた聖跡",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "「栄光」の哲学",
@@ -897,11 +801,7 @@
    "kind": "weapon",
    "region": "モンド",
    "place": "セシリアの苗床",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "高塔の王の砕けた夢",
@@ -957,11 +857,7 @@
    "kind": "weapon",
    "region": "モンド",
    "place": "セシリアの苗床",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "凛風奔狼の郷愁",
@@ -1019,11 +915,7 @@
    "kind": "weapon",
    "region": "モンド",
    "place": "セシリアの苗床",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "獅牙戦士の理想",
@@ -1079,11 +971,7 @@
    "kind": "weapon",
    "region": "璃月",
    "place": "震雷連山密宮",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "孤雲寒林の神体",
@@ -1133,11 +1021,7 @@
    "kind": "weapon",
    "region": "璃月",
    "place": "震雷連山密宮",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "霧海雲間の転還",
@@ -1187,11 +1071,7 @@
    "kind": "weapon",
    "region": "璃月",
    "place": "震雷連山密宮",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "漆黒の隕鉄の塊",
@@ -1242,11 +1122,7 @@
    "kind": "weapon",
    "region": "稲妻",
    "place": "砂流ノ庭",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "遠海夷地の金枝",
@@ -1285,11 +1161,7 @@
    "kind": "weapon",
    "region": "稲妻",
    "place": "砂流ノ庭",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "鳴神御霊の勇武",
@@ -1330,11 +1202,7 @@
    "kind": "weapon",
    "region": "稲妻",
    "place": "砂流ノ庭",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "今昔劇画の鬼人",
@@ -1374,11 +1242,7 @@
    "kind": "weapon",
    "region": "スメール",
    "place": "有頂の塔",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "静謐な森のしずくの金符",
@@ -1418,11 +1282,7 @@
    "kind": "weapon",
    "region": "スメール",
    "place": "有頂の塔",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "オアシスガーデンの真諦",
@@ -1461,11 +1321,7 @@
    "kind": "weapon",
    "region": "スメール",
    "place": "有頂の塔",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "烈日権威の往日",
@@ -1504,11 +1360,7 @@
    "kind": "weapon",
    "region": "フォンテーヌ",
    "place": "深潮の余韻",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "悠久の弦の響き",
@@ -1549,11 +1401,7 @@
    "kind": "weapon",
    "region": "フォンテーヌ",
    "place": "深潮の余韻",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "純聖な雫の精髄",
@@ -1593,11 +1441,7 @@
    "kind": "weapon",
    "region": "フォンテーヌ",
    "place": "深潮の余韻",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "無垢な海の金盃",
@@ -1637,11 +1481,7 @@
    "kind": "weapon",
    "region": "ナタ",
    "place": "古の眺望台",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "灼心を捧げる栄光",
@@ -1682,11 +1522,7 @@
    "kind": "weapon",
    "region": "ナタ",
    "place": "古の眺望台",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "狂乱の聖主の神面",
@@ -1726,11 +1562,7 @@
    "kind": "weapon",
    "region": "ナタ",
    "place": "古の眺望台",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "神秘なる煙の啓示",
@@ -1770,11 +1602,7 @@
    "kind": "weapon",
    "region": "ナド・クライ",
    "place": "失われた月の庭",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "奇妙な装置の宿願",
@@ -1811,11 +1639,7 @@
    "kind": "weapon",
    "region": "ナド・クライ",
    "place": "失われた月の庭",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "長夜の灯火の輝光",
@@ -1852,11 +1676,7 @@
    "kind": "weapon",
    "region": "ナド・クライ",
    "place": "失われた月の庭",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "極北の末裔の煌光",
@@ -1893,11 +1713,7 @@
    "kind": "weapon",
    "region": "スネージナヤ",
    "place": "妄執の傷跡",
-   "days": [
-    1,
-    4,
-    0
-   ],
+   "days": [1,4,0],
    "tiers": [
     {
      "name": "蒼星軍勢の征服",
@@ -1935,11 +1751,7 @@
    "kind": "weapon",
    "region": "スネージナヤ",
    "place": "妄執の傷跡",
-   "days": [
-    2,
-    5,
-    0
-   ],
+   "days": [2,5,0],
    "tiers": [
     {
      "name": "蔵に眠る霊薬の狂宴",
@@ -1975,11 +1787,7 @@
    "kind": "weapon",
    "region": "スネージナヤ",
    "place": "妄執の傷跡",
-   "days": [
-    3,
-    6,
-    0
-   ],
+   "days": [3,6,0],
    "tiers": [
     {
      "name": "氷の皇帝の訣別",
@@ -7150,271 +6958,809 @@
  "characters": {
   "danica": {
    "name": "ダニカ",
-   "image": "images/charactericon/danica.webp"
+   "image": "images/charactericon/danica.webp",
+   "counts": {
+    "philosophiesofglory": [114,63,9],
+    "etherealcrystalscalestone": [129,96,36],
+    "twistedwitheredbranch": [18],
+    "vajradaamethystgemstone": [6,9,9,1],
+    "flockingweed": [168],
+    "damagedflint": [46]
+   }
   },
   "anastasya": {
    "name": "アナスターシャ",
-   "image": "images/charactericon/anastasya.webp"
+   "image": "images/charactericon/anastasya.webp",
+   "counts": {
+    "philosophiesofcharity": [114,63,9],
+    "primechimericnexus": [129,96,36],
+    "effulgentillusionscrown": [18],
+    "shivadajadegemstone": [6,9,9,1],
+    "fairywormwood": [168],
+    "shatteredstabilityanchor": [46]
+   }
   },
   "mitya": {
    "name": "ミティヤ",
-   "image": "images/charactericon/mitya.webp"
+   "image": "images/charactericon/mitya.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "philosophiesofcharity": [114,63,9],
+    "primechimericnexus": [129,96,36],
+    "shatteredstabilityanchor": [46],
+    "maskofthevirtuousdoctor": [18],
+    "kristallfold": [168]
+   }
   },
   "vodyanitsa": {
    "name": "ヴォジャニーツァ",
-   "image": "images/charactericon/vodyanitsa.webp"
+   "image": "images/charactericon/vodyanitsa.webp",
+   "counts": {
+    "primechimericnexus": [129,96,36],
+    "philosophiesoffortitude": [114,63,9],
+    "madmansrestraint": [18],
+    "varunadalazuritegemstone": [6,9,9,1],
+    "frostfairyflower": [168],
+    "unscorchedblossombranch": [46]
+   }
   },
   "vesna": {
    "name": "ヴェスナ",
-   "image": "images/charactericon/vesna.webp"
+   "image": "images/charactericon/vesna.webp",
+   "counts": {
+    "philosophiesofglory": [114,63,9],
+    "etherealcrystalscalestone": [129,96,36],
+    "profanedsprout": [18],
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "goldenfern": [168],
+    "vagabondscrackedarmor": [46]
+   }
   },
   "odette": {
    "name": "オデット",
-   "image": "images/charactericon/odette.webp"
+   "image": "images/charactericon/odette.webp",
+   "counts": {
+    "etherealcrystalscalestone": [129,96,36],
+    "twistedwitheredbranch": [18],
+    "philosophiesofcharity": [114,63,9],
+    "shivadajadegemstone": [6,9,9,1],
+    "frostfairyflower": [168],
+    "unscorchedblossombranch": [46]
+   }
   },
   "sandrone": {
    "name": "サンドローネ",
-   "image": "images/charactericon/sandrone.webp"
+   "image": "images/charactericon/sandrone.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "madmansrestraint": [18],
+    "philosophiesofvagrancy": [114,63,9],
+    "precisiondriveshaft": [129,96,36],
+    "subdetectionunit": [168],
+    "plumeofthefallenwatcher": [46]
+   }
   },
   "lohen": {
    "name": "ローエン",
-   "image": "images/charactericon/lohen.webp"
+   "image": "images/charactericon/lohen.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "philosophiesofresistance": [114,63,9],
+    "weatheredarrowhead": [129,96,36],
+    "ascendedsampleknight": [18],
+    "etherwingmoth": [168],
+    "prismaticseveredtail": [46]
+   }
   },
   "nicole": {
    "name": "ニコ",
-   "image": "images/charactericon/nicole.webp"
+   "image": "images/charactericon/nicole.webp",
+   "counts": {
+    "philosophiesofelysium": [114,63,9],
+    "frostetchedwarrant": [129,96,36],
+    "counterfeitresin": [18],
+    "agnidusagategemstone": [6,9,9,1],
+    "pineamber": [168],
+    "remnantofthedreadwing": [46]
+   }
   },
   "linnea": {
    "name": "リンネア",
-   "image": "images/charactericon/linnea.webp"
+   "image": "images/charactericon/linnea.webp",
+   "counts": {
+    "philosophiesofvagrancy": [114,63,9],
+    "plumeofthefallenwatcher": [46],
+    "etherwingmoth": [168],
+    "frostetchedwarrant": [129,96,36],
+    "elixiroftheheretic": [18],
+    "prithivatopazgemstone": [6,9,9,1]
+   }
   },
   "varka": {
    "name": "ファルカ",
-   "image": "images/charactericon/varka.webp"
+   "image": "images/charactericon/varka.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "precisiondriveshaft": [129,96,36],
+    "prismaticseveredtail": [46],
+    "philosophiesoffreedom": [114,63,9],
+    "ascendedsamplerook": [18],
+    "wolfhook": [168]
+   }
   },
   "columbina": {
    "name": "コロンビーナ",
-   "image": "images/charactericon/columbina.webp"
+   "image": "images/charactericon/columbina.webp",
+   "counts": {
+    "maskofthevirtuousdoctor": [18],
+    "varunadalazuritegemstone": [6,9,9,1],
+    "philosophiesofmoonlight": [114,63,9],
+    "slimeconcentrate": [129,96,36],
+    "wintericelea": [168],
+    "radiantantler": [46]
+   }
   },
   "zibai": {
    "name": "兹白",
-   "image": "images/charactericon/zibai.webp"
+   "image": "images/charactericon/zibai.webp",
+   "counts": {
+    "frostetchedwarrant": [129,96,36],
+    "remnantofthedreadwing": [46],
+    "prithivatopazgemstone": [6,9,9,1],
+    "philosophiesofgold": [114,63,9],
+    "ascendedsamplequeen": [18],
+    "glazelily": [168]
+   }
   },
   "durin": {
    "name": "ドゥリン",
-   "image": "images/charactericon/durin.webp"
+   "image": "images/charactericon/durin.webp",
+   "counts": {
+    "frostetchedwarrant": [129,96,36],
+    "agnidusagategemstone": [6,9,9,1],
+    "philosophiesofballad": [114,63,9],
+    "erodedsunfire": [18],
+    "frostlampflower": [168],
+    "cyclicmilitarykuuvahkicore": [46]
+   }
   },
   "nefer": {
    "name": "ネフェル",
-   "image": "images/charactericon/nefer.webp"
+   "image": "images/charactericon/nefer.webp",
+   "counts": {
+    "philosophiesofelysium": [114,63,9],
+    "frostetchedwarrant": [129,96,36],
+    "ascendedsamplerook": [18],
+    "radiantantler": [46],
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "moonfallsilver": [168]
+   }
   },
   "lauma": {
    "name": "ラウマ",
-   "image": "images/charactericon/lauma.webp"
+   "image": "images/charactericon/lauma.webp",
+   "counts": {
+    "frostetchedwarrant": [129,96,36],
+    "philosophiesofmoonlight": [114,63,9],
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "moonfallsilver": [168],
+    "erodedscalefeather": [18],
+    "lightbearingscalefeather": [46]
+   }
   },
   "flins": {
    "name": "フリンズ",
-   "image": "images/charactericon/flins.webp"
+   "image": "images/charactericon/flins.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "philosophiesofvagrancy": [114,63,9],
+    "precisiondriveshaft": [129,96,36],
+    "ascendedsamplequeen": [18],
+    "frostlampflower": [168],
+    "precisionkuuvahkistampingdie": [46]
+   }
   },
   "ineffa": {
    "name": "イネファ",
-   "image": "images/charactericon/ineffa.webp"
+   "image": "images/charactericon/ineffa.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "erodedsunfire": [18],
+    "philosophiesofconflict": [114,63,9],
+    "sauriancrownedwarriorsgoldenwhistle": [129,96,36],
+    "glowinghornshroom": [168],
+    "secretsourceairflowaccumulator": [46]
+   }
   },
   "skirk": {
    "name": "スカーク",
-   "image": "images/charactericon/skirk.webp"
+   "image": "images/charactericon/skirk.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "ascendedsampleknight": [18],
+    "philosophiesofcontention": [114,63,9],
+    "artificeddynamicgear": [129,96,36],
+    "skysplitgembloom": [168],
+    "ensnaringgaze": [46]
+   }
   },
   "escoffier": {
    "name": "エスコフィエ",
-   "image": "images/charactericon/escoffier.webp"
+   "image": "images/charactericon/escoffier.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "secretsourceairflowaccumulator": [46],
+    "artificeddynamicgear": [129,96,36],
+    "philosophiesofjustice": [114,63,9],
+    "erodedhorn": [18],
+    "berylconch": [168]
+   }
   },
   "varesa": {
    "name": "ヴァレサ",
-   "image": "images/charactericon/varesa.webp"
+   "image": "images/charactericon/varesa.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "erodedscalefeather": [18],
+    "philosophiesofconflict": [114,63,9],
+    "skysplitgembloom": [168],
+    "tyrantsfang": [129,96,36],
+    "sparklessstatuecore": [46]
+   }
   },
   "yumemizukimizuki": {
    "name": "夢見月瑞希",
-   "image": "images/charactericon/yumemizukimizuki.webp"
+   "image": "images/charactericon/yumemizukimizuki.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "philosophiesoftransience": [114,63,9],
+    "famedhandguard": [129,96,36],
+    "fadingcandle": [18],
+    "seaganoderma": [168],
+    "talismanoftheenigmaticland": [46]
+   }
   },
   "mavuika": {
    "name": "マーヴィカ",
-   "image": "images/charactericon/mavuika.webp"
+   "image": "images/charactericon/mavuika.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "sauriancrownedwarriorsgoldenwhistle": [129,96,36],
+    "philosophiesofcontention": [114,63,9],
+    "erodedhorn": [18],
+    "witheringpurpurbloom": [168],
+    "goldinscribedsecretsourcecore": [46]
+   }
   },
   "citlali": {
    "name": "シトラリ",
-   "image": "images/charactericon/citlali.webp"
+   "image": "images/charactericon/citlali.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "tyrantsfang": [129,96,36],
+    "talismanoftheenigmaticland": [46],
+    "philosophiesofkindling": [114,63,9],
+    "denialandjudgment": [18],
+    "quenepaberry": [168]
+   }
   },
   "chasca": {
    "name": "チャスカ",
-   "image": "images/charactericon/chasca.webp"
+   "image": "images/charactericon/chasca.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "philosophiesofconflict": [114,63,9],
+    "ensnaringgaze": [46],
+    "tyrantsfang": [129,96,36],
+    "witheringpurpurbloom": [168],
+    "silkenfeather": [18]
+   }
   },
   "xilonen": {
    "name": "シロネン",
-   "image": "images/charactericon/xilonen.webp"
+   "image": "images/charactericon/xilonen.webp",
+   "counts": {
+    "prithivatopazgemstone": [6,9,9,1],
+    "sauriancrownedwarriorsgoldenwhistle": [129,96,36],
+    "goldinscribedsecretsourcecore": [46],
+    "philosophiesofkindling": [114,63,9],
+    "mirrorofmushin": [18],
+    "brilliantchrysanthemum": [168]
+   }
   },
   "kinich": {
    "name": "キィニチ",
-   "image": "images/charactericon/kinich.webp"
+   "image": "images/charactericon/kinich.webp",
+   "counts": {
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "tyrantsfang": [129,96,36],
+    "philosophiesofkindling": [114,63,9],
+    "denialandjudgment": [18],
+    "saurianclawsucculent": [168],
+    "overripeflamegranate": [46]
+   }
   },
   "mualani": {
    "name": "ムアラニ",
-   "image": "images/charactericon/mualani.webp"
+   "image": "images/charactericon/mualani.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "sauriancrownedwarriorsgoldenwhistle": [129,96,36],
+    "philosophiesofcontention": [114,63,9],
+    "lightlessmass": [18],
+    "sprayfeathergill": [168],
+    "markofthebindingblessing": [46]
+   }
   },
   "emilie": {
    "name": "エミリエ",
-   "image": "images/charactericon/emilie.webp"
+   "image": "images/charactericon/emilie.webp",
+   "counts": {
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "artificeddynamicgear": [129,96,36],
+    "silkenfeather": [18],
+    "philosophiesoforder": [114,63,9],
+    "lakelightlily": [168],
+    "fragmentofagoldenmelody": [46]
+   }
   },
   "sigewinne": {
    "name": "シグウィン",
-   "image": "images/charactericon/sigewinne.webp"
+   "image": "images/charactericon/sigewinne.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "philosophiesofequity": [114,63,9],
+    "xenochromaticcrystal": [129,96,36],
+    "lightlesseyeofthemaelstrom": [18],
+    "romaritimeflower": [168],
+    "waterthatfailedtotranscend": [46]
+   }
   },
   "clorinde": {
    "name": "クロリンデ",
-   "image": "images/charactericon/clorinde.webp"
+   "image": "images/charactericon/clorinde.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "philosophiesofjustice": [114,63,9],
+    "xenochromaticcrystal": [129,96,36],
+    "everamber": [18],
+    "lumitoile": [168],
+    "fontemerunihorn": [46]
+   }
   },
   "arlecchino": {
    "name": "アルレッキーノ",
-   "image": "images/charactericon/arlecchino.webp"
+   "image": "images/charactericon/arlecchino.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "fadingcandle": [18],
+    "philosophiesoforder": [114,63,9],
+    "fragmentofagoldenmelody": [46],
+    "lieutenantsinsignia": [129,96,36],
+    "rainbowrose": [168]
+   }
   },
   "chiori": {
    "name": "千織",
-   "image": "images/charactericon/chiori.webp"
+   "image": "images/charactericon/chiori.webp",
+   "counts": {
+    "prithivatopazgemstone": [6,9,9,1],
+    "philosophiesoflight": [114,63,9],
+    "spectralnucleus": [129,96,36],
+    "lightlesssilkstring": [18],
+    "dendrobium": [168],
+    "artificedspareclockworkcomponentcoppelia": [46]
+   }
   },
   "xianyun": {
    "name": "閑雲",
-   "image": "images/charactericon/xianyun.webp"
+   "image": "images/charactericon/xianyun.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "philosophiesofgold": [114,63,9],
+    "lightlesseyeofthemaelstrom": [18],
+    "forbiddencursescroll": [129,96,36],
+    "clearwaterjade": [168],
+    "cloudseamscale": [46]
+   }
   },
   "navia": {
    "name": "ナヴィア",
-   "image": "images/charactericon/navia.webp"
+   "image": "images/charactericon/navia.webp",
+   "counts": {
+    "prithivatopazgemstone": [6,9,9,1],
+    "philosophiesofequity": [114,63,9],
+    "xenochromaticcrystal": [129,96,36],
+    "lightlesssilkstring": [18],
+    "springofthefirstdewdrop": [168],
+    "artificedspareclockworkcomponentcoppelius": [46]
+   }
   },
   "furina": {
    "name": "フリーナ",
-   "image": "images/charactericon/furina.webp"
+   "image": "images/charactericon/furina.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "philosophiesofjustice": [114,63,9],
+    "lightlessmass": [18],
+    "lakelightlily": [168],
+    "waterthatfailedtotranscend": [46],
+    "energynectar": [129,96,36]
+   }
   },
   "wriothesley": {
    "name": "リオセスリ",
-   "image": "images/charactericon/wriothesley.webp"
+   "image": "images/charactericon/wriothesley.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "subdetectionunit": [168],
+    "artificeddynamicgear": [129,96,36],
+    "philosophiesoforder": [114,63,9],
+    "primordialgreenbloom": [18],
+    "tourbillondevice": [46]
+   }
   },
   "neuvillette": {
    "name": "ヌヴィレット",
-   "image": "images/charactericon/neuvillette.webp"
+   "image": "images/charactericon/neuvillette.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "philosophiesofequity": [114,63,9],
+    "xenochromaticcrystal": [129,96,36],
+    "everamber": [18],
+    "lumitoile": [168],
+    "fontemerunihorn": [46]
+   }
   },
   "lyney": {
    "name": "リネ",
-   "image": "images/charactericon/lyney.webp"
+   "image": "images/charactericon/lyney.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "philosophiesofequity": [114,63,9],
+    "lieutenantsinsignia": [129,96,36],
+    "rainbowrose": [168],
+    "primordialgreenbloom": [18],
+    "emperorsresolution": [46]
+   }
   },
   "baizhu": {
    "name": "白朮",
-   "image": "images/charactericon/baizhu.webp"
+   "image": "images/charactericon/baizhu.webp",
+   "counts": {
+    "philosophiesofgold": [114,63,9],
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "crystallinecystdust": [129,96,36],
+    "worldspanfern": [18],
+    "violetgrass": [168],
+    "evergloomring": [46]
+   }
   },
   "dehya": {
    "name": "ディシア",
-   "image": "images/charactericon/dehya.webp"
+   "image": "images/charactericon/dehya.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "philosophiesofpraxis": [114,63,9],
+    "richredbrocade": [129,96,36],
+    "puppetstrings": [18],
+    "sandgreasepupa": [168],
+    "lightguidingtetrahedron": [46]
+   }
   },
   "alhaitham": {
    "name": "アルハイゼン",
-   "image": "images/charactericon/alhaitham.webp"
+   "image": "images/charactericon/alhaitham.webp",
+   "counts": {
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "mirrorofmushin": [18],
+    "richredbrocade": [129,96,36],
+    "sandgreasepupa": [168],
+    "philosophiesofingenuity": [114,63,9],
+    "pseudostamens": [46]
+   }
   },
   "wanderer": {
    "name": "放浪者",
-   "image": "images/charactericon/wanderer.webp"
+   "image": "images/charactericon/wanderer.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "famedhandguard": [129,96,36],
+    "philosophiesofpraxis": [114,63,9],
+    "dakasbell": [18],
+    "rukkhashavamushrooms": [168],
+    "perpetualcaliber": [46]
+   }
   },
   "nahida": {
    "name": "ナヒーダ",
-   "image": "images/charactericon/nahida.webp"
+   "image": "images/charactericon/nahida.webp",
+   "counts": {
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "crystallinecystdust": [129,96,36],
+    "puppetstrings": [18],
+    "philosophiesofingenuity": [114,63,9],
+    "kalpalatalotus": [168],
+    "quelledcreeper": [46]
+   }
   },
   "nilou": {
    "name": "ニィロウ",
-   "image": "images/charactericon/nilou.webp"
+   "image": "images/charactericon/nilou.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "crystallinecystdust": [129,96,36],
+    "philosophiesofpraxis": [114,63,9],
+    "perpetualcaliber": [46],
+    "tearsofthecalamitousgod": [18],
+    "padisarah": [168]
+   }
   },
   "cyno": {
    "name": "セノ",
-   "image": "images/charactericon/cyno.webp"
+   "image": "images/charactericon/cyno.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "forbiddencursescroll": [129,96,36],
+    "philosophiesofadmonition": [114,63,9],
+    "mudraofthemaleficgeneral": [18],
+    "scarab": [168],
+    "thunderclapfruitcore": [46]
+   }
   },
   "tighnari": {
    "name": "ティナリ",
-   "image": "images/charactericon/tighnari.webp"
+   "image": "images/charactericon/tighnari.webp",
+   "counts": {
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "crystallinecystdust": [129,96,36],
+    "philosophiesofadmonition": [114,63,9],
+    "themeaningofaeons": [18],
+    "nilotpalalotus": [168],
+    "majestichookedbeak": [46]
+   }
   },
   "yelan": {
    "name": "夜蘭",
-   "image": "images/charactericon/yelan.webp"
+   "image": "images/charactericon/yelan.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "lieutenantsinsignia": [129,96,36],
+    "philosophiesofprosperity": [114,63,9],
+    "gildedscale": [18],
+    "starconch": [168],
+    "runicfang": [46]
+   }
   },
   "kamisatoayato": {
    "name": "神里綾人",
-   "image": "images/charactericon/kamisatoayato.webp"
+   "image": "images/charactericon/kamisatoayato.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "famedhandguard": [129,96,36],
+    "mudraofthemaleficgeneral": [18],
+    "philosophiesofelegance": [114,63,9],
+    "sakurabloom": [168],
+    "dewofrepudiation": [46]
+   }
   },
   "yaemiko": {
    "name": "八重神子",
-   "image": "images/charactericon/yaemiko.webp"
+   "image": "images/charactericon/yaemiko.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "famedhandguard": [129,96,36],
+    "seaganoderma": [168],
+    "philosophiesoflight": [114,63,9],
+    "themeaningofaeons": [18],
+    "dragonheirsfalsefin": [46]
+   }
   },
   "shenhe": {
    "name": "申鶴",
-   "image": "images/charactericon/shenhe.webp"
+   "image": "images/charactericon/shenhe.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "energynectar": [129,96,36],
+    "philosophiesofprosperity": [114,63,9],
+    "dragonheirsfalsefin": [46],
+    "hellfirebutterfly": [18],
+    "qingxin": [168]
+   }
   },
   "aratakiitto": {
    "name": "荒瀧一斗",
-   "image": "images/charactericon/aratakiitto.webp"
+   "image": "images/charactericon/aratakiitto.webp",
+   "counts": {
+    "prithivatopazgemstone": [6,9,9,1],
+    "slimeconcentrate": [129,96,36],
+    "philosophiesofelegance": [114,63,9],
+    "ashenheart": [18],
+    "onikabuto": [168],
+    "riftbornregalia": [46]
+   }
   },
   "raiden": {
    "name": "雷電将軍",
-   "image": "images/charactericon/raiden.webp"
+   "image": "images/charactericon/raiden.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "famedhandguard": [129,96,36],
+    "philosophiesoflight": [114,63,9],
+    "moltenmoment": [18],
+    "amakumofruit": [168],
+    "stormbeads": [46]
+   }
   },
   "sangonomiyakokomi": {
    "name": "珊瑚宮心海",
-   "image": "images/charactericon/sangonomiyakokomi.webp"
+   "image": "images/charactericon/sangonomiyakokomi.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "philosophiesoftransience": [114,63,9],
+    "spectralnucleus": [129,96,36],
+    "dewofrepudiation": [46],
+    "hellfirebutterfly": [18],
+    "sangopearl": [168]
+   }
   },
   "aloy": {
    "name": "アーロイ",
-   "image": "images/charactericon/aloy.webp"
+   "image": "images/charactericon/aloy.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "philosophiesoffreedom": [114,63,9],
+    "spectralnucleus": [129,96,36],
+    "moltenmoment": [18],
+    "crystalmarrow": [168],
+    "crystallinebloom": [46]
+   }
   },
   "kamisatoayaka": {
    "name": "神里綾華",
-   "image": "images/charactericon/kamisatoayaka.webp"
+   "image": "images/charactericon/kamisatoayaka.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "famedhandguard": [129,96,36],
+    "philosophiesofelegance": [114,63,9],
+    "sakurabloom": [168],
+    "bloodjadebranch": [18],
+    "perpetualheart": [46]
+   }
   },
   "yoimiya": {
    "name": "宵宮",
-   "image": "images/charactericon/yoimiya.webp"
+   "image": "images/charactericon/yoimiya.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "philosophiesoftransience": [114,63,9],
+    "forbiddencursescroll": [129,96,36],
+    "dragonlordscrown": [18],
+    "nakuweed": [168],
+    "smolderingpearl": [46]
+   }
   },
   "kazuha": {
    "name": "楓原万葉",
-   "image": "images/charactericon/kazuha.webp"
+   "image": "images/charactericon/kazuha.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "seaganoderma": [168],
+    "gildedscale": [18],
+    "philosophiesofdiligence": [114,63,9],
+    "goldenraveninsignia": [129,96,36],
+    "marionettecore": [46]
+   }
   },
   "eula": {
    "name": "エウルア",
-   "image": "images/charactericon/eula.webp"
+   "image": "images/charactericon/eula.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "philosophiesofresistance": [114,63,9],
+    "crystallinebloom": [46],
+    "dragonlordscrown": [18],
+    "ominousmask": [129,96,36],
+    "dandelionseed": [168]
+   }
   },
   "xiao": {
    "name": "魈",
-   "image": "images/charactericon/xiao.webp"
+   "image": "images/charactericon/xiao.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "slimeconcentrate": [129,96,36],
+    "philosophiesofprosperity": [114,63,9],
+    "qingxin": [168],
+    "shadowofthewarrior": [18],
+    "juvenilejade": [46]
+   }
   },
   "hutao": {
    "name": "胡桃",
-   "image": "images/charactericon/hutao.webp"
+   "image": "images/charactericon/hutao.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "energynectar": [129,96,36],
+    "philosophiesofdiligence": [114,63,9],
+    "juvenilejade": [46],
+    "shardofafoullegacy": [18],
+    "silkflower": [168]
+   }
   },
   "ganyu": {
    "name": "甘雨",
-   "image": "images/charactericon/ganyu.webp"
+   "image": "images/charactericon/ganyu.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "energynectar": [129,96,36],
+    "qingxin": [168],
+    "philosophiesofdiligence": [114,63,9],
+    "shadowofthewarrior": [18],
+    "hoarfrostcore": [46]
+   }
   },
   "albedo": {
    "name": "アルベド",
-   "image": "images/charactericon/albedo.webp"
+   "image": "images/charactericon/albedo.webp",
+   "counts": {
+    "prithivatopazgemstone": [6,9,9,1],
+    "philosophiesofballad": [114,63,9],
+    "forbiddencursescroll": [129,96,36],
+    "tuskofmonoceroscaeli": [18],
+    "cecilia": [168],
+    "basaltpillar": [46]
+   }
   },
   "zhongli": {
    "name": "鍾離",
-   "image": "images/charactericon/zhongli.webp"
+   "image": "images/charactericon/zhongli.webp",
+   "counts": {
+    "prithivatopazgemstone": [6,9,9,1],
+    "slimeconcentrate": [129,96,36],
+    "philosophiesofgold": [114,63,9],
+    "tuskofmonoceroscaeli": [18],
+    "basaltpillar": [46],
+    "corlapis": [168]
+   }
   },
   "tartaglia": {
    "name": "タルタリヤ",
-   "image": "images/charactericon/tartaglia.webp"
+   "image": "images/charactericon/tartaglia.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "philosophiesoffreedom": [114,63,9],
+    "lieutenantsinsignia": [129,96,36],
+    "starconch": [168],
+    "shardofafoullegacy": [18],
+    "cleansingheart": [46]
+   }
   },
   "jean": {
    "name": "ジン",
-   "image": "images/charactericon/jean.webp"
+   "image": "images/charactericon/jean.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "philosophiesofresistance": [114,63,9],
+    "ominousmask": [129,96,36],
+    "dandelionseed": [168],
+    "dvalinsplume": [18],
+    "hurricaneseed": [46]
+   }
   },
   "traveleranemo": {
    "name": "旅人（風）",
-   "image": "images/charactericon/traveler.webp"
+   "image": "images/charactericon/traveler.webp",
+   "counts": {
+    "philosophiesofresistance": [36,33,0],
+    "philosophiesoffreedom": [18,18,9],
+    "philosophiesofballad": [60,12,0],
+    "forbiddencursescroll": [93,66,18],
+    "ominousmask": [36,30,18],
+    "dvalinssigh": [18],
+    "brilliantdiamondgemstone": [6,9,9,1],
+    "windwheelaster": [168]
+   }
   },
   "traveler": {
    "name": "旅人",
@@ -7423,259 +7769,788 @@
   },
   "travelercryo": {
    "name": "旅人（氷）",
-   "image": "images/charactericon/traveler.webp"
+   "image": "images/charactericon/traveler.webp",
+   "counts": {
+    "philosophiesofglory": [60,12,0],
+    "philosophiesofcharity": [18,18,9],
+    "primechimericnexus": [93,66,18],
+    "philosophiesoffortitude": [36,33,0],
+    "ascendedsamplequeen": [18],
+    "ominousmask": [36,30,18],
+    "brilliantdiamondgemstone": [6,9,9,1],
+    "windwheelaster": [168]
+   }
   },
   "travelerdendro": {
    "name": "旅人（草）",
-   "image": "images/charactericon/traveler.webp"
+   "image": "images/charactericon/traveler.webp",
+   "counts": {
+    "crystallinecystdust": [93,66,18],
+    "philosophiesofpraxis": [60,12,0],
+    "philosophiesofingenuity": [36,33,0],
+    "philosophiesofadmonition": [18,18,9],
+    "mudraofthemaleficgeneral": [18],
+    "ominousmask": [36,30,18],
+    "brilliantdiamondgemstone": [6,9,9,1],
+    "windwheelaster": [168]
+   }
   },
   "travelerelectro": {
    "name": "旅人（雷）",
-   "image": "images/charactericon/traveler.webp"
+   "image": "images/charactericon/traveler.webp",
+   "counts": {
+    "philosophiesoftransience": [18,18,9],
+    "famedhandguard": [93,66,18],
+    "philosophiesoflight": [60,12,0],
+    "philosophiesofelegance": [36,33,0],
+    "dragonlordscrown": [18],
+    "ominousmask": [36,30,18],
+    "brilliantdiamondgemstone": [6,9,9,1],
+    "windwheelaster": [168]
+   }
   },
   "travelergeo": {
    "name": "旅人（岩）",
-   "image": "images/charactericon/traveler.webp"
+   "image": "images/charactericon/traveler.webp",
+   "counts": {
+    "philosophiesofresistance": [12,11,0],
+    "weatheredarrowhead": [62,44,12],
+    "philosophiesoffreedom": [6,6,3],
+    "philosophiesofgold": [40,8,0],
+    "philosophiesofballad": [20,4,0],
+    "forbiddencursescroll": [31,22,6],
+    "philosophiesofprosperity": [12,12,6],
+    "philosophiesofdiligence": [24,22,0],
+    "ominousmask": [36,30,18],
+    "dvalinssigh": [6],
+    "brilliantdiamondgemstone": [6,9,9,1],
+    "windwheelaster": [168],
+    "tailofboreas": [12]
+   }
   },
   "travelerhydro": {
    "name": "旅人（水）",
-   "image": "images/charactericon/traveler.webp"
+   "image": "images/charactericon/traveler.webp",
+   "counts": {
+    "philosophiesofjustice": [36,33,0],
+    "philosophiesoforder": [60,12,0],
+    "philosophiesofequity": [18,18,9],
+    "xenochromaticcrystal": [93,66,18],
+    "worldspanfern": [18],
+    "ominousmask": [36,30,18],
+    "brilliantdiamondgemstone": [6,9,9,1],
+    "windwheelaster": [168]
+   }
   },
   "travelerpyro": {
    "name": "旅人（炎）",
-   "image": "images/charactericon/traveler.webp"
+   "image": "images/charactericon/traveler.webp",
+   "counts": {
+    "philosophiesofconflict": [60,12,0],
+    "sauriancrownedwarriorsgoldenwhistle": [93,66,18],
+    "philosophiesofcontention": [18,18,9],
+    "philosophiesofkindling": [36,33,0],
+    "ominousmask": [36,30,18],
+    "brilliantdiamondgemstone": [6,9,9,1],
+    "windwheelaster": [168],
+    "thecornerstoneofstarsandflames": [12]
+   }
   },
   "diluc": {
    "name": "ディルック",
-   "image": "images/charactericon/diluc.webp"
+   "image": "images/charactericon/diluc.webp",
+   "counts": {
+    "philosophiesofresistance": [114,63,9],
+    "agnidusagategemstone": [6,9,9,1],
+    "lieutenantsinsignia": [129,96,36],
+    "dvalinsplume": [18],
+    "smalllampgrass": [168],
+    "everflameseed": [46]
+   }
   },
   "venti": {
    "name": "ウェンティ",
-   "image": "images/charactericon/venti.webp"
+   "image": "images/charactericon/venti.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "slimeconcentrate": [129,96,36],
+    "philosophiesofballad": [114,63,9],
+    "cecilia": [168],
+    "hurricaneseed": [46],
+    "tailofboreas": [18]
+   }
   },
   "klee": {
    "name": "クレー",
-   "image": "images/charactericon/klee.webp"
+   "image": "images/charactericon/klee.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "philosophiesoffreedom": [114,63,9],
+    "forbiddencursescroll": [129,96,36],
+    "everflameseed": [46],
+    "ringofboreas": [18],
+    "philanemomushroom": [168]
+   }
   },
   "qiqi": {
    "name": "七七",
-   "image": "images/charactericon/qiqi.webp"
+   "image": "images/charactericon/qiqi.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "forbiddencursescroll": [129,96,36],
+    "violetgrass": [168],
+    "philosophiesofprosperity": [114,63,9],
+    "hoarfrostcore": [46],
+    "tailofboreas": [18]
+   }
   },
   "mona": {
    "name": "モナ",
-   "image": "images/charactericon/mona.webp"
+   "image": "images/charactericon/mona.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "philosophiesofresistance": [114,63,9],
+    "energynectar": [129,96,36],
+    "cleansingheart": [46],
+    "ringofboreas": [18],
+    "philanemomushroom": [168]
+   }
   },
   "keqing": {
    "name": "刻晴",
-   "image": "images/charactericon/keqing.webp"
+   "image": "images/charactericon/keqing.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "energynectar": [129,96,36],
+    "philosophiesofprosperity": [114,63,9],
+    "corlapis": [168],
+    "ringofboreas": [18],
+    "lightningprism": [46]
+   }
   },
   "valeriy": {
    "name": "バレリー",
-   "image": "images/charactericon/valeriy.webp"
+   "image": "images/charactericon/valeriy.webp",
+   "counts": {
+    "philosophiesofglory": [114,63,9],
+    "etherealcrystalscalestone": [129,96,36],
+    "vajradaamethystgemstone": [6,9,9,1],
+    "fairywormwood": [168],
+    "counterfeitresin": [18],
+    "severedtailoftheskyroamer": [46]
+   }
   },
   "alyosha": {
    "name": "アリョーシャ",
-   "image": "images/charactericon/alyosha.webp"
+   "image": "images/charactericon/alyosha.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "flockingweed": [168],
+    "primechimericnexus": [129,96,36],
+    "philosophiesoffortitude": [114,63,9],
+    "elixiroftheheretic": [18],
+    "severedtailoftheskyroamer": [46]
+   }
   },
   "prune": {
    "name": "プルーネ",
-   "image": "images/charactericon/prune.webp"
+   "image": "images/charactericon/prune.webp",
+   "counts": {
+    "maskofthevirtuousdoctor": [18],
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "philosophiesofresistance": [114,63,9],
+    "wintericelea": [168],
+    "radiantantler": [46],
+    "goldenraveninsignia": [129,96,36]
+   }
   },
   "illuga": {
    "name": "イルーガ",
-   "image": "images/charactericon/illuga.webp"
+   "image": "images/charactericon/illuga.webp",
+   "counts": {
+    "precisiondriveshaft": [129,96,36],
+    "philosophiesofelysium": [114,63,9],
+    "pineamber": [168],
+    "prithivatopazgemstone": [6,9,9,1],
+    "cyclicmilitarykuuvahkicore": [46],
+    "erodedhorn": [18]
+   }
   },
   "jahoda": {
    "name": "ヤフォダ",
-   "image": "images/charactericon/jahoda.webp"
+   "image": "images/charactericon/jahoda.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "philosophiesofvagrancy": [114,63,9],
+    "precisiondriveshaft": [129,96,36],
+    "ascendedsampleknight": [18],
+    "lightbearingscalefeather": [46],
+    "portablebearing": [168]
+   }
   },
   "aino": {
    "name": "アイノ",
-   "image": "images/charactericon/aino.webp"
+   "image": "images/charactericon/aino.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "precisiondriveshaft": [129,96,36],
+    "philosophiesofelysium": [114,63,9],
+    "precisionkuuvahkistampingdie": [46],
+    "silkenfeather": [18],
+    "portablebearing": [168]
+   }
   },
   "dahlia": {
    "name": "ダリア",
-   "image": "images/charactericon/dahlia.webp"
+   "image": "images/charactericon/dahlia.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "weatheredarrowhead": [129,96,36],
+    "philosophiesofballad": [114,63,9],
+    "erodedscalefeather": [18],
+    "secretsourceairflowaccumulator": [46],
+    "callalily": [168]
+   }
   },
   "ifa": {
    "name": "イファ",
-   "image": "images/charactericon/ifa.webp"
+   "image": "images/charactericon/ifa.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "ascendedsamplerook": [18],
+    "philosophiesofconflict": [114,63,9],
+    "tyrantsfang": [129,96,36],
+    "sparklessstatuecore": [46],
+    "saurianclawsucculent": [168]
+   }
   },
   "iansan": {
    "name": "イアンサ",
-   "image": "images/charactericon/iansan.webp"
+   "image": "images/charactericon/iansan.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "sauriancrownedwarriorsgoldenwhistle": [129,96,36],
+    "philosophiesofcontention": [114,63,9],
+    "ensnaringgaze": [46],
+    "denialandjudgment": [18],
+    "dracolite": [168]
+   }
   },
   "lanyan": {
    "name": "藍硯",
-   "image": "images/charactericon/lanyan.webp"
+   "image": "images/charactericon/lanyan.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "erodedsunfire": [18],
+    "goldinscribedsecretsourcecore": [46],
+    "clearwaterjade": [168],
+    "energynectar": [129,96,36],
+    "philosophiesofdiligence": [114,63,9]
+   }
   },
   "ororon": {
    "name": "オロルン",
-   "image": "images/charactericon/ororon.webp"
+   "image": "images/charactericon/ororon.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "glowinghornshroom": [168],
+    "tyrantsfang": [129,96,36],
+    "philosophiesofkindling": [114,63,9],
+    "markofthebindingblessing": [46],
+    "lightlesssilkstring": [18]
+   }
   },
   "kachina": {
    "name": "カチーナ",
-   "image": "images/charactericon/kachina.webp"
+   "image": "images/charactericon/kachina.webp",
+   "counts": {
+    "prithivatopazgemstone": [6,9,9,1],
+    "philosophiesofconflict": [114,63,9],
+    "sauriancrownedwarriorsgoldenwhistle": [129,96,36],
+    "fadingcandle": [18],
+    "quenepaberry": [168],
+    "overripeflamegranate": [46]
+   }
   },
   "sethos": {
    "name": "セトス",
-   "image": "images/charactericon/sethos.webp"
+   "image": "images/charactericon/sethos.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "cloudseamscale": [46],
+    "philosophiesofpraxis": [114,63,9],
+    "richredbrocade": [129,96,36],
+    "dakasbell": [18],
+    "trishiraite": [168]
+   }
   },
   "gaming": {
    "name": "嘉明",
-   "image": "images/charactericon/gaming.webp"
+   "image": "images/charactericon/gaming.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "slimeconcentrate": [129,96,36],
+    "lightlessmass": [18],
+    "emperorsresolution": [46],
+    "philosophiesofprosperity": [114,63,9],
+    "starconch": [168]
+   }
   },
   "chevreuse": {
    "name": "シュヴルーズ",
-   "image": "images/charactericon/chevreuse.webp"
+   "image": "images/charactericon/chevreuse.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "artificeddynamicgear": [129,96,36],
+    "philosophiesoforder": [114,63,9],
+    "lightlesseyeofthemaelstrom": [18],
+    "fontemerunihorn": [46],
+    "lumidoucebell": [168]
+   }
   },
   "charlotte": {
    "name": "シャルロット",
-   "image": "images/charactericon/charlotte.webp"
+   "image": "images/charactericon/charlotte.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "artificeddynamicgear": [129,96,36],
+    "philosophiesofjustice": [114,63,9],
+    "berylconch": [168],
+    "lightlesssilkstring": [18],
+    "tourbillondevice": [46]
+   }
   },
   "lynette": {
    "name": "リネット",
-   "image": "images/charactericon/lynette.webp"
+   "image": "images/charactericon/lynette.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "artificeddynamicgear": [129,96,36],
+    "philosophiesoforder": [114,63,9],
+    "everamber": [18],
+    "artificedspareclockworkcomponentcoppelia": [46],
+    "lumidoucebell": [168]
+   }
   },
   "freminet": {
    "name": "フレミネ",
-   "image": "images/charactericon/freminet.webp"
+   "image": "images/charactericon/freminet.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "philosophiesofjustice": [114,63,9],
+    "xenochromaticcrystal": [129,96,36],
+    "romaritimeflower": [168],
+    "artificedspareclockworkcomponentcoppelius": [46],
+    "worldspanfern": [18]
+   }
   },
   "kirara": {
    "name": "綺良々",
-   "image": "images/charactericon/kirara.webp"
+   "image": "images/charactericon/kirara.webp",
+   "counts": {
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "philosophiesoftransience": [114,63,9],
+    "everamber": [18],
+    "spectralnucleus": [129,96,36],
+    "evergloomring": [46],
+    "amakumofruit": [168]
+   }
   },
   "kaveh": {
    "name": "カーヴェ",
-   "image": "images/charactericon/kaveh.webp"
+   "image": "images/charactericon/kaveh.webp",
+   "counts": {
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "primordialgreenbloom": [18],
+    "crystallinecystdust": [129,96,36],
+    "philosophiesofingenuity": [114,63,9],
+    "quelledcreeper": [46],
+    "mourningflower": [168]
+   }
   },
   "mika": {
    "name": "ミカ",
-   "image": "images/charactericon/mika.webp"
+   "image": "images/charactericon/mika.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "wolfhook": [168],
+    "philosophiesofballad": [114,63,9],
+    "mirrorofmushin": [18],
+    "lieutenantsinsignia": [129,96,36],
+    "pseudostamens": [46]
+   }
   },
   "yaoyao": {
    "name": "ヨォーヨ",
-   "image": "images/charactericon/yaoyao.webp"
+   "image": "images/charactericon/yaoyao.webp",
+   "counts": {
+    "slimeconcentrate": [129,96,36],
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "dakasbell": [18],
+    "quelledcreeper": [46],
+    "philosophiesofdiligence": [114,63,9],
+    "jueyunchili": [168]
+   }
   },
   "faruzan": {
    "name": "ファルザン",
-   "image": "images/charactericon/faruzan.webp"
+   "image": "images/charactericon/faruzan.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "richredbrocade": [129,96,36],
+    "puppetstrings": [18],
+    "lightguidingtetrahedron": [46],
+    "philosophiesofadmonition": [114,63,9],
+    "hennaberry": [168]
+   }
   },
   "layla": {
    "name": "レイラ",
-   "image": "images/charactericon/layla.webp"
+   "image": "images/charactericon/layla.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "mirrorofmushin": [18],
+    "forbiddencursescroll": [129,96,36],
+    "philosophiesofingenuity": [114,63,9],
+    "perpetualcaliber": [46],
+    "nilotpalalotus": [168]
+   }
   },
   "candace": {
    "name": "キャンディス",
-   "image": "images/charactericon/candace.webp"
+   "image": "images/charactericon/candace.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "richredbrocade": [129,96,36],
+    "lightguidingtetrahedron": [46],
+    "tearsofthecalamitousgod": [18],
+    "philosophiesofadmonition": [114,63,9],
+    "hennaberry": [168]
+   }
   },
   "collei": {
    "name": "コレイ",
-   "image": "images/charactericon/collei.webp"
+   "image": "images/charactericon/collei.webp",
+   "counts": {
+    "weatheredarrowhead": [129,96,36],
+    "nagadusemeraldgemstone": [6,9,9,1],
+    "philosophiesofpraxis": [114,63,9],
+    "rukkhashavamushrooms": [168],
+    "tearsofthecalamitousgod": [18],
+    "majestichookedbeak": [46]
+   }
   },
   "dori": {
    "name": "ドリー",
-   "image": "images/charactericon/dori.webp"
+   "image": "images/charactericon/dori.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "richredbrocade": [129,96,36],
+    "philosophiesofingenuity": [114,63,9],
+    "kalpalatalotus": [168],
+    "thunderclapfruitcore": [46],
+    "bloodjadebranch": [18]
+   }
   },
   "shikanoinheizou": {
    "name": "鹿野院平蔵",
-   "image": "images/charactericon/shikanoinheizou.webp"
+   "image": "images/charactericon/shikanoinheizou.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "philosophiesoftransience": [114,63,9],
+    "themeaningofaeons": [18],
+    "runicfang": [46],
+    "onikabuto": [168],
+    "goldenraveninsignia": [129,96,36]
+   }
   },
   "kukishinobu": {
    "name": "久岐忍",
-   "image": "images/charactericon/kukishinobu.webp"
+   "image": "images/charactericon/kukishinobu.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "spectralnucleus": [129,96,36],
+    "tearsofthecalamitousgod": [18],
+    "runicfang": [46],
+    "philosophiesofelegance": [114,63,9],
+    "nakuweed": [168]
+   }
   },
   "yunjin": {
    "name": "雲菫",
-   "image": "images/charactericon/yunjin.webp"
+   "image": "images/charactericon/yunjin.webp",
+   "counts": {
+    "prithivatopazgemstone": [6,9,9,1],
+    "glazelily": [168],
+    "ashenheart": [18],
+    "riftbornregalia": [46],
+    "philosophiesofdiligence": [114,63,9],
+    "ominousmask": [129,96,36]
+   }
   },
   "gorou": {
    "name": "ゴロー",
-   "image": "images/charactericon/gorou.webp"
+   "image": "images/charactericon/gorou.webp",
+   "counts": {
+    "prithivatopazgemstone": [6,9,9,1],
+    "philosophiesoflight": [114,63,9],
+    "spectralnucleus": [129,96,36],
+    "moltenmoment": [18],
+    "sangopearl": [168],
+    "perpetualheart": [46]
+   }
   },
   "thoma": {
    "name": "トーマ",
-   "image": "images/charactericon/thoma.webp"
+   "image": "images/charactericon/thoma.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "philosophiesoftransience": [114,63,9],
+    "hellfirebutterfly": [18],
+    "smolderingpearl": [46],
+    "goldenraveninsignia": [129,96,36],
+    "fluorescentfungus": [168]
+   }
   },
   "kujousara": {
    "name": "九条裟羅",
-   "image": "images/charactericon/kujousara.webp"
+   "image": "images/charactericon/kujousara.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "dendrobium": [168],
+    "philosophiesofelegance": [114,63,9],
+    "ashenheart": [18],
+    "stormbeads": [46],
+    "ominousmask": [129,96,36]
+   }
   },
   "sayu": {
    "name": "早柚",
-   "image": "images/charactericon/sayu.webp"
+   "image": "images/charactericon/sayu.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "philosophiesoflight": [114,63,9],
+    "energynectar": [129,96,36],
+    "gildedscale": [18],
+    "crystalmarrow": [168],
+    "marionettecore": [46]
+   }
   },
   "yanfei": {
    "name": "煙緋",
-   "image": "images/charactericon/yanfei.webp"
+   "image": "images/charactericon/yanfei.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "philosophiesofgold": [114,63,9],
+    "bloodjadebranch": [18],
+    "goldenraveninsignia": [129,96,36],
+    "juvenilejade": [46],
+    "noctilucousjade": [168]
+   }
   },
   "rosaria": {
    "name": "ロサリア",
-   "image": "images/charactericon/rosaria.webp"
+   "image": "images/charactericon/rosaria.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "philosophiesofballad": [114,63,9],
+    "lieutenantsinsignia": [129,96,36],
+    "shadowofthewarrior": [18],
+    "hoarfrostcore": [46],
+    "valberry": [168]
+   }
   },
   "diona": {
    "name": "ディオナ",
-   "image": "images/charactericon/diona.webp"
+   "image": "images/charactericon/diona.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "weatheredarrowhead": [129,96,36],
+    "philosophiesoffreedom": [114,63,9],
+    "shardofafoullegacy": [18],
+    "hoarfrostcore": [46],
+    "callalily": [168]
+   }
   },
   "xinyan": {
    "name": "辛炎",
-   "image": "images/charactericon/xinyan.webp"
+   "image": "images/charactericon/xinyan.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "philosophiesofgold": [114,63,9],
+    "violetgrass": [168],
+    "goldenraveninsignia": [129,96,36],
+    "tuskofmonoceroscaeli": [18],
+    "everflameseed": [46]
+   }
   },
   "lisa": {
    "name": "リサ",
-   "image": "images/charactericon/lisa.webp"
+   "image": "images/charactericon/lisa.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "slimeconcentrate": [129,96,36],
+    "philosophiesofballad": [114,63,9],
+    "lightningprism": [46],
+    "valberry": [168],
+    "dvalinsclaw": [18]
+   }
   },
   "barbara": {
    "name": "バーバラ",
-   "image": "images/charactericon/barbara.webp"
+   "image": "images/charactericon/barbara.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "philosophiesoffreedom": [114,63,9],
+    "forbiddencursescroll": [129,96,36],
+    "cleansingheart": [46],
+    "ringofboreas": [18],
+    "philanemomushroom": [168]
+   }
   },
   "kaeya": {
    "name": "ガイア",
-   "image": "images/charactericon/kaeya.webp"
+   "image": "images/charactericon/kaeya.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "philosophiesofballad": [114,63,9],
+    "goldenraveninsignia": [129,96,36],
+    "hoarfrostcore": [46],
+    "callalily": [168],
+    "spiritlocketofboreas": [18]
+   }
   },
   "razor": {
    "name": "レザー",
-   "image": "images/charactericon/razor.webp"
+   "image": "images/charactericon/razor.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "philosophiesofresistance": [114,63,9],
+    "wolfhook": [168],
+    "ominousmask": [129,96,36],
+    "lightningprism": [46],
+    "dvalinsclaw": [18]
+   }
   },
   "amber": {
    "name": "アンバー",
-   "image": "images/charactericon/amber.webp"
+   "image": "images/charactericon/amber.webp",
+   "counts": {
+    "weatheredarrowhead": [129,96,36],
+    "agnidusagategemstone": [6,9,9,1],
+    "philosophiesoffreedom": [114,63,9],
+    "dvalinssigh": [18],
+    "smalllampgrass": [168],
+    "everflameseed": [46]
+   }
   },
   "xiangling": {
    "name": "香菱",
-   "image": "images/charactericon/xiangling.webp"
+   "image": "images/charactericon/xiangling.webp",
+   "counts": {
+    "agnidusagategemstone": [6,9,9,1],
+    "slimeconcentrate": [129,96,36],
+    "philosophiesofdiligence": [114,63,9],
+    "everflameseed": [46],
+    "jueyunchili": [168],
+    "dvalinsclaw": [18]
+   }
   },
   "beidou": {
    "name": "北斗",
-   "image": "images/charactericon/beidou.webp"
+   "image": "images/charactericon/beidou.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "philosophiesofgold": [114,63,9],
+    "goldenraveninsignia": [129,96,36],
+    "dvalinssigh": [18],
+    "lightningprism": [46],
+    "noctilucousjade": [168]
+   }
   },
   "xingqiu": {
    "name": "行秋",
-   "image": "images/charactericon/xingqiu.webp"
+   "image": "images/charactericon/xingqiu.webp",
+   "counts": {
+    "varunadalazuritegemstone": [6,9,9,1],
+    "philosophiesofgold": [114,63,9],
+    "ominousmask": [129,96,36],
+    "silkflower": [168],
+    "cleansingheart": [46],
+    "tailofboreas": [18]
+   }
   },
   "ningguang": {
    "name": "凝光",
-   "image": "images/charactericon/ningguang.webp"
+   "image": "images/charactericon/ningguang.webp",
+   "counts": {
+    "prithivatopazgemstone": [6,9,9,1],
+    "glazelily": [168],
+    "lieutenantsinsignia": [129,96,36],
+    "philosophiesofprosperity": [114,63,9],
+    "basaltpillar": [46],
+    "spiritlocketofboreas": [18]
+   }
   },
   "fischl": {
    "name": "フィッシュル",
-   "image": "images/charactericon/fischl.webp"
+   "image": "images/charactericon/fischl.webp",
+   "counts": {
+    "vajradaamethystgemstone": [6,9,9,1],
+    "weatheredarrowhead": [129,96,36],
+    "philosophiesofballad": [114,63,9],
+    "smalllampgrass": [168],
+    "lightningprism": [46],
+    "spiritlocketofboreas": [18]
+   }
   },
   "bennett": {
    "name": "ベネット",
-   "image": "images/charactericon/bennett.webp"
+   "image": "images/charactericon/bennett.webp",
+   "counts": {
+    "philosophiesofresistance": [114,63,9],
+    "agnidusagategemstone": [6,9,9,1],
+    "goldenraveninsignia": [129,96,36],
+    "dvalinsplume": [18],
+    "windwheelaster": [168],
+    "everflameseed": [46]
+   }
   },
   "noelle": {
    "name": "ノエル",
-   "image": "images/charactericon/noelle.webp"
+   "image": "images/charactericon/noelle.webp",
+   "counts": {
+    "philosophiesofresistance": [114,63,9],
+    "prithivatopazgemstone": [6,9,9,1],
+    "ominousmask": [129,96,36],
+    "basaltpillar": [46],
+    "valberry": [168],
+    "dvalinsclaw": [18]
+   }
   },
   "chongyun": {
    "name": "重雲",
-   "image": "images/charactericon/chongyun.webp"
+   "image": "images/charactericon/chongyun.webp",
+   "counts": {
+    "shivadajadegemstone": [6,9,9,1],
+    "philosophiesofdiligence": [114,63,9],
+    "ominousmask": [129,96,36],
+    "hoarfrostcore": [46],
+    "corlapis": [168],
+    "dvalinssigh": [18]
+   }
   },
   "sucrose": {
    "name": "スクロース",
-   "image": "images/charactericon/sucrose.webp"
+   "image": "images/charactericon/sucrose.webp",
+   "counts": {
+    "vayudaturquoisegemstone": [6,9,9,1],
+    "philosophiesoffreedom": [114,63,9],
+    "energynectar": [129,96,36],
+    "hurricaneseed": [46],
+    "windwheelaster": [168],
+    "spiritlocketofboreas": [18]
+   }
   }
  },
  "weapons": {
@@ -8706,6 +9581,25 @@
   "huntersbow": {
    "name": "狩猟弓",
    "image": "images/weapons/huntersbow.webp"
+  }
+ },
+ "shared": {
+  "crown": {
+   "name": "知恵の冠",
+   "image": "images/materials/crownofinsight.webp",
+   "count": 3
+  },
+  "exp": {
+   "name": "大英雄の経験",
+   "image": "images/materials/heroswit.webp",
+   "count": 419
+  },
+  "mora": {
+   "name": "モラ",
+   "image": "images/materials/mora.webp",
+   "level": 1672530,
+   "ascension": 420000,
+   "talents": 4957500
   }
  }
 }
