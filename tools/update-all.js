@@ -8,11 +8,12 @@
  * 元データに入っていても載せない（未実装の情報を出さないため）。
  *
  * 行うこと:
- *   1. genshin-db（データ）と sharp（画像の変換）を一時フォルダーに入れる
+ *   1. genshin-db（データ）と sharp（画像の変換）、subset-font（フォントの変換）を一時フォルダーに入れる
  *   2. 指定より新しいバージョンのものを取り除く
- *   3. 足りない画像だけを取得し、images/ に webp で保存する
+ *   3. 足りない画像だけを取得し、images/ に webp で保存する。キャラと武器は、小さく並べる所で使う縮小版も images/small/ に作る
  *   4. update-items.js、update-characters.js、update-upgrades.js、update-materials.js を順に実行する
- *   5. update-files.js で「全データを保存」用のファイル一覧を作り直す
+ *   5. update-fonts.js で、サイトで使う文字だけのフォントを作り直す
+ *   6. update-files.js で「全データを保存」用のファイル一覧を作り直す
  *
  * 終わったら「要確認」の表示を見て、git diff で変更を確かめてください。
  * ============================================================
@@ -105,6 +106,19 @@ async function fetchImage({ file, name, folder, size = 256 }, sharp) {
   return false;
 }
 
+/** 育成素材ページで小さく並べる画像の縮小版を、まだ無いものだけ作る */
+async function makeSmallImages(sharp) {
+  for (const folder of ['charactericon', 'weapons']) {
+    const out = path.join(ROOT, 'images/small', folder);
+    fs.mkdirSync(out, { recursive: true });
+    for (const file of fs.readdirSync(path.join(ROOT, 'images', folder))) {
+      if (fs.existsSync(path.join(out, file))) continue;
+      await sharp(path.join(ROOT, 'images', folder, file)).resize(128, 128, { fit: 'inside' })
+        .webp({ quality: 85 }).toFile(path.join(out, file));
+    }
+  }
+}
+
 /* ── 実行 ── */
 const run    = script => (...args) => execFileSync(process.execPath, [path.join(__dirname, script), ...args], { cwd: ROOT, stdio: 'inherit' });
 const listed = file => {
@@ -117,7 +131,7 @@ async function main() {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'genshin-update-'));
   try {
     console.log('データを取得しています…');
-    execFileSync('npm', ['install', '--prefix', temp, '--no-audit', '--no-fund', '--loglevel=error', 'genshin-db', 'sharp'],
+    execFileSync('npm', ['install', '--prefix', temp, '--no-audit', '--no-fund', '--loglevel=error', 'genshin-db', 'sharp', 'subset-font'],
       { stdio: 'inherit', shell: process.platform === 'win32' });
     const db      = JSON.parse(fs.readFileSync(path.join(temp, 'node_modules/genshin-db/src/min/data.min.json'), 'utf8'));
     const removed = removeUnreleased(db);
@@ -134,6 +148,7 @@ async function main() {
         if (!await fetchImage(image, sharp)) failed.push(image.file);
       }
     }));
+    await makeSmallImages(sharp);
     console.log(`画像: 不足 ${missing.length} 枚のうち ${missing.length - failed.length} 枚を追加しました`);
 
     const before = Object.fromEntries(Object.entries(LISTS).map(([label, file]) => [label, new Set(listed(file))]));
@@ -141,6 +156,7 @@ async function main() {
     run('update-characters.js')(dbFile);
     run('update-upgrades.js')();
     run('update-materials.js')(dbFile);
+    run('update-fonts.js')(path.join(temp, 'node_modules'));
     run('update-files.js')();
 
     console.log(`\n── Ver.${latest} までの更新結果 ──`);
