@@ -43,7 +43,7 @@ async function loadMate(id, index) {
   const { effects, set2, ...own } = load(`gw_damage_${id}`) || {};
   // 本人のページで能力値を自動で計算していれば、その結果を使う
   const panel = own.statMode === 'auto' && panelOf({ char, data, input: { ...defaults(char), ...own, set2 } });
-  const { base, level, ...stats } = panel || {};
+  const { base, level, raw, ...stats } = panel || {};
   // 登録した聖遺物を装備していれば、4つそろっているときだけ、チームに効くセットとして扱う
   const worn = usesEquip({ ...defaults(char), ...own, statMode: own.statMode }) && { set1: equippedSets(own).four || '' };
   const rounded = Object.fromEntries(Object.entries(stats).map(([key, value]) => [key, Math.round(value * 10) / 10]));
@@ -117,11 +117,14 @@ function teamGear({ char, data, sheet, mates }, polestar) {
 
   const others = members.filter(m => !m.data.moonsign);
   if (moonsigns({ data, mates }) > 1 && others.length) {
-    const best = Math.max(...others.map(m => {
+    const lightOf = m => {
       const [stat, per, value] = MOONLIGHT[m.char.element];
       return Math.min(MOONLIGHT_MAX, m.source[stat] / per * value);
-    }));
-    effects.push(asEffect({ label: '月兆キャラ以外がスキルか爆発を使った後', src: '月兆・満照', buffs: [['lunar', best]] }));
+    };
+    // light は、本人の能力値で量が変わるときの決まり方。floor は仲間の分（聖遺物の最適化で使う）
+    const [stat, per, value] = MOONLIGHT[char.element];
+    const light = !data.moonsign && { from: stat, per, value, max: MOONLIGHT_MAX, floor: Math.max(0, ...others.filter(m => m.char !== char).map(lightOf)) };
+    effects.push(asEffect({ label: '月兆キャラ以外がスキルか爆発を使った後', src: '月兆・満照', light, buffs: [['lunar', Math.max(...others.map(lightOf))]] }));
   }
   if (polestar) {
     effects.push({ hidden: true, buffs: [['cryo', polestar.bonus], ['electro', polestar.bonus], ['res.phys', polestar.physical]].map(([to, v]) => ({ to, v: [v] })) });

@@ -69,11 +69,17 @@ const DamagePanel = (() => {
     return values[next - 1] + (values[next] - values[next - 1]) * (level - from) / (to - from);
   }
 
+  /** 「HP上限の0.8%分、攻撃力アップ」のような、キャラ画面の数値に入る変換。武器の分、天賦の分の順に計算する */
+  function conversions(weapon, rank, talents) {
+    const list = (effects, pick) => effects.filter(e => e.inScreen).flatMap(e => e.buffs.map(b => ({ ...b, value: pick(b.v), max: b.max && pick(b.max) })));
+    return [list(weapon?.effects || [], values => values[Math.min(rank, values.length) - 1]), list(talents, values => values[0])];
+  }
+
   /**
    * @param {object} owner - { char, data, input } キャラと、そのダメージ計算用データ、入力内容
    * @param {object} gear  - { stages, weapon, sets: [2つ以上そろっているセット], artifacts: 登録した聖遺物を装備しているときだけ }
    * @param {object[]} talents - 使っている固有天賦と命ノ星座の効果。キャラ画面の数値に入る変換（inScreen）だけを使う
-   * @returns {object} { level, hp, atk, …（入力欄と同じ単位）, base: 基礎値, parts: 能力値ごとの基礎値以外の分 }
+   * @returns {object} { level, hp, atk, …（入力欄と同じ単位）, base: 基礎値, raw: 変換を足す前の能力値 }
    */
   function calculate({ char, data, input }, { stages, weapon, sets, artifacts }, talents) {
     const valueOf = values => atStage(stages, input.charStage, values);
@@ -106,26 +112,21 @@ const DamagePanel = (() => {
     }
 
     const total = stat => base[stat] * (1 + (sum[stat] || 0)) + (sum[`f${stat}`] || 0);
-    // 「HP上限の0.8%分、攻撃力アップ」のような変換。武器の分を足した後の数値から、天賦の分を計算する
-    const current = () => ({ hp: total('hp'), atk: total('atk'), def: total('def'), em: sum.em || 0, er: sum.er, critRate: sum.cr, critDamage: sum.cd, batk: base.atk });
-    const convert = (effects, pick) => {
-      const now = current();
-      effects.filter(e => e.inScreen).forEach(e => e.buffs.forEach(b => add(b.to,
-        DamageGear.amountOf({ ...b, value: pick(b.v), max: b.max && pick(b.max) }, now))));
-    };
-    convert(weapon?.effects || [], values => values[Math.min(rank, values.length) - 1]);
-    convert(talents, values => values[0]);
-
     const elemental = key => 100 * ((sum.el || 0) + (sum[key] || 0));
-    const { em = 0, er, cr, cd, phys = 0 } = sum;
-    return {
-      level: parseInt(input.charStage, 10), base,
-      hp: total('hp'), atk: total('atk'), def: total('def'), em, er: er * 100, critRate: cr * 100, critDamage: cd * 100,
-      bonus: elemental(char.element), convertedBonus: elemental(input.converted), physicalBonus: phys * 100,
-    };
+    const result = () => ({
+      hp: total('hp'), atk: total('atk'), def: total('def'), em: sum.em || 0, er: sum.er * 100, critRate: sum.cr * 100, critDamage: sum.cd * 100,
+      bonus: elemental(char.element), convertedBonus: elemental(input.converted), physicalBonus: (sum.phys || 0) * 100,
+    });
+    const raw = result();
+    const current = () => ({ hp: total('hp'), atk: total('atk'), def: total('def'), em: sum.em || 0, er: sum.er, critRate: sum.cr, critDamage: sum.cd, batk: base.atk });
+    conversions(weapon, rank, talents).forEach(list => {
+      const now = current();
+      list.forEach(b => add(b.to, DamageGear.amountOf(b, now)));
+    });
+    return { level: parseInt(input.charStage, 10), base, raw, ...result() };
   }
 
-  return { PIECES, SUBS, mainName, mainValue, defaults, calculate };
+  return { PIECES, SUBS, FLAT_STATS, mainName, mainValue, conversions, defaults, calculate };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamagePanel; // Node.js で計算を確かめるとき用

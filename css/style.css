@@ -726,6 +726,29 @@ label.dmg-effect { cursor: pointer; }
 .relic-preview__box { margin-top: 16px; padding: 14px; border: 1px solid var(--border-gold); border-radius: var(--radius-md); background: var(--gold-bg); font-size: 0.86rem; line-height: 1.7; }
 .relic-preview__names { color: var(--text-secondary); font-size: 0.8rem; }
 .relic-preview__box .relic-btn { width: 100%; margin-top: 8px; }
+/* 聖遺物の最適化（js/damage-optimize.js） */
+.dmg-import + .dmg-import { margin-top: 8px; }
+.opt-more { margin-top: 14px; }
+.opt-more > summary, .opt-result summary { min-height: 44px; display: flex; align-items: center; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+.opt-more > summary::after, .opt-result summary::after { content: '＋'; margin-left: auto; color: var(--text-secondary); }
+.opt-more[open] > summary::after, .opt-result details[open] > summary::after { content: '－'; }
+.opt-fixed { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.opt-start { width: 100%; margin-top: 14px; }
+.opt-progress { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 0.86rem; color: var(--text-secondary); }
+.opt-progress progress { flex: 1; accent-color: var(--gold); }
+.opt-results > .dmg-hint:first-child { margin-top: 16px; }
+.opt-result { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface); }
+.opt-result:first-of-type { border-color: var(--border-gold); }
+.opt-result__head { display: flex; align-items: baseline; gap: 10px; }
+.opt-result__head b { font-size: 1.3rem; color: var(--text-gold-light); }
+.opt-result__rank { color: var(--text-secondary); font-size: 0.86rem; }
+.opt-result__gain { margin-left: auto; font-size: 0.86rem; font-weight: 700; color: #8fd19e; }
+.opt-result__gain.is-down { color: #f09080; }
+.opt-result__sets { margin-top: 4px; font-size: 0.86rem; line-height: 1.6; }
+.opt-result__stats { margin-top: 4px; font-size: 0.76rem; line-height: 1.7; color: var(--text-secondary); }
+.opt-result__stats span { display: inline-block; margin-right: 12px; white-space: nowrap; }
+.opt-result .relic { background: transparent; cursor: default; }
+.opt-result .relic-btn { width: 100%; margin-top: 10px; }
 .relic-picker__tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
 .relic-picker__tools select:only-of-type { grid-column: 1 / -1; }
 .dmg-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--border-medium); border-radius: 4px; font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap; }
