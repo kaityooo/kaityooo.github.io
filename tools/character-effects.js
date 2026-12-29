@@ -13,12 +13,12 @@
  *   条件の名前、重ね数、効果 … gear-effects.js と同じ。ただし値は「20%」「100」のようにそのまま書く
  *
  * gear-effects.js に加えて使える書き方:
- *   &s攻撃力アップ … その天賦（n s b）の、名前が合う倍率を天賦レベルごとに使う。&sラベル*2 で2倍、&sラベル#2 は同じ名前の2つ目
+ *   &s攻撃力アップ … その天賦（n s b）の、名前が合う倍率を天賦レベルごとに使う。&sラベル*2 で2倍、&sラベル#2 は同じ名前の2つ目、&sラベル/2 は「7%/1.31%」の2つ目
  *   {s/名前}対象=値 … 名前（正規表現）が合う攻撃だけに効く。前の s は天賦の種類（n s b）か攻撃の種類（na ca pa sk bu）。省ける
  *     この中で使える対象 … dmg、fatk、+（足す実数）、cr、cd、x（本来の○%。x=50% は1.5倍）、ign（防御力を無視）
  *   from の書き方   … em>200 は200を超えた分、em/100 は100ごと。batk は基礎攻撃力、ematk は元素熟知×攻撃力
  *   max=400%*batk   … 上限が基礎攻撃力の400%
- *   対象の追加      … fhp fdef（実数）、conv（変化した元素）、ign（防御力を無視）、defdown（敵の防御力ダウン）、x.○、res.own、res.converted
+ *   対象の追加      … fhp fdef（実数）、conv（変化した元素）、ign（防御力を無視）、defdown（敵の防御力ダウン）、x.○、res.own、res.converted、res.all
  *     月反応と星反応 … base.○（基礎ダメージのアップ）、up.○（向上する）、+○、cr.○、cd.○（○は lunar lc lb lcr stellar sc ss）
  *   @team:cryo,-sword … チームのうち、その元素や武器種のキャラだけ（- はそれ以外）
  *
@@ -100,6 +100,32 @@ const TALENTS = {
   yaemiko: ['P2|||{s/殺生櫻}dmg<em/1=0.15%', 'PU|超電導・星電導反応の後|1|{s/殺生櫻}+<atk=80%'],
   shenhe: ['S|氷翎|1|+cryo<atk=&sダメージアップ@team', 'B|元素爆発の領域内|1|res.cryo=&b耐性ダウン@team res.phys=&b耐性ダウン@team', 'P1|元素爆発の領域内|1|cryo=15%@team',
     'P2|元素スキル（一回押し）の後|1|sk=15%@team bu=15%@team', 'P2|元素スキル（長押し）の後|1|na=15%@team ca=15%@team pa=15%@team'],
+  aratakiitto: ['B|「憤怒の鬼王」状態|1|fatk<def=&b攻撃力アップ', 'P2|||{n/荒瀧逆袈裟}+<def=35%'],
+  raiden: ['S|雷罰悪曜の眼|1|bu=&s元素爆発ダメージアップ*90 bu<cost/1=&s元素爆発ダメージアップ@others',
+    'B|消費した願力|6*10|{b/夢想の一太刀}+<atk=&b願力アップ効果/1*10 {b/^(\\d段|重撃|落下|[低高]空)}+<atk=&b願力アップ効果/2*10', 'P2||s|electro<er>100%=40%'],
+  sangonomiyakokomi: ['B|儀来羽衣|1|+na<hp=&b通常攻撃ダメージアップ +ca<hp=&b重撃ダメージアップ {s/波紋}+<hp=&b化海月ダメージアップ', 'P2|儀来羽衣（治療効果+25%として計算）|1|+na<hp=3.75% +ca<hp=3.75%'],
+  aloy: ['S|~コイル（アイスラッシュ状態ではない）|0|na=&sコイル通常攻撃', 'S|アイスラッシュ状態|1|na=&sアイスラッシュ通常攻撃', 'P1|コイルを獲得した後|1|atk=16% atk=8%@others', 'P2|アイスラッシュ状態の秒数|10|cryo=3.5%'],
+  kamisatoayaka: ['P1|元素スキルの後|1|na=30% ca=30%', 'P2|霰歩の氷が命中|1|cryo=18%'],
+  yoimiya: ['P1|袖火百景図|10|pyro=2%', 'P2|元素爆発の後|1|atk=20%@others'],
+  kazuha: ['P2|拡散・星拡散反応の後|1|conv<em/1=0.04%@team'],
+  eula: ['S|冷酷な心を消費した後|1|res.phys=&s物理耐性ダウン@team res.cryo=&s氷元素耐性ダウン@team'],
+  xiao: ['B|靖妖儺舞状態|1|na=&b通常攻撃/重撃 ca=&b通常攻撃/重撃 pa=&b通常攻撃/重撃', 'P1|靖妖儺舞状態の長さ（3秒ごと）|5|dmg=5%', 'P2|元素スキルを続けて使った数|3|sk=15%'],
+  hutao: ['S|冥蝶の舞状態|1|fatk<hp=&s攻撃力アップ,max=400%*batk', 'P1|冥蝶の舞状態が終わった後|1|cr=12%@others', 'P2|HPが50%以下|1|pyro=33%'],
+  ganyu: ['P1|霜華の矢を放った後|1|{n/霜華}cr=20%', 'P2|元素爆発のエリア内|1|cryo=20%@team'],
+  albedo: ['P1|~HP50%未満の敵|1|{s/刹那の花}dmg=25%', 'P1U|銀華がある|1|{s/刹那の花}+<def=240%', 'P2|元素爆発の後|1|em=125@team',
+    'PU|陽華を作った後|1|dmg<def/1000=4%,max=12%@team', 'PU|銀華を作った後（魔導キャラクター）|1|dmg<def/1000=10%,max=30%'],
+  zhongli: ['S|玉璋シールド|1|res.all=20%@team', 'P2|||+na<hp=1.39% +ca<hp=1.39% +pa<hp=1.39% {s/.}+<hp=1.9% {b/.}+<hp=33%'],
+  tartaglia: [], jean: [],
+  traveleranemo: ['PU|~重撃・旋風（元素付与も選ぶ）|1|{ca}+<atk=60%'],
+  travelercryo: ['B|消費した寒光|8|{b/^投げ槍}dmg=&b^寒光ダメージアップ {b/^星電導}dmg=&b^星電導寒光 {b/^星拡散}dmg=&b^星拡散寒光', 'P1|~輝映・星電導（元素付与も選ぶ）|1|+na<atk=80% +ca<atk=80% +pa<atk=80%',
+    'P2||s|em<atk=8%,max=160', 'P3|||base.stellar<atk/100=0.35%,max=7%@team', 'PU|~重撃・凝結（元素付与も選ぶ）|1|{ca}+<atk=140%'],
+  travelerdendro: ['P1|蓮光遍照|10|em=6@team', 'P2|||sk<em/1=0.15% bu<em/1=0.1%', 'PU|~重撃・草の恵み（元素付与も選ぶ）|1|{ca}+<atk=80%'],
+  travelerelectro: ['S|豊穰の勾玉|1|er=20%@team', 'P2|豊穰の勾玉|1|er<er=10%@team', 'PU|~重撃・雷の嵐（元素付与も選ぶ）|1|{ca}+<atk=100%'],
+  travelergeo: ['PU|~重撃・岩墜（元素付与も選ぶ）|1|{ca}+<atk=120%'],
+  travelerhydro: ['S|充満（HPが50%を超えている）|1|{s/露雫}+<hp=&s充満のダメージアップ', 'P2|~充満で消費したHPが最大|1|{s/飛散する激流}+=5000',
+    'PU|~重撃・水獄（元素付与も選ぶ）|1|{ca}+<atk=150%', 'PU|~重撃・水獄でHPを消費（HPが50%以上）|1|{ca}+<atk=100%'],
+  travelerpyro: ['PU|~重撃・咬炎（元素付与も選ぶ）|1|{ca}+<atk=200%'],
+  diluc: ['P2|元素爆発の後|1|pyro=20%'],
 };
 
 /* ── 命ノ星座 ── */
@@ -191,7 +217,7 @@ const CONSTELLATIONS = {
   xiao: ['C4|~HPが50%未満|1|def=100%'],
   hutao: ['C2|||{s/血梅香}+<hp=10%', 'C4|血梅香の敵を倒した後|1|cr=12%@others', 'C6|~HPが25%以下|1|cr=100%'],
   ganyu: ['C1|二段チャージ重撃が命中|1|res.cryo=15%@team', 'C4|元素爆発のエリアにいる敵|5|dmg=5%@team'],
-  albedo: ['C2|生滅カウント（元素爆発）|4|{b/爆発|生滅の花}+<def=30%', 'C4|陽華のエリア内|1|pa=30%@team', 'C6|結晶のシールド状態か、月籠が存在|1|dmg=17%@team'],
+  albedo: ['C1U|元素スキルの後|1|def=50%', 'C4U|銀華の近くで跳んだ後|1|{/[低高]空落下攻撃}dmg=30%@team', 'C6U|銀華を破壊した後|1|{b/生滅の花}+<def=250%', 'C2|生滅カウント（元素爆発）|4|{b/爆発|生滅の花}+<def=30%', 'C4|陽華のエリア内|1|pa=30%@team', 'C6|結晶のシールド状態か、月籠が存在|1|dmg=17%@team'],
   zhongli: [], tartaglia: [],
   jean: ['C1|~風圧剣を1秒以上長押し|1|{s/スキル}dmg=40%', 'C4|元素爆発のエリア内|1|res.anemo=40%@team'],
   traveleranemo: ['C6|元素爆発が命中|1|res.anemo=20%@team res.converted=20%@team'],
@@ -288,12 +314,13 @@ function isMatch(hit, { type, label, cat }) {
 function buildEffects(id, char, hits, skipped, warn) {
   if (!TALENTS[id] && !CONSTELLATIONS[id]) warn(`${char.name}: 固有天賦や命ノ星座の効果が character-effects.js にありません`);
   const byLevel = spec => {
-    const [, slot, pattern, index, factor] = spec.match(/^&([nsb])(.+?)(?:#(\d))?(?:\*([\d.]+))?$/) || [];
+    const [, slot, pattern, index, part, factor] = spec.match(/^&([nsb])(.+?)(?:#(\d))?(?:\/(\d))?(?:\*([\d.]+))?$/) || [];
     const rows = char.talents.filter(t => t.type === SLOTS[slot]).flatMap(t => t.multipliers || [])
       .filter(m => new RegExp(pattern).test(m.label)).filter((m, i) => !index || i === index - 1);
     if (rows.length !== 1) throw new Error(`${char.name}: 倍率「${spec}」が ${rows.length} 件あります`);
     const scaled = n => Number((n * Number(factor || 1)).toFixed(6));
-    const v = rows[0].values.map(x => numberOf(x, rows[0].usePercent)).map(n => (Array.isArray(n) ? n.map(scaled) : scaled(n)));
+    const v = rows[0].values.filter(x => x !== null).map(x => numberOf(x, rows[0].usePercent))
+      .map(n => (part ? n[part - 1] : n)).map(n => (Array.isArray(n) ? n.map(scaled) : scaled(n)));
     if (v.flat().some(Number.isNaN)) throw new Error(`${char.name}: 倍率「${spec}」を読み取れません`);
     return { lv: SLOTS[slot], v };
   };
