@@ -1,8 +1,8 @@
 {
  "files": {
-  "/artifact.html": "76c471c404",
-  "/artifacts.html": "8d43593711",
-  "/character.html": "89f2428ae5",
+  "/artifact.html": "067c7a49fc",
+  "/artifacts.html": "93e71d05a4",
+  "/character.html": "c314fdfe02",
   "/css/style.css": "414f855512",
   "/data/aino.json": "2a6f1ba3ad",
   "/data/albedo.json": "077af8804e",
@@ -1621,7 +1621,7 @@
   "/images/weapontypes/claymore.webp": "373d0767d6",
   "/images/weapontypes/polearm.webp": "31e44d190e",
   "/images/weapontypes/sword.webp": "3b973ac2ae",
-  "/index.html": "f813c3835a",
+  "/index.html": "44cf9fb2db",
   "/js/artifact.js": "b35ba921fc",
   "/js/artifacts.js": "db7994ee1e",
   "/js/character.js": "8c9df300a9",
@@ -1636,9 +1636,9 @@
   "/js/tooltip.js": "6f08f7782a",
   "/js/weapon.js": "478ccaf19d",
   "/js/weapons.js": "0e561791e3",
-  "/material.html": "4153077fdd",
-  "/materials.html": "fa748065c7",
-  "/weapon.html": "4cb8ca4519",
-  "/weapons.html": "ebec0f6e5b"
+  "/material.html": "4e74a6ce79",
+  "/materials.html": "1ae9396526",
+  "/weapon.html": "abc3f77acb",
+  "/weapons.html": "4c90f35a90"
  }
 }
