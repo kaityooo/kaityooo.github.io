@@ -3,5 +3,6 @@
   "name": "kaityooo-github-io",
   "main": "tools/uid-relay/worker.js",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true
+  "workers_dev": true,
+  "previews": {} // 空でも無いと、プルリクエストの試し置きが失敗する
 }
