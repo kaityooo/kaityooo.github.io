@@ -659,7 +659,7 @@ function equipHTML(input) {
         : `<span class="relic__image relic__image--empty">${PIECE_SLOTS[slot].icon}</span><span class="relic__body">${PIECE_SLOTS[slot].name}を選ぶ</span>`}</button>`;
     }).join('')}</div>
     <div class="relic-actions">
-      <button type="button" class="relic-btn" data-action="import">UIDなどから読み込む</button>
+      <button type="button" class="relic-btn" data-action="import">UIDや画像から読み込む</button>
       <a class="relic-btn" href="my-artifacts.html">登録した聖遺物を見る</a>
     </div>`;
 }

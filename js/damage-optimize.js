@@ -275,7 +275,7 @@ const DamageOptimize = (() => {
     const worn = usesEquip(input) ? equippedOf(input) : [];
     const { body, close } = ArtifactUI.openPanel('聖遺物の最適化', !all.length ? `
       <p class="dmg-hint">登録した聖遺物の中から、ダメージが一番高くなる組み合わせを探します。先に、手持ちの聖遺物を登録してください。</p>
-      <button type="button" class="relic-btn relic-btn--main opt-start" data-action="import">UIDなどから読み込む</button>` : `
+      <button type="button" class="relic-btn relic-btn--main opt-start" data-action="import">UIDや画像から読み込む</button>` : `
       <form class="opt-form" autocomplete="off">
         <p class="dmg-hint">登録した${all.length}個の聖遺物から、${char.name}のダメージが一番高くなる組み合わせを探します。武器や仲間、敵などは、ページで入力した内容を使います。</p>
         <div class="dmg-fields">

@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   box.innerHTML = `
     <div class="relic-actions">
-      <button type="button" class="relic-btn relic-btn--main" data-action="import">UIDなどから読み込む</button>
+      <button type="button" class="relic-btn relic-btn--main" data-action="import">UIDや画像から読み込む</button>
       <button type="button" class="relic-btn" data-action="add">1個ずつ登録</button>
       <button type="button" class="relic-btn" data-action="backup">バックアップ</button>
     </div>

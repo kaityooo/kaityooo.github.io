@@ -756,6 +756,9 @@ label.dmg-effect { cursor: pointer; }
 .team-table__group th { padding-top: 16px; color: var(--text-secondary); font-size: 0.76rem; font-weight: 700; }
 /* 聖遺物の最適化（js/damage-optimize.js） */
 .dmg-import + .dmg-import { margin-top: 8px; }
+.relic-scan canvas { display: block; max-width: 100%; max-height: 38vh; margin: 0 auto 10px; border-radius: var(--radius-sm); }
+.relic-scan .dmg-hint { margin-bottom: 14px; }
+.is-doubt .dmg-input { border-color: #e0a030; background: rgba(224, 160, 48, 0.14); }
 .rot-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .rot-head .dmg-field { width: 110px; flex-shrink: 0; }
 .rot-total { min-width: 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }

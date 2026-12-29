@@ -81,14 +81,18 @@ const ArtifactUI = (() => {
    * @param {object} opt
    * @param {object} [opt.artifact] - 編集するとき
    * @param {string} [opt.slot]     - 部位が決まっているとき
+   * @param {object} [opt.scan]     - 画像から読み取ったとき { title, found: 読み取った内容, onSkip }。登録済みのものと同じなら増やさない
    * @param {Function} opt.onSave   - 登録した聖遺物を渡して呼ぶ
    * @param {Function} [opt.onDelete]
    */
-  function openForm({ artifact, slot, onSave, onDelete }) {
-    const draft = artifact ? structuredClone(artifact)
+  function openForm({ artifact, slot, scan, onSave, onDelete }) {
+    const draft = artifact ? structuredClone(artifact) : scan ? draftOf(scan.found)
       : { set: last.set || sets[0].id, slot: slot || last.slot, rarity: 5, level: 20, main: '', subs: [] };
-    const { body, close } = openPanel(artifact ? '聖遺物を編集' : '聖遺物を登録', '<form class="relic-form" autocomplete="off"></form>');
-    const form = body.firstChild;
+    const { body, close } = openPanel(scan ? scan.title : artifact ? '聖遺物を編集' : '聖遺物を登録',
+      `${scan ? '<div class="relic-scan"></div>' : ''}<form class="relic-form" autocomplete="off"></form>`);
+    const form = body.querySelector('form');
+    const doubts = new Set(scan?.found.doubts); // 色を付けて、確かめてもらう項目
+    const mark   = (...keys) => (keys.some(key => doubts.has(key)) ? ' is-doubt' : '');
     draft.subs = Array.from({ length: 4 }, (_, i) => draft.subs[i] || ['', '']);
 
     function render() {
@@ -100,7 +104,7 @@ const ArtifactUI = (() => {
       const mains = mainsOf(draft.slot);
       if (!mains.includes(draft.main)) [draft.main] = mains;
       form.innerHTML = `
-        <label class="dmg-field"><span class="dmg-field__label">セット</span>
+        <label class="dmg-field${mark('set')}"><span class="dmg-field__label">セット</span>
           <select class="dmg-input dmg-select" name="set">${setOptions(draft.set)}</select></label>
         <div class="relic-slots" role="group" aria-label="部位">${ArtifactStore.SLOTS.map(s => `
           <button type="button" class="relic-slot${s === draft.slot ? ' is-active' : ''}" data-slot="${s}" aria-pressed="${s === draft.slot}">
@@ -108,14 +112,14 @@ const ArtifactUI = (() => {
         <div class="dmg-fields">
           <label class="dmg-field"><span class="dmg-field__label">レアリティ</span>
             <select class="dmg-input dmg-select" name="rarity">${rarities.map(r => option(r, `★${r}`, r === draft.rarity)).join('')}</select></label>
-          <label class="dmg-field"><span class="dmg-field__label">レベル</span>
+          <label class="dmg-field${mark('main')}"><span class="dmg-field__label">レベル</span>
             <select class="dmg-input dmg-select" name="level">${Array.from({ length: max + 1 }, (_, i) => option(max - i, max - i, max - i === draft.level)).join('')}</select></label>
-          <label class="dmg-field dmg-field--wide"><span class="dmg-field__label">メインステータス</span>
+          <label class="dmg-field dmg-field--wide${mark('main')}"><span class="dmg-field__label">メインステータス</span>
             <select class="dmg-input dmg-select" name="main">${mains.map(m => option(m, `${statName(m)} ${mainText({ ...draft, main: m })}`, m === draft.main)).join('')}</select></label>
         </div>
         <div class="relic-subs"><span class="dmg-field__label">サブステータス</span>
           ${draft.subs.map(([stat, value], i) => `
-            <div class="relic-sub">
+            <div class="relic-sub${stat ? mark(stat) : mark('count')}">
               <select class="dmg-input dmg-select" name="stat${i}" aria-label="サブステータス${i + 1}の種類">
                 ${option('', 'なし', !stat)}${SUB_STATS.filter(({ to }) => to === stat || (to !== draft.main && !draft.subs.some(([s]) => s === to)))
                   .map(({ to, percent }) => option(to, statName(to) + (percent && /^(atk|hp|def)$/.test(to) ? '%' : ''), to === stat)).join('')}
@@ -126,13 +130,16 @@ const ArtifactUI = (() => {
         <p class="relic-form__error" role="alert"></p>
         <div class="relic-panel__foot">
           ${artifact && onDelete ? '<button type="button" class="relic-btn relic-btn--danger" data-action="delete">削除</button>' : ''}
-          ${artifact ? '' : '<button type="submit" class="relic-btn" data-next="1">登録して次へ</button>'}
+          ${scan ? '<button type="button" class="relic-btn" data-action="skip">登録しない</button>' : artifact ? '' : '<button type="submit" class="relic-btn" data-next="1">登録して次へ</button>'}
           <button type="submit" class="relic-btn relic-btn--main">${artifact ? '保存' : '登録'}</button>
         </div>`;
     }
 
     form.addEventListener('input', e => {
       const { name, value } = e.target;
+      // 直した項目の色を消す
+      const checked = { set: 'set', main: 'main', level: 'main' }[name] || (/^(value|stat)/.test(name) && (draft.subs[name.at(-1)][0] || 'count'));
+      if (doubts.delete(checked)) e.target.closest('.is-doubt')?.classList.remove('is-doubt');
       if (name.startsWith('value')) { draft.subs[name.slice(5)][1] = value; return; }
       if (name.startsWith('stat')) draft.subs[name.slice(4)] = [value, value ? draft.subs[name.slice(4)][1] : ''];
       else draft[name] = name === 'rarity' || name === 'level' ? Number(value) : value;
@@ -145,6 +152,7 @@ const ArtifactUI = (() => {
       const button = e.target.closest('button[data-slot], button[data-action]');
       if (!button) return;
       if (button.dataset.slot) { draft.slot = button.dataset.slot; draft.main = ''; render(); return; }
+      if (button.dataset.action === 'skip') { scan.onSkip(); close(); return; }
       if (button.dataset.armed) { close(); onDelete(artifact); return; }
       button.dataset.armed = '1'; // 押しまちがいを防ぐため、2回押して削除する
       button.textContent = 'もう一度押すと削除';
@@ -154,7 +162,7 @@ const ArtifactUI = (() => {
       const error = form.querySelector('.relic-form__error');
       const subs  = draft.subs.filter(([stat]) => stat).map(([stat, value]) => [stat, Number(value)]);
       if (subs.some(([, value]) => !(value > 0))) { error.textContent = 'サブステータスの数値を入力してください。'; return; }
-      const saved = ArtifactStore.put({ ...draft, subs });
+      const saved = scan ? addScanned({ ...draft, subs }) : ArtifactStore.put({ ...draft, subs });
       if (!saved) { error.textContent = '端末の空きが足りないため、保存できませんでした。'; return; }
       last = { set: draft.set, slot: draft.slot };
       onSave(saved);
@@ -167,6 +175,73 @@ const ArtifactUI = (() => {
       body.scrollTop = 0;
     });
     render();
+    if (scan) {
+      const box = body.querySelector('.relic-scan');
+      box.append(scan.found.picture);
+      const owner = names[draft.owner];
+      box.insertAdjacentHTML('beforeend', hintsOf(doubts, owner));
+      body.closest('dialog').addEventListener('close', scan.onClose);
+    }
+  }
+
+  /* ── 画像からの登録 ── */
+  const hintsOf = (doubts, owner) => `<p class="dmg-hint">${doubts.size ? '<strong>色の付いた項目</strong>は、うまく読み取れなかったかもしれません。画像と見比べて直してください。' : '画像と見比べて、合っていれば登録してください。'}${
+    owner ? `装備しているキャラ: ${owner}` : ''}</p>`;
+  /** 読み取った内容を、登録の欄に入れる形にする。読み取れなかった項目は、選べる一番目のものにする */
+  function draftOf({ set, slot = 'flower', rarity = 5, level, main = '', subs, wearer = '' }) {
+    const owner = Object.keys(names).filter(id => wearer.includes(names[id])).sort((a, b) => names[b].length - names[a].length)[0];
+    return { set: setOf(set) ? set : sets[0].id, slot, rarity, level: level ?? 20, main, subs: subs.map(s => [...s]), ...(owner && { owner }) };
+  }
+  function addScanned(artifact) {
+    const { list, ids, added, updated } = ArtifactStore.merge([artifact]);
+    return ArtifactStore.save(list) && { ...artifact, id: ids[0], result: added ? 'added' : updated ? 'updated' : 'same' };
+  }
+
+  /** 選んだ画像を1枚ずつ読み取って、確かめてから登録してもらう。確かめている間に、次の画像を読んでおく */
+  async function scanImages(files, onDone) {
+    const count = { added: 0, updated: 0, same: 0 };
+    let isOpen = true;
+    try {
+      const pieces = (await fetchJSON('data/artifacts.json')).artifacts;
+      const read   = i => {
+        const wait = i < files.length ? ArtifactReader.read(files[i], pieces) : null;
+        wait?.catch(() => {}); // 失敗は、その画像の番になったときに知らせる
+        return wait;
+      };
+      let wait = read(0);
+      for (let i = 0; i < files.length && isOpen; i++) {
+        const title  = `画像から登録${files.length > 1 ? `（${i + 1}/${files.length}枚目）` : ''}`;
+        const panel  = openPanel(title, `<div class="loading-state"><div class="spinner"></div><p>読み取っています...</p><p class="dmg-hint">${
+          i ? '' : '初めて使うときは、読み取りの準備（約5MB）に少し時間がかかります。'}画像は、この端末の中だけで読み取ります。</p></div>`);
+        const dialog = panel.body.closest('dialog');
+        const closed = new Promise(resolve => { dialog.addEventListener('close', () => resolve(null)); });
+        let found;
+        try {
+          found = await Promise.race([wait, closed]);
+          if (!found) break; // 読んでいる途中で閉じたとき
+          panel.close();
+        } catch (e) {
+          console.error('[artifact-ui.js]', e);
+          panel.body.innerHTML = `<p class="relic-form__error" role="alert">${escape(e.message)}</p><button type="button" class="relic-btn relic-btn--main opt-start">${i + 1 < files.length ? '次の画像へ' : '閉じる'}</button>`;
+          wait = read(i + 1);
+          isOpen = await Promise.race([closed.then(() => false), new Promise(resolve => { panel.body.querySelector('button').addEventListener('click', () => resolve(true)); })]);
+          if (isOpen) panel.close();
+          continue;
+        }
+        wait = read(i + 1);
+        isOpen = await new Promise(resolve => {
+          openForm({
+            scan: { title, found, onSkip: () => resolve(true), onClose: () => resolve(false) }, // 先に呼んだほうだけが効く
+            onSave: ({ result }) => { count[result] += 1; resolve(true); },
+          });
+        });
+      }
+    } catch (e) {
+      console.error('[artifact-ui.js]', e);
+      openPanel('画像から登録', '<p class="relic-form__error" role="alert">データを読み込めませんでした。電波の状態を確かめて、もう一度試してください。</p>');
+    }
+    ArtifactReader.stop();
+    if (count.added || count.updated || count.same) onDone({ ...count, characters: [] });
   }
 
   /* ── 読み込み ── */
@@ -188,6 +263,11 @@ const ArtifactUI = (() => {
           <button type="button" class="relic-btn" data-action="paste">コピーしたデータを貼り付ける</button>
           <textarea class="dmg-input relic-paste" rows="3" placeholder="ボタンで貼り付けられないときは、ここに貼り付け" aria-label="コピーしたデータ"></textarea>
         </div>
+      </section>
+      <section class="relic-import">
+        <h3 class="dmg-effects__title">画像から読み取る</h3>
+        <p class="dmg-hint">ゲームで聖遺物の詳細を開いて撮ったスクリーンショットから、1枚につき1個を読み取ります。何枚でもまとめて選べます。</p>
+        <label class="relic-btn relic-file">画像を選ぶ<input type="file" name="images" accept="image/*" multiple></label>
       </section>
       <section class="relic-import">
         <h3 class="dmg-effects__title">ファイルから読み込む</h3>
@@ -285,7 +365,13 @@ const ArtifactUI = (() => {
       }
     });
     body.querySelector('.relic-paste').addEventListener('input', e => { if (e.target.value.trim()) read(e.target.value); });
-    body.querySelector('input[type="file"]').addEventListener('change', async e => {
+    body.querySelector('[name="images"]').addEventListener('change', e => {
+      const files = [...e.target.files];
+      if (!files.length) return;
+      close();
+      scanImages(files, onDone);
+    });
+    body.querySelector('input[accept*="json"]').addEventListener('change', async e => {
       const [file] = e.target.files;
       if (file) await read(await file.text());
       e.target.value = ''; // 同じファイルをもう一度選べるようにする
