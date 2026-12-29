@@ -23,6 +23,8 @@
  *             upgrade は任務で解放される効果を入れるとき（true）か入れないとき（false）だけ
  *             効果の lv は、天賦レベルごとの値が v に並んでいるもの
  *   upgrade … 任務で解放される効果の種類（data/upgrades.json の type）
+ *   base、bonus … レベルごとの基礎値と、突破で上がる能力値。順番は data/gear.json の stages
+ *   panel   … キャラ画面の数値にいつも出ている効果（panel-stats.js）。gear.json の武器と聖遺物にもある
  *
  * 元データの項目には元素や参照先の一部が書かれていないので、下の表で補っています。
  * 新しいキャラで表に無い書き方が見つかると「要確認」と表示します。
@@ -33,6 +35,7 @@ const path = require('path');
 const talentLevels = require('./talent-levels.js');
 const { WEAPONS, NO_EFFECT, SETS, parseLine } = require('./gear-effects.js');
 const { buildEffects, IDS } = require('./character-effects.js');
+const { STAGES, CHARACTER_PANEL, characterGrowth, weaponGrowth, weaponPanel, readPanel } = require('./panel-stats.js');
 
 const src = process.argv[2];
 if (!src) {
@@ -251,6 +254,7 @@ const write = (rel, data) => fs.writeFileSync(path.join(ROOT, rel), `${JSON.stri
 
 let count = 0;
 const upgrades  = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/upgrades.json'), 'utf8'));
+const panelIds  = new Set(Object.keys(CHARACTER_PANEL));
 const effectIds = new Set(IDS); // 表にあるのに、キャラがいないものを見つける
 Object.keys(ja.talents).forEach(key => {
   const traveler = key.match(/^traveler(\w+)$/)?.[1];
@@ -270,14 +274,18 @@ Object.keys(ja.talents).forEach(key => {
   const char    = JSON.parse(fs.readFileSync(path.join(ROOT, `data/${id}.json`), 'utf8'));
   const typed   = all.map(h => ({ ...h, cat: h.cat ?? TYPE_CATEGORY[h.type] }));
   effectIds.delete(id);
+  panelIds.delete(id);
   const effects = buildEffects(id, char, typed, skipped, w => warnings.push(w));
   write(`data/damage/${id}.json`, {
     hits: all, skipped, effects,
+    ...characterGrowth(db.stats.characters[traveler ? 'aether' : key], db.curve.characters),
+    ...(CHARACTER_PANEL[id] && { panel: CHARACTER_PANEL[id] }),
     ...(upgrades[id] && { upgrade: upgrades[id].type }), ...(JSON.stringify(char).includes('月兆') && { moonsign: true }),
   });
   count += hits.length + scaled.length;
 });
 
+if (panelIds.size) throw new Error(`panel-stats.js に、知らないキャラがいます: ${[...panelIds].join(', ')}`);
 if (effectIds.size) throw new Error(`character-effects.js に、知らないキャラがいます: ${[...effectIds].join(', ')}`);
 
 /* ── 敵 ── */
@@ -302,23 +310,25 @@ const parseGear = (name, lines, ranks) => {
   if (new Set(labels).size !== labels.length) throw new Error(`${name}: 同じ名前の条件があります`);
   return effects;
 };
-const weapons = readList('weapons').map(({ id, name, type, rarity, atkMax }) => {
+const weapons = readList('weapons').map(({ id, name, type, rarity }) => {
   const source = ja.weapons[id];
   const ranks  = [1, 2, 3, 4, 5].map(n => source[`r${n}`]?.values).filter(Boolean);
   if (!WEAPONS[id] && !NO_EFFECT.has(id) && source.effectName) warnings.push(`武器「${name}」: 効果が gear-effects.js にありません`);
+  const panel = weaponPanel(id, [1, 2, 3, 4, 5].map(n => source[`r${n}`]?.description).filter(Boolean));
   return {
-    id, name, type, rarity, atk: atkMax, ...(ranks.length < 5 && { single: true }),
+    id, name, type, rarity, ...weaponGrowth(db.stats.weapons[id], db.curve.weapons), ...(panel.length && { panel }), ...(ranks.length < 5 && { single: true }),
     ...(/同じ武器によるこの効果は.*重ねる/.test(JSON.stringify(source)) && { stacks: true }), // 仲間の分も重なる
     effects: WEAPONS[id] ? parseGear(name, WEAPONS[id], ranks) : [],
   };
 });
-const sets = readList('artifacts').flatMap(({ id, name, rarity }) => {
+const sets = readList('artifacts').flatMap(({ id, name, rarity, effects }) => {
   if (SETS[id] === null) return [];
   if (!SETS[id]) warnings.push(`聖遺物「${name}」: 効果が gear-effects.js にありません`);
   const of = count => parseGear(name, SETS[id]?.[count] || [], [[]]);
-  return [{ id, name, rarity, two: of(2), four: of(4) }];
+  const panel = readPanel(effects.find(e => e.count === 2)?.text || '');
+  return [{ id, name, rarity, two: of(2), four: of(4), ...(panel.length && { panel }) }];
 });
-write('data/gear.json', { weapons, sets });
+write('data/gear.json', { stages: STAGES, weapons, sets });
 
 console.log(`ダメージ計算: ${Object.keys(ja.talents).length} キャラ、${count} 件の攻撃と、${enemies.length} 体の敵を書き出しました`);
 warnings.forEach(w => console.log(`要確認: ${w}`));

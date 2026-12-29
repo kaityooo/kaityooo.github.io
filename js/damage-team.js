@@ -41,9 +41,15 @@ async function loadMate(id, index) {
   if (!id || !characters.some(c => c.id === id)) return null;
   const [char, data] = await Promise.all([fetchJSON(`data/${id}.json`), fetchJSON(`data/damage/${id}.json`)]);
   const { effects, set2, ...own } = load(`gw_damage_${id}`) || {};
+  // 本人のページで能力値を自動で計算していれば、その結果を使う
+  const panel = own.statMode === 'auto' && panelOf({ char, data, input: { ...defaults(char), ...own, set2 } });
+  const { base, level, ...stats } = panel || {};
+  // 登録した聖遺物を装備していれば、4つそろっているときだけ、チームに効くセットとして扱う
+  const worn = usesEquip({ ...defaults(char), ...own, statMode: own.statMode }) && { set1: equippedSets(own).four || '' };
+  const rounded = Object.fromEntries(Object.entries(stats).map(([key, value]) => [key, Math.round(value * 10) / 10]));
   return {
-    index, char, data,
-    input: { ...defaults(char), ...own, ...(set2 && { set1: '' }), effects: {}, spread: '', ...load(mateKey(id)) },
+    index, char, data, base,
+    input: { ...defaults(char), ...own, ...rounded, ...(set2 && { set1: '' }), ...worn, effects: {}, spread: '', ...load(mateKey(id)) },
   };
 }
 
@@ -73,6 +79,12 @@ function mateWeapons(mate) {
 }
 const teamSets = () => sets.filter(s => teamBuffsOf(s.four).length);
 
+/** 仲間の基礎攻撃力。本人のページのレベルで計算し、武器を選び直していればレベル上限の武器にする */
+function baseAtkOf({ char, base, input }, weapon) {
+  const own = load(`gw_damage_${char.id}`);
+  return base && own?.weapon === input.weapon ? base.atk : char.stats.baseATK + topAtk(weapon);
+}
+
 /** 仲間ごとの、効果の計算に使う装備の一覧 */
 function mateGears(mates, char) {
   return mates.flatMap(mate => {
@@ -84,7 +96,7 @@ function mateGears(mates, char) {
     mate.source    = {
       hp: input.hp, atk: input.atk, def: input.def, em: input.em, er: input.er / 100,
       critRate: input.critRate / 100, critDamage: input.critDamage / 100,
-      batk: mate.char.stats.baseATK + ((weapon || weapons.find(w => w.id === input.weapon))?.atk || 0),
+      batk: baseAtkOf(mate, weapon || weapons.find(w => w.id === input.weapon)),
     };
     mate.levels = { normal: input.normalLevel, skill: input.skillLevel, burst: input.burstLevel };
     return [
@@ -96,9 +108,9 @@ function mateGears(mates, char) {
 }
 
 /** 元素共鳴、月兆・満照、極星フィールド */
-function teamGear({ char, data, input, mates }, polestar) {
-  const asEffect = ({ buffs, ...effect }) => ({ max: 1, first: effect.shown ? 0 : 1, ...effect, buffs: buffs.map(([to, v]) => ({ to, v: [v] })) });
-  const members  = [{ char, data, source: input }, ...mates];
+function teamGear({ char, data, sheet, mates }, polestar) {
+  const asEffect = ({ buffs, ...effect }) => ({ max: 1, first: effect.shown && !isAuto() ? 0 : 1, ...effect, buffs: buffs.map(([to, v]) => ({ to, v: [v] })) });
+  const members  = [{ char, data, source: sheet }, ...mates];
   const count    = element => members.filter(m => m.char.element === element).length;
   const effects  = members.length < FULL_TEAM ? []
     : Object.entries(RESONANCES).filter(([element]) => count(element) > 1).flatMap(([, list]) => list.map(asEffect));
@@ -120,10 +132,33 @@ function teamGear({ char, data, input, mates }, polestar) {
 /** チームの月兆キャラの人数 */
 const moonsigns = ({ data, mates }) => [{ data }, ...mates].filter(m => m.data.moonsign).length;
 
+/** 自動の計算で、「元素が違う仲間」のような、画面の数値に入っていることのある効果を何段階から始めるか */
+function shownCount(label, max, char, mates) {
+  const count = (list, test) => list.filter(test).length;
+  if (/上の代わり|2人未満/.test(label)) return 0; // どちらか1つだけを選ぶもの
+  if (/元素が同じ仲間/.test(label)) return count(mates, c => c.element === char.element);
+  if (/元素が同じキャラ/.test(label)) return 1 + count(mates, c => c.element === char.element);
+  if (/^元素が違う仲間/.test(label)) return count(mates, c => c.element !== char.element);
+  const natlan = count([char, ...mates], c => c.region === 'ナタ' || c.element !== char.element); // 自分がナタ出身なら自分も数える
+  if (/ナタ出身か元素が違う仲間/.test(label)) return natlan;
+  if (/璃月出身のキャラ/.test(label)) return count([char, ...mates], c => c.region === '璃月');
+  if (/フォンテーヌ以外の出身の仲間/.test(label)) return count(mates, c => c.region !== 'フォンテーヌ');
+  const kinds = new Set([char, ...mates].map(c => c.element)).size;
+  if (/元素タイプの種類/.test(label)) return mates.length ? kinds : 0;
+  if (/元素が3種類以上/.test(label)) return kinds > 2 ? 1 : 0;
+  if (/3名以上/.test(label)) return natlan > 2 ? 1 : 0;
+  const [, names, kind] = label.match(/^([炎水風雷草氷岩](?:・[炎水風雷草氷岩])*)元素の(キャラ|仲間)/) || [];
+  if (names) return count(kind === 'キャラ' ? [char, ...mates] : mates, c => names.includes(ELEMENT_NAMES[c.element]));
+  return max; // HP の条件など
+}
+
 /** 仲間を選んでいれば、月兆の段階や「氷・風元素のキャラの数」のような人数が条件の効果を、チームに合わせた段階から始める */
 function withTeamCount(effect, { char, data, mates }) {
-  const { label = '', max, mate, shown } = effect;
-  if (!mates.length || shown || effect.gear === 'team') return effect;
+  const { label = '', max, mate } = effect;
+  const shown = effect.shown && (mate || !isAuto());
+  if (shown || effect.gear === 'team') return effect;
+  if (effect.shown) return { ...effect, first: Math.min(max, shownCount(label, max, char, mates.map(m => m.char))) };
+  if (!mates.length) return effect;
   const first = level => ({ ...effect, first: Math.min(max, level) });
   if (label.includes('満照')) {
     const level = Math.min(2, moonsigns({ data, mates }));

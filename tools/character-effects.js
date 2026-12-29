@@ -20,7 +20,7 @@
  *   max=400%*batk   … 上限が基礎攻撃力の400%
  *   対象の追加      … fhp fdef（実数）、conv（変化した元素）、ign（防御力を無視）、defdown（敵の防御力ダウン）、x.○、res.own、res.converted、res.all
  *     月反応と星反応 … base.○（基礎ダメージのアップ）、up.○（向上する）、+○、cr.○、cd.○（○は lunar lc lb lcr stellar sc ss）
- *   @team:cryo,-sword … チームのうち、その元素や武器種のキャラだけ（- はそれ以外）
+ *   @team:cryo,-sword … チームのうち、その元素や武器種のキャラだけ（- はそれ以外）。moonsign は月兆キャラだけ
  *
  * キャラ画面の数値に出る常時効果、追加攻撃、回復、元素エネルギー、攻撃速度、天賦レベルのアップは書かない。
  * ============================================================
@@ -43,7 +43,7 @@ const TALENTS = {
     'P3|||base.stellar<atk/100=0.7%,max=14%@team'],
   lohen: ['P2|仲間が氷元素関連反応を起こした後|1|atk=15%@team', 'PU|闘争心が上限の50%以上|1|na=40% ca=40%'],
   nicole: ['S|虚己の恵み|1|fatk<atk=&s攻撃力上昇率,max=&sアップの上限@team', 'P1|聖祝の導き|1|fatk=300@team'],
-  linnea: ['P1|ルミの近くにいる敵|1|res.geo=15%@team', 'P1|月兆・満照のとき、ルミの近くにいる敵|1|res.geo=15%@team', 'P2||s|em<def=5%@team',
+  linnea: ['P1|ルミの近くにいる敵|1|res.geo=15%@team', 'P1|月兆・満照のとき、ルミの近くにいる敵|1|res.geo=15%@team', 'P2||s|em<def=5%@team:moonsign',
     'P3|||base.lcr<def/100=0.7%,max=14%@team'],
   varka: ['P1|?炎・水・雷・氷元素の仲間がいる|1|anemo<atk/1000=10%,max=25% conv<atk/1000=10%,max=25%',
     'P1|風か対応する元素のキャラが2人以上（どちらか/両方）|0|{s/疾風怒濤|四風|蒼牙}x=40%/120%', 'P2|蒼牙の誓い|4|na=7.5% ca=7.5% {s/四風}dmg=7.5%'],

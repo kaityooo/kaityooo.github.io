@@ -31,7 +31,7 @@ const DamageGear = (() => {
   const sourceStat = buff => (buff.from in SOURCES ? SOURCES[buff.from] : buff.from || null);
   const isForTeam  = effect => effect.buffs.some(b => b.who);
   /** 「炎元素のキャラだけ」（-pyro なら炎元素以外）のような条件に、このキャラが合うか */
-  const suits = (list, char) => list[0].startsWith('-') !== list.some(x => [char.weapon, char.element].includes(x.replace('-', '')));
+  const suits = (list, char) => list[0].startsWith('-') !== list.some(x => [char.weapon, char.element, char.moonsign && 'moonsign'].includes(x.replace('-', '')));
 
   /** 効果の対象の攻撃。{s/名前} の書き方は tools/character-effects.js */
   function matches(target, { type, category, label }) {
@@ -169,8 +169,8 @@ const DamageGear = (() => {
       else add[buff.to] = (add[buff.to] || 0) + amount;
     };
     const isStat = b => STATS[b.to] && !b.hit;
-    // 画面の数値に入っている変換は、参照する能力値が増えた分だけを足す
-    const gain   = b => amountOf(b, b.source || out) - (b.inScreen ? amountOf(b, { ...stats, batk: base.atk }) : 0);
+    // 本人の画面の数値に入っている変換は、参照する能力値が増えた分だけを足す（仲間からもらう分は入っていないので、全部足す）
+    const gain   = b => amountOf(b, b.source || out) - (b.inScreen && !b.source ? amountOf(b, { ...stats, batk: base.atk }) : 0);
     // 能力値を上げる効果のあとで、その能力値を参照する効果を計算する
     buffs.filter(b => isStat(b) && (!b.from || b.source)).forEach(b => raise(b.to, gain(b)));
     buffs.filter(b => isStat(b) && b.from && !b.source).forEach(b => raise(b.to, gain(b)));

@@ -611,6 +611,7 @@ a.material-card:focus-visible { outline: 2px solid var(--gold-light); outline-of
 .dmg-char .dmg-field { flex: 1; min-width: 0; }
 .dmg-char__image { flex-shrink: 0; width: 72px; height: 72px; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
 .dmg-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.dmg-fields[hidden] { display: none; }
 .dmg-fields--notes, .dmg-field--wide, .dmg-check { grid-column: 1 / -1; }
 .dmg-field { display: block; min-width: 0; }
 .dmg-field__label { display: block; margin-bottom: 4px; font-size: 0.8rem; font-weight: 500; color: var(--text-primary); }
@@ -647,6 +648,11 @@ label.dmg-effect { cursor: pointer; }
 .dmg-effect__note { color: var(--text-gold-light); }
 .dmg-effect__source { margin-left: 8px; font-size: 0.72rem; color: var(--text-secondary); }
 .dmg-effect-lists .dmg-hint, .dmg-totals { margin: 12px 0 0; }
+.dmg-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 14px; padding: 4px; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+.dmg-mode { min-height: 40px; border: 0; border-radius: calc(var(--radius-md) - 3px); background: none; color: var(--text-secondary); font: inherit; font-size: 0.86rem; cursor: pointer; }
+.dmg-mode.is-active { background: var(--bg-hover); color: var(--text-gold-light); font-weight: 700; }
+.dmg-mode:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.dmg-panel__subs { margin-top: 14px; }
 .dmg-mate + .dmg-mate { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-light); }
 .dmg-mate__body { margin-top: 6px; }
 .dmg-mate__body > summary { display: flex; align-items: center; min-height: 44px; font-size: 0.86rem; font-weight: 700; color: var(--text-gold-light); cursor: pointer; list-style: none; }
@@ -655,6 +661,71 @@ label.dmg-effect { cursor: pointer; }
 .dmg-mate__body[open] > summary::after { content: '－'; }
 .dmg-mate__count { margin-left: 8px; font-size: 0.76rem; font-weight: 500; color: var(--text-secondary); }
 .dmg-mate .dmg-effects { margin-top: 12px; }
+.dmg-field[hidden] { display: none; }
+/* 登録した聖遺物（js/artifact-ui.js） */
+.relic-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--border-medium); border-radius: var(--radius-md); background: transparent; color: var(--text-primary); font: inherit; font-size: 0.86rem; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.relic-btn:hover { background: var(--bg-hover); }
+.relic-btn:focus-visible, .relic:focus-visible, .relic-slot:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.relic-btn:disabled { opacity: 0.5; }
+.relic-btn--main { background: var(--gold); border-color: var(--gold); color: var(--bg-root); }
+.relic-btn--main:hover { background: var(--gold-light); }
+.relic-btn--danger { color: #f09080; border-color: rgba(240,144,128,0.4); }
+.relic-entry { margin-bottom: 16px; }
+.dmg-import { width: 100%; margin-top: 14px; }
+.relic-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.relic-actions > * { flex: 1 1 140px; }
+.relic-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.relic-notice { margin-bottom: 12px; padding: 12px 14px; border: 1px solid var(--border-gold); border-radius: var(--radius-md); background: var(--gold-bg); font-size: 0.86rem; line-height: 1.7; }
+.relic-notice a { color: var(--text-gold-light); text-decoration: underline; }
+.relic-list { display: grid; gap: 8px; }
+.relic-list--page { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.relic { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 64px; padding: 10px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface); color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; }
+.relic:hover { background: var(--bg-hover); }
+.relic.is-active { border-color: var(--gold); }
+.relic__image { position: relative; flex-shrink: 0; width: 56px; height: 56px; border-radius: var(--radius-sm); background: var(--bg-hover); }
+.relic__image[data-rarity="5"] { background: linear-gradient(160deg, #6a5230, #a87a3c); }
+.relic__image[data-rarity="4"] { background: linear-gradient(160deg, #4b4470, #7d62a8); }
+.relic__image img { width: 100%; height: 100%; object-fit: contain; }
+.relic__image--empty { display: flex; align-items: center; justify-content: center; font-size: 1.4rem; opacity: 0.6; }
+.relic__level { position: absolute; right: 2px; bottom: 2px; padding: 0 4px; border-radius: 4px; background: rgba(0,0,0,0.7); font-size: 0.68rem; line-height: 1.5; }
+.relic__body { flex: 1; min-width: 0; font-size: 0.86rem; line-height: 1.5; }
+.relic__body > span { display: block; }
+.relic__name { font-size: 0.76rem; color: var(--text-secondary); }
+.relic__main b { color: var(--text-gold-light); }
+.relic__subs { font-size: 0.76rem; }
+.relic__subs > span { display: inline-block; margin-right: 10px; white-space: nowrap; }
+.relic__subs .is-crit { color: var(--text-gold-light); }
+.relic__meta { font-size: 0.72rem; color: var(--text-secondary); }
+.is-relic-open { overflow: hidden; }
+.relic-panel { width: min(560px, calc(100vw - 32px)); max-height: min(86vh, 860px); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--border-medium); border-radius: var(--radius-lg); background: var(--bg-card); color: var(--text-primary); }
+.relic-panel[open] { display: flex; flex-direction: column; }
+.relic-panel::backdrop { background: rgba(0,0,0,0.6); }
+.relic-panel__head { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding: 10px 6px 6px 20px; font-size: 0.95rem; font-weight: 700; }
+.relic-panel__close { width: 44px; height: 44px; border: 0; background: transparent; color: var(--text-secondary); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.relic-panel__body { padding: 4px 20px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.relic-panel__foot { position: sticky; bottom: -20px; display: flex; gap: 10px; margin: 16px -20px -20px; padding: 12px 20px 16px; border-top: 1px solid var(--border-faint); background: var(--bg-card); }
+.relic-panel__foot .relic-btn { flex: 1; }
+.relic-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 14px 0; }
+.relic-slot { padding: 6px 2px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface); color: var(--text-secondary); font: inherit; font-size: 0.72rem; cursor: pointer; }
+.relic-slot img { display: block; width: 40px; height: 40px; margin: 0 auto 2px; object-fit: contain; }
+.relic-slot.is-active { border-color: var(--gold); color: var(--text-gold-light); font-weight: 700; }
+.relic-subs { margin-top: 14px; }
+.relic-sub { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; margin-bottom: 8px; }
+.relic-sub .dmg-input:disabled { opacity: 0.4; }
+.relic-form__error { margin: 10px 0 0; color: #f09080; font-size: 0.86rem; line-height: 1.6; }
+.relic-form__error:empty { display: none; }
+.relic-import .dmg-effects__title:first-child { margin-top: 6px; }
+.relic-uid { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 14px; }
+.relic-import > .relic-btn { width: 100%; }
+.relic-paste { height: auto; margin-top: 10px; padding: 10px 12px; line-height: 1.5; resize: vertical; }
+.relic-file { position: relative; }
+.relic-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.relic-file:focus-within { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.relic-preview__box { margin-top: 16px; padding: 14px; border: 1px solid var(--border-gold); border-radius: var(--radius-md); background: var(--gold-bg); font-size: 0.86rem; line-height: 1.7; }
+.relic-preview__names { color: var(--text-secondary); font-size: 0.8rem; }
+.relic-preview__box .relic-btn { width: 100%; margin-top: 8px; }
+.relic-picker__tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.relic-picker__tools select:only-of-type { grid-column: 1 / -1; }
 .dmg-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--border-medium); border-radius: 4px; font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap; }
 .dmg-reset { min-height: 40px; margin-top: 10px; border: 0; background: none; color: var(--text-secondary); font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; }
 .dmg-reset:hover { color: var(--text-primary); }
@@ -832,6 +903,11 @@ details.dmg-panel[open] > summary::after { content: '－'; }
   .user-list { grid-template-columns: repeat(4, 1fr); }
 
   .dmg-tabs { margin-bottom: 14px; }
+  .relic-tools { grid-template-columns: 1fr 1fr; }
+  .relic-list--page { grid-template-columns: minmax(0, 1fr); }
+  .relic-panel { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .relic-panel[open] { animation: sheetIn 0.2s ease-out; }
+  .relic-panel__head { touch-action: none; }
   .dmg-inputs, .dmg-results { scroll-margin-top: calc(62px + env(safe-area-inset-top)); }
   .dmg-panel { padding: 16px 14px; }
   .dmg-table { font-size: 0.86rem; }

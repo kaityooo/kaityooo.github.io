@@ -1,7 +1,8 @@
 /**
  * damage.js — ダメージ計算ページ
  * ============================================================
- * 能力値はゲームのキャラ画面の数値を入力してもらい、攻撃1ヒットごとのダメージを出す。
+ * 能力値は、レベルと装備から自動で計算するか（js/damage-panel.js）、ゲームのキャラ画面の数値を入力してもらい、
+ * 攻撃1ヒットごとのダメージを出す。
  * 仲間のバフは js/damage-team.js。
  * 倍率と、固有天賦・命ノ星座の効果は data/damage/{id}.json、敵の耐性は data/enemies.json、武器と聖遺物の効果は data/gear.json
  * （すべて tools/update-damage.js で生成）。
@@ -42,7 +43,7 @@ const $ = id => document.getElementById(id);
 const elementIcon = element => (element === 'physical' ? ''
   : `<img src="images/elements/${element}.webp" alt="${ELEMENT_NAMES[element]}" class="dmg-element">`);
 
-let characters, enemies, weapons, sets;
+let characters, enemies, weapons, sets, stages;
 let current; // { char, data, input, effects … } 表示中のキャラと入力内容、選んだ装備の効果
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -54,7 +55,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const rest = await Promise.all(ids.filter(id => !known.has(id)).map(id => fetchJSON(`data/${id}.json`)));
     characters = [...list.characters, ...rest];
     enemies    = foes.enemies;
-    ({ weapons, sets } = gear);
+    ({ weapons, sets, stages } = gear);
+    ArtifactUI.init({ sets, names: Object.fromEntries(characters.map(c => [c.id, c.name])) });
   } catch (e) {
     console.error('[damage.js]', e);
     showItemError($('dmgContent'), 'データを読み込めませんでした');
@@ -126,6 +128,7 @@ function buildPage() {
               <select class="dmg-input dmg-select" id="dmgChar">${characterOptions()}</select>
             </label>
           </div>
+          <button type="button" class="relic-btn dmg-import" data-action="import">UIDからキャラと聖遺物を読み込む</button>
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">武器と聖遺物</h2>
@@ -136,6 +139,7 @@ function buildPage() {
             ${selectHTML('set1', '聖遺物', `<option value="">なし</option>${bySet}`)}
             <div class="dmg-field--wide" id="dmgSet2">${selectHTML('set2', 'もう1つのセット（2つずつのとき）', `<option value="">なし（4つとも同じセット）</option>${bySet}`)}</div>
           </div>
+          <p class="dmg-hint" id="dmgWorn" hidden></p>
           <div class="dmg-effect-lists" id="dmgEffects"></div>
         </section>
         <section class="dmg-panel">
@@ -154,7 +158,12 @@ function buildPage() {
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">能力値</h2>
-          <p class="dmg-hint">ゲームのキャラ画面の「詳細情報」に出ている数値を入力してください。武器の攻撃力や、いつも効いている「攻撃力+20%」などは、この数値に含まれています。上で武器を選んでも、ここの数値は変わりません。胡桃の元素スキルのように、発動中に能力値が上がる効果は上の一覧で足すので、発動していないときの数値を入れてください。</p>
+          <div class="dmg-modes" role="group" aria-label="能力値の決め方">
+            <button type="button" class="dmg-mode" data-mode="auto">自動で計算</button>
+            <button type="button" class="dmg-mode" data-mode="manual">数値を入力</button>
+          </div>
+          <div id="dmgPanel"></div>
+          <p class="dmg-hint" id="dmgStatsHint">ゲームのキャラ画面の「詳細情報」に出ている数値を入力してください。武器の攻撃力や、いつも効いている「攻撃力+20%」などは、この数値に含まれています。上で武器を選んでも、ここの数値は変わりません。胡桃の元素スキルのように、発動中に能力値が上がる効果は上の一覧で足すので、発動していないときの数値を入れてください。</p>
           <div class="dmg-fields" id="dmgStats"></div>
           <p class="dmg-hint dmg-totals" id="dmgTotals"></p>
           <button type="button" class="dmg-reset" id="dmgReset">このキャラの入力を最初に戻す</button>
@@ -185,11 +194,30 @@ function buildPage() {
   $('dmgInput').addEventListener('input', onInput);
   $('dmgResult').addEventListener('change', onInput); // 天賦レベル
   $('dmgChar').addEventListener('change', e => selectCharacter(e.target.value));
+  $('dmgInput').addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (!current || !button) return;
+    const { mode, source, equip, action } = button.dataset;
+    if (mode) change({ statMode: mode });
+    if (source) change({ artSource: source });
+    if (equip) ArtifactUI.openPicker({
+      slot: equip, current: current.input.equip[equip], pick: a => change({ equip: { ...current.input.equip, [equip]: a?.id } }),
+    });
+    if (action === 'import') ArtifactUI.openImport({ onDone: () => selectCharacter(current.char.id) });
+  });
   $('dmgReset').addEventListener('click', () => {
     save(`gw_damage_${current.char.id}`, null);
     selectCharacter(current.char.id);
   });
   initTabs();
+}
+
+/** 入力内容を変えて、画面全体を作り直す */
+function change(values) {
+  Object.assign(current.input, values);
+  saveInput();
+  renderInputs();
+  renderResults();
 }
 
 function initTabs() {
@@ -217,6 +245,7 @@ async function selectCharacter(id) {
       fetchJSON(`data/${id}.json`), fetchJSON(`data/damage/${id}.json`), loadMates(saved?.team || [], id),
     ]);
     if (mine !== request) return; // 読み込み中に別のキャラを選んだとき
+    char.moonsign = Boolean(data.moonsign);
     const has = element => data.hits.some(h => h.element === element);
     current = {
       char, data, mates,
@@ -225,8 +254,10 @@ async function selectCharacter(id) {
       hasInfusable: has('infusable'),
       hasConverted: has('converted'),
       usesStat: stat => data.hits.some(h => h.terms.some(([name]) => name === stat)),
-      input: { ...defaults(char), ...load('gw_damage_enemy'), ...saved },
+      // 自動の計算ができる前に保存した内容は、入力した数値のまま使う
+      input: { ...defaults(char), ...DamagePanel.defaults(data, char.element), ...load('gw_damage_enemy'), ...(saved && { statMode: 'manual' }), ...saved },
     };
+    if (!saved) wearOwned(current.input, id);
   } catch (e) {
     if (mine !== request) return;
     console.error('[damage.js]', e);
@@ -251,6 +282,7 @@ function defaults({ stats, element }) {
     bonus: 0, convertedBonus: 0, physicalBonus: 0,
     normalLevel: 10, skillLevel: 10, burstLevel: 10,
     weapon: '', rank: 1, set1: '', set2: '', constellation: 0, upgraded: false, effects: {}, team: [], polestar: '',
+    statMode: 'auto', artSource: 'total', equip: {}, charStage: '90', weaponStage: '90', pieces: true, ...Object.fromEntries(DamagePanel.SUBS.map(({ key }) => [key, 0])),
     reaction: '', infused: false, converted: 'pyro', ...ENEMY_DEFAULT,
     ...Object.fromEntries(BUFF_FIELDS.map(f => [f.key, 0])),
   };
@@ -270,17 +302,53 @@ function defaults({ stats, element }) {
 }
 
 /* ── 武器と聖遺物 ── */
-const weaponOf = () => weapons.find(w => w.id === current.input.weapon && w.type === current.char.weapon);
+const weaponOf = ({ char, input } = current) => weapons.find(w => w.id === input.weapon && w.type === char.weapon);
+/** 武器の、レベル上限のときの基礎攻撃力 */
+const topAtk   = weapon => (weapon ? weapon.atks.at(-1) : 0);
+const isAuto   = () => current.input.statMode === 'auto';
+
+/** 読み込んだときに、このキャラが装備していた聖遺物があれば、最初から装備する */
+function wearOwned(input, id) {
+  const owned = ArtifactStore.all().filter(a => a.owner === id);
+  if (owned.length) Object.assign(input, { artSource: 'equip', equip: Object.fromEntries(owned.map(a => [a.slot, a.id])) });
+}
+
+const usesEquip = input => input.statMode === 'auto' && input.artSource === 'equip';
+/** 装備している聖遺物。消した聖遺物は、装備していないことになる */
+function equippedOf(input) {
+  const list = ArtifactStore.all();
+  return ArtifactStore.SLOTS.map(slot => list.find(a => a.id === input.equip[slot] && a.slot === slot)).filter(Boolean);
+}
+/** 装備している聖遺物でそろっているセット。4つそろったら1つ、2つずつなら2つ */
+function equippedSets(input) {
+  const count = {};
+  equippedOf(input).forEach(a => { count[a.set] = (count[a.set] || 0) + 1; });
+  const ids = Object.keys(count);
+  return { four: ids.find(id => count[id] > 3) || '', two: ids.filter(id => count[id] > 1) };
+}
+
+/** レベルと装備から計算した能力値 */
+function panelOf(owner) {
+  const { input } = owner;
+  const ids    = usesEquip(input) ? equippedSets(input).two : [input.set1, input.set2];
+  const chosen = ids.map(id => sets.find(s => s.id === id)).filter(Boolean);
+  return DamagePanel.calculate(owner, {
+    stages, weapon: weaponOf(owner), sets: chosen, ...(usesEquip(input) && { artifacts: equippedOf(input) }),
+  }, activeTalents(owner));
+}
 
 /** 選んだ装備と命ノ星座から、計算に入れる効果を集める */
 function updateGear() {
   const { char, data, input } = current;
   const weapon = weaponOf();
+  const worn   = usesEquip(input) && equippedSets(input);
+  if (worn) [input.set1, input.set2] = worn.four ? [worn.four, ''] : [worn.two[0] || '', worn.two[1] || ''];
   const [set1, set2] = [input.set1, input.set2].map(id => sets.find(s => s.id === id));
   if (!weapon) input.weapon = '';
   if (!set1) input.set1 = '';
   if (!set1 || !set2 || set1 === set2) input.set2 = '';
-  const isPair = Boolean(input.set2);
+  current.sheet = isAuto() ? { ...input, ...panelOf(current) } : input; // 計算に使う能力値
+  const isPair = Boolean(input.set2) || (worn && !worn.four); // 登録した聖遺物は、2つだけそろっていることもある
   const gears  = [
     weapon,
     ...(isPair ? [set1, set2] : [set1]).filter(Boolean).map(s => ({ id: s.id, effects: isPair ? s.two : [...s.two, ...s.four] })),
@@ -369,8 +437,9 @@ function effectRow(effect) {
   const text   = `<span class="dmg-effect__text" data-text="${current.effects.indexOf(effect)}">${effectText(effect)}</span>`;
   if (!effect.label) return `<li class="dmg-effect"><span>常に有効${source}${text}</span></li>`;
   const { title, names } = stepNames(effect);
+  const isShown = effect.shown && (effect.mate || !isAuto()); // 自動の計算には、条件付きの効果は入っていない
   const data = `data-effect="${effect.key}"${effect.mate ? ` data-mate="${effect.mate.index}"` : ''}`;
-  const name = `<span>${title}${source}${effect.shown ? '<span class="dmg-effect__note">キャラ画面の数値に入っていなければ選ぶ</span>' : ''}${text}</span>`;
+  const name = `<span>${title}${source}${isShown ? '<span class="dmg-effect__note">キャラ画面の数値に入っていなければ選ぶ</span>' : ''}${text}</span>`;
   return effect.max === 1
     ? `<li><label class="dmg-effect"><input type="checkbox" ${data}${countOf(effect) ? ' checked' : ''}>${name}</label></li>`
     : `<li><label class="dmg-effect">${name}
@@ -385,7 +454,11 @@ function renderEffects() {
   const { input, data, effects } = current;
   const weapon = weaponOf();
   $('dmgRank').hidden = !weapon || Boolean(weapon.single);
-  $('dmgSet2').hidden = !input.set1;
+  const worn   = usesEquip(input);
+  $('dmgSet2').hidden = !input.set1 || worn;
+  $('dmgInput').querySelector('[data-key="set1"]').closest('label').hidden = worn;
+  $('dmgWorn').hidden = !worn;
+  $('dmgWorn').textContent = `聖遺物のセット: ${[input.set1, input.set2].map(id => sets.find(s => s.id === id)?.name).filter(Boolean).join('、') || 'なし'}（下の「能力値」で装備したもの）`;
 
   const rows   = effects.filter(e => !e.inScreen && !e.mate && e.gear !== 'team');
   const own    = rows.filter(e => e.gear === 'char');
@@ -395,8 +468,8 @@ function renderEffects() {
       <h3 class="dmg-effects__title">${name}</h3>
       <ul class="dmg-effects">${rows.filter(e => e.gear === id).map(effectRow).join('')}</ul>`).join('')}
     ${hintsHTML([
-      !groups.length && (weapon || input.set1) && '計算に足す効果はありません。いつも効いている効果は、キャラ画面の数値に入っています。',
-      !weapon && rows.some(e => e.buffs.some(b => b.to === 'atk' || [b.from, b.maxOf].includes('batk')))
+      !groups.length && (weapon || input.set1) && `計算に足す効果はありません。いつも効いている効果は、${isAuto() ? '下の能力値' : 'キャラ画面の数値'}に入っています。`,
+      !weapon && !isAuto() && rows.some(e => e.buffs.some(b => b.to === 'atk' || [b.from, b.maxOf].includes('batk')))
         && '「攻撃力+○%」などは武器の攻撃力も使って計算するので、武器も選んでください。',
     ])}`;
   $('dmgUpgrade').hidden = !data.effects.some(e => e.upgrade);
@@ -448,6 +521,9 @@ function renderInputs() {
     convertedBonus: current.hasConverted, physicalBonus: current.hasPhysical,
   };
   const labels = { bonus: `${own}元素ダメージ`, convertedBonus: '変化した元素のダメージ' };
+  renderPanel();
+  $('dmgStatsHint').hidden = isAuto();
+  $('dmgStats').hidden = isAuto();
   $('dmgStats').innerHTML = STAT_FIELDS.filter(f => shown[f.key] !== false)
     .map(f => fieldHTML({ ...f, label: f.label || labels[f.key] })).join('');
 
@@ -488,8 +564,82 @@ function saveInput() {
   save(`gw_damage_${current.char.id}`, own);
 }
 
+/** 自動で計算するときの、レベルとメインステータスとサブステータスの欄 */
+function renderPanel() {
+  const { data, input } = current;
+  document.querySelectorAll('.dmg-mode[data-mode]').forEach(b => {
+    b.classList.toggle('is-active', b.dataset.mode === input.statMode);
+    b.setAttribute('aria-pressed', String(b.dataset.mode === input.statMode));
+  });
+  $('dmgPanel').innerHTML = '';
+  if (!isAuto()) return;
+  const weapon = weaponOf();
+  const stageSelect = (key, label, list) => {
+    if (parseInt(input[key], 10) > parseInt(list.at(-1), 10)) input[key] = list.at(-1);
+    // UID で読み込んだキャラは、一覧に無いレベル（85など）のこともある
+    const all = list.includes(input[key]) ? list : [...list, input[key]].sort((a, b) => parseFloat(a) - parseFloat(b) || a.length - b.length);
+    return `
+      <label class="dmg-field">
+        <span class="dmg-field__label">${label}</span>
+        <select class="dmg-input dmg-select" data-key="${key}">${
+          [...all].reverse().map(s => `<option value="${s}">${s.replace('+', '（突破後）')}</option>`).join('')}</select>
+      </label>`;
+  };
+  $('dmgPanel').innerHTML = `
+    <p class="dmg-hint">レベルと、上で選んだ武器と聖遺物から計算します。</p>
+    <div class="dmg-fields">
+      ${stageSelect('charStage', 'キャラLv.', stages.slice(0, data.base.hp.length))}
+      ${weapon ? stageSelect('weaponStage', '武器Lv.', stages.slice(0, weapon.atks.length)) : ''}
+    </div>
+    ${hintsHTML([!weapon && '武器を選ぶと、武器の攻撃力も入ります。'])}
+    <h3 class="dmg-effects__title">聖遺物</h3>
+    <div class="dmg-modes" role="group" aria-label="聖遺物の決め方">
+      ${[['equip', '登録から選ぶ'], ['total', '合計を入力']].map(([source, name]) => `
+        <button type="button" class="dmg-mode${source === input.artSource ? ' is-active' : ''}" data-source="${source}" aria-pressed="${source === input.artSource}">${name}</button>`).join('')}
+    </div>
+    ${usesEquip(input) ? equipHTML(input) : `<label class="dmg-check"><input type="checkbox" data-key="pieces"> 聖遺物を5つ装備している（★5のLv.20）</label>`}
+    ${!usesEquip(input) && input.pieces ? `
+      <div class="dmg-fields">${DamagePanel.PIECES.map(({ key, label, mains }) => selectHTML(key, `${label}のメインステータス`,
+        mains.map(m => `<option value="${m}">${DamagePanel.mainName(m)}</option>`).join(''))).join('')}</div>
+      <p class="dmg-hint dmg-panel__subs">サブステータスは、5つの聖遺物の合計を入力してください。</p>
+      <div class="dmg-fields">${DamagePanel.SUBS.map(fieldHTML).join('')}</div>` : ''}
+    <h3 class="dmg-effects__title">計算した能力値</h3>
+    <p class="dmg-hint">ゲームのキャラ画面に出る数値です。戦闘中だけの効果やチームの効果は含まず、ダメージの計算のときに足します。</p>
+    <table class="dmg-table dmg-sheet"><tbody id="dmgSheet"></tbody></table>`;
+}
+
+/** 登録した聖遺物から、部位ごとに選ぶ欄 */
+function equipHTML(input) {
+  const worn = equippedOf(input);
+  return `
+    <div class="relic-list">${ArtifactStore.SLOTS.map(slot => {
+      const a = worn.find(x => x.slot === slot);
+      return `<button type="button" class="relic" data-equip="${slot}">${a ? ArtifactUI.cardHTML(a)
+        : `<span class="relic__image relic__image--empty">${PIECE_SLOTS[slot].icon}</span><span class="relic__body">${PIECE_SLOTS[slot].name}を選ぶ</span>`}</button>`;
+    }).join('')}</div>
+    <div class="relic-actions">
+      <button type="button" class="relic-btn" data-action="import">UIDなどから読み込む</button>
+      <a class="relic-btn" href="my-artifacts.html">登録した聖遺物を見る</a>
+    </div>`;
+}
+
+/** 計算した能力値の表。HP と攻撃力と防御力は、基礎値とそれ以外に分けて出す */
+function renderSheet() {
+  if (!$('dmgSheet')) return;
+  const { char, sheet } = current;
+  const rows = STAT_FIELDS.filter(({ key }) => key !== 'level' && (key !== 'convertedBonus' || current.hasConverted))
+    .map(({ key, label, percent }) => {
+      const base = sheet.base[key];
+      const text = percent ? `${sheet[key].toFixed(1)}%` : number(sheet[key]);
+      const note = base === undefined ? '' : `<span class="dmg-times">${number(base)}+${number(Math.round(sheet[key]) - Math.round(base))}</span>`;
+      const name = label || (key === 'bonus' ? `${ELEMENT_NAMES[char.element]}元素ダメージ` : '変化した元素のダメージ');
+      return `<tr><th scope="row">${name}${note}</th><td>${text}</td></tr>`;
+    });
+  $('dmgSheet').innerHTML = rows.join('');
+}
+
 /** 選ぶと、使う能力値や効果の一覧が変わる欄 */
-const STRUCTURAL = ['weapon', 'rank', 'set1', 'set2', 'constellation', 'upgraded', 'converted', 'spread', 'infused'];
+const STRUCTURAL = ['pieces', 'weapon', 'rank', 'set1', 'set2', 'constellation', 'upgraded', 'converted', 'spread', 'infused'];
 
 function onInput(e) {
   const el = e.target;
@@ -545,9 +695,10 @@ function resistanceOf(element, down) {
 
 function calculate() {
   const { input, data, char } = current;
-  const pct   = key => input[key] / 100;
+  const { sheet } = current;
+  const pct   = key => sheet[key] / 100;
   const typed = {
-    level: limit(input.level, 1, 100), hp: input.hp, atk: input.atk, def: input.def, em: Math.max(0, input.em),
+    level: limit(sheet.level, 1, 100), hp: sheet.hp, atk: sheet.atk, def: sheet.def, em: Math.max(0, sheet.em),
     critRate: pct('critRate'), critDamage: pct('critDamage'), er: pct('er'),
     cost: char.talents.filter(t => t.type === 'burst').flatMap(t => t.multipliers || []).find(m => m.label === '元素エネルギー')?.values[0] || 0,
   };
@@ -555,7 +706,7 @@ function calculate() {
     current.effects.map(e => ({
       ...e, rank: rankOf(e), count: e.label && countOf(e), ...(e.mate && { levels: e.mate.levels, source: e.mate.source }),
     })), typed,
-    { hp: char.stats.baseHP, atk: char.stats.baseATK + (weaponOf()?.atk || 0), def: char.stats.baseDEF },
+    sheet.base || { hp: char.stats.baseHP, atk: char.stats.baseATK + topAtk(weaponOf()), def: char.stats.baseDEF },
     { normal: levelOf('normal'), skill: levelOf('skill'), burst: levelOf('burst') },
   );
   const bonusOf = element => {
@@ -659,6 +810,7 @@ function totalsText(typed, stats) {
 function renderResults(changedKey) {
   const { char, data, input } = current;
   const { hits, reactions, specials, typed, stats } = calculate();
+  renderSheet();
   $('dmgTotals').textContent = totalsText(typed, stats);
   const types = Object.keys(TYPE_NAMES).filter(type => hits.some(h => h.type === type));
 
@@ -695,7 +847,7 @@ function renderResults(changedKey) {
         <li>反応を選ぶと、対応する元素の攻撃すべてに反応が乗ったダメージになります。実際には、反応しないヒットもあります。</li>
         <li>武器、聖遺物、天賦、命ノ星座の効果は、上で選んだものだけが入ります。これらが追加で発生させる攻撃のダメージは計算しません。</li>
         <li>命ノ星座の「スキルLv.+3」は、天賦レベルを上がった後の値に変えて計算してください。</li>
-        <li>「攻撃力+20%」のような割合の効果は、キャラと武器がLv.90のときの基礎値で計算しています。</li>
+        ${isAuto() ? '' : '<li>「攻撃力+20%」のような割合の効果は、キャラと武器がLv.90のときの基礎値で計算しています。</li>'}
         <li>仲間のバフは、「チーム」で選んだ仲間のものだけが入ります。同じ武器や聖遺物の効果は、重なるもの以外は1人分だけを計算します。</li>
         <li>月反応と星反応のダメージには、敵の防御力も、「元素ダメージ+○%」や「通常攻撃ダメージ+○%」のようなバフも関係しません。</li>
         <li>炎スライムへの炎元素のように、効かない元素や、状態によって変わる耐性は考えていません。</li>

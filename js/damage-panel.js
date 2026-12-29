@@ -1,0 +1,131 @@
+/**
+ * damage-panel.js — キャラ画面の能力値を、レベルと装備から自動で計算する（js/damage.js より先に読み込む）
+ * ============================================================
+ * 基礎値と常時効果のデータは data/gear.json と data/damage/{id}.json（tools/panel-stats.js で生成）。
+ * 聖遺物は、登録したもの（js/artifact-store.js）を装備するか、★5のLv.20が5つそろっているものとして、
+ * メインステータスの種類とサブステータスの合計を選んでもらう。
+ * 計算した結果は、手で入力する欄と同じ単位（割合は 46.6 のような%の数）で返す。
+ * ============================================================
+ */
+const DamagePanel = (() => {
+  const ELEMENT_KEYS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'];
+  /** メインステータスの値。レアリティごとに [Lv.0, 最大レベル]。間はほぼ一定の幅で上がる（差は画面の表示の誤差くらい） */
+  const MAIN_RANGES = {
+    5: { fhp: [717, 4780], fatk: [47, 311], hp: [0.07, 0.466], def: [0.087, 0.583], em: [28, 186.5], er: [0.078, 0.518], cr: [0.047, 0.311], cd: [0.093, 0.622], heal: [0.054, 0.359] },
+    4: { fhp: [645, 3571], fatk: [42, 232], hp: [0.063, 0.348], def: [0.079, 0.435], em: [25.2, 139.3], er: [0.07, 0.387], cr: [0.042, 0.232], cd: [0.084, 0.464], heal: [0.048, 0.268] },
+    3: { fhp: [430, 1893], fatk: [28, 123], hp: [0.052, 0.231], def: [0.066, 0.288], em: [21, 92.3], er: [0.058, 0.256], cr: [0.035, 0.154], cd: [0.07, 0.308], heal: [0.04, 0.178] },
+  };
+  const MAX_LEVEL = { 3: 12, 4: 16, 5: 20 };
+  /** 攻撃力%と元素ダメージは HP%、物理ダメージは防御力%と同じ値 */
+  const SAME_AS   = { atk: 'hp', phys: 'def', ...Object.fromEntries(ELEMENT_KEYS.map(e => [e, 'hp'])) };
+  function mainValue({ rarity, level, main }) {
+    const [from, to] = MAIN_RANGES[rarity][SAME_AS[main] || main];
+    return from + (to - from) * level / MAX_LEVEL[rarity];
+  }
+  const FLAT_STATS = new Set(['fhp', 'fatk', 'fdef', 'em']);
+
+  const MAIN_NAMES = {
+    fhp: 'HP', fatk: '攻撃力', fdef: '防御力', hp: 'HP', atk: '攻撃力', def: '防御力', em: '元素熟知', er: '元素チャージ効率', cr: '会心率', cd: '会心ダメージ', heal: '与える治療効果', phys: '物理ダメージ',
+    pyro: '炎元素ダメージ', hydro: '水元素ダメージ', anemo: '風元素ダメージ', electro: '雷元素ダメージ', dendro: '草元素ダメージ', cryo: '氷元素ダメージ', geo: '岩元素ダメージ',
+  };
+  const PIECES = [
+    { key: 'sands',   label: '時の砂', mains: ['hp', 'atk', 'def', 'em', 'er'] },
+    { key: 'goblet',  label: '空の杯', mains: ['hp', 'atk', 'def', 'em', 'phys', ...ELEMENT_KEYS] },
+    { key: 'circlet', label: '理の冠', mains: ['hp', 'atk', 'def', 'em', 'cr', 'cd', 'heal'] },
+  ];
+  /** サブステータスの入力欄。to は足す能力値 */
+  const SUBS = [
+    { key: 'subCr',   to: 'cr',   label: '会心率', percent: true },
+    { key: 'subCd',   to: 'cd',   label: '会心ダメージ', percent: true },
+    { key: 'subAtkP', to: 'atk',  label: '攻撃力（%）', percent: true },
+    { key: 'subAtk',  to: 'fatk', label: '攻撃力（実数）' },
+    { key: 'subHpP',  to: 'hp',   label: 'HP（%）', percent: true },
+    { key: 'subHp',   to: 'fhp',  label: 'HP（実数）' },
+    { key: 'subDefP', to: 'def',  label: '防御力（%）', percent: true },
+    { key: 'subDef',  to: 'fdef', label: '防御力（実数）' },
+    { key: 'subEm',   to: 'em',   label: '元素熟知' },
+    { key: 'subEr',   to: 'er',   label: '元素チャージ効率', percent: true },
+  ];
+
+  const mainName = key => MAIN_NAMES[key] + (['hp', 'atk', 'def'].includes(key) ? '%' : '');
+
+  /** 最初に選んでおくメインステータス。攻撃の倍率が一番多く参照する能力値に合わせる */
+  function defaults({ hits }, element) {
+    const count = { atk: 0, hp: 0, def: 0, em: 0 };
+    hits.forEach(h => h.terms.forEach(([stat]) => { count[stat] += 1; }));
+    const [main] = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
+    return { sands: main, goblet: element, circlet: 'cr' };
+  }
+
+  /** レベルに合う値。一覧に無いレベル（85など）は、前後の値から求める */
+  function atStage(stages, stage, values) {
+    const last  = values.length - 1;
+    const index = stages.indexOf(stage);
+    if (index >= 0) return values[Math.min(last, index)];
+    const level = parseInt(stage, 10) || 1;
+    const next  = stages.findIndex(s => parseInt(s, 10) > level);
+    if (next < 1 || next > last) return values[last];
+    const [from, to] = [next - 1, next].map(i => parseInt(stages[i], 10));
+    return values[next - 1] + (values[next] - values[next - 1]) * (level - from) / (to - from);
+  }
+
+  /**
+   * @param {object} owner - { char, data, input } キャラと、そのダメージ計算用データ、入力内容
+   * @param {object} gear  - { stages, weapon, sets: [2つ以上そろっているセット], artifacts: 登録した聖遺物を装備しているときだけ }
+   * @param {object[]} talents - 使っている固有天賦と命ノ星座の効果。キャラ画面の数値に入る変換（inScreen）だけを使う
+   * @returns {object} { level, hp, atk, …（入力欄と同じ単位）, base: 基礎値, parts: 能力値ごとの基礎値以外の分 }
+   */
+  function calculate({ char, data, input }, { stages, weapon, sets, artifacts }, talents) {
+    const valueOf = values => atStage(stages, input.charStage, values);
+    const ofWeapon = values => atStage(stages, input.weaponStage, values);
+    const rank   = Number(input.rank);
+    const base   = {
+      hp: valueOf(data.base.hp), def: valueOf(data.base.def), atk: valueOf(data.base.atk) + (weapon ? ofWeapon(weapon.atks) : 0),
+    };
+    const sum = { cr: 0.05, cd: 0.5, er: 1 };
+    const add = (to, value) => { sum[to] = (sum[to] || 0) + value; };
+
+    add(data.bonus.to, valueOf(data.bonus.v));
+    // 基礎元素熟知（ラウマなど）は、突破とは別に最初から持っている
+    if (char.stats.specialStat === '元素熟知') add('em', parseFloat(char.stats.specialValue));
+    (data.panel || []).filter(p => (p.cons || 0) <= input.constellation).forEach(p => add(p.to, p.v));
+    if (weapon) {
+      if (weapon.sub) add(weapon.sub.to, ofWeapon(weapon.sub.v));
+      (weapon.panel || []).filter(p => !p.only || p.only.some(x => char.id.startsWith(x)))
+        .forEach(p => add(p.to, p.v[Math.min(rank, p.v.length) - 1]));
+    }
+    sets.forEach(s => (s.panel || []).forEach(p => add(p.to, p.v)));
+    if (artifacts) {
+      artifacts.forEach(a => {
+        add(a.main, mainValue(a));
+        a.subs.forEach(([stat, value]) => add(stat, value / (FLAT_STATS.has(stat) ? 1 : 100)));
+      });
+    } else if (input.pieces) {
+      ['fhp', 'fatk', ...PIECES.map(p => input[p.key])].filter(Boolean).forEach(main => add(main, mainValue({ rarity: 5, level: 20, main })));
+      SUBS.forEach(({ key, to, percent }) => add(to, (Number(input[key]) || 0) / (percent ? 100 : 1)));
+    }
+
+    const total = stat => base[stat] * (1 + (sum[stat] || 0)) + (sum[`f${stat}`] || 0);
+    // 「HP上限の0.8%分、攻撃力アップ」のような変換。武器の分を足した後の数値から、天賦の分を計算する
+    const current = () => ({ hp: total('hp'), atk: total('atk'), def: total('def'), em: sum.em || 0, er: sum.er, critRate: sum.cr, critDamage: sum.cd, batk: base.atk });
+    const convert = (effects, pick) => {
+      const now = current();
+      effects.filter(e => e.inScreen).forEach(e => e.buffs.forEach(b => add(b.to,
+        DamageGear.amountOf({ ...b, value: pick(b.v), max: b.max && pick(b.max) }, now))));
+    };
+    convert(weapon?.effects || [], values => values[Math.min(rank, values.length) - 1]);
+    convert(talents, values => values[0]);
+
+    const elemental = key => 100 * ((sum.el || 0) + (sum[key] || 0));
+    const { em = 0, er, cr, cd, phys = 0 } = sum;
+    return {
+      level: parseInt(input.charStage, 10), base,
+      hp: total('hp'), atk: total('atk'), def: total('def'), em, er: er * 100, critRate: cr * 100, critDamage: cd * 100,
+      bonus: elemental(char.element), convertedBonus: elemental(input.converted), physicalBonus: phys * 100,
+    };
+  }
+
+  return { PIECES, SUBS, mainName, mainValue, defaults, calculate };
+})();
+
+if (typeof module !== 'undefined') module.exports = DamagePanel; // Node.js で計算を確かめるとき用
