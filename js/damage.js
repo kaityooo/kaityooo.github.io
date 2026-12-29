@@ -129,6 +129,9 @@ function buildPage() {
             </label>
           </div>
           <button type="button" class="relic-btn dmg-import" data-action="import">UIDからキャラと聖遺物を読み込む</button>
+          <button type="button" class="relic-btn dmg-import" data-action="optimize">一番強い聖遺物の組み合わせを探す</button>
+          <button type="button" class="relic-btn dmg-import" data-action="teams">チームを保存・比べる</button>
+          <p class="dmg-hint team-open" id="dmgTeamName" hidden></p>
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">武器と聖遺物</h2>
@@ -204,6 +207,8 @@ function buildPage() {
       slot: equip, current: current.input.equip[equip], pick: a => change({ equip: { ...current.input.equip, [equip]: a?.id } }),
     });
     if (action === 'import') ArtifactUI.openImport({ onDone: () => selectCharacter(current.char.id) });
+    if (action === 'optimize') DamageOptimize.open();
+    if (action === 'teams') SavedTeams.open();
   });
   $('dmgReset').addEventListener('click', () => {
     save(`gw_damage_${current.char.id}`, null);
@@ -236,28 +241,46 @@ function initTabs() {
 }
 
 /* ── キャラの切り替え ── */
+const loadedData = new Map();
+/** キャラのデータと、ダメージ計算用のデータ */
+function characterData(id) {
+  if (!loadedData.has(id)) {
+    const wait = Promise.all([fetchJSON(`data/${id}.json`), fetchJSON(`data/damage/${id}.json`)]).then(([char, data]) => {
+      char.moonsign = Boolean(data.moonsign);
+      return [char, data];
+    });
+    wait.catch(() => loadedData.delete(id)); // 読み込めなかったときは、次にもう一度試す
+    loadedData.set(id, wait);
+  }
+  return loadedData.get(id);
+}
+
+/** キャラと入力内容を読み込んで、計算できる形にする。read は loadMate と同じ */
+async function openCharacter(id, read = load) {
+  const saved = read(`gw_damage_${id}`);
+  const [[char, data], mates] = await Promise.all([characterData(id), loadMates(saved?.team || [], id, read)]);
+  const has = element => data.hits.some(h => h.element === element);
+  const page = {
+    char, data, mates,
+    closedMates: new Set(), // 設定をたたんだ仲間
+    hasPhysical:  has('physical') || has('infusable'),
+    hasInfusable: has('infusable'),
+    hasConverted: has('converted'),
+    usesStat: stat => data.hits.some(h => h.terms.some(([name]) => name === stat)),
+    // 自動の計算ができる前に保存した内容は、入力した数値のまま使う
+    input: { ...defaults(char), ...DamagePanel.defaults(data, char.element), ...read('gw_damage_enemy'), ...(saved && { statMode: 'manual' }), ...saved },
+  };
+  if (!saved) wearOwned(page.input, id);
+  return page;
+}
+
 let request = 0;
 async function selectCharacter(id) {
   const mine = ++request;
   try {
-    const saved = load(`gw_damage_${id}`);
-    const [char, data, mates] = await Promise.all([
-      fetchJSON(`data/${id}.json`), fetchJSON(`data/damage/${id}.json`), loadMates(saved?.team || [], id),
-    ]);
+    const page = await openCharacter(id);
     if (mine !== request) return; // 読み込み中に別のキャラを選んだとき
-    char.moonsign = Boolean(data.moonsign);
-    const has = element => data.hits.some(h => h.element === element);
-    current = {
-      char, data, mates,
-      closedMates: new Set(), // 設定をたたんだ仲間
-      hasPhysical:  has('physical') || has('infusable'),
-      hasInfusable: has('infusable'),
-      hasConverted: has('converted'),
-      usesStat: stat => data.hits.some(h => h.terms.some(([name]) => name === stat)),
-      // 自動の計算ができる前に保存した内容は、入力した数値のまま使う
-      input: { ...defaults(char), ...DamagePanel.defaults(data, char.element), ...load('gw_damage_enemy'), ...(saved && { statMode: 'manual' }), ...saved },
-    };
-    if (!saved) wearOwned(current.input, id);
+    current = page;
   } catch (e) {
     if (mine !== request) return;
     console.error('[damage.js]', e);
@@ -271,6 +294,7 @@ async function selectCharacter(id) {
     label: `★${rarity}`, items: weapons.filter(w => w.type === current.char.weapon && w.rarity === rarity).map(w => [w.id, w.name]),
   })))}`;
   document.title = `${current.char.name}のダメージ計算 — 原神 Wiki`;
+  SavedTeams.showName();
   renderInputs();
   renderResults();
 }
@@ -329,11 +353,11 @@ function equippedSets(input) {
 
 /** レベルと装備から計算した能力値 */
 function panelOf(owner) {
-  const { input } = owner;
-  const ids    = usesEquip(input) ? equippedSets(input).two : [input.set1, input.set2];
+  const { input, trial } = owner; // trial は、聖遺物の最適化で試しているセット（js/damage-optimize.js）
+  const ids    = trial ? trial.two : usesEquip(input) ? equippedSets(input).two : [input.set1, input.set2];
   const chosen = ids.map(id => sets.find(s => s.id === id)).filter(Boolean);
   return DamagePanel.calculate(owner, {
-    stages, weapon: weaponOf(owner), sets: chosen, ...(usesEquip(input) && { artifacts: equippedOf(input) }),
+    stages, weapon: weaponOf(owner), sets: chosen, ...(trial ? { artifacts: [] } : usesEquip(input) && { artifacts: equippedOf(input) }),
   }, activeTalents(owner));
 }
 
@@ -341,7 +365,7 @@ function panelOf(owner) {
 function updateGear() {
   const { char, data, input } = current;
   const weapon = weaponOf();
-  const worn   = usesEquip(input) && equippedSets(input);
+  const worn   = current.trial || (usesEquip(input) && equippedSets(input));
   if (worn) [input.set1, input.set2] = worn.four ? [worn.four, ''] : [worn.two[0] || '', worn.two[1] || ''];
   const [set1, set2] = [input.set1, input.set2].map(id => sets.find(s => s.id === id));
   if (!weapon) input.weapon = '';
@@ -558,10 +582,25 @@ function renderInputs() {
 
 const mateOf = el => current.mates.find(m => String(m.index) === el.dataset.mate);
 
+/** 入力内容を、キャラの分と敵の分に分ける。敵はキャラを変えても引き継ぐ */
+function splitInput({ enemy, enemyLevel, resistance, ...own }) {
+  return { own, foe: { enemy, enemyLevel, resistance } };
+}
+
 function saveInput() {
-  const { enemy, enemyLevel, resistance, ...own } = current.input;
-  save('gw_damage_enemy', { enemy, enemyLevel, resistance }); // 敵はキャラを変えても引き継ぐ
+  const { own, foe } = splitInput(current.input);
+  save('gw_damage_enemy', foe);
   save(`gw_damage_${current.char.id}`, own);
+}
+
+/** 別のキャラや装備での計算を試す。終わったら、表示中の内容に戻す */
+function tryPage(page, run) {
+  const shown = current;
+  current = page;
+  try {
+    updateGear();
+    return run();
+  } finally { current = shown; }
 }
 
 /** 自動で計算するときの、レベルとメインステータスとサブステータスの欄 */
@@ -693,31 +732,44 @@ function resistanceOf(element, down) {
   return base - resDown / 100 - down;
 }
 
+/** オンになっている効果のバフと、基礎値 */
+function activeBuffs() {
+  const { char, sheet, effects } = current;
+  const cost = char.talents.filter(t => t.type === 'burst').flatMap(t => t.multipliers || []).find(m => m.label === '元素エネルギー')?.values[0] || 0;
+  return {
+    cost,
+    base: sheet.base || { hp: char.stats.baseHP, atk: char.stats.baseATK + topAtk(weaponOf()), def: char.stats.baseDEF },
+    list: DamageGear.resolve(effects.map(e => ({
+      ...e, rank: rankOf(e), count: e.label && countOf(e), ...(e.mate && { levels: e.mate.levels, source: e.mate.source }),
+    })), { normal: levelOf('normal'), skill: levelOf('skill'), burst: levelOf('burst') }, cost),
+  };
+}
+
+/** 1ヒットに効くバフ。raw は、元素変化を決める前の元素 */
+const hitBuffs = (buffs, raw, element, hit = {}) => DamageGear.forHit(buffs, {
+  ...hit, element, isOwn: element === current.char.element, isConverted: raw === 'converted' && element !== current.char.element,
+});
+/** 月反応と星反応のダメージの係数 */
+const specialFactor = (id, star = polestarOf()) => (id === 'sc' && star >= 0 ? DamageCore.polestar(star).factor : DamageCore.SPECIAL[id].direct);
+/** 攻撃の、能力値ごとの倍率 */
+const termsOf = hit => hit.terms.map(([stat, values]) => [stat, at(values, hit.type) * (hit.scale ? at(hit.scale.values, hit.scale.type) : 1)]);
+
 function calculate() {
   const { input, data, char } = current;
   const { sheet } = current;
   const pct   = key => sheet[key] / 100;
+  const { list, base, cost } = activeBuffs();
   const typed = {
     level: limit(sheet.level, 1, 100), hp: sheet.hp, atk: sheet.atk, def: sheet.def, em: Math.max(0, sheet.em),
-    critRate: pct('critRate'), critDamage: pct('critDamage'), er: pct('er'),
-    cost: char.talents.filter(t => t.type === 'burst').flatMap(t => t.multipliers || []).find(m => m.label === '元素エネルギー')?.values[0] || 0,
+    critRate: pct('critRate'), critDamage: pct('critDamage'), er: pct('er'), cost,
   };
-  const { stats, ...buffs } = DamageGear.total(
-    current.effects.map(e => ({
-      ...e, rank: rankOf(e), count: e.label && countOf(e), ...(e.mate && { levels: e.mate.levels, source: e.mate.source }),
-    })), typed,
-    sheet.base || { hp: char.stats.baseHP, atk: char.stats.baseATK + topAtk(weaponOf()), def: char.stats.baseDEF },
-    { normal: levelOf('normal'), skill: levelOf('skill'), burst: levelOf('burst') },
-  );
+  const { stats, ...buffs } = DamageGear.total(list, typed, base);
   const bonusOf = element => {
     if (element === char.element) return pct('bonus');
     return element === 'physical' ? pct('physicalBonus') : pct('convertedBonus');
   };
 
-  /** raw は、元素変化を決める前の元素 */
-  const buffsFor = (raw, element, hit = {}) => DamageGear.forHit(buffs, {
-    ...hit, element, isOwn: element === char.element, isConverted: raw === 'converted' && element !== char.element,
-  });
+  const buffsFor = (raw, element, hit) => hitBuffs(buffs, raw, element, hit);
   const reactionBonus = id => pct('reactionBonus') + (buffs.add[id] || 0);
 
   const star = polestarOf();
@@ -732,17 +784,15 @@ function calculate() {
   const hits = data.hits.map(hit => {
     const element = elementOf(hit);
     if (hit.react) {
-      const factor = hit.react === 'sc' && star >= 0 ? DamageCore.polestar(star).factor : DamageCore.SPECIAL[hit.react].direct;
-      const baseOf = own => hit.terms.reduce((sum, [stat, values]) => sum + own[stat] * at(values, hit.type), 0);
-      return { ...hit, element, damage: special(hit.react, element, baseOf, factor, hit) };
+      const baseOf = own => termsOf(hit).reduce((sum, [stat, rate]) => sum + own[stat] * rate, 0);
+      return { ...hit, element, damage: special(hit.react, element, baseOf, specialFactor(hit.react, star), hit) };
     }
     const buff    = buffsFor(hit.element, element, { type: hit.type, label: hit.label, category: categoryOf(hit) });
-    const scale   = hit.scale ? at(hit.scale.values, hit.scale.type) : 1;
     return {
       ...hit, element,
       damage: DamageCore.hitDamage({
         element,
-        terms: hit.terms.map(([stat, values]) => [stat, at(values, hit.type) * scale]),
+        terms: termsOf(hit),
         bonus: bonusOf(element) + pct('extraBonus') + buff.bonus,
         multiplier: buff.multiplier,
       }, {
@@ -763,12 +813,12 @@ function calculate() {
       const element = r.element === 'converted' ? input.converted : r.element;
       const resistance = resistanceOf(element, buffsFor(r.element, element).resDown);
       return {
-        name: r.name, element,
+        ...r, element,
         damage: DamageCore.reactionDamage(r, stats, { resistance, reactionBonus: reactionBonus(r.id), flat: buffs.add[`+${r.id}`] }),
       };
     });
   const specials = current.specialRows.map(({ id, name, factor, element }) => ({
-    label: name, element, damage: special(id, element, () => DamageCore.levelFactor(typed.level), factor),
+    id, factor, label: name, element, damage: special(id, element, () => DamageCore.levelFactor(typed.level), factor),
   }));
   return { hits, reactions, specials, typed, stats };
 }

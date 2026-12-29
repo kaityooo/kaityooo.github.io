@@ -375,5 +375,5 @@ const ArtifactUI = (() => {
     };
   }
 
-  return { init, cardHTML, openForm, openImport, openPicker, listRenderer, sortBy, setOptions, statName, mainsOf, SORTS };
+  return { init, cardHTML, openPanel, openForm, openImport, openPicker, listRenderer, sortBy, setOptions, statName, mainsOf, SORTS };
 })();

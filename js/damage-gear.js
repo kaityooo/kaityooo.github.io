@@ -129,17 +129,15 @@ const DamageGear = (() => {
   }
 
   /**
-   * 効果を合計する
+   * オンになっている効果を、重ね数や精錬ランクで値の決まったバフの一覧にする
    * @param {object[]} effects - effectsOf の結果に、count（重ね数。0 はオフ）と rank（精錬ランク）を付けたもの。
    *                             仲間の効果には、その仲間の levels（天賦レベル）と source（能力値）も付ける
-   * @param {object} stats - 入力された能力値 { hp, atk, def, em, er, critRate, critDamage, cost: 元素爆発の元素エネルギー }
-   * @param {object} base  - 基礎値 { hp, atk, def }。割合の効果はこの値に掛ける
    * @param {object} levels - 天賦レベル { normal, skill, burst }
-   * @returns {{ stats, add, targeted }} stats は足した後の能力値、add は対象ごとのバフの合計、targeted は一部の攻撃だけのバフ
+   * @param {number} cost - 元素爆発の元素エネルギー
    */
-  function total(effects, stats, base, levels) {
+  function resolve(effects, levels, cost) {
     const active = effects.filter(e => !e.label || e.count);
-    const buffs  = active.flatMap((effect, i) => {
+    return active.flatMap((effect, i) => {
       const count = effect.label ? effect.count : 1;
       const times = !effect.label ? 1 : active.slice(i + 1)
         .filter(e => e.gear === effect.gear && e.mate === effect.mate && e.buffs[0].to === 'mul')
@@ -147,13 +145,25 @@ const DamageGear = (() => {
       return effect.buffs.filter(b => b.to !== 'mul').map(buff => {
         const rank = buff.lv ? (effect.levels || levels)[buff.lv] : effect.rank;
         return {
-          ...buff, inScreen: effect.inScreen, source: effect.source && { ...effect.source, cost: stats.cost },
+          ...buff, inScreen: effect.inScreen, light: effect.light, source: effect.source && { ...effect.source, cost },
           value: valueOf(buff, rank, count) * times,
           max: buff.max && pick(buff.max, rank) * (Array.isArray(pick(buff.v, rank)) ? 1 : count) * times,
         };
       });
     });
+  }
 
+  /** 能力値そのものを上げるバフか */
+  const isStat = b => Boolean(STATS[b.to] && !b.hit);
+
+  /**
+   * バフを合計する
+   * @param {object[]} buffs - resolve の結果
+   * @param {object} stats - 入力された能力値 { hp, atk, def, em, er, critRate, critDamage, cost: 元素爆発の元素エネルギー }
+   * @param {object} base  - 基礎値 { hp, atk, def }。割合の効果はこの値に掛ける
+   * @returns {{ stats, add, targeted }} stats は足した後の能力値、add は対象ごとのバフの合計、targeted は一部の攻撃だけのバフ
+   */
+  function total(buffs, stats, base) {
     const out = { ...stats, batk: base.atk };
     const add = {};
     const targeted = [];
@@ -168,7 +178,6 @@ const DamageGear = (() => {
       if (buff.hit) targeted.push({ hit: buff.hit, to: buff.to, value: amount });
       else add[buff.to] = (add[buff.to] || 0) + amount;
     };
-    const isStat = b => STATS[b.to] && !b.hit;
     // 本人の画面の数値に入っている変換は、参照する能力値が増えた分だけを足す（仲間からもらう分は入っていないので、全部足す）
     const gain   = b => amountOf(b, b.source || out) - (b.inScreen && !b.source ? amountOf(b, { ...stats, batk: base.atk }) : 0);
     // 能力値を上げる効果のあとで、その能力値を参照する効果を計算する
@@ -266,7 +275,7 @@ const DamageGear = (() => {
     return head === 'res' ? `${name}-${plain}` : name + signed(amount(value));
   }
 
-  return { effectsOf, sourceStat, partsOf, matches, amountOf, total, forHit, forSpecial, describe };
+  return { effectsOf, sourceStat, partsOf, matches, amountOf, resolve, isStat, total, forHit, forSpecial, describe };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamageGear; // Node.js で計算を確かめるとき用
