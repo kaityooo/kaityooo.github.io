@@ -14,7 +14,10 @@
  *             cat は、ダメージバフの種類が type と違うもの（元素爆発中の通常攻撃など）。
  *             'na' 通常攻撃、'ca' 重撃、'pa' 落下攻撃、'sk' 元素スキル、'bu' 元素爆発、'' はどれでもない
  *             scale は、さらに掛ける倍率（放浪者の元素スキル中の通常攻撃など） { type, values }
- *   skipped … 月反応、星反応など、まだ計算できない攻撃の名前
+ *             react は、月反応か星反応のダメージとみなされるもの。
+ *             'lc' 月感電、'lb' 月開花、'lcr' 月結晶、'sc' 星電導、'ss' 星拡散
+ *   skipped … 計算できない攻撃の名前（ほかのキャラの攻撃力を使うもの）
+ *   moonsign … 月兆キャラかどうか
  *   effects … 固有天賦、元素スキル、元素爆発、命ノ星座の強化効果（character-effects.js の表から作る）
  *             src は出どころの名前、cons は必要な命ノ星座、until はその命ノ星座を解放するまで、
  *             upgrade は任務で解放される効果を入れるとき（true）か入れないとき（false）だけ
@@ -68,8 +71,8 @@ const CONVERTED = {
 };
 /** 名前には書かれていないが、月反応のダメージになるもの */
 const LUNAR = {
-  columbina: /^月露浄化/, lauma: /^長押し2段/, nefer: /^「虚ろな影」/, flins: /^雷霆のシンフォニー.*ダメージ$/,
-  zibai: /^(翔ける霊駒の2段目|隙を過ぐる月の4段目追加|スキル2段)/, linnea: /^ルミの(パワー|100万トン)/,
+  columbina: ['lb', /^月露浄化/], lauma: ['lb', /^長押し2段/], nefer: ['lb', /^「虚ろな影」/], flins: ['lc', /^雷霆のシンフォニー.*ダメージ$/],
+  zibai: ['lcr', /^(翔ける霊駒の2段目|隙を過ぐる月の4段目追加|スキル2段)/], linnea: ['lcr', /^ルミの(パワー|100万トン)/],
 };
 /** 説明文に月反応・星反応の攻撃があり、上の表と名前を確かめ終えたキャラ */
 const REACTION_CHECKED = new Set(['anastasya', 'columbina', 'danica', 'flins', 'lauma', 'linnea', 'mitya',
@@ -128,7 +131,7 @@ function categoryOf(key, type, label) {
   return type === 'normal' ? '' : TYPE_CATEGORY[type];
 }
 
-const REACTION = /月感電|月開花|月結晶|星電導|星拡散|星反応/;
+const REACTIONS = { 月感電: 'lc', 月開花: 'lb', 月結晶: 'lcr', 星電導: 'sc', 星拡散: 'ss' };
 const NOT_DAMAGE = /アップ|軽減|カット|増加|変換率/;
 
 /* ── 書式の読み取り ── */
@@ -169,14 +172,15 @@ function buildHits(key, slot, type, element, isCatalyst) {
     if (!PHYSICAL_NORMAL.test(label)) warn(`「${label}」が物理か元素か分かりません`);
     return 'infusable';
   };
-  const add = (label, format) => {
+  const add = (label, format, react) => {
     const parsed = parseFormat(format);
     if (!parsed) { warn(`「${label}|${format}」を読み取れません`); return; }
     parsed.forEach((hit, i) => {
-      const el = hit.element || elementOf(label);
+      const el = react ? undefined : hit.element || elementOf(label);
       out.hits.push({
         type,
         label: parsed.length > 1 ? `${label}（${i + 1}ヒット目）` : label,
+        ...(react && { react }),
         ...(el && { element: el }),
         ...(hit.times > 1 && { times: hit.times }),
         terms: hit.terms.map(t => [t.stat, valuesOf(t.param)]),
@@ -188,17 +192,24 @@ function buildHits(key, slot, type, element, isCatalyst) {
     const [label, ...rest] = line.split('|');
     const format = rest.join('|');
     if (!/\{param\d+:\w*P\}/.test(format)) return;
-    if (LUNAR[key]?.test(label) && (slot === 'combat3' || !/^スキル/.test(label))) { out.skipped.push(label); return; }
-    if (!/ダメージ|狙い撃ち/.test(label) || NOT_DAMAGE.test(label)) return;
-
-    // 「1段雷元素ダメージ/星電導ダメージ」は、前だけを計算する
-    const mixed = label.match(/^(.+ダメージ)\/(星電導ダメージ)$/);
-    if (mixed) {
-      out.skipped.push(label.replace(`${mixed[1]}/`, mixed[1].replace(/雷元素ダメージ$/, '')));
-      add(mixed[1], format.split('/')[0]);
+    if (LUNAR[key]?.[1].test(label) && (slot === 'combat3' || !/^スキル/.test(label))) {
+      const drop = format.match(/^(草露1滴)につき/)?.[1];
+      add(drop ? `${label}（${drop}）` : label, format, LUNAR[key][0]);
       return;
     }
-    if (REACTION.test(label)) { out.skipped.push(label); return; }
+    if (!/ダメージ|狙い撃ち/.test(label) || NOT_DAMAGE.test(label)) return;
+
+    // 「1段雷元素ダメージ/星電導ダメージ」「1段星電導/星拡散ダメージ」は、2つの攻撃に分ける
+    const mixed = label.match(/^(.+?)(雷元素ダメージ|星電導)\/(星電導|星拡散)ダメージ$/);
+    if (mixed) {
+      const [first, second] = format.split('/');
+      add(`${mixed[1]}${mixed[2].replace(/ダメージ$/, '')}ダメージ`, first, REACTIONS[mixed[2]]);
+      add(`${mixed[1]}${mixed[3]}ダメージ`, second, REACTIONS[mixed[3]]);
+      return;
+    }
+    const reaction = Object.keys(REACTIONS).filter(name => label.includes(name));
+    if (reaction.length > 1 || (!reaction.length && label.includes('星反応'))) { warn(`「${label}」が、どの反応のダメージか分かりません`); return; }
+    if (reaction.length) { add(label, format, REACTIONS[reaction[0]]); return; }
     const scale = format.match(/^(通常攻撃|重撃)ダメージ\{(param\d+):\w*P\}$/);
     if (scale) { out.scales.push({ type, label, target: scale[1], values: valuesOf(scale[2]) }); return; }
     if (/^対応キャラクターの/.test(format)) { out.skipped.push(`${label}（ほかのキャラの攻撃力を使うため）`); return; }
@@ -251,7 +262,7 @@ Object.keys(ja.talents).forEach(key => {
   const hits   = merge('hits');
   const scaled = merge('scales').flatMap(scale => scaleHits(hits, scale));
   const all = [...hits, ...scaled].map(({ type, label, ...hit }) => {
-    const cat = categoryOf(key, type, label);
+    const cat = hit.react ? '' : categoryOf(key, type, label); // 月反応と星反応には、通常攻撃や元素スキルのバフは乗らない
     return { type, label, ...(cat !== TYPE_CATEGORY[type] && { cat }), ...hit };
   });
   const id      = SITE_IDS[key] || key;
@@ -260,7 +271,10 @@ Object.keys(ja.talents).forEach(key => {
   const typed   = all.map(h => ({ ...h, cat: h.cat ?? TYPE_CATEGORY[h.type] }));
   effectIds.delete(id);
   const effects = buildEffects(id, char, typed, skipped, w => warnings.push(w));
-  write(`data/damage/${id}.json`, { hits: all, skipped, effects, ...(upgrades[id] && { upgrade: upgrades[id].type }) });
+  write(`data/damage/${id}.json`, {
+    hits: all, skipped, effects,
+    ...(upgrades[id] && { upgrade: upgrades[id].type }), ...(JSON.stringify(char).includes('月兆') && { moonsign: true }),
+  });
   count += hits.length + scaled.length;
 });
 
@@ -294,6 +308,7 @@ const weapons = readList('weapons').map(({ id, name, type, rarity, atkMax }) => 
   if (!WEAPONS[id] && !NO_EFFECT.has(id) && source.effectName) warnings.push(`武器「${name}」: 効果が gear-effects.js にありません`);
   return {
     id, name, type, rarity, atk: atkMax, ...(ranks.length < 5 && { single: true }),
+    ...(/同じ武器によるこの効果は.*重ねる/.test(JSON.stringify(source)) && { stacks: true }), // 仲間の分も重なる
     effects: WEAPONS[id] ? parseGear(name, WEAPONS[id], ranks) : [],
   };
 });

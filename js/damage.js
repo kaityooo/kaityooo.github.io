@@ -2,6 +2,7 @@
  * damage.js — ダメージ計算ページ
  * ============================================================
  * 能力値はゲームのキャラ画面の数値を入力してもらい、攻撃1ヒットごとのダメージを出す。
+ * 仲間のバフは js/damage-team.js。
  * 倍率と、固有天賦・命ノ星座の効果は data/damage/{id}.json、敵の耐性は data/enemies.json、武器と聖遺物の効果は data/gear.json
  * （すべて tools/update-damage.js で生成）。
  * 入力した内容は、キャラごとにブラウザへ保存する。
@@ -96,11 +97,12 @@ const selectHTML = (key, label, inner) => `
     <select class="dmg-input dmg-select" data-key="${key}">${inner}</select>
   </label>`;
 
+const characterOptions = (filter = () => true) => options(ELEMENT_ORDER.filter(e => e !== 'physical').map(e => ({
+  label: `${ELEMENT_NAMES[e]}元素`,
+  items: characters.filter(c => c.element === e && filter(c)).map(c => [c.id, c.name]),
+})));
+
 function buildPage() {
-  const byElement = ELEMENT_ORDER.filter(e => e !== 'physical').map(e => ({
-    label: `${ELEMENT_NAMES[e]}元素`,
-    items: characters.filter(c => c.element === e).map(c => [c.id, c.name]),
-  }));
   const byGroup = ['ボス', '精鋭', '普通の敵'].map(group => ({
     label: group, items: enemies.filter(e => e.group === group).map(e => [e.name, e.name]),
   }));
@@ -121,7 +123,7 @@ function buildPage() {
             <a class="dmg-char__image" id="dmgCharLink"></a>
             <label class="dmg-field">
               <span class="dmg-field__label">キャラクター</span>
-              <select class="dmg-input dmg-select" id="dmgChar">${options(byElement)}</select>
+              <select class="dmg-input dmg-select" id="dmgChar">${characterOptions()}</select>
             </label>
           </div>
         </section>
@@ -144,6 +146,11 @@ function buildPage() {
             <div class="dmg-field--wide" id="dmgUpgrade"></div>
           </div>
           <div class="dmg-effect-lists" id="dmgTalents"></div>
+        </section>
+        <section class="dmg-panel">
+          <h2 class="section-title">チーム</h2>
+          <p class="dmg-hint">仲間を選ぶと、仲間がチームに与えるバフを計算に入れます。元素共鳴は、4人そろうと加わります。</p>
+          <div id="dmgTeam"></div>
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">能力値</h2>
@@ -205,16 +212,20 @@ let request = 0;
 async function selectCharacter(id) {
   const mine = ++request;
   try {
-    const [char, data] = await Promise.all([fetchJSON(`data/${id}.json`), fetchJSON(`data/damage/${id}.json`)]);
+    const saved = load(`gw_damage_${id}`);
+    const [char, data, mates] = await Promise.all([
+      fetchJSON(`data/${id}.json`), fetchJSON(`data/damage/${id}.json`), loadMates(saved?.team || [], id),
+    ]);
     if (mine !== request) return; // 読み込み中に別のキャラを選んだとき
     const has = element => data.hits.some(h => h.element === element);
     current = {
-      char, data,
+      char, data, mates,
+      closedMates: new Set(), // 設定をたたんだ仲間
       hasPhysical:  has('physical') || has('infusable'),
       hasInfusable: has('infusable'),
       hasConverted: has('converted'),
       usesStat: stat => data.hits.some(h => h.terms.some(([name]) => name === stat)),
-      input: { ...defaults(char), ...load('gw_damage_enemy'), ...load(`gw_damage_${id}`) },
+      input: { ...defaults(char), ...load('gw_damage_enemy'), ...saved },
     };
   } catch (e) {
     if (mine !== request) return;
@@ -239,7 +250,7 @@ function defaults({ stats, element }) {
     level: 90, hp: stats.baseHP, atk: stats.baseATK, def: stats.baseDEF, em: 0, critRate: 5, critDamage: 50, er: 100,
     bonus: 0, convertedBonus: 0, physicalBonus: 0,
     normalLevel: 10, skillLevel: 10, burstLevel: 10,
-    weapon: '', rank: 1, set1: '', set2: '', constellation: 0, upgraded: false, effects: {},
+    weapon: '', rank: 1, set1: '', set2: '', constellation: 0, upgraded: false, effects: {}, team: [], polestar: '',
     reaction: '', infused: false, converted: 'pyro', ...ENEMY_DEFAULT,
     ...Object.fromEntries(BUFF_FIELDS.map(f => [f.key, 0])),
   };
@@ -274,18 +285,71 @@ function updateGear() {
     weapon,
     ...(isPair ? [set1, set2] : [set1]).filter(Boolean).map(s => ({ id: s.id, effects: isPair ? s.two : [...s.two, ...s.four] })),
   ].filter(Boolean);
-  const own = data.effects.filter(e => (e.cons || 0) <= input.constellation && !(e.until <= input.constellation)
-    && (e.upgrade === undefined || e.upgrade === input.upgraded));
-  const hits = data.hits.map(hit => ({ ...hit, category: categoryOf(hit) }));
-  const gear   = DamageGear.effectsOf(gears, char, hits);
-  const talent = DamageGear.effectsOf([{ id: 'char', effects: own }], char, hits);
-  Object.assign(current, { effects: [...gear.effects, ...talent.effects], gearPending: gear.hasPending, talentPending: talent.hasPending });
-  const sources = current.effects.flatMap(e => e.buffs.map(DamageGear.sourceStat));
+  const hits  = data.hits.map(hit => ({ ...hit, category: categoryOf(hit) }));
+  const own   = [...gears, { id: 'char', effects: activeTalents(current) }];
+  const mates = mateGears(current.mates, char);
+  findSpecials([...own, ...mates]);
+  const star = polestarOf();
+  const all  = [...own, ...mates, teamGear(current, star !== null && star >= 0 && DamageCore.polestar(star))];
+  current.effects = DamageGear.effectsOf(all, char, hits, usefulCheck(own, hits)).map(e => withTeamCount(e, current));
+  const sources = current.effects.filter(e => !e.mate).flatMap(e => e.buffs.map(DamageGear.sourceStat));
   current.gearUses = stat => sources.includes(stat);
 }
 
-const countOf    = effect => Math.min(effect.max, current.input.effects[effect.key] ?? effect.first);
-const rankOf     = effect => (effect.gear === current.input.weapon ? Number(current.input.rank) : 1);
+/** 月反応と星反応のうち、起こせるようにするキャラ（基礎ダメージを上げる固有天賦を持つ）がいるものを調べる */
+function findSpecials(gears) {
+  const { char, data, mates } = current;
+  const bases    = new Set(gears.flatMap(g => g.effects.flatMap(e => e.buffs)).filter(b => b.to.startsWith('base.')).map(b => b.to.slice(5)));
+  const elements = [char, ...mates.map(m => m.char)].map(c => c.element);
+  // 4人そろっていれば、反応に要る元素がチームにあるかも見る
+  const enabled  = Object.entries(DamageCore.SPECIAL).filter(([id, { group, by }]) => (bases.has(id) || bases.has(group))
+    && by.includes(char.element) && (elements.length < FULL_TEAM || by.every(e => elements.includes(e)))).map(([id]) => id);
+  const rows     = enabled.flatMap(id => DamageCore.SPECIAL[id].rows.filter(r => !r.by || r.by === char.element).map(r => ({ id, ...r })));
+  const kinds    = [...data.hits.map(h => h.react).filter(Boolean), ...rows.map(r => r.id)];
+  Object.assign(current, { enabled, specialRows: rows, specialKinds: new Set(kinds.flatMap(id => [id, DamageCore.SPECIAL[id].group])) });
+}
+
+/** 極星フィールドの、氷元素と雷元素の攻撃が当たった回数。-1 はフィールドの外、null は関係の無いキャラ */
+function polestarOf() {
+  const { char, data, input, mates, enabled } = current;
+  const elements = [char, ...mates.map(m => m.char)].map(c => c.element);
+  if (!data.hits.some(h => h.react === 'sc') && !enabled.includes('sc')) return null;
+  if (input.polestar !== '') return Number(input.polestar);
+  return mates.length && !['cryo', 'electro'].every(e => elements.includes(e)) ? -1 : 12;
+}
+
+/** 効果が、このキャラのダメージに関係するかを調べる関数。本人の効果は、月反応と星反応のものだけを絞る */
+function usefulCheck(own, hits) {
+  const { char, specialKinds, enabled, specialRows } = current;
+  const sources    = own.flatMap(g => g.effects.flatMap(e => e.buffs.map(DamageGear.sourceStat)));
+  const reactions  = [...new Set([...DamageCore.TRANSFORMATIVE.filter(r => r.by.includes(char.element)).map(r => r.id),
+    ...Object.keys(DamageCore.REACTIONS).filter(id => reactingElements().some(e => reactsWith(id, e)))])];
+  const hitElements = new Set([...hits.map(elementOf), ...(current.hasInfusable ? [char.element, 'physical'] : [])].map(kindName));
+  const resElements = new Set([...hitElements, ...specialRows.map(r => r.element),
+    ...DamageCore.TRANSFORMATIVE.filter(r => r.by.includes(char.element)).map(r => kindName(r.element === 'converted' ? current.input.converted : r.element))]);
+  const stats = { atk: 'atk', fatk: 'atk', hp: 'hp', fhp: 'hp', def: 'def', fdef: 'def', er: 'er' };
+  return ({ to }, mate) => {
+    const parts = DamageGear.partsOf(to);
+    const key   = parts.at(-1);
+    if (key in SPECIAL_KEYS) return specialKinds.has(key);
+    if (!mate) return true;
+    if (key in stats) return current.usesStat(stats[key]) || sources.includes(stats[key]);
+    if (KIND_NAMES.has(key)) return (parts[0] === 'res' ? resElements : hitElements).has(key);
+    if (REACTION_IDS.has(key)) return reactions.includes(key) && !enabled.some(id => DamageCore.SPECIAL[id].replaces === key);
+    return !(key in CATEGORY_KEYS) || hits.some(h => h.category === key);
+  };
+}
+const SPECIAL_KEYS  = { lunar: 1, stellar: 1, ...DamageCore.SPECIAL };
+const CATEGORY_KEYS = { na: 1, ca: 1, pa: 1, sk: 1, bu: 1 };
+const REACTION_IDS  = new Set([...DamageCore.TRANSFORMATIVE.map(r => r.id), ...Object.keys(DamageCore.REACTIONS)]);
+const kindName      = element => (element === 'physical' ? 'phys' : element);
+const KIND_NAMES    = new Set(ELEMENT_ORDER.map(kindName));
+const reactingElements = () => [current.char.element, ...(current.hasConverted ? CONVERTIBLE : [])];
+const reactsWith    = (id, element) => Boolean((DamageCore.REACTIONS[id].amplify || DamageCore.REACTIONS[id].additive)[element]);
+
+const settingsOf = effect => effect.mate?.input || current.input; // 効果のオンオフを覚えている所
+const countOf    = effect => Math.min(effect.max, settingsOf(effect).effects[effect.key] ?? effect.first);
+const rankOf     = effect => (effect.gear === settingsOf(effect).weapon ? Number(settingsOf(effect).rank) : 1);
 const categoryOf = hit => hit.cat ?? CATEGORY_OF[hit.type];
 
 /** 「（初照/満照）」のように段階の名前があれば、選択肢に使う */
@@ -296,19 +360,20 @@ function stepNames({ label, max, step = 1 }) {
 }
 
 const effectText = effect => effect.buffs
-  .map(b => DamageGear.describe(b, b.lv ? levelOf(b.lv) : rankOf(effect), (effect.label && countOf(effect)) || effect.max || 1))
-  .filter(Boolean).join('、');
+  .map(b => DamageGear.describe(b, b.lv ? effect.mate?.levels[b.lv] || levelOf(b.lv) : rankOf(effect), (effect.label && countOf(effect)) || effect.max || 1, effect.mate?.char.name))
+  .filter(Boolean).join('、') || '今の設定では上がりません';
 
 function effectRow(effect) {
   const source = effect.src ? `<span class="dmg-effect__source">${effect.src}</span>` : '';
   const text   = `<span class="dmg-effect__text" data-text="${current.effects.indexOf(effect)}">${effectText(effect)}</span>`;
   if (!effect.label) return `<li class="dmg-effect"><span>常に有効${source}${text}</span></li>`;
   const { title, names } = stepNames(effect);
+  const data = `data-effect="${effect.key}"${effect.mate ? ` data-mate="${effect.mate.index}"` : ''}`;
   const name = `<span>${title}${source}${effect.shown ? '<span class="dmg-effect__note">キャラ画面の数値に入っていなければ選ぶ</span>' : ''}${text}</span>`;
   return effect.max === 1
-    ? `<li><label class="dmg-effect"><input type="checkbox" data-effect="${effect.key}"${countOf(effect) ? ' checked' : ''}>${name}</label></li>`
+    ? `<li><label class="dmg-effect"><input type="checkbox" ${data}${countOf(effect) ? ' checked' : ''}>${name}</label></li>`
     : `<li><label class="dmg-effect">${name}
-        <select class="dmg-input dmg-select" data-effect="${effect.key}">
+        <select class="dmg-input dmg-select" ${data}>
           ${['なし', ...names].map((n, i) => `<option value="${i}"${i === countOf(effect) ? ' selected' : ''}>${n}</option>`).join('')}
         </select></label></li>`;
 }
@@ -316,34 +381,32 @@ function effectRow(effect) {
 const hintsHTML = hints => hints.filter(Boolean).map(text => `<p class="dmg-hint">${text}</p>`).join('');
 
 function renderEffects() {
-  const { input, data, effects, gearPending, talentPending } = current;
+  const { input, data, effects } = current;
   const weapon = weaponOf();
   $('dmgRank').hidden = !weapon || Boolean(weapon.single);
   $('dmgSet2').hidden = !input.set1;
 
-  const rows   = effects.filter(e => !e.inScreen);
+  const rows   = effects.filter(e => !e.inScreen && !e.mate && e.gear !== 'team');
   const own    = rows.filter(e => e.gear === 'char');
   const groups = [weapon, ...sets].filter(gear => rows.some(e => e.gear === gear?.id)); // 武器、聖遺物の順に分ける
-  const pending = '月反応、星反応、ほかのキャラへの効果は、まだ計算に入りません。';
   $('dmgEffects').innerHTML = `
     ${groups.map(({ id, name }) => `
       <h3 class="dmg-effects__title">${name}</h3>
       <ul class="dmg-effects">${rows.filter(e => e.gear === id).map(effectRow).join('')}</ul>`).join('')}
     ${hintsHTML([
       !groups.length && (weapon || input.set1) && '計算に足す効果はありません。いつも効いている効果は、キャラ画面の数値に入っています。',
-      !weapon && effects.some(e => e.buffs.some(b => b.to === 'atk' || [b.from, b.maxOf].includes('batk')))
+      !weapon && rows.some(e => e.buffs.some(b => b.to === 'atk' || [b.from, b.maxOf].includes('batk')))
         && '「攻撃力+○%」などは武器の攻撃力も使って計算するので、武器も選んでください。',
-      gearPending && pending,
     ])}`;
   $('dmgUpgrade').hidden = !data.effects.some(e => e.upgrade);
   $('dmgUpgrade').innerHTML = $('dmgUpgrade').hidden ? '' : `
     <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>`;
   // ダメージの無い天賦は結果に出ないので、レベルはここで選ぶ
-  const buffOnly = ['normal', 'skill', 'burst'].filter(type => !hasHits(type) && effects.some(e => e.buffs.some(b => b.lv === type)));
+  const buffOnly = ['normal', 'skill', 'burst'].filter(type => !hasHits(type) && own.some(e => e.buffs.some(b => b.lv === type)));
   $('dmgTalents').innerHTML = `
     ${buffOnly.map(type => levelSelect(type, `${TYPE_NAMES[type]}の`)).join('')}
     <ul class="dmg-effects">${own.map(effectRow).join('')}</ul>
-    ${hintsHTML([!own.length && '計算に足す効果はありません。', talentPending && pending])}`;
+    ${hintsHTML([!own.length && '計算に足す効果はありません。'])}`;
 }
 
 /** 効果の説明文を、選んだ重ね数や天賦レベルに合わせる */
@@ -353,9 +416,10 @@ function updateEffectTexts() {
 
 /** 効果のオンオフや重ね数を変えたとき */
 function onEffect(el) {
-  const { input, effects } = current;
-  const effect = effects.find(e => e.key === el.dataset.effect);
-  input.effects = { ...input.effects, [effect.key]: el.type === 'checkbox' ? Number(el.checked) : Number(el.value) };
+  const mate    = mateOf(el);
+  const effects = { ...(mate || current).input.effects, [el.dataset.effect]: el.type === 'checkbox' ? Number(el.checked) : Number(el.value) };
+  if (mate) saveMate(mate, 'effects', effects);
+  else current.input.effects = effects;
   updateEffectTexts();
 }
 
@@ -363,6 +427,7 @@ function onEffect(el) {
 function renderInputs() {
   updateGear();
   renderEffects();
+  renderTeam();
   const { char, input } = current;
   const own = ELEMENT_NAMES[char.element];
   if (input.enemy !== 'custom' && !enemies.some(e => e.name === input.enemy)) input.enemy = ''; // 一覧から消えた敵
@@ -380,10 +445,9 @@ function renderInputs() {
   $('dmgStats').innerHTML = STAT_FIELDS.filter(f => shown[f.key] !== false)
     .map(f => fieldHTML({ ...f, label: f.label || labels[f.key] })).join('');
 
-  const elements  = [char.element, ...(current.hasConverted ? CONVERTIBLE : [])];
-  const reactions = Object.entries(DamageCore.REACTIONS)
-    .filter(([, r]) => elements.some(e => (r.amplify || r.additive)[e]));
+  const reactions = Object.entries(DamageCore.REACTIONS).filter(([id]) => reactingElements().some(e => reactsWith(id, e)));
   if (!reactions.some(([id]) => id === input.reaction)) input.reaction = '';
+  const star = polestarOf();
   const needsConverted = current.hasConverted || char.element === 'anemo';
   $('dmgReaction').innerHTML = [
     reactions.length ? selectHTML('reaction', '攻撃に乗せる反応',
@@ -395,32 +459,54 @@ function renderInputs() {
       <label class="dmg-check">
         <input type="checkbox" data-key="infused"> 通常攻撃などの物理ダメージを${own}元素に変える（元素付与）
       </label>` : '',
+    star !== null ? `
+      ${selectHTML('polestar', '極星フィールド（氷・雷元素の攻撃が当たった回数）', `<option value="-1">フィールドの外</option>${
+        Array.from({ length: 13 }, (_, n) => `<option value="${n}">${n}回${n === 12 ? '以上' : ''}</option>`).join('')}`)}
+      <p class="dmg-hint dmg-field--wide" id="dmgPolestar"></p>` : '',
   ].join('');
 
-  document.querySelectorAll('#dmgInput [data-key]').forEach(el => {
+  document.querySelectorAll('#dmgInput [data-key]:not([data-mate])').forEach(el => {
     const value = input[el.dataset.key];
     if (el.type === 'checkbox') el.checked = value;
     else el.value = value;
   });
+  if (star !== null) $('dmgReaction').querySelector('[data-key="polestar"]').value = star;
   $('dmgBuffs').open = BUFF_FIELDS.some(f => input[f.key]);
 }
 
-function onInput(e) {
-  const { key, effect } = e.target.dataset;
-  if (!(key || effect) || !current) return;
-  const { input, char } = current;
-  if (effect) onEffect(e.target);
-  else if (e.target.type === 'checkbox') input[key] = e.target.checked;
-  else if (e.target.type === 'number' || key.endsWith('Level')) {
-    // 入力の途中で空になったときは 0 として計算する（レベルは下の limit で範囲に収める）
-    input[key] = Number(e.target.value) || 0;
-  } else input[key] = e.target.value;
+const mateOf = el => current.mates.find(m => String(m.index) === el.dataset.mate);
 
-  const { enemy, enemyLevel, resistance, ...own } = input;
+function saveInput() {
+  const { enemy, enemyLevel, resistance, ...own } = current.input;
   save('gw_damage_enemy', { enemy, enemyLevel, resistance }); // 敵はキャラを変えても引き継ぐ
-  if (['weapon', 'rank', 'set1', 'set2', 'constellation', 'upgraded'].includes(key)) renderInputs(); // 使う能力値と効果の一覧が変わる
-  if (key?.endsWith('Level')) updateEffectTexts();
-  save(`gw_damage_${char.id}`, own);
+  save(`gw_damage_${current.char.id}`, own);
+}
+
+/** 選ぶと、使う能力値や効果の一覧が変わる欄 */
+const STRUCTURAL = ['weapon', 'rank', 'set1', 'set2', 'constellation', 'upgraded', 'converted', 'spread', 'infused'];
+
+function onInput(e) {
+  const el = e.target;
+  const { key, effect, slot } = el.dataset;
+  if (!current) return;
+  if (slot) { onMateSelect(el); return; }
+  if (!(key || effect)) return;
+  const mate = mateOf(el);
+  if (effect) onEffect(el);
+  else {
+    // 入力の途中で空になったときは 0 として計算する（レベルは下の limit で範囲に収める）
+    const value = el.type === 'checkbox' ? el.checked : el.type === 'number' || key.endsWith('Level') ? Number(el.value) || 0 : el.value;
+    if (mate) saveMate(mate, key, value);
+    else current.input[key] = value;
+    if (STRUCTURAL.includes(key)) {
+      renderInputs();
+      document.querySelector(`#dmgInput [data-key="${key}"]${mate ? `[data-mate="${mate.index}"]` : ':not([data-mate])'}`)?.focus({ preventScroll: true });
+    } else {
+      updateGear(); // 月兆・満照と極星フィールドの量は、能力値や回数で変わる
+      updateEffectTexts();
+    }
+  }
+  saveInput();
   renderResults(key);
 }
 
@@ -440,6 +526,7 @@ function elementOf(hit) {
   const { char, input } = current;
   if (hit.element === 'infusable') return input.infused ? char.element : 'physical';
   if (hit.element === 'converted') return input.converted;
+  if (hit.react) return DamageCore.SPECIAL[hit.react].element || char.element;
   return hit.element || char.element;
 }
 
@@ -456,9 +543,12 @@ function calculate() {
   const typed = {
     level: limit(input.level, 1, 100), hp: input.hp, atk: input.atk, def: input.def, em: Math.max(0, input.em),
     critRate: pct('critRate'), critDamage: pct('critDamage'), er: pct('er'),
+    cost: char.talents.filter(t => t.type === 'burst').flatMap(t => t.multipliers || []).find(m => m.label === '元素エネルギー')?.values[0] || 0,
   };
   const { stats, ...buffs } = DamageGear.total(
-    current.effects.map(e => ({ ...e, rank: rankOf(e), count: e.label && countOf(e) })), typed,
+    current.effects.map(e => ({
+      ...e, rank: rankOf(e), count: e.label && countOf(e), ...(e.mate && { levels: e.mate.levels, source: e.mate.source }),
+    })), typed,
     { hp: char.stats.baseHP, atk: char.stats.baseATK + (weaponOf()?.atk || 0), def: char.stats.baseDEF },
     { normal: levelOf('normal'), skill: levelOf('skill'), burst: levelOf('burst') },
   );
@@ -473,8 +563,22 @@ function calculate() {
   });
   const reactionBonus = id => pct('reactionBonus') + (buffs.add[id] || 0);
 
+  const star = polestarOf();
+  /** 月反応と星反応のダメージ。base は「能力値×倍率」の合計か、反応のレベルごとの係数 */
+  const special = (id, element, baseOf, factor, hit = {}) => {
+    const buff = DamageGear.forSpecial(buffs, [id, DamageCore.SPECIAL[id].group], { ...hit, element });
+    return DamageCore.specialDamage(baseOf({ ...stats, atk: stats.atk + buff.atk }), factor, {
+      em: stats.em, critRate: stats.critRate + buff.critRate, critDamage: stats.critDamage + buff.critDamage,
+    }, { ...buff, bonus: buff.bonus + pct('reactionBonus') }, resistanceOf(element, buffsFor(undefined, element).resDown));
+  };
+
   const hits = data.hits.map(hit => {
     const element = elementOf(hit);
+    if (hit.react) {
+      const factor = hit.react === 'sc' && star >= 0 ? DamageCore.polestar(star).factor : DamageCore.SPECIAL[hit.react].direct;
+      const baseOf = own => hit.terms.reduce((sum, [stat, values]) => sum + own[stat] * at(values, hit.type), 0);
+      return { ...hit, element, damage: special(hit.react, element, baseOf, factor, hit) };
+    }
     const buff    = buffsFor(hit.element, element, { type: hit.type, label: hit.label, category: categoryOf(hit) });
     const scale   = hit.scale ? at(hit.scale.values, hit.scale.type) : 1;
     return {
@@ -496,6 +600,8 @@ function calculate() {
   });
   const reactions = DamageCore.TRANSFORMATIVE
     .filter(r => r.by.includes(char.element) || (r.name === '氷砕き' && char.weapon === 'claymore'))
+    .filter(r => !current.enabled.some(id => DamageCore.SPECIAL[id].replaces === r.id)
+      && !(r.id === 'swirl' && input.converted === 'cryo' && current.enabled.includes('ss')))
     .map(r => {
       const element = r.element === 'converted' ? input.converted : r.element;
       const resistance = resistanceOf(element, buffsFor(r.element, element).resDown);
@@ -504,7 +610,10 @@ function calculate() {
         damage: DamageCore.reactionDamage(r, stats, { resistance, reactionBonus: reactionBonus(r.id), flat: buffs.add[`+${r.id}`] }),
       };
     });
-  return { hits, reactions, typed, stats };
+  const specials = current.specialRows.map(({ id, name, factor, element }) => ({
+    label: name, element, damage: special(id, element, () => DamageCore.levelFactor(typed.level), factor),
+  }));
+  return { hits, reactions, specials, typed, stats };
 }
 
 /* ── 結果 ── */
@@ -517,17 +626,24 @@ const levelSelect = (type, name = '') => `
     </select>
   </label>`;
 
-function resultRow({ label, element, times, damage }) {
+function resultRow({ label, element, times, damage, react }) {
+  const name = react && DamageCore.SPECIAL[react].name;
   return `
     <tr>
-      <th scope="row">${elementIcon(element)}${label}${times ? `<span class="dmg-times">×${times}回</span>` : ''}</th>
+      <th scope="row">${elementIcon(element)}${label}${name && !label.includes(name) ? `<span class="dmg-tag">${name}</span>` : ''}${times ? `<span class="dmg-times">×${times}回</span>` : ''}</th>
       <td>${number(damage.normal)}</td>
       <td class="dmg-crit">${number(damage.crit)}</td>
       <td>${number(damage.average)}</td>
     </tr>`;
 }
 
-/** 装備や天賦の効果で変わった能力値だけを並べる */
+const resultTable = (title, rows) => `
+  <table class="dmg-table">
+    <thead><tr><th>${title}</th><th>会心なし</th><th>会心</th><th>期待値</th></tr></thead>
+    <tbody>${rows.map(resultRow).join('')}</tbody>
+  </table>`;
+
+/** 装備や天賦、仲間の効果で変わった能力値だけを並べる */
 function totalsText(typed, stats) {
   const changed = STAT_FIELDS.filter(({ key }) => key !== 'level' && stats[key] !== undefined && Math.abs(stats[key] - typed[key]) > 1e-9);
   const show    = ({ key, label, percent }, from) => (percent ? `${Math.round(from[key] * 1000) / 10}%` : number(from[key]));
@@ -536,7 +652,7 @@ function totalsText(typed, stats) {
 
 function renderResults(changedKey) {
   const { char, data, input } = current;
-  const { hits, reactions, typed, stats } = calculate();
+  const { hits, reactions, specials, typed, stats } = calculate();
   $('dmgTotals').textContent = totalsText(typed, stats);
   const types = Object.keys(TYPE_NAMES).filter(type => hits.some(h => h.type === type));
 
@@ -549,11 +665,14 @@ function renderResults(changedKey) {
           <h2 class="section-title">${TYPE_NAMES[type]}</h2>
           ${levelKey(type) ? levelSelect(type) : ''}
         </div>
-        <table class="dmg-table">
-          <thead><tr><th>攻撃</th><th>会心なし</th><th>会心</th><th>期待値</th></tr></thead>
-          <tbody>${hits.filter(h => h.type === type).map(resultRow).join('')}</tbody>
-        </table>
+        ${resultTable('攻撃', hits.filter(h => h.type === type))}
       </section>`).join('')}
+    ${specials.length ? `
+      <section class="dmg-panel">
+        <h2 class="section-title">月反応・星反応のダメージ</h2>
+        ${resultTable('反応', specials)}
+        <p class="dmg-hint">${char.name}1人分のダメージです。何人かで反応を起こすと、いちばん大きい人の全部、2番目の2分の1、3番目と4番目の12分の1ずつを合わせたダメージになります。</p>
+      </section>` : ''}
     ${reactions.length ? `
       <section class="dmg-panel">
         <h2 class="section-title">反応だけのダメージ</h2>
@@ -571,12 +690,19 @@ function renderResults(changedKey) {
         <li>武器、聖遺物、天賦、命ノ星座の効果は、上で選んだものだけが入ります。これらが追加で発生させる攻撃のダメージは計算しません。</li>
         <li>命ノ星座の「スキルLv.+3」は、天賦レベルを上がった後の値に変えて計算してください。</li>
         <li>「攻撃力+20%」のような割合の効果は、キャラと武器がLv.90のときの基礎値で計算しています。</li>
-        <li>仲間のバフは自動では入りません。「条件付きのバフとデバフ」に入力してください。</li>
+        <li>仲間のバフは、「チーム」で選んだ仲間のものだけが入ります。同じ武器や聖遺物の効果は、重なるもの以外は1人分だけを計算します。</li>
+        <li>月反応と星反応のダメージには、敵の防御力も、「元素ダメージ+○%」や「通常攻撃ダメージ+○%」のようなバフも関係しません。</li>
         <li>炎スライムへの炎元素のように、効かない元素や、状態によって変わる耐性は考えていません。</li>
         ${char.id === 'varka' ? '<li>「疾風怒濤」中などの2本の剣の攻撃は、どちらが風元素かを確認できていません。「元素変化・拡散の元素」で風と対応元素を切り替えて見てください。</li>' : ''}
         ${data.skipped.length ? `<li>まだ計算できない攻撃: ${data.skipped.join('、')}</li>` : ''}
       </ul>
     </section>`;
+  const star = polestarOf();
+  if (star !== null && $('dmgPolestar')) {
+    const { factor, bonus, physical } = DamageCore.polestar(Math.max(0, star));
+    $('dmgPolestar').textContent = star < 0 ? '星電導のダメージは、係数を1として計算します。'
+      : `星電導の係数${factor.toFixed(2)}、氷・雷元素ダメージ+${Math.round(bonus * 100)}%、敵の物理耐性-${physical * 100}%として計算します。`;
+  }
   if (focused) $('dmgResult').querySelector(`[data-key="${changedKey}"]`)?.focus();
 
   $('dmgResistance').hidden = input.enemy !== 'custom';

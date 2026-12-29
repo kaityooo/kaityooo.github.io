@@ -3,6 +3,7 @@
  * ============================================================
  * 式と係数の出典:
  *   https://wikiwiki.jp/genshinwiki/ダメージ計算式
+ *   月反応 https://gamewith.jp/genshin/article/show/575017 、星反応 https://gamewith.jp/genshin/article/show/575018
  *   レベルごとの反応の係数は、ゲーム内データの ElementCoeffExcelConfigData
  * 割合はすべて小数で扱う（46.6% → 0.466）。
  * ============================================================
@@ -44,6 +45,27 @@ const DamageCore = (() => {
     { id: 'shattered', name: '氷砕き',   factor: 3,    element: 'physical',  by: ['geo'] },
   ];
 
+  /**
+   * 月反応と星反応。direct は天賦の倍率で与えるときの係数、rows は反応そのもののダメージ（1人分）、
+   * by は反応を起こせる元素、element は天賦で与えるダメージの元素（無ければキャラの元素）、replaces はこの反応に置き換わる反応
+   */
+  const SPECIAL = {
+    lc:  { name: '月感電', group: 'lunar', element: 'electro', direct: 3, by: ['hydro', 'electro'], replaces: 'electrocharged',
+      rows: [{ name: '月感電', factor: 1.8, element: 'electro' }] },
+    lb:  { name: '月開花', group: 'lunar', element: 'dendro', direct: 1, by: ['hydro', 'dendro'], rows: [] },
+    lcr: { name: '月結晶', group: 'lunar', element: 'geo', direct: 1.6, by: ['hydro', 'geo'],
+      rows: [{ name: '月結晶（月籠1つ）', factor: 0.96, element: 'geo' }] },
+    sc:  { name: '星電導', group: 'stellar', direct: 1, by: ['cryo', 'electro'], replaces: 'superconduct', rows: [] }, // 係数は polestar で変わる
+    ss:  { name: '星拡散', group: 'stellar', direct: 1, by: ['anemo', 'cryo'], rows: [
+      { name: '星拡散', factor: 0.45, element: 'anemo', by: 'anemo' },
+      { name: '星の嵐の爆発 Lv.1', factor: 1.2, element: 'cryo' },
+      { name: '星の嵐の爆発 Lv.2', factor: 1.8, element: 'cryo' },
+    ] },
+  };
+
+  /** 極星フィールドの効果。count は、氷元素と雷元素の攻撃が当たった回数（0〜12） */
+  const polestar = count => ({ factor: count ? 1.4 + 0.05 * count : 1, bonus: count ? 0.28 + 0.01 * count : 0.2, physical: 0.4 });
+
   const defenseFactor = ({ level, enemyLevel, defDown = 0, defIgnore = 0 }) => {
     const own = level + 100;
     return own / (own + (enemyLevel + 100) * (1 - Math.min(1, defDown)) * (1 - Math.min(1, defIgnore)));
@@ -77,20 +99,31 @@ const DamageCore = (() => {
       * (amplify ? amplify * (1 + 2.78 * em / (em + 1400) + reactionBonus) : 1)
       * defenseFactor({ level, ...env })
       * resistanceFactor(env.resistance);
-    const critRate = Math.min(1, Math.max(0, stats.critRate));
-    return {
-      normal,
-      crit:    normal * (1 + stats.critDamage),
-      average: normal * (1 + critRate * stats.critDamage),
-    };
+    return withCrit(normal, stats.critRate, stats.critDamage);
   }
+
+  const withCrit = (normal, critRate, critDamage) => ({
+    normal,
+    crit:    normal * (1 + critDamage),
+    average: normal * (1 + Math.min(1, Math.max(0, critRate)) * critDamage),
+  });
 
   /** 過負荷などのダメージ。会心と防御力の影響は受けない */
   function reactionDamage({ factor }, { em, level }, { resistance, reactionBonus = 0, flat = 0 }) {
     return (factor * levelFactor(level) * (1 + 16 * em / (em + 2000) + reactionBonus) + flat) * resistanceFactor(resistance);
   }
 
-  return { REACTIONS, TRANSFORMATIVE, hitDamage, reactionDamage, defenseFactor, resistanceFactor, levelFactor };
+  /**
+   * 月反応と星反応のダメージ。会心は発生し、防御力とダメージバフの影響は受けない
+   * @param {number} base  - 天賦なら「能力値×倍率」の合計、反応なら levelFactor
+   * @param {object} buff  - { multiplier: 「本来の○%」, baseBonus: 基礎ダメージのアップ, bonus: 反応ダメージのバフ, flat: 固定値, up: ダメージの向上 }
+   */
+  function specialDamage(base, factor, { em, critRate, critDamage }, { multiplier = 1, baseBonus = 0, bonus = 0, flat = 0, up = 0 }, resistance) {
+    const normal = (base * factor * multiplier * (1 + baseBonus) * (1 + 6 * em / (em + 2000) + bonus) + flat) * (1 + up) * resistanceFactor(resistance);
+    return withCrit(normal, critRate, critDamage);
+  }
+
+  return { REACTIONS, TRANSFORMATIVE, SPECIAL, polestar, hitDamage, reactionDamage, specialDamage, defenseFactor, resistanceFactor, levelFactor };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamageCore; // Node.js で計算を確かめるとき用
