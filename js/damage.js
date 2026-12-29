@@ -130,6 +130,7 @@ function buildPage() {
           </div>
           <button type="button" class="relic-btn dmg-import" data-action="import">UIDからキャラと聖遺物を読み込む</button>
           <button type="button" class="relic-btn dmg-import" data-action="optimize">一番強い聖遺物の組み合わせを探す</button>
+          <button type="button" class="relic-btn dmg-import" data-action="rotation">ローテーションの合計を出す</button>
           <button type="button" class="relic-btn dmg-import" data-action="teams">チームを保存・比べる</button>
           <p class="dmg-hint team-open" id="dmgTeamName" hidden></p>
         </section>
@@ -208,6 +209,7 @@ function buildPage() {
     });
     if (action === 'import') ArtifactUI.openImport({ onDone: () => selectCharacter(current.char.id) });
     if (action === 'optimize') DamageOptimize.open();
+    if (action === 'rotation') DamageRotation.open();
     if (action === 'teams') SavedTeams.open();
   });
   $('dmgReset').addEventListener('click', () => {
@@ -657,7 +659,7 @@ function equipHTML(input) {
         : `<span class="relic__image relic__image--empty">${PIECE_SLOTS[slot].icon}</span><span class="relic__body">${PIECE_SLOTS[slot].name}を選ぶ</span>`}</button>`;
     }).join('')}</div>
     <div class="relic-actions">
-      <button type="button" class="relic-btn" data-action="import">UIDなどから読み込む</button>
+      <button type="button" class="relic-btn" data-action="import">UIDや画像から読み込む</button>
       <a class="relic-btn" href="my-artifacts.html">登録した聖遺物を見る</a>
     </div>`;
 }
