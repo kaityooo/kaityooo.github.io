@@ -301,7 +301,7 @@ const effectText = effect => effect.buffs
 
 function effectRow(effect) {
   const source = effect.src ? `<span class="dmg-effect__source">${effect.src}</span>` : '';
-  const text   = `<span class="dmg-effect__text" data-text="${effect.key}">${effectText(effect)}</span>`;
+  const text   = `<span class="dmg-effect__text" data-text="${current.effects.indexOf(effect)}">${effectText(effect)}</span>`;
   if (!effect.label) return `<li class="dmg-effect"><span>常に有効${source}${text}</span></li>`;
   const { title, names } = stepNames(effect);
   const name = `<span>${title}${source}${effect.shown ? '<span class="dmg-effect__note">キャラ画面の数値に入っていなければ選ぶ</span>' : ''}${text}</span>`;
@@ -348,8 +348,7 @@ function renderEffects() {
 
 /** 効果の説明文を、選んだ重ね数や天賦レベルに合わせる */
 function updateEffectTexts() {
-  const texts = new Map(current.effects.map(e => [e.key, effectText(e)]));
-  document.querySelectorAll('#dmgInput [data-text]').forEach(el => { el.textContent = texts.get(el.dataset.text); });
+  document.querySelectorAll('#dmgInput [data-text]').forEach(el => { el.textContent = effectText(current.effects[el.dataset.text]); });
 }
 
 /** 効果のオンオフや重ね数を変えたとき */
