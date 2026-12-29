@@ -118,6 +118,7 @@ const Tooltip = (() => {
     const { name, text } = entries.get(el);
     panel.querySelector('.term-panel__name').textContent = name;
     panel.querySelector('.term-panel__text').innerHTML   = text;
+    document.body.style.paddingBottom = '';
     panel.hidden = false;
     panel.querySelector('.term-panel__text').scrollTop = 0;
     place();
@@ -131,6 +132,7 @@ const Tooltip = (() => {
     current = null;
     pinned  = false;
     panel.hidden = true;
+    document.body.style.paddingBottom = '';
     swipe.reset();
     if (returnFocus) el.focus({ preventScroll: true });
   }
@@ -141,7 +143,11 @@ const Tooltip = (() => {
     if (SHEET.matches) {
       // 押した言葉が解説に隠れるときは、見える位置まで動かす
       const hidden = rects[rects.length - 1].bottom + 16 - panel.getBoundingClientRect().top;
-      if (hidden > 0) scrollBy({ top: hidden, behavior: 'smooth' });
+      if (hidden <= 0) return;
+      // ページの一番下の近くでは、動かせる分だけ余白を足す（閉じるときに消す）
+      const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+      if (hidden > left) document.body.style.paddingBottom = `${Math.ceil(hidden - left)}px`;
+      scrollBy({ top: hidden, behavior: 'smooth' });
       return;
     }
     const { left, bottom } = rects[rects.length - 1];
