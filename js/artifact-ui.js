@@ -7,8 +7,8 @@
  * ============================================================
  */
 const ArtifactUI = (() => {
-  /** UID の中継サーバーの URL（tools/uid-relay）。空の間は、データをコピーして貼り付けてもらう */
-  const UID_RELAY = '';
+  /** UID の中継サーバーの URL（tools/uid-relay）。つながらないときは、データをコピーして貼り付けてもらう */
+  const UID_RELAY = 'https://kaityooo-github-io.cg2m75c87m.workers.dev';
   const UID_URL   = uid => `https://enka.network/api/uid/${uid}/`;
 
   let sets = [], names = {};
@@ -180,12 +180,14 @@ const ArtifactUI = (() => {
         <p class="dmg-hint">ゲームのプロフィールに並べたキャラの聖遺物、武器、天賦などを読み込みます。ゲームの「プロフィール編集」で、「キャラクター詳細を公開」をオンにしておいてください。</p>
         <div class="relic-uid">
           <input class="dmg-input" type="text" inputmode="numeric" maxlength="10" placeholder="UID" aria-label="UID" value="${escape(uid)}">
-          ${UID_RELAY ? '<button type="button" class="relic-btn relic-btn--main" data-action="uid">読み込む</button>'
-            : '<a class="relic-btn relic-btn--main" data-action="open" target="_blank" rel="noopener noreferrer">データを開く</a>'}
+          <button type="button" class="relic-btn relic-btn--main" data-action="uid">読み込む</button>
         </div>
-        ${UID_RELAY ? '' : `<p class="dmg-hint">開いたページの文字を<strong>すべて選択してコピー</strong>し、ここに戻って貼り付けてください。</p>
-        <button type="button" class="relic-btn" data-action="paste">コピーしたデータを貼り付ける</button>`}
-        <textarea class="dmg-input relic-paste" rows="3" placeholder="ボタンで貼り付けられないときは、ここに貼り付け" aria-label="コピーしたデータ"${UID_RELAY ? ' hidden' : ''}></textarea>
+        <div class="relic-manual" hidden>
+          <p class="dmg-hint">データのページを開いて、文字を<strong>すべて選択してコピー</strong>し、ここに戻って貼り付けても読み込めます。</p>
+          <a class="relic-btn" data-action="open" target="_blank" rel="noopener noreferrer">データを開く</a>
+          <button type="button" class="relic-btn" data-action="paste">コピーしたデータを貼り付ける</button>
+          <textarea class="dmg-input relic-paste" rows="3" placeholder="ボタンで貼り付けられないときは、ここに貼り付け" aria-label="コピーしたデータ"></textarea>
+        </div>
       </section>
       <section class="relic-import">
         <h3 class="dmg-effects__title">ファイルから読み込む</h3>
@@ -199,10 +201,10 @@ const ArtifactUI = (() => {
     const input   = body.querySelector('.relic-uid input');
     const link    = body.querySelector('[data-action="open"]');
     const isUid   = () => /^\d{9,10}$/.test(input.value.trim());
+    const manual  = body.querySelector('.relic-manual');
     const fail    = message => { error.textContent = message; preview.innerHTML = ''; error.scrollIntoView({ block: 'nearest' }); };
 
     const updateLink = () => {
-      if (!link) return;
       if (isUid()) link.href = UID_URL(input.value.trim());
       else link.removeAttribute('href');
     };
@@ -230,11 +232,16 @@ const ArtifactUI = (() => {
           400: 'UID が正しくありません。', 404: 'この UID のプレイヤーが見つかりません。', 424: 'ゲームのメンテナンス中のため、読み込めません。',
           429: 'アクセスが集中しています。しばらく待ってから試してください。',
         }[res.status];
-        if (!res.ok) { fail(message || '読み込めませんでした。時間をおいて試してください。'); return; }
+        if (!res.ok) {
+          manual.hidden = Boolean(message) && res.status !== 429;
+          fail(message || '読み込めませんでした。時間をおいて試すか、上の方法で読み込んでください。');
+          return;
+        }
         await read(await res.text());
       } catch (e) {
         console.error('[artifact-ui.js]', e);
-        fail('読み込めませんでした。電波の状態を確かめて、もう一度試してください。');
+        manual.hidden = false;
+        fail('読み込めませんでした。電波の状態を確かめてもう一度試すか、上の方法で読み込んでください。');
       } finally { button.disabled = false; }
     }
 
@@ -271,7 +278,7 @@ const ArtifactUI = (() => {
         if (!isUid()) { e.preventDefault(); fail('UID は9けたか10けたの数字で入力してください。'); return; }
         error.textContent = '';
         rememberUid();
-        if (action === 'uid') readUid(e.target.closest('button'));
+        if (action === 'uid') await readUid(e.target.closest('button'));
       }
       if (action === 'paste') {
         try { await read(await navigator.clipboard.readText()); } catch { fail('貼り付けられませんでした。下の欄に貼り付けてください。'); }
