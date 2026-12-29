@@ -119,6 +119,7 @@ function render(char, upgrade) {
   container.innerHTML = `
     <div class="char-detail-layout">
       ${buildHero(char, el)}
+      <nav class="section-tabs" id="sectionTabs" aria-label="ページ内の移動"></nav>
       ${buildStats(char)}
       ${upgrade ? buildUpgradeToggle(upgrade, isOn) : ''}
       ${buildTalents(view)}
@@ -130,6 +131,55 @@ function render(char, upgrade) {
   initSliders(char);
   addTooltips(view);
   if (upgrade) initUpgradeToggle(char, upgrade);
+  initSectionTabs();
+}
+
+/* ============================================================
+   ページ内の移動（スマホだけに表示）
+   ============================================================ */
+const SECTIONS = [
+  { selector: '.stats-section',          name: 'ステータス' },
+  { selector: '.talents-section',        name: '天賦' },
+  { selector: '.passives-section',       name: '固有天賦' },
+  { selector: '.constellations-section', name: '命ノ星座' },
+];
+
+function initSectionTabs() {
+  const nav = document.getElementById('sectionTabs');
+  // 解放後の効果を切り替えるとセクションは作り直されるので、要素は覚えずに毎回探す
+  const sections = SECTIONS.filter(s => document.querySelector(s.selector));
+  const tabs = sections.map(({ selector, name }) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'section-tab';
+    tab.textContent = name;
+    tab.addEventListener('click', () => document.querySelector(selector).scrollIntoView());
+    return tab;
+  });
+  nav.append(...tabs);
+
+  /** 今見ているセクションのタブに印を付ける */
+  function mark() {
+    if (!nav.offsetHeight) return; // PCでは表示しない
+    const line  = nav.getBoundingClientRect().bottom + 40;
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const index = atEnd ? sections.length - 1
+      : Math.max(0, sections.findLastIndex(s => document.querySelector(s.selector).getBoundingClientRect().top <= line));
+    tabs.forEach((tab, i) => {
+      tab.classList.toggle('is-active', i === index);
+      tab.setAttribute('aria-current', String(i === index));
+    });
+  }
+
+  let waiting = false;
+  const markSoon = () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => { waiting = false; mark(); });
+  };
+  addEventListener('scroll', markSoon, { passive: true });
+  addEventListener('resize', markSoon);
+  mark();
 }
 
 /* ============================================================
@@ -212,7 +262,7 @@ function buildHero(char, el) {
   const rarityClass = `char-rarity--${char.rarity}`;
   const imageHTML = char.image
     ? `<img src="${char.image}" alt="${char.name}"
-         onerror="this.parentElement.innerHTML='<div class=\\'char-portrait__placeholder\\'>' + elIconHTML(char.element, 80) + '</div>'">`
+         onerror="this.parentElement.innerHTML='<div class=\\'char-portrait__placeholder\\'>' + elIconHTML(\'${char.element}\', 80) + '</div>'">`
     : `<div class="char-portrait__placeholder">${elIconHTML(char.element, 80)}</div>`;
 
   return `
@@ -269,7 +319,7 @@ function buildStats(char) {
         ${s.ascensionStat ? `
         <div class="stat-cell">
           <div class="stat-cell__label">突破ステータス</div>
-          <div class="stat-cell__value" style="font-size:0.95rem">${s.ascensionStat}</div>
+          <div class="stat-cell__value stat-cell__value--text">${s.ascensionStat}</div>
           <div class="stat-cell__unit">${s.ascensionValue || ''}</div>
         </div>` : ''}
         ${s.specialStat ? `
@@ -351,7 +401,7 @@ function buildMultiplierTable(talent) {
     const cells = LEVELS.map(lv => {
       const idx = Math.min(lv - 1, m.values.length - 1);
       const val = m.values[idx] ?? null;  // null → "—" で表示
-      return `<td data-lv="${lv}" class="${lv === 1 ? 'is-active-level' : ''}" id="td_${talent.id}_${sanitize(m.label)}_${lv}">${fmtMult(val, usePercent)}</td>`;
+      return `<td data-lv="${lv}" class="${lv === 1 ? 'is-active-level' : ''}${String(val).length > 9 ? ' is-long' : ''}" id="td_${talent.id}_${sanitize(m.label)}_${lv}">${fmtMult(val, usePercent)}</td>`;
     }).join('');
     return `<tr><td>${m.label}</td>${cells}</tr>`;
   }).join('');
@@ -472,7 +522,7 @@ function fmt(n) {
 function fmtMult(v, usePercent = true) {
   if (v === null || v === undefined || v === '—') return '—';
   const n = Number(v);
-  if (isNaN(n)) return String(v);
+  if (isNaN(n)) return String(v).replace(/(.)\+/g, '$1<wbr>+'); // 長い式は、スマホでは + の前で折り返せるようにする
   const formatted = String(Math.round(n * 100) / 100); // 小数は最大2桁（例: HP上限の6.26%）
   return usePercent ? `${formatted}%` : formatted;
 }

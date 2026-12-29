@@ -105,6 +105,15 @@ function initItemList({ items, filters, toCard, noun, searchLabel = `${noun}名�
     bar.appendChild(row);
   });
 
+  const clearFilters = () => filters.forEach(({ key }) => { state[key] = 'all'; });
+  const sheet = initFilterSheet(bar, search, () => { clearFilters(); apply(); });
+
+  /** 選んでいる絞り込みを、スマホの一覧の上に並べる形で返す */
+  const activeFilters = () => filters.filter(({ key }) => state[key] !== 'all').map(({ key, options }) => ({
+    label: key === 'rarity' ? `★${state[key]}` : options.find(o => o.value === state[key]).label.replace(/<[^>]*>/g, '').trim(),
+    clear: () => { state[key] = 'all'; apply(); },
+  }));
+
   function apply() {
     bar.querySelectorAll('.filter-btn').forEach(btn => {
       const active = state[btn.parentElement.dataset.key] === btn.dataset.value;
@@ -119,6 +128,7 @@ function initItemList({ items, filters, toCard, noun, searchLabel = `${noun}名�
       filters.every(({ key }) => state[key] === 'all' || String(item[key]) === state[key]));
 
     count.textContent = `${hits.length}件 / 全${items.length}件`;
+    sheet.update(hits.length, activeFilters());
     grid.innerHTML = '';
     if (hits.length) {
       grid.append(...hits.map(item => makeItemCard(toCard(item))));
@@ -131,7 +141,7 @@ function initItemList({ items, filters, toCard, noun, searchLabel = `${noun}名�
       </div>`;
     grid.querySelector('button').addEventListener('click', () => {
       search.value = '';
-      filters.forEach(({ key }) => { state[key] = 'all'; });
+      clearFilters();
       apply();
     });
   }

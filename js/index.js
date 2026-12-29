@@ -46,6 +46,7 @@ const filterState = {
 
 /* ── キャッシュ ── */
 let allCharacters = [];
+let filterSheet; // スマホの「絞り込み」（js/list-common.js）
 
 /* ============================================================
    初期化
@@ -179,6 +180,22 @@ function buildFilters() {
     btn.addEventListener('click', () => onFilterClick('rarity', String(r)));
     bar.appendChild(btn);
   });
+
+  filterSheet = initFilterSheet(bar, search, () => {
+    clearFilters();
+    applyFilters();
+  });
+}
+
+/** 選んでいる絞り込みを、スマホの一覧の上に並べる形で返す */
+function activeFilters() {
+  const names = {
+    element: ALL_ELEMENTS.find(e => e.value === filterState.element)?.name,
+    weapon:  ALL_WEAPONS.find(w => w.value === filterState.weapon)?.name,
+    rarity:  filterState.rarity === 'all' ? '' : `★${filterState.rarity}`,
+  };
+  return Object.entries(names).filter(([, name]) => name)
+    .map(([type, label]) => ({ label, clear: () => onFilterClick(type, 'all') }));
 }
 
 /* ── ラベル要素を生成 ── */
@@ -192,6 +209,7 @@ function createLabel(text) {
 /* ── セパレーター（横一線） ── */
 function makeSeparator() {
   const div = document.createElement('div');
+  div.className = 'filter-bar__line';
   div.style.cssText = [
     'width:100%',
     'height:1px',
@@ -268,6 +286,7 @@ function applyFilters() {
     return elOk && wpOk && raOk && toSearchText(c.name).includes(word);
   });
   document.getElementById('itemCount').textContent = `${filtered.length}件 / 全${allCharacters.length}件`;
+  filterSheet.update(filtered.length, activeFilters());
   renderGrid(filtered);
 }
 
@@ -276,15 +295,18 @@ function applyFilters() {
  * 0件メッセージ内の「リセット」ボタンから呼ばれる
  */
 function resetFilters() {
+  clearFilters();
+  filterState.word = '';
+  document.getElementById('nameSearch').value = '';
+  applyFilters();
+}
+
+/** 元素・武器・レアリティを「全て」に戻す */
+function clearFilters() {
   filterState.element = 'all';
   filterState.weapon  = 'all';
   filterState.rarity  = 'all';
-  filterState.word    = '';
-  document.getElementById('nameSearch').value = '';
-
   syncFilterButtons();
-
-  applyFilters();
 }
 
 /* ============================================================
