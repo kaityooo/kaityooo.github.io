@@ -307,21 +307,30 @@ function toValue(text, factor = 1) {
   return values.length > 1 ? values : values[0];
 }
 
-/** @param {string[][]} ranks - 精錬ランクごとの、説明文の {0} {1} … の値。聖遺物は [[]] */
-function parseLine(line, ranks) {
-  const [rawLabel, stack, body] = line.split('|');
+/**
+ * @param {string[][]} ranks - 精錬ランクごとの、説明文の {0} {1} … の値。聖遺物は [[]]。null なら、値はすべてそのままの値
+ * @param {function} [byLevel] - '&s倍率の名前' の値を、天賦レベルごとの値 { lv, v } にする（character-effects.js で使う）
+ */
+function parseLine(line, ranks, byLevel) {
+  const [, rawLabel, stack, body] = line.match(/^([^|]*)\|([^|]*)\|(.*)$/) || [];
+  if (!body) throw new Error(`書き方が違います: ${line}`);
   const [, only, mark, label] = rawLabel.match(/^(?:\[(.+)\])?([~?]?)(.*)$/);
   const valuesOf = spec => {
+    if (!ranks) return [toValue(spec)];
     const [, literal, index, factor] = spec.match(/^(?:#(.+)|(\d+)(?:\*([\d.]+))?)$/) || [];
     if (!literal && index === undefined) throw new Error(`書き方が違います: ${spec}`);
     const all = ranks.map(values => toValue(literal ?? values[index], Number(factor || 1)));
     return all.every(v => JSON.stringify(v) === JSON.stringify(all[0])) ? [all[0]] : all;
   };
   const buffs = body.split(' ').map(token => {
-    const [, to, from, per, value, max, who] = token.match(/^([+\w.]+)(?:<(\w+)(\/1000)?)?=(.+?)(?:,max=(.+?))?(?:@(team|others))?$/) || [];
+    const [, hit, to, from, over, per, value, max, maxOf, who, whose] = token.match(
+      /^(?:\{(.+?)\})?([+\w.]+)(?:<([a-z]+\d*)(?:>([\d.]+%?))?(?:\/(\d+))?)?=(.+?)(?:,max=(.+?)(?:\*(b?atk))?)?(?:@(team|others)(?::([-\w,]+))?)?$/) || [];
     if (!to) throw new Error(`書き方が違います: ${token}`);
     return {
-      to, v: valuesOf(value), ...(from && { from }), ...(per && { per: 1000 }), ...(max && { max: valuesOf(max) }), ...(who && { who }),
+      ...(hit && { hit }), to, ...(value[0] === '&' ? byLevel(value) : { v: valuesOf(value) }),
+      ...(from && { from }), ...(over && { over: toValue(over) }), ...(per && { per: Number(per) }),
+      ...(max && { max: max[0] === '&' ? byLevel(max).v : valuesOf(max) }), ...(maxOf && { maxOf }),
+      ...(who && { who }), ...(whose && { whose: whose.split(',') }),
     };
   });
   const tiers = Math.max(...buffs.flatMap(b => b.v.map(v => (Array.isArray(v) ? v.length : 1))));
@@ -339,4 +348,4 @@ function parseLine(line, ranks) {
   };
 }
 
-module.exports = { WEAPONS, NO_EFFECT, SETS, parseLine };
+module.exports = { WEAPONS, NO_EFFECT, SETS, parseLine, toValue };
