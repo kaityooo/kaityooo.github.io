@@ -631,7 +631,7 @@ a.material-card:focus-visible { outline: 2px solid var(--gold-light); outline-of
   background: var(--bg-input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8a8a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center / 18px no-repeat;
 }
 .dmg-select option, .dmg-select optgroup { background: var(--bg-hover); color: var(--text-primary); }
-.dmg-input:focus-visible, .dmg-reset:focus-visible, .dmg-char__image:focus-visible, summary.section-title:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.dmg-input:focus-visible, .dmg-reset:focus-visible, .dmg-char__image:focus-visible, summary.section-title:focus-visible, .dmg-mate__body > summary:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
 .dmg-check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 0.86rem; line-height: 1.5; cursor: pointer; }
 .dmg-check input { flex-shrink: 0; width: 22px; height: 22px; accent-color: var(--gold); }
 .dmg-effects__title { margin: 18px 0 6px; font-size: 0.8rem; font-weight: 700; color: var(--text-gold-light); }
@@ -647,6 +647,15 @@ label.dmg-effect { cursor: pointer; }
 .dmg-effect__note { color: var(--text-gold-light); }
 .dmg-effect__source { margin-left: 8px; font-size: 0.72rem; color: var(--text-secondary); }
 .dmg-effect-lists .dmg-hint, .dmg-totals { margin: 12px 0 0; }
+.dmg-mate + .dmg-mate { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-light); }
+.dmg-mate__body { margin-top: 6px; }
+.dmg-mate__body > summary { display: flex; align-items: center; min-height: 44px; font-size: 0.86rem; font-weight: 700; color: var(--text-gold-light); cursor: pointer; list-style: none; }
+.dmg-mate__body > summary::-webkit-details-marker { display: none; }
+.dmg-mate__body > summary::after { content: '＋'; margin-left: auto; color: var(--text-secondary); }
+.dmg-mate__body[open] > summary::after { content: '－'; }
+.dmg-mate__count { margin-left: 8px; font-size: 0.76rem; font-weight: 500; color: var(--text-secondary); }
+.dmg-mate .dmg-effects { margin-top: 12px; }
+.dmg-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--border-medium); border-radius: 4px; font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap; }
 .dmg-reset { min-height: 40px; margin-top: 10px; border: 0; background: none; color: var(--text-secondary); font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; }
 .dmg-reset:hover { color: var(--text-primary); }
 details.dmg-panel > summary { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; cursor: pointer; list-style: none; }

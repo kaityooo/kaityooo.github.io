@@ -14,7 +14,7 @@
  *                （HP から攻撃力など。HP がバフで増えた分だけを足す）
  *   効果       … 対象=値、または 対象<もとの能力値=値,max=上限
  *     値       … 0 は武器の説明文の {0}（精錬ランクで変わる）、#20% はそのままの値
- *     @team    … チーム全員に効く（本人を含む）。@others はほかのキャラだけに効く（今は計算に使わない）
+ *     @team    … チーム全員に効く（本人を含む）。@others はほかのキャラだけに効く
  *
  * 対象:
  *   atk hp def（基礎値に対する%） fatk（攻撃力の実数） em cr cd er
@@ -22,7 +22,8 @@
  *   na ca pa sk bu（通常攻撃、重撃、落下攻撃、元素スキル、元素爆発のダメージ）
  *   cr.○ cd.○（その種類や元素だけの会心） +○（その種類のダメージに足す実数。+all はすべて） res.○（敵の耐性ダウン）
  *   vaporize melt aggravate spread overloaded electrocharged superconduct swirl bloom hyperbloom burgeon burning（反応）
- *   lunar lc lb lcr（月反応、月感電、月開花、月結晶） stellar sc ss（星反応、星電導、星拡散） … まだ計算に使わない
+ *   lunar lc lb lcr（月反応、月感電、月開花、月結晶） stellar sc ss（星反応、星電導、星拡散）
+ *   wearer（装備したキャラの元素） field（効果を受けるキャラの元素。装備したキャラと同じ元素なら足さない）
  *   もとの能力値の erx は100%を超えた分の元素チャージ効率、hp40 は40000を超えた分のHP
  *   mul（同じ装備の、これより前に書いた条件付きの効果をまとめて何倍かにする）
  *
@@ -244,7 +245,7 @@ const SETS = {
   empyreansojourn: { 4: ['||sk=#25% bu=#25%'] },
   scarletproof: { 4: ['星拡散の後|1|cr=#16% ss=#40%'] },
   heartofthefurnace: { 4: ['星反応の後|1|atk=#12% stellar=#50%@team'] },
-  celestialgift: { 4: ['天光の導き|1|own=#20%@team', '~魔導秘儀|1|mul=#2'] },
+  celestialgift: { 4: ['天光の導き|1|wearer=#20%@team', '~魔導秘儀|1|wearer=#20%@team field=#40%@team'] },
   disenchantmentindeepshadow: { 4: ['||superconduct=#80% sc=#40%', '超電導・星電導の影響を受けた敵|1|cr=#16%'] },
   aubadeofmorningstarandmoon: { 4: ['待機中|1|lunar=#20%', '~月兆・満照|1|lunar=#40%'] },
   adaycarvedfromrisingwinds: { 4: ['風と牧歌の寵愛|1|atk=#25%', '~魔女の課題をクリア|1|cr=#20%'] },
@@ -286,7 +287,7 @@ const SETS = {
   crimsonwitchofflames: { 4: ['||overloaded=#40% burning=#40% burgeon=#40% vaporize=#15% melt=#15%', '元素スキルの後|3|pyro=#7.5%'] },
   noblesseoblige: { 2: ['||bu=#20%'], 4: ['元素爆発の後|1|atk=#20%@team'] },
   bloodstainedchivalry: { 4: ['~敵を倒した後|1|ca=#50%'] },
-  archaicpetra: { 4: ['結晶の欠片を獲得した後|1|converted=#35%@others'] },
+  archaicpetra: { 4: ['結晶の欠片を獲得した後|1|conv=#35%@others'] },
   retracingbolide: { 4: ['シールド状態|1|na=#40% ca=#40%'] },
   resolutionofsojourner: { 4: ['||cr.ca=#30%'] },
   braveheart: { 4: ['HPが50%以上の敵|1|dmg=#30%'] },
