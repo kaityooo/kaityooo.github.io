@@ -197,7 +197,7 @@ const DamageGear = (() => {
     const sum  = (own, ...keys) => mine.reduce((all, b) => all + (b.to === own ? b.value : 0),
       keys.reduce((all, key) => all + (add[key] || 0), 0));
     return {
-      bonus:      sum('dmg', 'dmg', kind, ...(kind === 'phys' ? [] : ['el']), ...(isOwn ? ['own'] : []), ...(isConverted ? ['conv'] : []), ...(category ? [category] : [])),
+      bonus:      sum('dmg', 'dmg', kind, ...(kind === 'phys' ? [] : ['el']), ...(isOwn ? ['own'] : []), ...(isConverted ? ['conv'] : []), ...(category ? [category] : []), ...(category === 'na' && kind !== 'phys' ? ['na.el'] : [])),
       critRate:   sum('cr', `cr.${kind}`, `cr.${category}`),
       critDamage: sum('cd', `cd.${kind}`, `cd.${category}`),
       flat:       sum('+', '+all', `+${category}`, `+${kind}`),
@@ -223,7 +223,7 @@ const DamageGear = (() => {
       multiplier: mine.filter(b => b.to === 'x').reduce((all, b) => all * (1 + b.value), 1)
         * kinds.reduce((all, kind) => all * (1 + (add[`x.${kind}`] || 0)), 1),
       baseBonus:  sum(null, ...each('base.')),
-      bonus:      sum('dmg', ...kinds),
+      bonus:      sum('dmg', ...kinds, 'react'),
       flat:       sum('+', ...(type ? each('+').filter(key => key !== '+ss') : each('+'))), // 星拡散の固定値（夢見月瑞希）は、反応そのもののダメージだけに足す
       up:         sum(null, ...each('up.')),
       atk:        sum('fatk'),
