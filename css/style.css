@@ -156,6 +156,7 @@ button { cursor: pointer; font-family: inherit; }
   border: 2px solid var(--border-light); border-top-color: var(--gold);
   border-radius: 50%; animation: spin 0.7s linear infinite;
 }
+@keyframes sheetIn { from { transform: translateY(100%); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* エラー */
@@ -207,6 +208,10 @@ button { cursor: pointer; font-family: inherit; }
 .filter-btn--rarity { font-size: 0.72rem; letter-spacing: -0.5px; }
 .filter-btn--rarity-5.is-active { background: rgba(200,168,64,0.14); border-color: var(--star5); color: var(--star5); font-weight: 700; }
 .filter-btn--rarity-4.is-active { background: rgba(153,102,204,0.14); border-color: var(--star4); color: var(--star4); font-weight: 700; }
+
+/* スマホで下から開く絞り込み（js/list-common.js）。PCでは枠だけ消して、中のボタンを今までどおり並べる */
+.filter-top, .filter-panel, .filter-panel__body { display: contents; }
+.filter-open, .filter-chips, .filter-backdrop, .filter-panel__head, .filter-panel__foot { display: none; }
 
 /* ============================================================
    9. キャラクターグリッド
@@ -264,7 +269,8 @@ button { cursor: pointer; font-family: inherit; }
 .char-card__body { padding: 9px 11px 11px; }
 .char-card__name { font-size: 0.85rem; font-weight: 700; color: var(--text-primary); line-height: 1.45; overflow-wrap: anywhere; margin-bottom: 4px; }
 .char-card__meta { display: flex; align-items: center; justify-content: space-between; }
-.char-card__element-text { font-size: 0.7rem; color: var(--el-color, var(--text-secondary)); }
+.char-card__element-text { font-size: 0.7rem; color: var(--el-color, var(--text-secondary)); white-space: nowrap; }
+.char-card__element-text img { display: inline-block; }
 .char-card__stars { font-size: 0.68rem; letter-spacing: -0.5px; color: var(--gold); }
 .char-card[data-rarity="4"] .char-card__stars { color: var(--star4); }
 
@@ -283,6 +289,7 @@ button { cursor: pointer; font-family: inherit; }
 /* ============================================================
    12. ヒーローカード（詳細上部）
    ============================================================ */
+.section-tabs { display: none; } /* スマホだけに表示する */
 .char-hero-card {
   background: var(--bg-card); border: 1px solid var(--border-faint);
   border-radius: var(--radius-xl); overflow: hidden;
@@ -333,6 +340,7 @@ button { cursor: pointer; font-family: inherit; }
 .stat-cell--special:hover { background: var(--gold-bg-h); }
 .stat-cell__label { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
 .stat-cell__value { font-size: 1.3rem; font-weight: 700; color: var(--bo); line-height: 1; font-feature-settings: "tnum"; }
+.stat-cell__value--text { font-size: 0.95rem; }
 .stat-cell__unit { font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px; }
 
 /* ============================================================
@@ -584,14 +592,124 @@ button { cursor: pointer; font-family: inherit; }
 
 @media (max-width: 600px) {
   .site-main { padding: 20px 14px; }
-  .header-inner { padding: 8px 14px; height: auto; flex-wrap: wrap; gap: 4px 24px; }
-  .header-nav { width: 100%; margin-left: -10px; overflow-x: auto; }
-  .header-nav .nav-link { padding: 5px 10px; white-space: nowrap; }
-  .char-hero-card__inner { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
-  .char-portrait { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: start; }
-  .char-info__name-ja { font-size: 1.35rem; }
+  .page-heading { margin-bottom: 12px; }
+  .page-heading__sub { display: none; }
+
+  /* メニューは画面の下に固定する。その分、上の見出しは固定せずに一緒に流す
+     （backdrop-filter が残っていると、中のメニューを画面の下に固定できない） */
+  .site-header { position: static; background: var(--bg-root); backdrop-filter: none; }
+  .header-inner { padding: 0 14px; height: 48px; }
+  .site-wrapper { padding-bottom: calc(57px + env(safe-area-inset-bottom)); }
+  .header-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; gap: 0;
+    background: var(--bg-base); border-top: 1px solid var(--border-light);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .header-nav .nav-link {
+    flex: 1; height: 56px; padding: 0; border-radius: 0; font-size: 0.72rem; white-space: nowrap;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .header-nav .nav-link:hover { background: none; }
+  .header-nav .nav-link.active { font-weight: 700; }
+  .header-nav .nav-link::before {
+    content: ''; width: 24px; height: 24px; background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+  }
+  .nav-link[href="index.html"]     { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7'/%3E%3C/svg%3E"); }
+  .nav-link[href="weapons.html"]   { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4l-1 5-9.500 9.500-4-4L15 5zM4 13l7 7M7.500 16.500L4 20'/%3E%3C/svg%3E"); }
+  .nav-link[href="artifacts.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c2 3 2 5 0 8-2-3-2-5 0-8zM12 11c3-3 6-3 8-1-1 3-4 4-8 1zM12 11c-3-3-6-3-8-1 1 3 4 4 8 1zM12 11v10'/%3E%3C/svg%3E"); }
+  .nav-link[href="materials.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11'/%3E%3C/svg%3E"); }
+
+  /* 一覧の絞り込み: 検索欄と「絞り込み」ボタンだけを出し、中身は下から開く */
+  .filter-bar:not(.day-bar) { display: block; margin-bottom: 12px; padding: 0; background: none; border: 0; }
+  .filter-top { display: flex; gap: 8px; }
+  .filter-top .item-search { flex: 1; min-width: 0; max-width: none; height: 44px; }
+  .filter-open {
+    display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; white-space: nowrap;
+    border: 1px solid var(--border-light); border-radius: var(--radius-pill);
+    background: var(--bg-surface); color: var(--text-primary); font-size: 0.86rem; font-weight: 500;
+  }
+  .filter-open__count {
+    min-width: 20px; border-radius: var(--radius-pill); background: var(--gold); color: var(--bg-root);
+    font-size: 0.72rem; font-weight: 700; line-height: 20px; text-align: center;
+  }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .filter-chips:empty { display: none; }
+  .filter-chip {
+    min-height: 36px; padding: 0 14px; border: 1px solid var(--border-gold); border-radius: var(--radius-pill);
+    background: var(--gold-bg); color: var(--text-gold-light); font-size: 0.8rem;
+  }
+
+  .is-filter-open { overflow: hidden; }
+  .is-filter-open .filter-backdrop { display: block; position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.6); touch-action: none; }
+  .filter-panel {
+    display: none; flex-direction: column; position: fixed; left: 0; right: 0; bottom: 0; z-index: 301; max-height: 85vh;
+    background: var(--bg-hover); border-top: 1px solid var(--border-gold); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding-bottom: env(safe-area-inset-bottom); outline: none;
+  }
+  .is-filter-open .filter-panel { display: flex; animation: sheetIn 0.2s ease-out; }
+  .filter-panel::before { content: ''; position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: var(--radius-pill); background: var(--border-medium); }
+  .filter-panel__head { display: flex; align-items: center; justify-content: space-between; padding: 14px 6px 0 16px; font-size: 0.95rem; font-weight: 700; touch-action: none; }
+  .filter-panel__close { width: 44px; height: 44px; border: 0; background: transparent; color: var(--text-secondary); font-size: 1.2rem; line-height: 1; }
+  .filter-panel__body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 16px 12px; overflow-y: auto; overscroll-behavior: contain; }
+  .filter-panel__body .filter-bar__label { width: 100%; margin: 4px 0 0; font-size: 0.8rem; color: var(--text-secondary); letter-spacing: 0; }
+  .filter-panel__body .filter-btn { min-height: 40px; padding: 0 14px; font-size: 0.86rem; }
+  .filter-panel__body > .filter-bar__line:first-child { display: none; }
+  .filter-panel__body > .item-filter-row:first-child { border-top: 0; padding-top: 0; }
+  .filter-panel__foot { display: flex; gap: 10px; padding: 12px 16px 14px; border-top: 1px solid var(--border-faint); }
+  .filter-panel__foot button { height: 48px; border: 1px solid var(--border-medium); border-radius: var(--radius-md); background: transparent; color: var(--text-primary); font-size: 0.92rem; font-weight: 700; }
+  .filter-panel__reset { width: 110px; }
+  .filter-panel__foot .filter-panel__reset:disabled { opacity: 0.4; }
+  .filter-panel__foot .filter-panel__done { flex: 1; background: var(--gold); border-color: var(--gold); color: var(--bg-root); }
+
+  /* 一覧のカード */
   .character-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .char-card__stars { font-size: 0.6rem; }
+
+  /* 詳細ページ: 画像と名前を横に並べ、枠の重なりを減らして文章の幅を広げる */
+  .back-btn { min-height: 40px; margin-bottom: 12px; }
+  .char-detail-layout { gap: 24px; }
+  .char-hero-card__inner { grid-template-columns: 112px 1fr; gap: 16px; padding: 14px; }
+  .char-portrait { gap: 6px; }
+  .char-portrait .char-rarity { font-size: 0.85rem; }
+  .char-info { gap: 8px; padding-top: 0; min-width: 0; }
+  .char-info__name-ja { font-size: 1.35rem; }
+  .char-info__description { padding-left: 10px; line-height: 1.7; }
+  .stats-section, .talents-section, .passives-section, .constellations-section { padding: 0; background: none; border: 0; border-radius: 0; }
+  .section-title { margin-bottom: 12px; }
+  .upgrade-toggle { padding: 14px 16px; }
+
+  .section-tabs {
+    display: flex; position: sticky; top: 0; z-index: 150; margin: -12px -14px -8px; padding: 0 6px;
+    background: var(--bg-root); border-bottom: 1px solid var(--border-light);
+  }
+  .section-tab {
+    flex: 1; min-height: 46px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    background: none; color: var(--text-secondary); font-size: 0.86rem; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .section-tab.is-active { color: var(--text-gold-light); font-weight: 700; border-bottom-color: var(--gold); }
+  .section-tab:focus-visible { outline: 2px solid var(--gold-light); outline-offset: -3px; }
+  .section-tabs ~ div { scroll-margin-top: 62px; }
+
+  .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .item-stats { grid-template-columns: repeat(2, 1fr); }
+  .stat-cell { padding: 10px 4px; }
+  .stat-cell__label { margin-bottom: 4px; font-size: 0.7rem; color: var(--text-secondary); letter-spacing: 0; }
+  .stat-cell__value { font-size: 1.1rem; }
+  .stat-cell__value--text { font-size: 0.8rem; line-height: 1.375; }
+  .stat-cell__unit { font-size: 0.8rem; margin-top: 2px; }
+
+  .talent-card__header { padding: 12px 14px; }
+  .talent-card__body, .passive-card { padding: 14px; }
+  .constellation-card { padding: 14px; gap: 10px; }
+  /* 指でつかみやすいように、見た目の線は細いまま、つまみと押せる範囲を大きくする */
+  .level-slider { height: 40px; background-size: 100% 4px; background-position: center; background-repeat: no-repeat; }
+  .level-slider::-webkit-slider-thumb { width: 26px; height: 26px; }
+  .level-slider::-moz-range-thumb { width: 22px; height: 22px; }
+  .talent-level-control { padding: 4px 14px; }
+  .multiplier-table td.is-long { min-width: 96px; white-space: normal; }
   .multiplier-table th, .multiplier-table td { padding: 6px 7px; font-size: 0.7rem; }
   .multiplier-table th:first-child, .multiplier-table td:first-child { width: 120px; min-width: 120px; max-width: 120px; padding-left: 10px; white-space: normal; }
   .passives-grid, .constellation-list { grid-template-columns: 1fr; }

@@ -24,6 +24,7 @@ const Tooltip = (() => {
   let current = null; // 解説を開いている言葉
   let pinned  = false; // クリックで開いたか（マウスを乗せただけなら false）
   let timer;
+  let swipe;          // スワイプで閉じる動き（js/swipe-close.js）
   const entries = new WeakMap(); // 言葉の要素 → 解説
 
   /** 中黒の表記ゆれ（· と ・）をそろえる。文字数は変えない */
@@ -107,7 +108,7 @@ const Tooltip = (() => {
 
   function open(el, pin) {
     clearTimeout(timer);
-    resetSwipe();
+    swipe.reset();
     pinned = pin || (pinned && el === current);
     if (el === current) return;
     current?.setAttribute('aria-expanded', 'false');
@@ -130,7 +131,7 @@ const Tooltip = (() => {
     current = null;
     pinned  = false;
     panel.hidden = true;
-    resetSwipe();
+    swipe.reset();
     if (returnFocus) el.focus({ preventScroll: true });
   }
 
@@ -153,68 +154,6 @@ const Tooltip = (() => {
     panel.style.top  = `${(above ? top - 8 - height : bottom + 8) + scrollY}px`;
   }
 
-  /* ── 下にスワイプして閉じる（スマホ） ── */
-
-  const FIRST_LINE     = 30;  // 見出しのすぐ下、本文1行目あたりまでは、本文の位置に関係なくスワイプで閉じる
-  const CLOSE_DISTANCE = 60;  // これより長く動かしたら閉じる（px）
-  const CLOSE_SPEED    = 0.3; // 短くても、これより速くはらったら閉じる（px/ミリ秒）
-  const SLIDE_TIME     = 180;
-  let swipe = null; // { x, y, time, fromTop, state: 'wait' | 'drag' | 'scroll', distance }
-  let slideTimer;
-
-  function resetSwipe() {
-    clearTimeout(slideTimer);
-    swipe = null;
-    panel.style.transition = panel.style.transform = '';
-  }
-
-  function slideTo(transform, then) {
-    panel.style.transition = `transform ${SLIDE_TIME}ms ease-out`;
-    panel.style.transform  = transform;
-    slideTimer = setTimeout(then, SLIDE_TIME);
-  }
-
-  function initSwipe() {
-    const head = panel.querySelector('.term-panel__head');
-    const text = panel.querySelector('.term-panel__text');
-
-    panel.addEventListener('touchstart', e => {
-      resetSwipe();
-      if (!SHEET.matches || e.touches.length !== 1) return;
-      const { clientX: x, clientY: y } = e.touches[0];
-      const fromTop = y < head.getBoundingClientRect().bottom + FIRST_LINE;
-      swipe = { x, y, time: e.timeStamp, fromTop, state: 'wait', distance: 0 };
-    }, { passive: true });
-
-    panel.addEventListener('touchmove', e => {
-      if (!swipe) return;
-      const dx = e.touches[0].clientX - swipe.x;
-      const dy = e.touches[0].clientY - swipe.y;
-      if (swipe.state === 'wait' && (dx || dy)) {
-        // 本文の途中では普通にスクロールし、一番上まで戻っているときだけ閉じる操作にする
-        const canClose = swipe.fromTop || text.scrollTop <= 0;
-        swipe.state = canClose && dy > 0 && dy >= Math.abs(dx) ? 'drag' : 'scroll';
-      }
-      if (swipe.state !== 'drag') return;
-      if (e.cancelable) e.preventDefault();
-      swipe.distance = Math.max(0, dy);
-      panel.style.transform = `translateY(${swipe.distance}px)`;
-    }, { passive: false });
-
-    panel.addEventListener('touchend', e => {
-      if (swipe?.state !== 'drag') { swipe = null; return; }
-      const { distance, time } = swipe;
-      const speed = distance / Math.max(1, e.timeStamp - time);
-      swipe = null;
-      if (distance > CLOSE_DISTANCE || (distance > 15 && speed > CLOSE_SPEED)) slideTo('translateY(100%)', () => close());
-      else slideTo('translateY(0)', resetSwipe);
-    });
-    panel.addEventListener('touchcancel', () => {
-      if (swipe?.state === 'drag') slideTo('translateY(0)', resetSwipe);
-      swipe = null;
-    });
-  }
-
   function init() {
     panel = document.createElement('div');
     panel.className = 'term-panel';
@@ -229,7 +168,13 @@ const Tooltip = (() => {
       </div>
       <div class="term-panel__text" tabindex="0"></div>`;
     document.body.append(panel);
-    initSwipe();
+    swipe = initSwipeClose(panel, {
+      sheet: SHEET,
+      head: panel.querySelector('.term-panel__head'),
+      scroller: panel.querySelector('.term-panel__text'),
+      headExtra: 30, // 見出しのすぐ下、本文1行目あたりまでは、本文の位置に関係なくスワイプで閉じる
+      onClose: () => close(),
+    });
 
     const termOf = e => e.target.closest?.('.term');
 

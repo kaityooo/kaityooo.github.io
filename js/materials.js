@@ -98,7 +98,7 @@ function initAllList(data) {
   initItemList({
     items,
     noun: '素材',
-    searchLabel: '素材・キャラ・武器の名前で検索',
+    searchLabel: '素材・キャラ・武器名で検索',
     filters: [
       { key: 'kind',   label: '種類', options: MATERIAL_KINDS.map(k => ({ value: k.value, label: k.name })) },
       { key: 'region', label: '地域', options: REGIONS.map(r => ({ value: r, label: r })) },
