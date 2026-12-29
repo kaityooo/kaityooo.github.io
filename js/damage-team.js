@@ -120,12 +120,23 @@ function teamGear({ char, data, input, mates }, polestar) {
 /** チームの月兆キャラの人数 */
 const moonsigns = ({ data, mates }) => [{ data }, ...mates].filter(m => m.data.moonsign).length;
 
-/** 仲間を選んでいれば、「月兆・満照」が条件の効果の最初の段階を人数から決める */
-function withMoonsign(effect, { data, mates }) {
-  if (!mates.length || !effect.label?.includes('満照') || effect.gear === 'team') return effect;
-  const level = Math.min(2, moonsigns({ data, mates }));
-  if (effect.max === 1) return { ...effect, first: level > 1 ? 1 : 0 };
-  return effect.label.includes('初照') ? { ...effect, first: Math.min(effect.max, level) } : effect;
+/** 仲間を選んでいれば、月兆の段階や「氷・風元素のキャラの数」のような人数が条件の効果を、チームに合わせた段階から始める */
+function withTeamCount(effect, { char, data, mates }) {
+  const { label = '', max, mate, shown } = effect;
+  if (!mates.length || shown || effect.gear === 'team') return effect;
+  const first = level => ({ ...effect, first: Math.min(max, level) });
+  if (label.includes('満照')) {
+    const level = Math.min(2, moonsigns({ data, mates }));
+    if (max === 1) return first(level - 1 > 0 ? 1 : 0);
+    if (label.includes('初照')) return first(level);
+  }
+  const wearer   = mate?.char || char;
+  const team     = [char, ...mates.map(m => m.char)];
+  const [, names, kind] = label.match(/([炎水風雷草氷岩](?:・[炎水風雷草氷岩])*)元素の(キャラ|仲間)の数/) || [];
+  if (names) return first(team.filter(c => names.includes(ELEMENT_NAMES[c.element]) && ((kind === 'キャラ' && !label.includes('以外')) || c !== wearer)).length);
+  if (label.startsWith('チームの元素タイプの種類')) return first(new Set(team.map(c => c.element)).size);
+  if (label.startsWith('元素が違う仲間')) return first(team.filter(c => c.element !== wearer.element).length);
+  return effect;
 }
 
 /* ── 画面 ── */

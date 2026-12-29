@@ -225,8 +225,11 @@ const DamageGear = (() => {
   const percent = v => `${Number((v * 100).toFixed(3))}%`;
   const signed  = text => (text.startsWith('-') ? text : `+${text}`);
 
-  /** @returns {string} 段階によっては何も上がらない効果は、空の文字列 */
-  function describe(buff, rank, count) {
+  /**
+   * @param {string} [owner] - 仲間の効果なら、その仲間の名前
+   * @returns {string} 段階によっては何も上がらない効果は、空の文字列
+   */
+  function describe(buff, rank, count, owner) {
     const { to, from, per, over, target } = buff;
     const value = valueOf(buff, rank, count);
     if (!value) return '';
@@ -240,7 +243,7 @@ const DamageGear = (() => {
     /** 「攻撃力100ごとに+0.7%（最大14%）」のように、もとの能力値から決まる量 */
     const sourceText = () => {
       const threshold = over && (from === 'er' ? percent(over) : over);
-      const source = SOURCE_NAMES[from] + (over ? `の${threshold}を超えた分` : '');
+      const source = (owner && from !== 'cost' ? `${owner}の` : '') + SOURCE_NAMES[from] + (over ? `の${threshold}を超えた分` : '');
       const isTier = Array.isArray(pick(buff.v, rank));
       const max    = buff.max && pick(buff.max, rank) * (isTier ? 1 : count);
       const limit  = max ? `（最大${buff.maxOf ? `${SOURCE_NAMES[buff.maxOf]}の${percent(max)}` : amount(max)}）` : '';

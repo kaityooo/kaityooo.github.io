@@ -291,7 +291,7 @@ function updateGear() {
   findSpecials([...own, ...mates]);
   const star = polestarOf();
   const all  = [...own, ...mates, teamGear(current, star !== null && star >= 0 && DamageCore.polestar(star))];
-  current.effects = DamageGear.effectsOf(all, char, hits, usefulCheck(own, hits)).map(e => withMoonsign(e, current));
+  current.effects = DamageGear.effectsOf(all, char, hits, usefulCheck(own, hits)).map(e => withTeamCount(e, current));
   const sources = current.effects.filter(e => !e.mate).flatMap(e => e.buffs.map(DamageGear.sourceStat));
   current.gearUses = stat => sources.includes(stat);
 }
@@ -360,8 +360,8 @@ function stepNames({ label, max, step = 1 }) {
 }
 
 const effectText = effect => effect.buffs
-  .map(b => DamageGear.describe(b, b.lv ? effect.mate?.levels[b.lv] || levelOf(b.lv) : rankOf(effect), (effect.label && countOf(effect)) || effect.max || 1))
-  .filter(Boolean).join('、');
+  .map(b => DamageGear.describe(b, b.lv ? effect.mate?.levels[b.lv] || levelOf(b.lv) : rankOf(effect), (effect.label && countOf(effect)) || effect.max || 1, effect.mate?.char.name))
+  .filter(Boolean).join('、') || '今の設定では上がりません';
 
 function effectRow(effect) {
   const source = effect.src ? `<span class="dmg-effect__source">${effect.src}</span>` : '';
