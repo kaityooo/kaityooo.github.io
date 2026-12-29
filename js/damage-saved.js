@@ -1,7 +1,7 @@
 /**
  * damage-saved.js — ダメージ計算ページの、チームの保存と比較（js/damage.js の後に読み込む）
  * ============================================================
- * チーム1つには、4人それぞれのダメージ計算の入力（レベル、武器、聖遺物、効果のオンオフなど）、仲間としての設定、敵を保存する。
+ * チーム1つには、4人それぞれのダメージ計算の入力（レベル、武器、聖遺物、効果のオンオフなど）、仲間としての設定、敵、ローテーションを保存する。
  * 開くと、その内容を1人ずつの保存場所（gw_damage_{id} など）に書き戻す。聖遺物は、登録したものの id だけを持つ。
  * 比べるときは、書き戻さずに、保存した内容から4人分のダメージを計算する。
  * ============================================================
@@ -36,6 +36,7 @@ const SavedTeams = (() => {
     };
     return JSON.parse(JSON.stringify({
       members, foe, builds: Object.fromEntries(members.map(id => [id, buildOf(id)])), mates: Object.fromEntries(members.map(id => [id, load(mateKey(id))])),
+      rotation: DamageRotation.saved(members),
     }));
   }
 
@@ -43,7 +44,7 @@ const SavedTeams = (() => {
   function isSame(a, b) {
     const sorted = value => (value && typeof value === 'object' && !Array.isArray(value)
       ? Object.fromEntries(Object.keys(value).sort().map(key => [key, sorted(value[key])])) : value);
-    return [t => [...t.members].sort(), t => t.foe, t => t.builds, t => t.mates].every(part => JSON.stringify(sorted(part(a))) === JSON.stringify(sorted(part(b))));
+    return [t => [...t.members].sort(), t => t.foe, t => t.builds, t => t.mates, t => t.rotation || null].every(part => JSON.stringify(sorted(part(a))) === JSON.stringify(sorted(part(b))));
   }
 
   /** キャラごとの保存場所の代わりに、チームの内容から読む関数。viewed は、ダメージを出すキャラ */
@@ -81,7 +82,7 @@ const SavedTeams = (() => {
   /** 書き換える前の内容を取っておいてから、チームの内容を1人ずつの保存場所に書く */
   async function openTeam(team) {
     const values = {
-      gw_damage_enemy: team.foe, [OPEN]: team.id,
+      gw_damage_enemy: team.foe, [OPEN]: team.id, ...(team.rotation && { [DamageRotation.keyOf(team.members)]: team.rotation }),
       ...Object.fromEntries(team.members.flatMap(id => [[`gw_damage_${id}`, team.builds[id] && inputOf(team, id)], [mateKey(id), team.mates[id]]])),
     };
     // 先頭のキャラは、仲間を覚えておくために必ず書く
@@ -100,20 +101,7 @@ const SavedTeams = (() => {
   /** チームの1人のダメージと能力値 */
   async function resultOf(team, id) {
     const page = await openCharacter(id, readerOf(team, id));
-    return tryPage(page, () => {
-      const { hits, specials, reactions } = calculate();
-      const row = (key, group, label, element, damage) => ({
-        key, group, label, element, ...(typeof damage === 'number' ? { average: damage, crit: damage } : { average: damage.average, crit: damage.crit }),
-      });
-      return {
-        id, sheet: page.sheet,
-        rows: [
-          ...hits.map((h, i) => row(`h${i}`, TYPE_NAMES[h.type], h.label, h.element, h.damage)),
-          ...specials.map(s => row(`s${s.label}`, '月反応・星反応のダメージ', s.label, s.element, s.damage)),
-          ...reactions.map(r => row(`r${r.id}`, '反応だけのダメージ', r.name, r.element, r.damage)),
-        ],
-      };
-    });
+    return tryPage(page, () => ({ id, sheet: page.sheet, rows: DamageRotation.attacks() }));
   }
   async function resultsOf(team) {
     const members = team.members.filter(id => characters.some(c => c.id === id));
@@ -241,18 +229,20 @@ const SavedTeams = (() => {
   /* ── 画面: 比較 ── */
   async function compare(list) {
     const { body } = ArtifactUI.openPanel('チームを比べる', '<div class="loading-state"><div class="spinner"></div><p>計算しています...</p></div>');
-    let results;
+    let results, rotations;
     try {
-      results = await Promise.all(list.map(resultsOf));
+      [results, rotations] = await Promise.all([Promise.all(list.map(resultsOf)), Promise.all(list.map(DamageRotation.totalOf))]);
     } catch (e) {
       console.error('[damage-saved.js]', e);
       body.innerHTML = '<p class="relic-form__error" role="alert">データを読み込めませんでした。電波の状態を確かめて、もう一度試してください。</p>';
       return;
     }
     let kind = 'average';
-    // 代表の攻撃。前に選んだものが無ければ、先頭のキャラの一番強い攻撃
+    // 代表のダメージ。前に選んだものが無ければ、全部にローテーションがあればその合計、無ければ先頭のキャラの一番強い攻撃
+    const TOTAL = 'total', SPEED = 'speed';
     const picks = list.map((team, i) => {
-      const { char, key } = team.pick || {};
+      const { char, key } = team.pick || (rotations.every(Boolean) ? { char: '', key: TOTAL } : {});
+      if (char === '' && rotations[i]) return { char, key };
       if (results[i][char]?.rows.some(r => r.key === key)) return { char, key };
       const id = Object.keys(results[i])[0];
       return { char: id, key: strongest(results[i][id].rows).key };
@@ -261,20 +251,27 @@ const SavedTeams = (() => {
     const shared = [...new Set(list.flatMap(t => t.members))].filter(id => count(id) > 1);
     let focus = shared[0];
 
-    const rowOf  = i => results[i][picks[i].char].rows.find(r => r.key === picks[i].key);
+    /** 選んだ攻撃か、ローテーションのダメージ */
+    function valueOf(i) {
+      const { char, key } = picks[i];
+      if (char) return results[i][char].rows.find(r => r.key === key)[kind];
+      const { seconds } = rotations[i];
+      return rotations[i][kind] / (key === SPEED ? seconds || Infinity : 1);
+    }
     const change = (value, base) => (Math.abs(value - base) < base * 5e-4 ? '基準と同じ' : base > 0 ? `${value < base ? '−' : '+'}${Math.abs((value / base - 1) * 100).toFixed(1)}%` : '');
-    const attackOptions = i => Object.values(results[i]).map(({ id, rows }) => `<optgroup label="${nameOf(id)}">${
+    const attackOptions = i => (rotations[i] ? `<optgroup label="ローテーション">${[[TOTAL, '合計'], [SPEED, '1秒あたり']].map(([key, name]) =>
+      optionHTML(`|${key}`, `ローテーションの${name}（${rotations[i].seconds}秒）`, `${picks[i].char}|${picks[i].key}`)).join('')}</optgroup>` : '') + Object.values(results[i]).map(({ id, rows }) => `<optgroup label="${nameOf(id)}">${
       rows.map(r => optionHTML(`${id}|${r.key}`, `${r.label}（${r.group}）`, `${picks[i].char}|${picks[i].key}`)).join('')}</optgroup>`).join('');
 
     function bars() {
-      const values = list.map((_, i) => rowOf(i)[kind]);
+      const values = list.map((_, i) => valueOf(i));
       const top    = Math.max(...values, 1);
       return list.map((team, i) => `
         <div class="team-bar">
           <div class="team-bar__head"><span><b>${escape(team.name)}</b>${iconsHTML(team.members)}</span>
             <span class="team-bar__value"><b>${number(values[i])}</b><span class="opt-result__gain${values[i] < values[0] ? ' is-down' : ''}">${i ? change(values[i], values[0]) : '基準'}</span></span></div>
           <div class="team-bar__line"><span style="width:${(values[i] / top * 100).toFixed(1)}%"></span></div>
-          <label class="dmg-field"><span class="dmg-field__label">${nameOf(picks[i].char)}の攻撃</span>
+          <label class="dmg-field"><span class="dmg-field__label">${picks[i].char ? `${nameOf(picks[i].char)}の攻撃` : 'チーム全員の攻撃'}</span>
             <select class="dmg-input dmg-select" data-pick="${i}">${attackOptions(i)}</select></label>
         </div>`).join('');
     }
@@ -305,7 +302,8 @@ const SavedTeams = (() => {
       body.innerHTML = `
         <label class="dmg-field"><span class="dmg-field__label">比べる数値</span>
           <select class="dmg-input dmg-select" data-kind>${optionHTML('average', '期待値（会心率を考えた平均）', kind)}${optionHTML('crit', '会心が出たとき', kind)}</select></label>
-        <h3 class="dmg-effects__title">1ヒットのダメージ</h3>
+        <h3 class="dmg-effects__title">ダメージ</h3>
+        <p class="dmg-hint">攻撃は1ヒットのダメージです。${rotations.some(Boolean) ? '' : '「ローテーションの合計を出す」で攻撃の回数を入れておくと、チーム全体の合計でも比べられます。'}</p>
         <div class="team-bars">${bars()}</div>
         ${shared.length ? `
           <h3 class="dmg-effects__title">同じキャラの攻撃を並べる</h3>
@@ -330,5 +328,5 @@ const SavedTeams = (() => {
     render();
   }
 
-  return { open, showName, snapshot, resultsOf, saveAs, openTeam };
+  return { open, showName, snapshot, readerOf, inputOf, resultsOf, saveAs, openTeam };
 })();

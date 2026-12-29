@@ -1,13 +1,13 @@
 /**
  * damage-optimize.js — ダメージ計算ページの「聖遺物の最適化」（js/damage.js の後に読み込む）
  * ============================================================
- * 登録した聖遺物から、選んだ攻撃のダメージが一番高くなる5つを探す。武器、天賦、仲間、敵などは、ページで入力した内容を使う。
+ * 登録した聖遺物から、選んだ攻撃か、ローテーション（js/damage-rotation.js）の合計のダメージが一番高くなる5つを探す。武器、天賦、仲間、敵などは、ページで入力した内容を使う。
  * 組み合わせを探すのは js/damage-search.js（Web Worker）。ここでは、セットごとの計算の手順（program）を作って渡し、結果を並べる。
  * 結果のダメージは、ページと同じ calculate() で計算し直した値を出す。
  * ============================================================
  */
 const DamageOptimize = (() => {
-  const STATS = ['hp', 'atk', 'def', 'em', 'er', 'cr', 'cd', 'bonus']; // DamageSearch の能力値の並び
+  const STATS = ['hp', 'atk', 'def', 'em', 'er', 'cr', 'cd', 'bonus', 'phys', 'converted']; // DamageSearch の能力値の並び
   const FROM  = { ...Object.fromEntries(STATS.map((s, i) => [s, i])), hp40: DamageSearch.HP40, erx: DamageSearch.ERX, ematk: DamageSearch.EM_ATK };
   /** 攻撃1つだけのバフの並び。DamageSearch の extra と同じ */
   const PARTS = ['bonus', 'critRate', 'critDamage', 'flat', 'atk', 'defIgnore', 'defDown', 'resDown', 'reaction', 'baseBonus', 'up'];
@@ -22,14 +22,16 @@ const DamageOptimize = (() => {
 
   /* ── 計算の手順を作る ── */
   /** 選んだ攻撃と、そのダメージ。raw は、元素変化を決める前の元素 */
-  function targetOf(id) {
-    const { hits, specials, reactions } = calculate();
+  function targetOf(id, { hits, specials, reactions } = calculate()) {
     const [kind, name] = [id[0], id.slice(1)];
     if (kind === 'h') return hits[name] && { kind, ...hits[name], raw: current.data.hits[name].element };
     if (kind === 's') return specials.filter(s => s.label === name).map(s => ({ ...s, kind }))[0];
     return reactions.filter(r => r.id === name).map(r => ({ ...r, kind, raw: DamageCore.TRANSFORMATIVE.find(t => t.id === name).element }))[0];
   }
   const valueOf = (target, crit) => (!target ? 0 : typeof target.damage === 'number' ? target.damage : crit ? target.damage.crit : target.damage.average);
+
+  /** 攻撃の元素に合うダメージバフの番号 */
+  const bonusAt = element => FROM[element === current.char.element ? 'bonus' : element === 'physical' ? 'phys' : 'converted'];
 
   /** 能力値の名前を、[番号, 掛ける値] に直す。この攻撃に関係しないものは null */
   function statOf(to, target, base) {
@@ -39,7 +41,7 @@ const DamageOptimize = (() => {
     if (target.kind !== 'h' || target.react) return null;
     const { char, input } = current;
     const kind = target.element === char.element ? char.element : target.element === 'physical' ? 'phys' : input.converted;
-    return to === kind || (to === 'el' && kind !== 'phys') ? [FROM.bonus, 1] : null;
+    return to === kind || (to === 'el' && kind !== 'phys') ? [bonusAt(target.element), 1] : null;
   }
 
   /** 今の current（セットを試しているところ）で、target のダメージを出す手順を作る */
@@ -50,7 +52,6 @@ const DamageOptimize = (() => {
     const pct    = key => input[key] / 100;
     const isHit  = target.kind === 'h' && !target.react;
     const special = target.react || (target.kind === 's' && target.id);
-    const field  = target.element === char.element ? 'bonus' : target.element === 'physical' ? 'physicalBonus' : 'convertedBonus';
     const wide   = { batk: base.atk, cost };
     const op = b => ({
       from: FROM[b.from], over: b.over || 0, rate: b.value / (b.per || 1), floor: b.floor || 0,
@@ -108,7 +109,8 @@ const DamageOptimize = (() => {
     const [forWeapon, forTalents] = DamagePanel.conversions(weaponOf(), Number(input.rank), activeTalents(current));
     return {
       kind: isHit ? 'hit' : special ? 'special' : 'reaction', crit,
-      start: Float64Array.from([raw.hp, raw.atk, raw.def, raw.em, raw.er / 100, raw.critRate / 100, raw.critDamage / 100, isHit ? raw[field] / 100 : 0]),
+      start: Float64Array.from([raw.hp, raw.atk, raw.def, raw.em, raw.er / 100, raw.critRate / 100, raw.critDamage / 100, raw.bonus / 100, raw.physicalBonus / 100, raw.convertedBonus / 100]),
+      bonusAt: isHit ? bonusAt(target.element) : FROM.bonus,
       screen: [forWeapon, forTalents].map(bs => bs.map(b => [b, statOf(b.to, target, base)]).filter(([, s]) => s)
         .map(([b, [to, times]]) => ({ ...op(b), to, times }))),
       minimums, combat, gains, own, factors, extra, terms,
@@ -121,15 +123,72 @@ const DamageOptimize = (() => {
     };
   }
   /** 聖遺物1つの能力値 */
-  function vectorOf(a, target, base) {
+  function vectorOf(a, base) {
+    const { char, input } = current;
     const v = new Float64Array(STATS.length);
+    const bonus = { [char.element]: 'bonus', phys: 'phys', ...(input.converted !== char.element && { [input.converted]: 'converted' }) };
     const add = (stat, value) => {
-      const to = statOf(stat, target, base);
-      if (to) v[to[0]] += value * to[1];
+      if (['hp', 'atk', 'def'].includes(stat)) v[FROM[stat]] += value * base[stat];
+      else if (['fhp', 'fatk', 'fdef'].includes(stat)) v[FROM[stat.slice(1)]] += value;
+      else if (['em', 'er', 'cr', 'cd'].includes(stat)) v[FROM[stat]] += value;
+      else if (bonus[stat]) v[FROM[bonus[stat]]] += value;
     };
     add(a.main, DamagePanel.mainValue(a));
     a.subs.forEach(([stat, value]) => add(stat, value / (DamagePanel.FLAT_STATS.has(stat) ? 1 : 100)));
     return v;
+  }
+
+  /* ── 比べるダメージ。攻撃1つか、ローテーションの合計 ── */
+  const ROTATION = 'rotation';
+  /** @returns {object[]} { id, reaction, weight }。reaction が無ければ、ページで選んだ反応のまま */
+  const rowsOf = id => (id === ROTATION ? DamageRotation.rowsFor(current.char.id).map(({ key, reaction, count }) => ({ id: key, reaction, weight: count })) : [{ id, weight: 1 }]);
+  /** 比べる攻撃を1つずつ run(攻撃, 重み) に渡す。反応の選び方ごとに計算し直す */
+  function eachTarget(wanted, run) {
+    const rows = rowsOf(wanted);
+    [...new Set(rows.map(r => r.reaction))].forEach(reaction => {
+      const every = () => {
+        const results = calculate();
+        rows.filter(r => r.reaction === reaction).forEach(({ id, weight }) => {
+          const target = targetOf(id, results);
+          const reacts = !reaction || (target?.kind === 'h' && !target.react && reactsWith(reaction, target.element));
+          if (target && reacts) run(target, wanted === ROTATION ? weight * (target.times || 1) : 1);
+        });
+      };
+      if (reaction === undefined || reaction === current.input.reaction) every();
+      else tryPage({ ...current, input: { ...current.input, reaction } }, every);
+    });
+  }
+
+  /** 今の current での、比べるダメージ */
+  function scoreOf(want) {
+    let sum = 0;
+    eachTarget(want.target, (target, times) => { sum += valueOf(target, want.crit) * times; });
+    return sum;
+  }
+
+  /** 今の current での、比べるダメージを出す手順。倍率や固定値だけが違う攻撃は、1つの手順にまとめる */
+  function programsOf(want, minimums) {
+    const merged = new Map();
+    eachTarget(want.target, (target, times) => {
+      const p     = programOf(target, want.crit, minimums);
+      const flat  = PARTS.indexOf('flat');
+      const key   = JSON.stringify({ ...p, terms: 0, level: 0, extra: p.extra.map((v, i) => (i === flat ? 0 : v)) });
+      const same  = merged.get(key) || { p, terms: p.terms.map(() => 0), level: 0, flat: 0, times: 0 };
+      same.terms  = same.terms.map((v, i) => v + p.terms[i] * times);
+      same.level += p.level * times;
+      same.flat  += p.extra[flat] * times;
+      same.times += times;
+      merged.set(key, same);
+    });
+    return [...merged.values()].map(({ p, terms, level, flat, times }) => {
+      if (times === 1) return p;
+      const at = PARTS.indexOf('flat');
+      return {
+        ...p, terms, level, additive: p.additive * times, factor: p.kind === 'reaction' ? p.factor * times : p.factor,
+        extra: p.extra.map((v, i) => (i === at ? flat : v)),
+        own: p.own.map(op => ({ ...op, parts: op.parts.map(([i, v]) => [i, i === at ? v * times : v]) })),
+      };
+    });
   }
 
   /**
@@ -142,26 +201,22 @@ const DamageOptimize = (() => {
     const minimum = MINIMUMS.filter(({ key }) => want.minimums[key] > 0).map(({ key, percent }) => [FROM[key], want.minimums[key] / (percent ? 100 : 1)]);
     const worn    = usesEquip(input) ? input.equip : {};
     const none    = { four: '', two: [] };
-    const program = trial => attempt({ artSource: 'equip', equip: {} }, trial, () => {
-      const target = targetOf(want.target);
-      return target && programOf(target, want.crit, minimum);
-    });
+    const program = trial => attempt({ artSource: 'equip', equip: {} }, trial, () => programsOf(want, minimum));
     const plain = program(none);
-    if (!plain) return null;
+    if (!plain.length) return null;
     const pool  = ArtifactStore.all().filter(a => {
       if (want.fixed.includes(a.slot)) return a.id === worn[a.slot];
       return !taken.has(a.id) && (!want.mains[a.slot] || a.main === want.mains[a.slot]);
     });
     const slots = attempt({ artSource: 'equip', equip: {} }, none, () => {
-      const target = targetOf(want.target);
       const { base } = current.sheet;
-      return ArtifactStore.SLOTS.map(slot => pool.filter(a => a.slot === slot).map(a => ({ id: a.id, set: a.set, v: vectorOf(a, target, base) })));
+      return ArtifactStore.SLOTS.map(slot => pool.filter(a => a.slot === slot).map(a => ({ id: a.id, set: a.set, v: vectorOf(a, base) })));
     });
 
     const count = id => slots.filter(list => list.some(a => a.set === id)).length;
     const two   = id => ({ four: '', two: [id] });
     const plans = [];
-    const put   = (program, ...needs) => plans.push({ program, needs });
+    const put   = (programs, ...needs) => plans.push({ programs, start: programs[0].start, needs });
     if (want.set1) {
       if (!want.set2 || want.set2 === want.set1) put(program({ four: want.set1, two: [want.set1] }), [want.set1, 4]);
       else put(program({ four: '', two: [want.set1, want.set2] }), [want.set1, 2], [want.set2, 2]);
@@ -203,16 +258,19 @@ const DamageOptimize = (() => {
   function targetOptions(selected) {
     const { hits, specials, reactions } = calculate();
     const group = (label, items) => (items.length ? `<optgroup label="${label}">${items.map(([id, name]) => option(id, name, selected)).join('')}</optgroup>` : '');
-    return Object.entries(TYPE_NAMES).map(([type, name]) => group(name, hits.map((h, i) => [`h${i}`, h.label, h.type]).filter(h => h[2] === type))).join('')
+    const rotation = DamageRotation.rowsFor(current.char.id).length;
+    return (rotation ? group('ローテーション', [[ROTATION, `${current.char.name}のローテーションの合計`]]) : '') + Object.entries(TYPE_NAMES).map(([type, name]) => group(name, hits.map((h, i) => [`h${i}`, h.label, h.type]).filter(h => h[2] === type))).join('')
       + group('月反応・星反応のダメージ', specials.map(s => [`s${s.label}`, s.label])) + group('反応だけのダメージ', reactions.map(r => [`r${r.id}`, r.name]));
   }
 
-  function open() {
+  /** @param {string} [wanted] - 最初に選んでおく攻撃 */
+  function open(wanted) {
     const { char, input, data: { hits } } = current;
     const key  = `gw_optimize_${char.id}`;
     const best = calculate().hits.reduce((top, h, i, all) => (h.damage.average > all[top].damage.average ? i : top), 0);
     const old  = { target: `h${best}`, crit: false, set1: '', set2: '', mains: {}, minimums: {}, fixed: [], others: true, ...load(key) };
-    if (!old.target.startsWith('h') ? !targetOf(old.target) : !hits[old.target.slice(1)]) old.target = `h${best}`;
+    if (wanted) old.target = wanted;
+    if (old.target === ROTATION ? !rowsOf(ROTATION).length : !old.target.startsWith('h') ? !targetOf(old.target) : !hits[old.target.slice(1)]) old.target = `h${best}`;
     const all  = ArtifactStore.all();
     const worn = usesEquip(input) ? equippedOf(input) : [];
     const { body, close } = ArtifactUI.openPanel('聖遺物の最適化', !all.length ? `
@@ -221,7 +279,7 @@ const DamageOptimize = (() => {
       <form class="opt-form" autocomplete="off">
         <p class="dmg-hint">登録した${all.length}個の聖遺物から、${char.name}のダメージが一番高くなる組み合わせを探します。武器や仲間、敵などは、ページで入力した内容を使います。</p>
         <div class="dmg-fields">
-          ${field('ダメージを上げたい攻撃', select('target', targetOptions(old.target)), true)}
+          ${field('ダメージを上げたいもの', select('target', targetOptions(old.target)), true)}
           ${field('比べる数値', select('crit', option('', '期待値（会心率を考えた平均）', '') + option('1', '会心が出たとき', old.crit ? '1' : '')), true)}
           ${field('聖遺物のセット', select('set1', option('', '指定なし（全部から探す）', old.set1) + ArtifactUI.setOptions(old.set1, s => all.some(a => a.set === s.id))), true)}
           ${field('そろえ方', select('set2', option('', '4つそろえる', old.set2) + `<optgroup label="2つずつそろえる">${
@@ -311,13 +369,13 @@ const DamageOptimize = (() => {
     return results.map(({ ids }) => {
       const equip = Object.fromEntries(ArtifactStore.SLOTS.map((slot, i) => [slot, ids[i]]).filter(([, id]) => id));
       return attempt({ artSource: 'equip', equip }, null, () => ({
-        equip, damage: valueOf(targetOf(want.target), want.crit), sheet: current.sheet, worn: equippedOf(current.input), sets: equippedSets(current.input),
+        equip, damage: scoreOf(want), sheet: current.sheet, worn: equippedOf(current.input), sets: equippedSets(current.input),
       }));
     }).sort((a, b) => b.damage - a.damage);
   }
 
   function showResults(box, want, { results, complete }, close) {
-    const now  = valueOf(targetOf(want.target), want.crit);
+    const now  = scoreOf(want);
     const rows = rank(results, want);
     const setName = id => sets.find(s => s.id === id)?.name;
     const same = equip => usesEquip(current.input) && ArtifactStore.SLOTS.every(slot => (current.input.equip[slot] || null) === (equip[slot] || null));
@@ -341,5 +399,5 @@ const DamageOptimize = (() => {
     box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
-  return { open, attempt, problemOf, programOf, targetOf, valueOf, vectorOf, rank };
+  return { open, attempt, problemOf, programOf, programsOf, targetOf, valueOf, scoreOf, vectorOf, rank, ROTATION };
 })();
