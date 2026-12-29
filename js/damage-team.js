@@ -44,10 +44,12 @@ async function loadMate(id, index) {
   // 本人のページで能力値を自動で計算していれば、その結果を使う
   const panel = own.statMode === 'auto' && panelOf({ char, data, input: { ...defaults(char), ...own, set2 } });
   const { base, level, ...stats } = panel || {};
+  // 登録した聖遺物を装備していれば、4つそろっているときだけ、チームに効くセットとして扱う
+  const worn = usesEquip({ ...defaults(char), ...own, statMode: own.statMode }) && { set1: equippedSets(own).four || '' };
   const rounded = Object.fromEntries(Object.entries(stats).map(([key, value]) => [key, Math.round(value * 10) / 10]));
   return {
     index, char, data, base,
-    input: { ...defaults(char), ...own, ...rounded, ...(set2 && { set1: '' }), effects: {}, spread: '', ...load(mateKey(id)) },
+    input: { ...defaults(char), ...own, ...rounded, ...(set2 && { set1: '' }), ...worn, effects: {}, spread: '', ...load(mateKey(id)) },
   };
 }
 

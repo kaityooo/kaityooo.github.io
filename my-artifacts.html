@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ホーム画面に追加したときに、アプリのように開くための設定 -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="原神 Wiki" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="theme-color" content="#111111" />
+  <script>
+    // iPhone でアプリとして開いたときだけ画面の端まで使い、端の余白は css の safe-area-inset で空ける
+    if (navigator.standalone) document.querySelector('meta[name="viewport"]').content += ', viewport-fit=cover';
+  </script>
+  <title>登録した聖遺物 — 原神 Wiki</title>
+  <link rel="preload" href="data/gear.json" as="fetch" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">
+        <span class="logo-main">原神 Wiki</span>
+        <span class="logo-sub">キャラクター図鑑</span>
+      </a>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">キャラ図鑑</a>
+        <a href="weapons.html" class="nav-link">武器</a>
+        <a href="artifacts.html" class="nav-link active">聖遺物</a>
+        <a href="materials.html" class="nav-link">育成素材</a>
+        <a href="damage.html" class="nav-link">ダメージ計算</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メイン -->
+  <main class="site-main">
+
+    <!-- ページ見出し -->
+    <div class="page-heading">
+      <h1 class="page-heading__title">登録した聖遺物</h1>
+      <p class="page-heading__sub">手持ちの聖遺物を登録して、ダメージ計算で装備できます。登録した内容は、この端末のブラウザに保存されます</p>
+    </div>
+
+    <!-- 操作と一覧（JS で動的生成） -->
+    <div id="relicContent">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>読み込み中...</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>原神 Wiki</p>
+  </footer>
+
+</div>
+
+<script src="js/items-common.js"></script>
+<script src="js/swipe-close.js"></script>
+<script src="js/damage-gear.js"></script>
+<script src="js/damage-panel.js"></script>
+<script src="js/artifact-store.js"></script>
+<script src="js/artifact-ui.js"></script>
+<script src="js/my-artifacts.js"></script>
+<script src="js/to-top.js"></script>
+<script src="js/fonts.js"></script>
+<script src="js/offline.js"></script>
+</body>
+</html>

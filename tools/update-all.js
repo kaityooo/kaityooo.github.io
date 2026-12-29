@@ -11,7 +11,7 @@
  *   1. genshin-db（データ）と sharp（画像の変換）、subset-font（フォントの変換）を一時フォルダーに入れる
  *   2. 指定より新しいバージョンのものを取り除く
  *   3. 足りない画像だけを取得し、images/ に webp で保存する。キャラと武器は、小さく並べる所で使う縮小版も images/small/ に作る
- *   4. update-items.js、update-characters.js、update-upgrades.js、update-materials.js、update-damage.js を順に実行する
+ *   4. update-items.js、update-characters.js、update-upgrades.js、update-materials.js、update-damage.js、update-uid.js を順に実行する
  *   5. update-fonts.js で、サイトで使う文字だけのフォントを作り直す
  *   6. update-files.js で「全データを保存」用のファイル一覧を作り直す
  *
@@ -158,6 +158,7 @@ async function main() {
     run('update-upgrades.js')();
     run('update-materials.js')(dbFile);
     run('update-damage.js')(dbFile);
+    run('update-uid.js')(dbFile);
     run('update-fonts.js')(path.join(temp, 'node_modules'));
     run('update-files.js')();
 
