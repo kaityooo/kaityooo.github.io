@@ -1,9 +1,9 @@
 {
  "files": {
-  "/artifact.html": "067c7a49fc",
-  "/artifacts.html": "93e71d05a4",
-  "/character.html": "c314fdfe02",
-  "/css/style.css": "414f855512",
+  "/artifact.html": "096814ab60",
+  "/artifacts.html": "2b6ace537b",
+  "/character.html": "115d28cd2f",
+  "/css/style.css": "30f5a4c457",
   "/data/aino.json": "2a6f1ba3ad",
   "/data/albedo.json": "077af8804e",
   "/data/alhaitham.json": "3a39404237",
@@ -842,6 +842,10 @@
   "/images/elements/geo.webp": "290904f729",
   "/images/elements/hydro.webp": "0155707251",
   "/images/elements/pyro.webp": "dbe6eaf95a",
+  "/images/icons/apple-touch-icon.png": "b5d356a57c",
+  "/images/icons/icon-192.png": "a2d1b41c3f",
+  "/images/icons/icon-512.png": "30132b65e2",
+  "/images/icons/icon-maskable-512.png": "bc54a57771",
   "/images/materials/aberrantcoreofthedeepshadow.webp": "57014182c1",
   "/images/materials/accretedfragment.webp": "afd0929c3e",
   "/images/materials/accretedgrowth.webp": "046df6cbcd",
@@ -1621,7 +1625,7 @@
   "/images/weapontypes/claymore.webp": "373d0767d6",
   "/images/weapontypes/polearm.webp": "31e44d190e",
   "/images/weapontypes/sword.webp": "3b973ac2ae",
-  "/index.html": "44cf9fb2db",
+  "/index.html": "484888a716",
   "/js/artifact.js": "b35ba921fc",
   "/js/artifacts.js": "db7994ee1e",
   "/js/character.js": "8c9df300a9",
@@ -1636,9 +1640,10 @@
   "/js/tooltip.js": "6f08f7782a",
   "/js/weapon.js": "478ccaf19d",
   "/js/weapons.js": "0e561791e3",
-  "/material.html": "4e74a6ce79",
-  "/materials.html": "1ae9396526",
-  "/weapon.html": "abc3f77acb",
-  "/weapons.html": "4c90f35a90"
+  "/manifest.webmanifest": "9df835cf84",
+  "/material.html": "33d8c9a92d",
+  "/materials.html": "2ed2b56cdb",
+  "/weapon.html": "6f723ab9cf",
+  "/weapons.html": "ec05baa04a"
  }
 }

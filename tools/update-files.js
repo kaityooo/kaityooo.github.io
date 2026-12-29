@@ -4,7 +4,7 @@
  * 使い方（リポジトリの一番上で実行）:
  *   node tools/update-files.js
  *
- * サイトのファイル（html、css、js、data、images）を変えたら、最後に実行してください。
+ * サイトのファイル（html、css、js、data、images、manifest.webmanifest）を変えたら、最後に実行してください。
  * 保存済みの端末は、この一覧の「内容の印」が変わったファイルだけを取り直します。
  * update-all.js からは自動で実行されます。
  * ============================================================
@@ -21,7 +21,7 @@ const inFolder = folder => fs.readdirSync(path.join(ROOT, folder), { withFileTyp
   .flatMap(entry => (entry.isDirectory() ? inFolder(`${folder}/${entry.name}`) : `${folder}/${entry.name}`));
 
 const names = [
-  ...fs.readdirSync(ROOT).filter(name => /\.(html|ico)$/.test(name)),
+  ...fs.readdirSync(ROOT).filter(name => /\.(html|ico|webmanifest)$/.test(name)),
   ...FOLDERS.flatMap(inFolder),
 ].filter(name => name !== OUTPUT && !path.basename(name).startsWith('.')).sort();
 
