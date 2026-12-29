@@ -611,6 +611,7 @@ a.material-card:focus-visible { outline: 2px solid var(--gold-light); outline-of
 .dmg-char .dmg-field { flex: 1; min-width: 0; }
 .dmg-char__image { flex-shrink: 0; width: 72px; height: 72px; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
 .dmg-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.dmg-fields[hidden] { display: none; }
 .dmg-fields--notes, .dmg-field--wide, .dmg-check { grid-column: 1 / -1; }
 .dmg-field { display: block; min-width: 0; }
 .dmg-field__label { display: block; margin-bottom: 4px; font-size: 0.8rem; font-weight: 500; color: var(--text-primary); }
@@ -647,6 +648,11 @@ label.dmg-effect { cursor: pointer; }
 .dmg-effect__note { color: var(--text-gold-light); }
 .dmg-effect__source { margin-left: 8px; font-size: 0.72rem; color: var(--text-secondary); }
 .dmg-effect-lists .dmg-hint, .dmg-totals { margin: 12px 0 0; }
+.dmg-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 14px; padding: 4px; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+.dmg-mode { min-height: 40px; border: 0; border-radius: calc(var(--radius-md) - 3px); background: none; color: var(--text-secondary); font: inherit; font-size: 0.86rem; cursor: pointer; }
+.dmg-mode.is-active { background: var(--bg-hover); color: var(--text-gold-light); font-weight: 700; }
+.dmg-mode:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.dmg-panel__subs { margin-top: 14px; }
 .dmg-mate + .dmg-mate { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-light); }
 .dmg-mate__body { margin-top: 6px; }
 .dmg-mate__body > summary { display: flex; align-items: center; min-height: 44px; font-size: 0.86rem; font-weight: 700; color: var(--text-gold-light); cursor: pointer; list-style: none; }
