@@ -599,10 +599,82 @@ a.material-card:focus-visible { outline: 2px solid var(--gold-light); outline-of
 .user-card__name { display: block; margin-top: 4px; font-size: 0.74rem; line-height: 1.45; overflow-wrap: anywhere; }
 
 /* ============================================================
+   18.7 ダメージ計算
+   ============================================================ */
+.dmg-layout { display: grid; grid-template-columns: minmax(300px, 460px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.dmg-inputs, .dmg-results { display: grid; gap: 16px; }
+.dmg-panel { min-width: 0; padding: 20px; background: var(--bg-card); border: 1px solid var(--border-faint); border-radius: var(--radius-lg); }
+.dmg-hint { margin-bottom: 14px; font-size: 0.8rem; line-height: 1.7; color: var(--text-secondary); }
+.dmg-hint:last-child { margin: 12px 0 0; }
+.dmg-hint:empty { display: none; }
+.dmg-char { display: flex; align-items: center; gap: 14px; }
+.dmg-char .dmg-field { flex: 1; min-width: 0; }
+.dmg-char__image { flex-shrink: 0; width: 72px; height: 72px; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+.dmg-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.dmg-fields--notes, .dmg-field--wide, .dmg-check { grid-column: 1 / -1; }
+.dmg-field { display: block; min-width: 0; }
+.dmg-field__label { display: block; margin-bottom: 4px; font-size: 0.8rem; font-weight: 500; color: var(--text-primary); }
+.dmg-field__box { position: relative; display: block; }
+.dmg-field__unit { position: absolute; top: 0; right: 12px; line-height: 44px; font-size: 0.86rem; color: var(--text-secondary); pointer-events: none; }
+.dmg-field__note { display: block; margin-top: 4px; font-size: 0.72rem; line-height: 1.5; color: var(--text-secondary); }
+.dmg-input {
+  width: 100%; height: 44px; padding: 0 12px; background: var(--bg-input); color: var(--text-primary);
+  border: 1px solid var(--border-medium); border-radius: var(--radius-sm); font-family: inherit;
+  font-size: 16px; font-feature-settings: "tnum"; /* 16px未満だと、iPhoneで押したときに画面が拡大される */
+  -moz-appearance: textfield; appearance: textfield;
+}
+.dmg-input::-webkit-inner-spin-button, .dmg-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.dmg-field__unit { z-index: 1; }
+.dmg-field__box:has(.dmg-field__unit) .dmg-input { padding-right: 32px; }
+.dmg-select {
+  -webkit-appearance: none; appearance: none; padding-right: 34px; text-overflow: ellipsis; cursor: pointer;
+  background: var(--bg-input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8a8a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center / 18px no-repeat;
+}
+.dmg-select option, .dmg-select optgroup { background: var(--bg-hover); color: var(--text-primary); }
+.dmg-input:focus-visible, .dmg-reset:focus-visible, .dmg-char__image:focus-visible, summary.section-title:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.dmg-check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 0.86rem; line-height: 1.5; cursor: pointer; }
+.dmg-check input { flex-shrink: 0; width: 22px; height: 22px; accent-color: var(--gold); }
+.dmg-effects__title { margin: 18px 0 6px; font-size: 0.8rem; font-weight: 700; color: var(--text-gold-light); }
+.dmg-effects { margin: 0; padding: 0; list-style: none; }
+.dmg-effects li { border-top: 1px solid var(--border-faint); }
+.dmg-effect { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0; font-size: 0.86rem; line-height: 1.5; }
+label.dmg-effect { cursor: pointer; }
+.dmg-effect > span { flex: 1; min-width: 0; }
+.dmg-effect input { flex-shrink: 0; width: 22px; height: 22px; accent-color: var(--gold); }
+.dmg-effect .dmg-select { flex-shrink: 0; width: 104px; }
+.dmg-effect__text, .dmg-effect__note { display: block; font-size: 0.76rem; color: var(--text-secondary); }
+.dmg-effect__note { color: var(--text-gold-light); }
+#dmgEffects .dmg-hint { margin: 12px 0 0; }
+.dmg-reset { min-height: 40px; margin-top: 10px; border: 0; background: none; color: var(--text-secondary); font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; }
+.dmg-reset:hover { color: var(--text-primary); }
+details.dmg-panel > summary { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; cursor: pointer; list-style: none; }
+details.dmg-panel > summary::-webkit-details-marker { display: none; }
+details.dmg-panel > summary::after { content: '＋'; margin-left: auto; color: var(--text-secondary); }
+details.dmg-panel[open] > summary { margin-bottom: 14px; }
+details.dmg-panel[open] > summary::after { content: '－'; }
+.dmg-result__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.dmg-result__head .section-title { margin: 0; padding: 0; border: 0; }
+.dmg-level { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-secondary); white-space: nowrap; }
+.dmg-level .dmg-select { width: 78px; }
+.dmg-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-feature-settings: "tnum"; }
+.dmg-table th, .dmg-table td { padding: 9px 8px; border-top: 1px solid var(--border-faint); text-align: right; white-space: nowrap; }
+.dmg-table thead th { border-top: 0; font-size: 0.74rem; font-weight: 500; color: var(--text-secondary); }
+.dmg-table th:first-child { width: 100%; padding-left: 0; text-align: left; white-space: normal; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.dmg-table td:last-child, .dmg-table thead th:last-child { padding-right: 0; }
+.dmg-crit { font-weight: 700; color: var(--text-gold-light); }
+.dmg-table--reaction td { font-weight: 700; }
+.dmg-table--reaction tr:first-child > * { border-top: 0; }
+.dmg-element { display: inline-block; width: 18px; height: 18px; margin-right: 6px; object-fit: contain; vertical-align: -4px; }
+.dmg-times { margin-left: 6px; font-size: 0.76rem; color: var(--text-secondary); white-space: nowrap; }
+.dmg-notes ul { padding-left: 1.2em; font-size: 0.8rem; line-height: 1.8; color: var(--text-secondary); }
+.dmg-link { margin: 0; align-self: flex-start; color: var(--text-gold-light); border-color: var(--border-gold); }
+
+/* ============================================================
    19. レスポンシブ
    ============================================================ */
 @media (max-width: 900px) {
   .site-main { padding: 28px 20px; }
+  .dmg-layout { grid-template-columns: minmax(0, 1fr); }
   .char-hero-card__inner { grid-template-columns: 168px 1fr; gap: 24px; }
   .char-info__name-ja { font-size: 1.55rem; }
   .character-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
@@ -641,6 +713,7 @@ a.material-card:focus-visible { outline: 2px solid var(--gold-light); outline-of
   .nav-link[href="weapons.html"]   { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4l-1 5-9.500 9.500-4-4L15 5zM4 13l7 7M7.500 16.500L4 20'/%3E%3C/svg%3E"); }
   .nav-link[href="artifacts.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c2 3 2 5 0 8-2-3-2-5 0-8zM12 11c3-3 6-3 8-1-1 3-4 4-8 1zM12 11c-3-3-6-3-8-1 1 3 4 4 8 1zM12 11v10'/%3E%3C/svg%3E"); }
   .nav-link[href="materials.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11'/%3E%3C/svg%3E"); }
+  .nav-link[href="damage.html"]    { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='2'/%3E%3Cpath d='M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01'/%3E%3C/svg%3E"); }
 
   /* 一覧の絞り込み: 検索欄と「絞り込み」ボタンだけを出し、中身は下から開く */
   .filter-bar:not(.day-bar) { display: block; margin-bottom: 12px; padding: 0; background: none; border: 0; }
@@ -746,6 +819,12 @@ a.material-card:focus-visible { outline: 2px solid var(--gold-light); outline-of
   .day-bar { flex-wrap: nowrap; gap: 5px; padding: 10px; }
   .day-btn { flex: 1; min-width: 0; min-height: 48px; padding: 4px 2px; flex-direction: column; gap: 0; line-height: 1.4; border-radius: var(--radius-md); }
   .user-list { grid-template-columns: repeat(4, 1fr); }
+
+  .dmg-tabs { margin-bottom: 14px; }
+  .dmg-inputs, .dmg-results { scroll-margin-top: calc(62px + env(safe-area-inset-top)); }
+  .dmg-panel { padding: 16px 14px; }
+  .dmg-table { font-size: 0.86rem; }
+  .dmg-table th, .dmg-table td { padding: 9px 5px; }
 }
 
 @media (max-width: 380px) {

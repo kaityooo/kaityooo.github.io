@@ -303,6 +303,7 @@ function buildHero(char, el) {
             ${char.region ? `<span class="badge badge--region">🗺️ ${char.region}</span>` : ''}
           </div>
           ${char.description ? `<p class="char-info__description">${char.description}</p>` : ''}
+          <a href="damage.html?id=${char.id}" class="back-btn dmg-link">ダメージを計算する</a>
         </div>
 
       </div>

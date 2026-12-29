@@ -52,7 +52,7 @@ function groupChars() {
   JSON.parse(read('data/index.json')).characters.forEach(id =>
     [...charsOf(read(`data/${id}.json`))].sort().forEach(ch => count.set(ch, (count.get(ch) || 0) + 1)));
   const lists = new Set(['weapons', 'materials', 'artifacts'].flatMap(name => [...charsOf(read(`data/${name}.json`))].sort()));
-  const all   = charsOf([...jsonIn('data').filter(f => f !== 'data/files.json'), ...jsonIn('data/weapons')].map(read).join(''));
+  const all   = charsOf([...jsonIn('data').filter(f => f !== 'data/files.json'), ...jsonIn('data/weapons'), ...jsonIn('data/damage')].map(read).join(''));
 
   const common = [...count.keys()].filter(ch => count.get(ch) >= COMMON && !ui.has(ch));
   const used   = new Set([...ui, ...common]);
