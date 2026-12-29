@@ -1,8 +1,8 @@
 {
  "files": {
-  "/artifact.html": "616de905c1",
-  "/artifacts.html": "edba25f8f8",
-  "/character.html": "317c799bc6",
+  "/artifact.html": "14ecb4f6a3",
+  "/artifacts.html": "a95c11bd29",
+  "/character.html": "b5aa17d890",
   "/css/fonts.css": "f03ecb8424",
   "/css/fonts/400-common.woff2": "bd6c7e9652",
   "/css/fonts/400-extra.woff2": "2c6dd7b14c",
@@ -53,8 +53,8 @@
   "/css/fonts/700-rare6.woff2": "928cc8c281",
   "/css/fonts/700-ui.woff2": "2597feb7cf",
   "/css/fonts/OFL.txt": "b59c07113f",
-  "/css/style.css": "21d97ee96d",
-  "/damage.html": "7cd9907023",
+  "/css/style.css": "7b6d4ed6c8",
+  "/damage.html": "3b578991e8",
   "/data/aino.json": "2a6f1ba3ad",
   "/data/albedo.json": "077af8804e",
   "/data/alhaitham.json": "3a39404237",
@@ -2192,7 +2192,7 @@
   "/images/weapontypes/claymore.webp": "373d0767d6",
   "/images/weapontypes/polearm.webp": "31e44d190e",
   "/images/weapontypes/sword.webp": "3b973ac2ae",
-  "/index.html": "0c8676ae80",
+  "/index.html": "c40b89f68a",
   "/js/artifact.js": "b35ba921fc",
   "/js/artifacts.js": "db7994ee1e",
   "/js/character.js": "f9d5f6d42e",
@@ -2208,13 +2208,14 @@
   "/js/materials.js": "6999fc1bb6",
   "/js/offline.js": "11d89add47",
   "/js/swipe-close.js": "e208753a29",
+  "/js/to-top.js": "6e930c3559",
   "/js/tooltip.js": "6f08f7782a",
   "/js/weapon.js": "478ccaf19d",
   "/js/weapons.js": "0e561791e3",
   "/manifest.webmanifest": "9df835cf84",
-  "/material.html": "368e351466",
-  "/materials.html": "67cc97e769",
-  "/weapon.html": "7de9711695",
-  "/weapons.html": "e789a16223"
+  "/material.html": "43fce21b11",
+  "/materials.html": "7c578a1335",
+  "/weapon.html": "d5b1f4ec76",
+  "/weapons.html": "95c2ca9aa9"
  }
 }

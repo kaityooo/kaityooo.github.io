@@ -843,3 +843,19 @@ details.dmg-panel[open] > summary::after { content: '－'; }
 }
 .offline-panel__text { display: inline-block; padding: 6px 0; }
 .offline-panel__button:hover { color: var(--text-secondary); }
+
+/* 一番上に戻るボタン（js/to-top.js） */
+.to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 120;
+  display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
+  border: 1px solid var(--border-gold); border-radius: 50%;
+  background: rgba(30,30,30,0.94); color: var(--text-gold-light); box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.to-top[hidden] { display: none; }
+.to-top:hover { background: var(--bg-hover); }
+.to-top:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+@media (max-width: 600px) {
+  /* 画面の下のメニューの上に置く */
+  .to-top { right: 14px; bottom: calc(71px + env(safe-area-inset-bottom)); }
+}
