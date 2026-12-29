@@ -1,0 +1,219 @@
+/**
+ * update-damage.js — ダメージ計算ページ（damage.html）用のデータの生成ツール
+ * ============================================================
+ * npm パッケージ genshin-db のデータから
+ *   data/damage/{id}.json … キャラごとの攻撃の倍率（丸める前の値）
+ *   data/enemies.json     … 敵の元素耐性（すべて10%の敵は除く）
+ * を作り直します。ふだんは update-all.js から実行します。
+ *
+ * data/damage/{id}.json の形:
+ *   hits    … 計算できる攻撃 [{ type, label, element, times, terms: [[参照する能力値, [Lv.1, Lv.2, …]]] }]
+ *             element の無いものはキャラの元素。'physical' は物理、'infusable' は元素付与で変わる物理、
+ *             'converted' は元素変化で決まる元素
+ *             scale は、さらに掛ける倍率（放浪者の元素スキル中の通常攻撃など） { type, values }
+ *   skipped … 月反応、星反応など、まだ計算できない攻撃の名前
+ *
+ * 元データの項目には元素や参照先の一部が書かれていないので、下の表で補っています。
+ * 新しいキャラで表に無い書き方が見つかると「要確認」と表示します。
+ * ============================================================
+ */
+const fs   = require('fs');
+const path = require('path');
+const talentLevels = require('./talent-levels.js');
+
+const src = process.argv[2];
+if (!src) {
+  console.error('使い方: node tools/update-damage.js <data.min.json のパス>');
+  process.exit(1);
+}
+
+const ROOT = path.join(__dirname, '..');
+const db   = JSON.parse(fs.readFileSync(src, 'utf8'));
+const ja   = db.data.Japanese;
+const { maxLevel } = talentLevels(ja);
+
+const SITE_IDS = { raidenshogun: 'raiden', kaedeharakazuha: 'kazuha' }; // update-characters.js と同じ
+const SLOTS = [['combat1', 'normal'], ['combat2', 'skill'], ['combatsp', 'sprint'], ['combatju', 'jump'], ['combat3', 'burst']];
+const STATS = { 攻撃力: 'atk', HP上限: 'hp', 防御力: 'def', 元素熟知: 'em' };
+
+/* ── 元データに書かれていないことを補う表 ── */
+
+/** 法器以外の通常攻撃のうち、元素付与が無くても元素ダメージになるもの */
+const ELEMENTAL_NORMAL = /^(フルチャージ|1段チャージ|1段フルチャージ|霊息の棘|迸発の刃|ライトニング・ステップ|霜華の矢|貫影の矢|思いやりバブル|断流|花筐の矢|蔵蘊の花矢|打破の矢|焔硝の矢|プロップアロー|クラッカーバレット|ブレードハント|重撃掃射|重撃冷却ビーム|高負荷モード|重砲直射)/;
+/** 法器以外の通常攻撃のうち、ふだんは物理ダメージのもの。どちらにも当てはまらなければ「要確認」にする */
+const PHYSICAL_NORMAL = /^((\d段|重撃|連続重撃|重撃終了|落下期間の|[低高]空落下攻撃|通常攻撃|空中の通常攻撃|荒瀧逆袈裟連斬|荒瀧逆袈裟とどめ|左一文字斬り)ダメージ|狙い撃ち)/;
+/** 元素スキル・元素爆発で物理ダメージを与えるもの */
+const PHYSICAL = {
+  eula:     /^(光臨の剣基礎ダメージ|エネルギー1重ごとのダメージ)$/,
+  freminet: /^ランク4の高圧粉砕ダメージ$/,
+  xinyan:   /^スキルダメージ$/, // 元素爆発だけ（元素スキルは炎元素）
+};
+const PHYSICAL_SLOT = { eula: 'combat3', freminet: 'combat2', xinyan: 'combat3' };
+/** 元素変化で元素が決まるもの（ファルカは、2本の剣のどちらが風元素かがデータに無いので、選んで切り替えてもらう） */
+const CONVERTED = {
+  kaedeharakazuha: /^付加元素/, sucrose: /^付加元素/, venti: /^付加元素/, traveleranemo: /^付加元素/,
+  sayu: /追加元素ダメージ$/, lynette: /^リボンバレット/, chasca: /・光[輝溢]の/, prune: /^カンカン/,
+  shikanoinheizou: /^廻風真眼/, jahoda: /^ニャンコボール/,
+  varka: /^(疾風怒濤・|出づる四風|蒼牙|スキル1段)/,
+};
+/** 名前には書かれていないが、月反応のダメージになるもの */
+const LUNAR = {
+  columbina: /^月露浄化/, lauma: /^長押し2段/, nefer: /^「虚ろな影」/, flins: /^雷霆のシンフォニー.*ダメージ$/,
+  zibai: /^(翔ける霊駒の2段目|隙を過ぐる月の4段目追加|スキル2段)/, linnea: /^ルミの(パワー|100万トン)/,
+};
+/** 説明文に月反応・星反応の攻撃があり、上の表と名前を確かめ終えたキャラ */
+const REACTION_CHECKED = new Set(['anastasya', 'columbina', 'danica', 'flins', 'lauma', 'linnea', 'mitya',
+  'odette', 'sandrone', 'travelercryo', 'vesna', 'zibai']);
+
+/** 「{…}/{…}」のように並んだ倍率の、それぞれの名前 */
+const VARIANTS = {
+  'yanfei 重撃ダメージ':              [0, 1, 2, 3, 4].map(n => `重撃ダメージ（丹火の印${n}枚）`),
+  'xianyun 閑雲衝撃波のダメージ':     [1, 2, 3].map(n => `閑雲衝撃波のダメージ（天梯昇り${n}回）`),
+  'clorinde 駆猟ダメージ':            ['駆猟ダメージ（命の契約100%以上）', '駆猟ダメージ（命の契約100%未満）'],
+  'clorinde 穿夜のダメージ':          ['穿夜のダメージ（命の契約0%）', '穿夜のダメージ（命の契約100%未満）', '穿夜のダメージ（命の契約100%以上）'],
+  'kukishinobu 合計ダメージ':         ['合計ダメージ（発動時HP50%超）', '合計ダメージ（発動時HP50%以下）'],
+  'nilou 剣舞/旋舞のステップ1段ダメージ': ['剣舞のステップ1段ダメージ', '旋舞のステップ1段ダメージ'],
+  'nilou 剣舞/旋舞のステップ2段ダメージ': ['剣舞のステップ2段ダメージ', '旋舞のステップ2段ダメージ'],
+  'nilou 水月/水輪ダメージ':          ['水月ダメージ', '水輪ダメージ'],
+  'zhongli 岩柱ダメージ/共鳴ダメージ': ['岩柱ダメージ', '共鳴ダメージ'],
+};
+
+const REACTION = /月感電|月開花|月結晶|星電導|星拡散|星反応/;
+const NOT_DAMAGE = /アップ|軽減|カット|増加|変換率/;
+
+/* ── 書式の読み取り ── */
+const warnings = [];
+const round = v => Number(v.toFixed(6));
+
+/** 「攻撃力{param1:F1P}+元素熟知{param2:F1P}」のような式を、1ヒットごとに分ける */
+function parseFormat(format) {
+  let text = format, times = 1;
+  const group = text.match(/^（(.+)）×(\d+)$/); // 「（攻撃力{…}+元素熟知{…}）×2」
+  if (group) { text = group[1]; times = Number(group[2]); }
+  const parts = text.split('+').map(part => {
+    const m = part.match(/^(.*?)\{(param\d+):\w*P\}(?:×(\d+))?$/);
+    if (!m) return null;
+    const prefix  = m[1].replace(/^.+につき/, ''); // 「草露1滴につき元素熟知{…}」
+    const element = { 氷元素: undefined, 物理: 'physical' };
+    if (prefix && !STATS[prefix] && !(prefix in element)) return null;
+    return { stat: STATS[prefix] || 'atk', param: m[2], times: Number(m[3] || times), element: element[prefix] };
+  });
+  if (parts.includes(null)) return null;
+  // 参照する能力値が違うものは1ヒットの足し算、同じものは別々のヒット
+  const isSum = parts.length > 1 && new Set(parts.map(p => p.stat)).size === parts.length;
+  return isSum ? [{ times, terms: parts }] : parts.map(p => ({ times: p.times, element: p.element, terms: [p] }));
+}
+
+function buildHits(key, slot, type, element, isCatalyst) {
+  const talent = ja.talents[key][slot];
+  const params = db.stats.talents[key][slot];
+  const max    = maxLevel(key, slot, element);
+  const valuesOf = param => params[param].slice(0, max).map(round);
+  const out = { hits: [], scales: [], skipped: [] };
+  const warn = text => warnings.push(`${ja.characters[key]?.name || key} ${talent.name}: ${text}`);
+
+  const elementOf = label => {
+    if (CONVERTED[key]?.test(label)) return 'converted';
+    if (PHYSICAL_SLOT[key] === slot && PHYSICAL[key].test(label)) return 'physical';
+    if (type !== 'normal' || isCatalyst || ELEMENTAL_NORMAL.test(label)) return undefined;
+    if (!PHYSICAL_NORMAL.test(label)) warn(`「${label}」が物理か元素か分かりません`);
+    return 'infusable';
+  };
+  const add = (label, format) => {
+    const parsed = parseFormat(format);
+    if (!parsed) { warn(`「${label}|${format}」を読み取れません`); return; }
+    parsed.forEach((hit, i) => {
+      const el = hit.element || elementOf(label);
+      out.hits.push({
+        type,
+        label: parsed.length > 1 ? `${label}（${i + 1}ヒット目）` : label,
+        ...(el && { element: el }),
+        ...(hit.times > 1 && { times: hit.times }),
+        terms: hit.terms.map(t => [t.stat, valuesOf(t.param)]),
+      });
+    });
+  };
+
+  (talent.attributes?.labels || []).forEach(line => {
+    const [label, ...rest] = line.split('|');
+    const format = rest.join('|');
+    if (!/\{param\d+:\w*P\}/.test(format)) return;
+    if (LUNAR[key]?.test(label) && (slot === 'combat3' || !/^スキル/.test(label))) { out.skipped.push(label); return; }
+    if (!/ダメージ|狙い撃ち/.test(label) || NOT_DAMAGE.test(label)) return;
+
+    // 「1段雷元素ダメージ/星電導ダメージ」は、前だけを計算する
+    const mixed = label.match(/^(.+ダメージ)\/(星電導ダメージ)$/);
+    if (mixed) {
+      out.skipped.push(label.replace(`${mixed[1]}/`, mixed[1].replace(/雷元素ダメージ$/, '')));
+      add(mixed[1], format.split('/')[0]);
+      return;
+    }
+    if (REACTION.test(label)) { out.skipped.push(label); return; }
+    const scale = format.match(/^(通常攻撃|重撃)ダメージ\{(param\d+):\w*P\}$/);
+    if (scale) { out.scales.push({ type, label, target: scale[1], values: valuesOf(scale[2]) }); return; }
+    if (/^対応キャラクターの/.test(format)) { out.skipped.push(`${label}（ほかのキャラの攻撃力を使うため）`); return; }
+
+    const variants = format.split('/');
+    if (variants.length === 1) { add(label, format); return; }
+    const names = label.includes('低空/高空')
+      ? ['低空', '高空'].map(height => label.replace('低空/高空', height)) : VARIANTS[`${key} ${label}`];
+    if (names?.length !== variants.length) { warn(`「${label}|${format}」の ${variants.length} つの倍率に名前がありません`); return; }
+    // 2つ目以降に能力値の名前が無いときは、1つ目と同じものを参照する（「HP上限{…}/{…}」）
+    const stat = variants[0].match(/^[^{]*/)[0];
+    variants.forEach((v, i) => add(names[i], /^\{/.test(v) ? stat + v : v));
+  });
+
+  const text = (talent.description || '').replace(/\*/g, '');
+  if (/反応(による)?ダメージと[見み]な|反応によるダメージと[見み]な/.test(text) && !REACTION_CHECKED.has(key)) {
+    warn('月反応・星反応とみなされる攻撃があります。LUNAR と REACTION_CHECKED を確認してください');
+  }
+  if (type !== 'normal' && /物理ダメージを与え/.test(text) && !PHYSICAL[key]) warn('物理ダメージの攻撃があります。PHYSICAL を確認してください');
+  return out;
+}
+
+/** 「通常攻撃ダメージの130%」のような攻撃を、もとの攻撃の1段ごとに作る（元素はキャラの元素になる） */
+function scaleHits(hits, { type, label, target, values }) {
+  const isTarget = target === '重撃' ? /^重撃ダメージ/ : /^(\d段|通常攻撃)ダメージ/;
+  return hits.filter(h => h.type === 'normal' && isTarget.test(h.label)).map(({ element, ...hit }) => ({
+    ...hit, label: `${label.replace(/の?ダメージ$/, '')}・${hit.label}`, scale: { type, values },
+  }));
+}
+
+/* ── キャラ ── */
+const outDir = path.join(ROOT, 'data/damage');
+fs.rmSync(outDir, { recursive: true, force: true });
+fs.mkdirSync(outDir);
+const write = (rel, data) => fs.writeFileSync(path.join(ROOT, rel), `${JSON.stringify(data)}\n`);
+
+let count = 0;
+Object.keys(ja.talents).forEach(key => {
+  const traveler = key.match(/^traveler(\w+)$/)?.[1];
+  const c        = ja.characters[traveler ? 'aether' : key];
+  const element  = traveler || c.elementType.replace('ELEMENT_', '').toLowerCase();
+  const parts    = SLOTS.filter(([slot]) => ja.talents[key][slot]?.name)
+    .map(([slot, type]) => buildHits(key, slot, type, element, c.weaponType === 'WEAPON_CATALYST'));
+  const merge  = name => parts.flatMap(p => p[name]);
+  const hits   = merge('hits');
+  const scaled = merge('scales').flatMap(scale => scaleHits(hits, scale));
+  write(`data/damage/${SITE_IDS[key] || key}.json`, { hits: [...hits, ...scaled], skipped: merge('skipped') });
+  count += hits.length + scaled.length;
+});
+
+/* ── 敵 ── */
+const GROUPS = { BOSS: 'ボス', ELITE: '精鋭', COMMON: '普通の敵' };
+const seen = new Set();
+const before = fs.existsSync(path.join(ROOT, 'data/enemies.json'))
+  ? new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/enemies.json'), 'utf8')).enemies.map(e => e.name)) : null;
+const enemies = Object.keys(ja.enemies).flatMap(key => {
+  const { name, enemyType } = ja.enemies[key];
+  const res = db.stats.enemies[key]?.resistance;
+  if (!res || !GROUPS[enemyType] || seen.has(name) || Object.values(res).every(v => v === 0.1)) return [];
+  seen.add(name);
+  return [{ name, group: GROUPS[enemyType], res }];
+}).sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+write('data/enemies.json', { enemies });
+
+console.log(`ダメージ計算: ${Object.keys(ja.talents).length} キャラ、${count} 件の攻撃と、${enemies.length} 体の敵を書き出しました`);
+warnings.forEach(w => console.log(`要確認: ${w}`));
+const added = before ? enemies.filter(e => !before.has(e.name)) : [];
+if (added.length) console.log(`要確認: 敵が増えました。未実装のものが無いか確かめてください: ${added.map(e => e.name).join(', ')}`);

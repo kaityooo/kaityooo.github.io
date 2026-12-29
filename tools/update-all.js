@@ -11,7 +11,7 @@
  *   1. genshin-db（データ）と sharp（画像の変換）を一時フォルダーに入れる
  *   2. 指定より新しいバージョンのものを取り除く
  *   3. 足りない画像だけを取得し、images/ に webp で保存する
- *   4. update-items.js、update-characters.js、update-upgrades.js、update-materials.js を順に実行する
+ *   4. update-items.js、update-characters.js、update-upgrades.js、update-materials.js、update-damage.js を順に実行する
  *   5. update-files.js で「全データを保存」用のファイル一覧を作り直す
  *
  * 終わったら「要確認」の表示を見て、git diff で変更を確かめてください。
@@ -141,6 +141,7 @@ async function main() {
     run('update-characters.js')(dbFile);
     run('update-upgrades.js')();
     run('update-materials.js')(dbFile);
+    run('update-damage.js')(dbFile);
     run('update-files.js')();
 
     console.log(`\n── Ver.${latest} までの更新結果 ──`);
