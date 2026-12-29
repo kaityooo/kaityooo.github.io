@@ -24,6 +24,7 @@ const fs   = require('fs');
 const path = require('path');
 const talentLevels = require('./talent-levels.js');
 const { WEAPONS, NO_EFFECT, SETS, parseLine } = require('./gear-effects.js');
+const { buildEffects, IDS } = require('./character-effects.js');
 
 const src = process.argv[2];
 if (!src) {
@@ -233,6 +234,7 @@ fs.mkdirSync(outDir);
 const write = (rel, data) => fs.writeFileSync(path.join(ROOT, rel), `${JSON.stringify(data)}\n`);
 
 let count = 0;
+const effectIds = new Set(IDS); // 表にあるのに、キャラがいないものを見つける
 Object.keys(ja.talents).forEach(key => {
   const traveler = key.match(/^traveler(\w+)$/)?.[1];
   const c        = ja.characters[traveler ? 'aether' : key];
@@ -246,9 +248,16 @@ Object.keys(ja.talents).forEach(key => {
     const cat = categoryOf(key, type, label);
     return { type, label, ...(cat !== TYPE_CATEGORY[type] && { cat }), ...hit };
   });
-  write(`data/damage/${SITE_IDS[key] || key}.json`, { hits: all, skipped: merge('skipped') });
+  const id      = SITE_IDS[key] || key;
+  const skipped = merge('skipped');
+  const char    = JSON.parse(fs.readFileSync(path.join(ROOT, `data/${id}.json`), 'utf8'));
+  const typed   = all.map(h => ({ ...h, cat: h.cat ?? TYPE_CATEGORY[h.type] }));
+  effectIds.delete(id);
+  write(`data/damage/${id}.json`, { hits: all, skipped, effects: buildEffects(id, char, typed, skipped, w => warnings.push(w)) });
   count += hits.length + scaled.length;
 });
+
+if (effectIds.size) throw new Error(`character-effects.js に、知らないキャラがいます: ${[...effectIds].join(', ')}`);
 
 /* ── 敵 ── */
 const GROUPS = { BOSS: 'ボス', ELITE: '精鋭', COMMON: '普通の敵' };
