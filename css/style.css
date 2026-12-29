@@ -644,7 +644,8 @@ label.dmg-effect { cursor: pointer; }
 .dmg-effect .dmg-select { flex-shrink: 0; width: 104px; }
 .dmg-effect__text, .dmg-effect__note { display: block; font-size: 0.76rem; color: var(--text-secondary); }
 .dmg-effect__note { color: var(--text-gold-light); }
-#dmgEffects .dmg-hint { margin: 12px 0 0; }
+.dmg-effect__source { margin-left: 8px; font-size: 0.72rem; color: var(--text-secondary); }
+.dmg-effect-lists .dmg-hint, .dmg-totals { margin: 12px 0 0; }
 .dmg-reset { min-height: 40px; margin-top: 10px; border: 0; background: none; color: var(--text-secondary); font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; }
 .dmg-reset:hover { color: var(--text-primary); }
 details.dmg-panel > summary { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; cursor: pointer; list-style: none; }

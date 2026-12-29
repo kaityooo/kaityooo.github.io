@@ -4,7 +4,7 @@
  * npm パッケージ genshin-db のデータから
  *   data/damage/{id}.json … キャラごとの攻撃の倍率（丸める前の値）
  *   data/enemies.json     … 敵の元素耐性（すべて10%の敵は除く）
- *   data/gear.json        … 武器と聖遺物の効果（gear-effects.js の表から作る。先に update-items.js を実行しておく）
+ *   data/gear.json        … 武器と聖遺物の効果（gear-effects.js の表から作る。先に update-items.js、update-characters.js、update-upgrades.js を実行しておく）
  * を作り直します。ふだんは update-all.js から実行します。
  *
  * data/damage/{id}.json の形:
@@ -15,6 +15,11 @@
  *             'na' 通常攻撃、'ca' 重撃、'pa' 落下攻撃、'sk' 元素スキル、'bu' 元素爆発、'' はどれでもない
  *             scale は、さらに掛ける倍率（放浪者の元素スキル中の通常攻撃など） { type, values }
  *   skipped … 月反応、星反応など、まだ計算できない攻撃の名前
+ *   effects … 固有天賦、元素スキル、元素爆発、命ノ星座の強化効果（character-effects.js の表から作る）
+ *             src は出どころの名前、cons は必要な命ノ星座、until はその命ノ星座を解放するまで、
+ *             upgrade は任務で解放される効果を入れるとき（true）か入れないとき（false）だけ
+ *             効果の lv は、天賦レベルごとの値が v に並んでいるもの
+ *   upgrade … 任務で解放される効果の種類（data/upgrades.json の type）
  *
  * 元データの項目には元素や参照先の一部が書かれていないので、下の表で補っています。
  * 新しいキャラで表に無い書き方が見つかると「要確認」と表示します。
@@ -234,6 +239,7 @@ fs.mkdirSync(outDir);
 const write = (rel, data) => fs.writeFileSync(path.join(ROOT, rel), `${JSON.stringify(data)}\n`);
 
 let count = 0;
+const upgrades  = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/upgrades.json'), 'utf8'));
 const effectIds = new Set(IDS); // 表にあるのに、キャラがいないものを見つける
 Object.keys(ja.talents).forEach(key => {
   const traveler = key.match(/^traveler(\w+)$/)?.[1];
@@ -253,7 +259,8 @@ Object.keys(ja.talents).forEach(key => {
   const char    = JSON.parse(fs.readFileSync(path.join(ROOT, `data/${id}.json`), 'utf8'));
   const typed   = all.map(h => ({ ...h, cat: h.cat ?? TYPE_CATEGORY[h.type] }));
   effectIds.delete(id);
-  write(`data/damage/${id}.json`, { hits: all, skipped, effects: buildEffects(id, char, typed, skipped, w => warnings.push(w)) });
+  const effects = buildEffects(id, char, typed, skipped, w => warnings.push(w));
+  write(`data/damage/${id}.json`, { hits: all, skipped, effects, ...(upgrades[id] && { upgrade: upgrades[id].type }) });
   count += hits.length + scaled.length;
 });
 

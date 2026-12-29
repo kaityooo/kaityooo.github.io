@@ -71,7 +71,7 @@ const DamageCore = (() => {
     let base = hit.terms.reduce((sum, [stat, rate]) => sum + stats[stat] * rate, 0) + (env.flat || 0);
     if (additive) base += additive * levelFactor(level) * (1 + 5 * em / (em + 1200) + reactionBonus);
 
-    const normal = base * (1 + hit.bonus)
+    const normal = base * (hit.multiplier || 1) * (1 + hit.bonus) // multiplier は「本来の150%のダメージを与える」など
       * (amplify ? amplify * (1 + 2.78 * em / (em + 1400) + reactionBonus) : 1)
       * defenseFactor({ level, ...env })
       * resistanceFactor(env.resistance);
@@ -84,8 +84,8 @@ const DamageCore = (() => {
   }
 
   /** 過負荷などのダメージ。会心と防御力の影響は受けない */
-  function reactionDamage({ factor }, { em, level }, { resistance, reactionBonus = 0 }) {
-    return factor * levelFactor(level) * (1 + 16 * em / (em + 2000) + reactionBonus) * resistanceFactor(resistance);
+  function reactionDamage({ factor }, { em, level }, { resistance, reactionBonus = 0, flat = 0 }) {
+    return (factor * levelFactor(level) * (1 + 16 * em / (em + 2000) + reactionBonus) + flat) * resistanceFactor(resistance);
   }
 
   return { REACTIONS, TRANSFORMATIVE, hitDamage, reactionDamage, defenseFactor, resistanceFactor, levelFactor };

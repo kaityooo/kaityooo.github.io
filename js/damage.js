@@ -2,7 +2,7 @@
  * damage.js — ダメージ計算ページ
  * ============================================================
  * 能力値はゲームのキャラ画面の数値を入力してもらい、攻撃1ヒットごとのダメージを出す。
- * 倍率は data/damage/{id}.json、敵の耐性は data/enemies.json、武器と聖遺物の効果は data/gear.json
+ * 倍率と、固有天賦・命ノ星座の効果は data/damage/{id}.json、敵の耐性は data/enemies.json、武器と聖遺物の効果は data/gear.json
  * （すべて tools/update-damage.js で生成）。
  * 入力した内容は、キャラごとにブラウザへ保存する。
  * ============================================================
@@ -34,6 +34,7 @@ const BUFF_FIELDS = [
   { key: 'defIgnore',     label: '敵の防御力を無視', percent: true, max: 100 },
 ];
 const CATEGORY_OF = { normal: 'na', skill: 'sk', burst: 'bu' }; // ダメージバフの種類。違う攻撃は、データの cat で決まる
+const UPGRADE_NAMES = { hexerei: '魔導', oracle: '魔女の諭示', traveler: '旅人の強化' }; // 任務で解放される効果（キャラ詳細ページと同じ）
 const ENEMY_DEFAULT = { enemyLevel: 100, enemy: '', resistance: 10 };
 
 const $ = id => document.getElementById(id);
@@ -133,12 +134,22 @@ function buildPage() {
             ${selectHTML('set1', '聖遺物', `<option value="">なし</option>${bySet}`)}
             <div class="dmg-field--wide" id="dmgSet2">${selectHTML('set2', 'もう1つのセット（2つずつのとき）', `<option value="">なし（4つとも同じセット）</option>${bySet}`)}</div>
           </div>
-          <div id="dmgEffects"></div>
+          <div class="dmg-effect-lists" id="dmgEffects"></div>
+        </section>
+        <section class="dmg-panel">
+          <h2 class="section-title">天賦と命ノ星座の効果</h2>
+          <p class="dmg-hint">固有天賦はすべて解放したものとして計算します。最初は、条件をほぼすべて満たした状態です。合わない条件は外してください。</p>
+          <div class="dmg-fields">
+            ${selectHTML('constellation', '命ノ星座', [0, 1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${n ? `第${n}重まで解放` : 'なし（無凸）'}</option>`).join(''))}
+            <label class="dmg-check" id="dmgUpgrade"></label>
+          </div>
+          <div class="dmg-effect-lists" id="dmgTalents"></div>
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">能力値</h2>
-          <p class="dmg-hint">ゲームのキャラ画面の「詳細情報」に出ている数値を入力してください。武器の攻撃力や、いつも効いている「攻撃力+20%」などは、この数値に含まれています。上で武器を選んでも、ここの数値は変わりません。胡桃のように元素スキル中に攻撃力が上がるキャラは、上がった後の数値を入れてください。</p>
+          <p class="dmg-hint">ゲームのキャラ画面の「詳細情報」に出ている数値を入力してください。武器の攻撃力や、いつも効いている「攻撃力+20%」などは、この数値に含まれています。上で武器を選んでも、ここの数値は変わりません。胡桃の元素スキルのように、発動中に能力値が上がる効果は上の一覧で足すので、発動していないときの数値を入れてください。</p>
           <div class="dmg-fields" id="dmgStats"></div>
+          <p class="dmg-hint dmg-totals" id="dmgTotals"></p>
           <button type="button" class="dmg-reset" id="dmgReset">このキャラの入力を最初に戻す</button>
         </section>
         <section class="dmg-panel">
@@ -228,7 +239,7 @@ function defaults({ stats, element }) {
     level: 90, hp: stats.baseHP, atk: stats.baseATK, def: stats.baseDEF, em: 0, critRate: 5, critDamage: 50, er: 100,
     bonus: 0, convertedBonus: 0, physicalBonus: 0,
     normalLevel: 10, skillLevel: 10, burstLevel: 10,
-    weapon: '', rank: 1, set1: '', set2: '', effects: {},
+    weapon: '', rank: 1, set1: '', set2: '', constellation: 0, upgraded: false, effects: {},
     reaction: '', infused: false, converted: 'pyro', ...ENEMY_DEFAULT,
     ...Object.fromEntries(BUFF_FIELDS.map(f => [f.key, 0])),
   };
@@ -250,9 +261,9 @@ function defaults({ stats, element }) {
 /* ── 武器と聖遺物 ── */
 const weaponOf = () => weapons.find(w => w.id === current.input.weapon && w.type === current.char.weapon);
 
-/** 選んだ装備から、計算に入れる効果を集める */
+/** 選んだ装備と命ノ星座から、計算に入れる効果を集める */
 function updateGear() {
-  const { char, input } = current;
+  const { char, data, input } = current;
   const weapon = weaponOf();
   const [set1, set2] = [input.set1, input.set2].map(id => sets.find(s => s.id === id));
   if (!weapon) input.weapon = '';
@@ -263,13 +274,19 @@ function updateGear() {
     weapon,
     ...(isPair ? [set1, set2] : [set1]).filter(Boolean).map(s => ({ id: s.id, effects: isPair ? s.two : [...s.two, ...s.four] })),
   ].filter(Boolean);
-  Object.assign(current, DamageGear.effectsOf(gears, char));
+  const own = data.effects.filter(e => (e.cons || 0) <= input.constellation && !(e.until <= input.constellation)
+    && (e.upgrade === undefined || e.upgrade === input.upgraded));
+  const hits = data.hits.map(hit => ({ ...hit, category: categoryOf(hit) }));
+  const gear   = DamageGear.effectsOf(gears, char, hits);
+  const talent = DamageGear.effectsOf([{ id: 'char', effects: own }], char, hits);
+  Object.assign(current, { effects: [...gear.effects, ...talent.effects], gearPending: gear.hasPending, talentPending: talent.hasPending });
   const sources = current.effects.flatMap(e => e.buffs.map(DamageGear.sourceStat));
   current.gearUses = stat => sources.includes(stat);
 }
 
-const countOf = effect => Math.min(effect.max, current.input.effects[effect.key] ?? effect.first);
-const rankOf  = effect => (effect.gear === current.input.weapon ? Number(current.input.rank) : 1);
+const countOf    = effect => Math.min(effect.max, current.input.effects[effect.key] ?? effect.first);
+const rankOf     = effect => (effect.gear === current.input.weapon ? Number(current.input.rank) : 1);
+const categoryOf = hit => hit.cat ?? CATEGORY_OF[hit.type];
 
 /** 「（初照/満照）」のように段階の名前があれば、選択肢に使う */
 function stepNames({ label, max, step = 1 }) {
@@ -279,39 +296,56 @@ function stepNames({ label, max, step = 1 }) {
 }
 
 const effectText = effect => effect.buffs
-  .map(b => DamageGear.describe(b, rankOf(effect), (effect.label && countOf(effect)) || effect.max || 1)).join('、');
+  .map(b => DamageGear.describe(b, b.lv ? levelOf(b.lv) : rankOf(effect), (effect.label && countOf(effect)) || effect.max || 1))
+  .filter(Boolean).join('、');
+
+function effectRow(effect) {
+  const source = effect.src ? `<span class="dmg-effect__source">${effect.src}</span>` : '';
+  const text   = `<span class="dmg-effect__text" data-text="${effect.key}">${effectText(effect)}</span>`;
+  if (!effect.label) return `<li class="dmg-effect"><span>常に有効${source}${text}</span></li>`;
+  const { title, names } = stepNames(effect);
+  const name = `<span>${title}${source}${effect.shown ? '<span class="dmg-effect__note">キャラ画面の数値に入っていなければ選ぶ</span>' : ''}${text}</span>`;
+  return effect.max === 1
+    ? `<li><label class="dmg-effect"><input type="checkbox" data-effect="${effect.key}"${countOf(effect) ? ' checked' : ''}>${name}</label></li>`
+    : `<li><label class="dmg-effect">${name}
+        <select class="dmg-input dmg-select" data-effect="${effect.key}">
+          ${['なし', ...names].map((n, i) => `<option value="${i}"${i === countOf(effect) ? ' selected' : ''}>${n}</option>`).join('')}
+        </select></label></li>`;
+}
+
+const hintsHTML = hints => hints.filter(Boolean).map(text => `<p class="dmg-hint">${text}</p>`).join('');
 
 function renderEffects() {
-  const { input, effects, hasPending } = current;
+  const { input, data, effects, gearPending, talentPending } = current;
   const weapon = weaponOf();
   $('dmgRank').hidden = !weapon || Boolean(weapon.single);
   $('dmgSet2').hidden = !input.set1;
 
-  const rowHTML = effect => {
-    const text = `<span class="dmg-effect__text" data-text="${effect.key}">${effectText(effect)}</span>`;
-    if (!effect.label) return `<li class="dmg-effect"><span>常に有効${text}</span></li>`;
-    const { title, names } = stepNames(effect);
-    const name = `<span>${title}${effect.shown ? '<span class="dmg-effect__note">キャラ画面の数値に入っていなければ選ぶ</span>' : ''}${text}</span>`;
-    return effect.max === 1
-      ? `<li><label class="dmg-effect"><input type="checkbox" data-effect="${effect.key}"${countOf(effect) ? ' checked' : ''}>${name}</label></li>`
-      : `<li><label class="dmg-effect">${name}
-          <select class="dmg-input dmg-select" data-effect="${effect.key}">
-            ${['なし', ...names].map((n, i) => `<option value="${i}"${i === countOf(effect) ? ' selected' : ''}>${n}</option>`).join('')}
-          </select></label></li>`;
-  };
   const rows   = effects.filter(e => !e.inScreen);
+  const own    = rows.filter(e => e.gear === 'char');
   const groups = [weapon, ...sets].filter(gear => rows.some(e => e.gear === gear?.id)); // 武器、聖遺物の順に分ける
-  const hints = [
-    !rows.length && (weapon || input.set1) && '計算に足す効果はありません。いつも効いている効果は、キャラ画面の数値に入っています。',
-    !weapon && effects.some(e => e.buffs.some(b => b.to === 'atk')) && '「攻撃力+○%」は武器の攻撃力も使って計算するので、武器も選んでください。',
-    hasPending && '月反応、星反応、ほかのキャラへの効果は、まだ計算に入りません。',
-  ].filter(Boolean);
+  const pending = '月反応、星反応、ほかのキャラへの効果は、まだ計算に入りません。';
   $('dmgEffects').innerHTML = `
     ${groups.map(({ id, name }) => `
       <h3 class="dmg-effects__title">${name}</h3>
-      <ul class="dmg-effects">${rows.filter(e => e.gear === id).map(rowHTML).join('')}</ul>`).join('')}
-    <p class="dmg-hint" id="dmgTotals"></p>
-    ${hints.map(text => `<p class="dmg-hint">${text}</p>`).join('')}`;
+      <ul class="dmg-effects">${rows.filter(e => e.gear === id).map(effectRow).join('')}</ul>`).join('')}
+    ${hintsHTML([
+      !groups.length && (weapon || input.set1) && '計算に足す効果はありません。いつも効いている効果は、キャラ画面の数値に入っています。',
+      !weapon && effects.some(e => e.buffs.some(b => b.to === 'atk' || [b.from, b.maxOf].includes('batk')))
+        && '「攻撃力+○%」などは武器の攻撃力も使って計算するので、武器も選んでください。',
+      gearPending && pending,
+    ])}`;
+  $('dmgUpgrade').hidden = !data.effects.some(e => e.upgrade);
+  $('dmgUpgrade').innerHTML = `<input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる`;
+  $('dmgTalents').innerHTML = `
+    <ul class="dmg-effects">${own.map(effectRow).join('')}</ul>
+    ${hintsHTML([!own.length && '計算に足す効果はありません。', talentPending && pending])}`;
+}
+
+/** 効果の説明文を、選んだ重ね数や天賦レベルに合わせる */
+function updateEffectTexts() {
+  const texts = new Map(current.effects.map(e => [e.key, effectText(e)]));
+  document.querySelectorAll('#dmgInput [data-text]').forEach(el => { el.textContent = texts.get(el.dataset.text); });
 }
 
 /** 効果のオンオフや重ね数を変えたとき */
@@ -319,9 +353,7 @@ function onEffect(el) {
   const { input, effects } = current;
   const effect = effects.find(e => e.key === el.dataset.effect);
   input.effects = { ...input.effects, [effect.key]: el.type === 'checkbox' ? Number(el.checked) : Number(el.value) };
-  $('dmgEffects').querySelectorAll('[data-text]').forEach(text => {
-    if (text.dataset.text === effect.key) text.textContent = effectText(effect);
-  });
+  updateEffectTexts();
 }
 
 /* ── 入力欄 ── */
@@ -383,7 +415,8 @@ function onInput(e) {
 
   const { enemy, enemyLevel, resistance, ...own } = input;
   save('gw_damage_enemy', { enemy, enemyLevel, resistance }); // 敵はキャラを変えても引き継ぐ
-  if (['weapon', 'rank', 'set1', 'set2'].includes(key)) renderInputs(); // 装備によって、使う能力値と効果の一覧が変わる
+  if (['weapon', 'rank', 'set1', 'set2', 'constellation', 'upgraded'].includes(key)) renderInputs(); // 使う能力値と効果の一覧が変わる
+  if (key?.endsWith('Level')) updateEffectTexts();
   save(`gw_damage_${char.id}`, own);
   renderResults(key);
 }
@@ -405,11 +438,11 @@ function elementOf(hit) {
   return hit.element || char.element;
 }
 
-function resistanceOf(element, gearDown) {
+function resistanceOf(element, down) {
   const { enemy, resistance, resDown } = current.input;
   const foe  = enemies.find(e => e.name === enemy);
   const base = foe ? foe.res[element] : enemy === 'custom' ? resistance / 100 : 0.1;
-  return base - resDown / 100 - gearDown;
+  return base - resDown / 100 - down;
 }
 
 function calculate() {
@@ -419,36 +452,40 @@ function calculate() {
     level: limit(input.level, 1, 100), hp: input.hp, atk: input.atk, def: input.def, em: Math.max(0, input.em),
     critRate: pct('critRate'), critDamage: pct('critDamage'), er: pct('er'),
   };
-  const { stats, add } = DamageGear.total(
+  const { stats, ...buffs } = DamageGear.total(
     current.effects.map(e => ({ ...e, rank: rankOf(e), count: e.label && countOf(e) })), typed,
     { hp: char.stats.baseHP, atk: char.stats.baseATK + (weaponOf()?.atk || 0), def: char.stats.baseDEF },
+    { normal: levelOf('normal'), skill: levelOf('skill'), burst: levelOf('burst') },
   );
-  const env = {
-    enemyLevel: limit(input.enemyLevel, 1, 200), defDown: pct('defDown'), defIgnore: pct('defIgnore'),
-    reaction: input.reaction,
-  };
   const bonusOf = element => {
     if (element === char.element) return pct('bonus');
     return element === 'physical' ? pct('physicalBonus') : pct('convertedBonus');
   };
 
-  const gearFor = (element, category) => DamageGear.forHit(add, {
-    element, category, isOwn: element === char.element, isConverted: element === input.converted,
+  /** raw は、元素変化を決める前の元素 */
+  const buffsFor = (raw, element, hit = {}) => DamageGear.forHit(buffs, {
+    ...hit, element, isOwn: element === char.element, isConverted: raw === 'converted' && element !== char.element,
   });
-  const reactionBonus = id => pct('reactionBonus') + (add[id] || 0);
+  const reactionBonus = id => pct('reactionBonus') + (buffs.add[id] || 0);
 
   const hits = data.hits.map(hit => {
     const element = elementOf(hit);
-    const gear    = gearFor(element, hit.cat ?? CATEGORY_OF[hit.type]);
+    const buff    = buffsFor(hit.element, element, { type: hit.type, label: hit.label, category: categoryOf(hit) });
     const scale   = hit.scale ? at(hit.scale.values, hit.scale.type) : 1;
     return {
       ...hit, element,
       damage: DamageCore.hitDamage({
         element,
         terms: hit.terms.map(([stat, values]) => [stat, at(values, hit.type) * scale]),
-        bonus: bonusOf(element) + pct('extraBonus') + gear.bonus,
-      }, { ...stats, critRate: stats.critRate + gear.critRate, critDamage: stats.critDamage + gear.critDamage }, {
-        ...env, flat: input.flat + gear.flat, reactionBonus: reactionBonus(input.reaction), resistance: resistanceOf(element, gear.resDown),
+        bonus: bonusOf(element) + pct('extraBonus') + buff.bonus,
+        multiplier: buff.multiplier,
+      }, {
+        ...stats, atk: stats.atk + buff.atk, critRate: stats.critRate + buff.critRate, critDamage: stats.critDamage + buff.critDamage,
+      }, {
+        enemyLevel: limit(input.enemyLevel, 1, 200),
+        defDown: Math.min(1, pct('defDown') + buff.defDown), defIgnore: Math.min(1, pct('defIgnore') + buff.defIgnore),
+        reaction: input.reaction, reactionBonus: reactionBonus(input.reaction),
+        flat: input.flat + buff.flat, resistance: resistanceOf(element, buff.resDown),
       }),
     };
   });
@@ -456,8 +493,11 @@ function calculate() {
     .filter(r => r.by.includes(char.element) || (r.name === '氷砕き' && char.weapon === 'claymore'))
     .map(r => {
       const element = r.element === 'converted' ? input.converted : r.element;
-      const resistance = resistanceOf(element, gearFor(element).resDown);
-      return { name: r.name, element, damage: DamageCore.reactionDamage(r, stats, { resistance, reactionBonus: reactionBonus(r.id) }) };
+      const resistance = resistanceOf(element, buffsFor(r.element, element).resDown);
+      return {
+        name: r.name, element,
+        damage: DamageCore.reactionDamage(r, stats, { resistance, reactionBonus: reactionBonus(r.id), flat: buffs.add[`+${r.id}`] }),
+      };
     });
   return { hits, reactions, typed, stats };
 }
@@ -475,7 +515,7 @@ function resultRow({ label, element, times, damage }) {
     </tr>`;
 }
 
-/** 装備の効果で変わった能力値だけを並べる */
+/** 装備や天賦の効果で変わった能力値だけを並べる */
 function totalsText(typed, stats) {
   const changed = STAT_FIELDS.filter(({ key }) => key !== 'level' && stats[key] !== undefined && Math.abs(stats[key] - typed[key]) > 1e-9);
   const show    = ({ key, label, percent }, from) => (percent ? `${Math.round(from[key] * 1000) / 10}%` : number(from[key]));
@@ -521,9 +561,10 @@ function renderResults(changedKey) {
         <li>数値は1ヒット分です。「×2回」は、同じダメージが2回当たる攻撃です。</li>
         <li>期待値は、会心率を考えた平均のダメージです。</li>
         <li>反応を選ぶと、対応する元素の攻撃すべてに反応が乗ったダメージになります。実際には、反応しないヒットもあります。</li>
-        <li>武器と聖遺物の効果は、上で選んだものだけが入ります。武器が与える追加のダメージは計算しません。</li>
+        <li>武器、聖遺物、天賦、命ノ星座の効果は、上で選んだものだけが入ります。これらが追加で発生させる攻撃のダメージは計算しません。</li>
+        <li>命ノ星座の「スキルLv.+3」は、天賦レベルを上がった後の値に変えて計算してください。</li>
         <li>「攻撃力+20%」のような割合の効果は、キャラと武器がLv.90のときの基礎値で計算しています。</li>
-        <li>固有天賦、命ノ星座、仲間のバフは自動では入りません。「条件付きのバフとデバフ」に入力してください。</li>
+        <li>仲間のバフは自動では入りません。「条件付きのバフとデバフ」に入力してください。</li>
         <li>炎スライムへの炎元素のように、効かない元素や、状態によって変わる耐性は考えていません。</li>
         ${char.id === 'varka' ? '<li>「疾風怒濤」中などの2本の剣の攻撃は、どちらが風元素かを確認できていません。「元素変化・拡散の元素」で風と対応元素を切り替えて見てください。</li>' : ''}
         ${data.skipped.length ? `<li>まだ計算できない攻撃: ${data.skipped.join('、')}</li>` : ''}
