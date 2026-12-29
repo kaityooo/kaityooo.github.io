@@ -1,0 +1,7 @@
+{
+  // Cloudflare に置くのは、UID の中継サーバーだけ（サイト本体は GitHub Pages）。説明は tools/uid-relay/README.md
+  "name": "kaityooo-github-io",
+  "main": "tools/uid-relay/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true
+}
