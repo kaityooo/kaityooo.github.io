@@ -50,8 +50,8 @@
   --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
 
   --max-width: 1600px;
-  --font-base: 'Noto Sans JP', sans-serif;
-  --font-ja:   'M PLUS 1', 'Noto Sans JP', sans-serif;
+  /* 「魈」「兹」など Zen Kaku Gothic New に無い漢字は、Noto Sans JP で表示する */
+  --font-base: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
   --tr: 0.18s ease;
 }
 
@@ -318,7 +318,7 @@ button { cursor: pointer; font-family: inherit; }
 /* 情報エリア */
 .char-info { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
 .char-info__name-en { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; color: var(--text-muted); text-transform: uppercase; }
-.char-info__name-ja { font-size: 1.9rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; font-family: var(--font-ja); }
+.char-info__name-ja { font-size: 1.9rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
 .char-info__tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .char-info__description {
   font-size: 0.83rem; color: var(--text-secondary); line-height: 1.85;
@@ -359,7 +359,7 @@ button { cursor: pointer; font-family: inherit; }
 .talent-type-badge--skill   { color: #ffd857; border-color: rgba(200,168,64,0.35); background: rgba(200,168,64,0.1); }
 .talent-type-badge--sprint, .talent-type-badge--jump,
 .talent-type-badge--burst   { color: #ffd857; border-color: rgba(200,168,64,0.35); background: rgba(200,168,64,0.1); }
-.talent-card__name { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); font-family: var(--font-ja); }
+.talent-card__name { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); }
 .talent-card__body { padding: 18px; }
 .talent-card__description { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.85; margin-bottom: 18px; }
 
@@ -431,7 +431,7 @@ button { cursor: pointer; font-family: inherit; }
 .passives-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 12px; }
 .passive-card { background: var(--bg-surface); border: 1px solid var(--border-faint); border-radius: var(--radius-md); padding: 16px 18px; transition: border-color var(--tr), background var(--tr); }
 .passive-card:hover { border-color: var(--border-light); background: var(--bg-hover); }
-.passive-card__name { font-size: 0.88rem; font-weight: 700; color: var(--text-gold-light); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; font-family: var(--font-ja); }
+.passive-card__name { font-size: 0.88rem; font-weight: 700; color: var(--text-gold-light); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
 .passive-card__name::before { content: '◆'; font-size: 0.5rem; color: var(--gold-dim); flex-shrink: 0; }
 .passive-card__desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8; }
 
@@ -443,14 +443,14 @@ button { cursor: pointer; font-family: inherit; }
 .constellation-card { background: var(--bg-surface); border: 1px solid var(--border-faint); border-radius: var(--radius-md); padding: 14px 16px; display: flex; align-items: flex-start; gap: 14px; transition: border-color var(--tr), background var(--tr); }
 .constellation-card:hover { border-color: var(--border-light); background: var(--bg-hover); }
 .constellation-card__num { font-size: 0.95rem; font-weight: 700; color: var(--text-gold-light); min-width: 26px; padding-top: 2px; flex-shrink: 0; }
-.constellation-card__name { font-size: 0.86rem; font-weight: 700; color: var(--text-primary); margin-bottom: 5px; font-family: var(--font-ja); }
+.constellation-card__name { font-size: 0.86rem; font-weight: 700; color: var(--text-primary); margin-bottom: 5px; }
 .constellation-card__effect { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.75; }
 
 /* ============================================================
    18.2 解放後の効果のオンオフ
    ============================================================ */
 .upgrade-toggle { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.upgrade-toggle__name { font-size: 0.95rem; font-weight: 700; color: var(--text-gold-light); font-family: var(--font-ja); }
+.upgrade-toggle__name { font-size: 0.95rem; font-weight: 700; color: var(--text-gold-light); }
 .upgrade-toggle__unlock, .upgrade-toggle__note { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
 .upgrade-switch {
   position: relative; flex-shrink: 0; width: 52px; height: 30px; padding: 0;
@@ -482,7 +482,7 @@ button { cursor: pointer; font-family: inherit; }
 }
 .term-panel[hidden] { display: none; }
 .term-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 0 16px; }
-.term-panel__name { font-size: 0.92rem; font-weight: 700; color: var(--text-gold-light); font-family: var(--font-ja); }
+.term-panel__name { font-size: 0.92rem; font-weight: 700; color: var(--text-gold-light); }
 .term-panel__close { flex-shrink: 0; width: 40px; height: 40px; border: 0; background: transparent; color: var(--text-secondary); font-size: 1.2rem; line-height: 1; }
 .term-panel__close:hover { color: var(--text-primary); }
 .term-panel__text { padding: 0 16px 14px; overflow-y: auto; overscroll-behavior: contain; font-size: 0.88rem; line-height: 1.75; color: var(--text-primary); }
