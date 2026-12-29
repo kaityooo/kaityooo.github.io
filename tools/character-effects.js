@@ -13,7 +13,7 @@
  *   条件の名前、重ね数、効果 … gear-effects.js と同じ。ただし値は「20%」「100」のようにそのまま書く
  *
  * gear-effects.js に加えて使える書き方:
- *   &s攻撃力アップ … その天賦（n s b）の、名前が合う倍率を天賦レベルごとに使う。&sラベル*2 で2倍
+ *   &s攻撃力アップ … その天賦（n s b）の、名前が合う倍率を天賦レベルごとに使う。&sラベル*2 で2倍、&sラベル#2 は同じ名前の2つ目
  *   {s/名前}対象=値 … 名前（正規表現）が合う攻撃だけに効く。前の s は天賦の種類（n s b）か攻撃の種類（na ca pa sk bu）。省ける
  *     この中で使える対象 … dmg、fatk、+（足す実数）、cr、cd、x（本来の○%。x=50% は1.5倍）、ign（防御力を無視）
  *   from の書き方   … em>200 は200を超えた分、em/100 は100ごと。batk は基礎攻撃力、ematk は元素熟知×攻撃力
@@ -81,6 +81,25 @@ const TALENTS = {
   xianyun: ['P1|風翎|0|cr.pa=4%/6%/8%/10%@team', 'P2<2|「竹星」の補助仙力|1|{/[低高]空落下攻撃}+<atk=200%,max=9000@team'],
   navia: ['S|「ロースラ晶弾」が11発すべて命中|1|{s/ロースラ晶弾}x=100%', 'S|3個を超えて消費した「裂晶の欠片」|3|{s/ロースラ晶弾}dmg=15%', 'P1|元素スキルの後|1|na=40% ca=40% pa=40%',
     'P2|?炎・雷・氷・水元素の仲間の数|2|atk=20%'],
+  furina: ['B<1|テンション|3*100|dmg=&bテンションのダメージアップ*100@team', 'P2|||{s/ジェントルマン|シュヴァルマラン|クラバレッタ}dmg<hp/1000=0.7%,max=28%'],
+  wriothesley: ['P1<1|誅罰・ヴォールティングアッパー|1|ca=50%', 'P2|抵罪の赦免|5|atk=6%', 'PU|輝映・星電導|1|sc=30%'],
+  neuvillette: ['P1|遺龍の栄光|0|{n/衡平}x=10%/25%/60%', 'P2|?HPが上限の80%以上|1|hydro=30%'],
+  lyney: ['S|プロップ残数|5|{s/スキル}+<atk=&sスキルダメージアップ', 'P1|プロップアローでHPを消費した|1|{n/クラッカーバレット}+<atk=80%', 'P2|炎元素の影響を受けている敵|1|dmg=60%', 'P2|~リネ以外の炎元素のキャラの数|2|dmg=20%'],
+  baizhu: ['P1|?フィールド上のキャラのHPが50%以上|1|dendro=25%',
+    'P2|木運の歳|1|burning<hp/1000=2%,max=100%@team bloom<hp/1000=2%,max=100%@team hyperbloom<hp/1000=2%,max=100%@team burgeon<hp/1000=2%,max=100%@team aggravate<hp/1000=0.8%,max=40%@team spread<hp/1000=0.8%,max=40%@team lb<hp/1000=0.7%,max=35%@team'],
+  dehya: [],
+  alhaitham: ['P2|||{s/光幕}dmg<em/1=0.1%,max=100% {b/.}dmg<em/1=0.1%,max=100%'],
+  wanderer: ['P1|~元素スキルが炎元素に触れた|1|atk=30%', 'P1|~元素スキルが氷元素に触れた|1|cr=20%'],
+  nahida: ['B|~炎元素の仲間が1人（摩耶の宮殿）|1|{s/滅浄三業}dmg=&b炎：ダメージアップ#1', 'B|~炎元素の仲間が2人以上（摩耶の宮殿）|1|{s/滅浄三業}dmg=&b炎：ダメージアップ#2',
+    'P1|摩耶の宮殿の中（ナヒーダの元素熟知がチームで最も高い）|1|em<em=25%,max=250@team', 'P2|||{s/滅浄三業}dmg<em>200/1=0.1%,max=80% {s/滅浄三業}cr<em>200/1=0.03%,max=24%'],
+  nilou: ['P1|金盃の豊穣|1|em=100@team', 'P2|金盃の豊穣|1|bloom<hp>30000/1000=9%,max=400%@team'],
+  cyno: ['B|啓途誓使状態|1|em=100', 'P1|裁定|1|{s/冥祭}dmg=35%', 'P2|||{b/^\\d段}+<em=150%'],
+  tighnari: ['P1|花筐の矢の後|1|em=50', 'P2|||ca<em/1=0.06%,max=60% bu<em/1=0.06%,max=60%'],
+  yelan: ['P1|?チームの元素タイプの種類|0|hp=6%/12%/18%/30%', 'P2|玲瓏一擲の経過時間（直後/5秒/10秒/14秒以上）|0|dmg=1%/18.5%/36%/50%@team'],
+  kamisatoayato: ['S<2|浪閃|4|{s/瞬水剣}+<hp=&s浪閃ダメージアップ', 'B|元素爆発のエリア内|1|na=&b通常攻撃ダメージアップ@team'],
+  yaemiko: ['P2|||{s/殺生櫻}dmg<em/1=0.15%', 'PU|超電導・星電導反応の後|1|{s/殺生櫻}+<atk=80%'],
+  shenhe: ['S|氷翎|1|+cryo<atk=&sダメージアップ@team', 'B|元素爆発の領域内|1|res.cryo=&b耐性ダウン@team res.phys=&b耐性ダウン@team', 'P1|元素爆発の領域内|1|cryo=15%@team',
+    'P2|元素スキル（一回押し）の後|1|sk=15%@team bu=15%@team', 'P2|元素スキル（長押し）の後|1|na=15%@team ca=15%@team pa=15%@team'],
 };
 
 /* ── 命ノ星座 ── */
@@ -142,6 +161,28 @@ const CONSTELLATIONS = {
   arlecchino: ['C1|命の契約（%）|20:13*10|+na<atk=10%', 'C6|命の契約（%）|20:13*10|{b/スキル}+<atk=70%', 'C6|元素スキルの後|1|cr.na=10% cr.bu=10% cd.na=70% cd.bu=70%'],
   chiori: ['C6|||+na<def=235%'],
   xianyun: ['C2|天梯昇りの後|1|atk=20%', 'C2|「竹星」の補助仙力|1|{/[低高]空落下攻撃}+<atk=400%,max=18000@team', 'C6|||{s/1回}cd=15% {s/2回}cd=35% {s/3回}cd=70%'],
+  navia: ['C2|消費した「裂晶の欠片」|3|{s/ロースラ晶弾}cr=12%', 'C4|元素爆発が命中|1|res.geo=20%@team', 'C6|3個を超えて消費した「裂晶の欠片」|3|{s/ロースラ晶弾}cd=45%'],
+  furina: ['C1|テンション|4*100|dmg=&bテンションのダメージアップ*100@team', 'C2|上限を超えた「テンション」|4*100|hp=35%',
+    'C6|万民のまなざし（ウーシア/プネウマ）|0|+na<hp=18%/43% +ca<hp=18%/43% +pa<hp=18%/43%'],
+  wriothesley: ['C1|誅罰・ヴォールティングアッパー|1|ca=200%', 'C2|抵罪の赦免|5|{b/スキル}dmg=40%', 'C2U|「抵罪の赦免」が5層で、輝映・星電導ではない|1|{na}x=25% {ca}x=30%', 'C6|誅罰・ヴォールティングアッパー|1|cr.ca=10% cd.ca=80%'],
+  neuvillette: ['C2|遺龍の栄光|3|{n/衡平}cd=14%'],
+  lyney: ['C2|一意専心|3|cd=20%', 'C4|重撃が命中した後|1|res.pyro=20%@team'],
+  baizhu: ['C4|元素爆発の後|1|em=80@team', 'C6|||{b/霊気脈}+<hp=8%'],
+  dehya: ['C1|||{s/.}+<hp=3.6% {b/.}+<hp=6%', 'C2|~領域内で攻撃を受けた後|1|{s/領域}dmg=50%', 'C6|||{b/.}cr=10%', 'C6|熾鬣拳で会心が出た回数|4|{b/.}cd=15%'],
+  alhaitham: ['C2|琢光鏡を生成した後|4|em=50', 'C4|元素爆発で消費した琢光鏡|3|em=30@others', 'C4<6|元素爆発で生成した琢光鏡|3|dendro=10%', 'C6|元素爆発で生成した琢光鏡|3|dendro=10%', 'C6|琢光鏡が上限のとき|1|cr=10% cd=70%'],
+  wanderer: ['C2|減った空居力|5*10|{b/スキル}dmg=40%'],
+  nahida: ['C2|蘊種印状態の敵（激化反応の後）|1|defdown=30%@team', 'C2|蘊種印状態の敵|1|cr.lb=10%@team cd.lb=20%@team', 'C4|近くの蘊種印状態の敵の数|0|em=100/120/140/160'],
+  nilou: ['C1|||{s/水月}dmg=65%', 'C2|金盃の豊穣|1|res.hydro=35%@team res.dendro=35%@team', 'C4|3段目のステップが命中した後|1|{b/.}dmg=50%', 'C6||s|cr<hp/1000=0.6%,max=30% cd<hp/1000=1.2%,max=60%'],
+  cyno: ['C1U|日出昇天|1|em=200@team', 'C2|通常攻撃が命中|5|electro=10%', 'C2U|日出昇天の間に攻撃が命中|5|sc=16%@team'],
+  tighnari: ['C1|||cr.ca=15%', 'C2|識蘊の領域に敵がいる|1|dendro=20%', 'C4|元素爆発の後（反応なし/反応あり）|0|em=60/120@team'],
+  yelan: ['C4|「命の糸」でマークした敵の数|4|hp=10%@team', 'C6|権謀術数|1|{n/打破の矢}x=56%'],
+  kamisatoayato: ['C1|~HP50%以下の敵|1|{s/瞬水剣}dmg=40%', 'C2|浪閃|5|{s/瞬水剣}+<hp=&s浪閃ダメージアップ', 'C2|浪閃が3層以上|1|hp=50%'],
+  yaemiko: ['C1U|超電導・星電導反応の後|1|electro=50%@team sc=50%@team', 'C2U|殺生櫻の階位|0|em=60/90/120/200@team', 'C4|殺生櫻の落雷が命中した後|1|electro=20%@team', 'C4U|||bu=100%', 'C6|||{s/殺生櫻}ign=60%', 'C6U|||cd.sc=200%'],
+  shenhe: ['C2|元素爆発の領域内|1|cd.cryo=15%@team', 'C4|霜霄訣|10*5|{s/.}dmg=25%'],
+  aratakiitto: ['C4|元素爆発が終わった後|1|def=20%@team atk=20%@team', 'C6|||cd.ca=70%'],
+  raiden: ['C2|||{b/.}ign=60%', 'C4|元素爆発が終わった後|1|atk=30%@others'],
+  sangonomiyakokomi: ['C6|儀来羽衣で治療した後|1|hydro=40%'],
+  aloy: [],
   /* cc3 */
   kamisatoayaka: ['C2|||{b/斬撃|咲き}x=40%', 'C4|元素爆発が命中|1|defdown=30%@team', 'C6|薄氷の舞|1|ca=298%'],
   yoimiya: ['C1|~琉金の炎の影響を受けた敵を倒した後|1|atk=20%', 'C2|会心が出た後|1|pyro=25%'],
@@ -247,9 +288,9 @@ function isMatch(hit, { type, label, cat }) {
 function buildEffects(id, char, hits, skipped, warn) {
   if (!TALENTS[id] && !CONSTELLATIONS[id]) warn(`${char.name}: 固有天賦や命ノ星座の効果が character-effects.js にありません`);
   const byLevel = spec => {
-    const [, slot, pattern, factor] = spec.match(/^&([nsb])(.+?)(?:\*([\d.]+))?$/) || [];
+    const [, slot, pattern, index, factor] = spec.match(/^&([nsb])(.+?)(?:#(\d))?(?:\*([\d.]+))?$/) || [];
     const rows = char.talents.filter(t => t.type === SLOTS[slot]).flatMap(t => t.multipliers || [])
-      .filter(m => new RegExp(pattern).test(m.label));
+      .filter(m => new RegExp(pattern).test(m.label)).filter((m, i) => !index || i === index - 1);
     if (rows.length !== 1) throw new Error(`${char.name}: 倍率「${spec}」が ${rows.length} 件あります`);
     const scaled = n => Number((n * Number(factor || 1)).toFixed(6));
     const v = rows[0].values.map(x => numberOf(x, rows[0].usePercent)).map(n => (Array.isArray(n) ? n.map(scaled) : scaled(n)));
