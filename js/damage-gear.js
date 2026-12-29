@@ -73,9 +73,10 @@ const DamageGear = (() => {
    * @param {object} char - 効果を受けるキャラ { id, element, weapon }
    * @param {object[]} hits - 計算できる攻撃 [{ type, category, label }]
    * @param {function} isUseful - この計算で使える効果かを、buff と mate から決める
+   * @param {function} isOn - 効果がオンになっているか。オフの効果は、同じ装備を持つ別の仲間の効果を消さない
    * @returns {object[]} この計算で使える効果。仲間の効果には mate が付く
    */
-  function effectsOf(gears, char, hits, isUseful = () => true) {
+  function effectsOf(gears, char, hits, isUseful = () => true, isOn = () => true) {
     const seen = []; // チームに効く装備の効果。同じ装備の効果は、ほとんどが重ならない
     return gears.flatMap(({ id, effects: list, stacks, mate }) => {
       const wearer = mate?.char || char;
@@ -100,8 +101,9 @@ const DamageGear = (() => {
           return;
         }
         const label = usable.some(e => e.label === effect.label) ? `${effect.label}|${effect.max}` : effect.label || '';
-        usable.push({ ...effect, gear: id, key: `${id}|${label}`, buffs, ...(mate && { mate }) });
-        if (id !== 'char' && isForTeam({ buffs })) {
+        const row = { ...effect, gear: id, key: `${id}|${label}`, buffs, ...(mate && { mate }) };
+        usable.push(row);
+        if (id !== 'char' && isForTeam(row) && isOn(row)) {
           seen.push({ id, label: effect.label, millennial: MILLENNIAL.has(id) && buffs.some(b => b.to === 'atk') });
         }
       });

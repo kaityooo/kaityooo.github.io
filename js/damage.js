@@ -291,7 +291,8 @@ function updateGear() {
   findSpecials([...own, ...mates]);
   const star = polestarOf();
   const all  = [...own, ...mates, teamGear(current, star !== null && star >= 0 && DamageCore.polestar(star))];
-  current.effects = DamageGear.effectsOf(all, char, hits, usefulCheck(own, hits)).map(e => withTeamCount(e, current));
+  current.effects = DamageGear.effectsOf(all, char, hits, usefulCheck(own, hits),
+    e => !e.label || countOf(withTeamCount(e, current)) > 0).map(e => withTeamCount(e, current));
   const sources = current.effects.filter(e => !e.mate).flatMap(e => e.buffs.map(DamageGear.sourceStat));
   current.gearUses = stat => sources.includes(stat);
 }
@@ -420,7 +421,12 @@ function onEffect(el) {
   const effects = { ...(mate || current).input.effects, [el.dataset.effect]: el.type === 'checkbox' ? Number(el.checked) : Number(el.value) };
   if (mate) saveMate(mate, 'effects', effects);
   else current.input.effects = effects;
-  updateEffectTexts();
+  // チームに効く装備の効果をオフにすると、同じ装備を持つ別の仲間の効果が使えるようになる
+  const { gear, buffs } = current.effects.find(e => e.key === el.dataset.effect && e.mate === mate);
+  if (gear !== 'char' && buffs.some(b => b.who)) {
+    renderInputs();
+    $('dmgInput').querySelector(`[data-effect="${el.dataset.effect}"]${mate ? `[data-mate="${mate.index}"]` : ':not([data-mate])'}`)?.focus({ preventScroll: true });
+  } else updateEffectTexts();
 }
 
 /* ── 入力欄 ── */
