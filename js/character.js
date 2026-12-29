@@ -82,6 +82,7 @@ async function init() {
     document.title = `${char.name} — 原神 Wiki`;
     render(char, upgrades[id]);
 
+    fetchOptional('data/materials.json', null).then(data => showMaterials(id, data));
     const [notes, glossary] = await terms;
     addTooltips = view => Tooltip.annotate(document.getElementById('charContent'), view, notes[id], glossary);
     addTooltips(shownView);
@@ -121,6 +122,7 @@ function render(char, upgrade) {
       ${buildHero(char, el)}
       <nav class="section-tabs" id="sectionTabs" aria-label="ページ内の移動"></nav>
       ${buildStats(char)}
+      ${buildMaterials()}
       ${upgrade ? buildUpgradeToggle(upgrade, isOn) : ''}
       ${buildTalents(view)}
       ${buildPassives(view)}
@@ -139,6 +141,7 @@ function render(char, upgrade) {
    ============================================================ */
 const SECTIONS = [
   { selector: '.stats-section',          name: 'ステータス' },
+  { selector: '.materials-section',      name: '素材' },
   { selector: '.talents-section',        name: '天賦' },
   { selector: '.passives-section',       name: '固有天賦' },
   { selector: '.constellations-section', name: '命ノ星座' },
@@ -261,7 +264,7 @@ function buildHero(char, el) {
   const stars = '★'.repeat(char.rarity);
   const rarityClass = `char-rarity--${char.rarity}`;
   const imageHTML = char.image
-    ? `<img src="${char.image}" alt="${char.name}"
+    ? `<img src="${char.image}" alt="${char.name}" fetchpriority="high"
          onerror="this.parentElement.innerHTML='<div class=\\'char-portrait__placeholder\\'>' + elIconHTML(\'${char.element}\', 80) + '</div>'">`
     : `<div class="char-portrait__placeholder">${elIconHTML(char.element, 80)}</div>`;
 
@@ -330,6 +333,42 @@ function buildStats(char) {
         </div>` : ''}
       </div>
     </div>`;
+}
+
+/* ============================================================
+   2.5 育成素材（data/materials.json が届いてから中身を入れる）
+   ============================================================ */
+const MATERIAL_ORDER = ['talent', 'weekly', 'gem', 'boss', 'specialty', 'enemy'];
+
+/** 先に枠だけを出しておき、中身が入ったときに下の文章が動かないようにする */
+function buildMaterials() {
+  return `
+    <div class="materials-section">
+      <h2 class="section-title">育成素材</h2>
+      <div class="material-grid">${'<div class="material-link"></div>'.repeat(MATERIAL_ORDER.length)}</div>
+    </div>`;
+}
+
+function showMaterials(id, data) {
+  // 旅人の突破素材は全元素で同じなので、traveler にまとめてある
+  const names = id.startsWith('traveler') ? [id, 'traveler'] : [id];
+  const items = (data?.materials || [])
+    .filter(m => names.some(name => m.characters.includes(name)))
+    .sort((a, b) => MATERIAL_ORDER.indexOf(a.kind) - MATERIAL_ORDER.indexOf(b.kind));
+
+  const grid = document.querySelector('.material-grid');
+  if (!items.length) {
+    grid.outerHTML = '<p class="item-note">育成素材を読み込めませんでした。</p>';
+    return;
+  }
+  grid.innerHTML = items.map(m => `
+    <a href="material.html?id=${m.id}" class="material-link">
+      ${m.tiers[0].image ? `<img src="${m.tiers[0].image}" alt="" width="48" height="48" loading="lazy">` : ''}
+      <span>
+        <span class="material-link__kind">${materialKind(m.kind)}${m.days ? `<span class="material-link__days">（${daysText(m.days)}）</span>` : ''}</span>
+        <span class="material-link__name">${materialName(m)}</span>
+      </span>
+    </a>`).join('');
 }
 
 /* ============================================================

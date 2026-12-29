@@ -30,17 +30,17 @@ async function fetchJSON(url) {
   return res.json();
 }
 
-/** 画像がない、または読み込めないときは絵文字を表示する */
-function itemImageHTML(image, alt, icon) {
+/** 画像がない、または読み込めないときは絵文字を表示する。isFirst は、最初に画面に入るので先に読み込む画像 */
+function itemImageHTML(image, alt, icon, isFirst = false) {
   const placeholder = `<span class="item-placeholder" aria-hidden="true">${icon}</span>`;
   return image
-    ? `<img src="${image}" alt="${alt}" loading="lazy" onerror="this.nextElementSibling.hidden=false;this.remove()">
+    ? `<img src="${image}" alt="${alt}" ${isFirst ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="this.nextElementSibling.hidden=false;this.remove()">
        ${placeholder.replace('>', ' hidden>')}`
     : placeholder;
 }
 
 /** 一覧ページのカード */
-function makeItemCard({ href, image, icon, name, rarity, badge, meta }) {
+function makeItemCard({ href, image, icon, name, rarity, badge, meta, isFirst }) {
   const a = document.createElement('a');
   a.href = href;
   a.className = 'char-card item-card';
@@ -48,7 +48,7 @@ function makeItemCard({ href, image, icon, name, rarity, badge, meta }) {
   a.innerHTML = `
     <div class="char-card__rarity-line"></div>
     <div class="char-card__image">
-      ${itemImageHTML(image, name, icon)}
+      ${itemImageHTML(image, name, icon, isFirst)}
       ${badge ? `<div class="char-card__element-icon" aria-hidden="true">${badge}</div>` : ''}
     </div>
     <div class="char-card__body">
@@ -76,6 +76,7 @@ function initItemList({ items, filters, toCard, noun, searchLabel = `${noun}名�
   const grid  = document.getElementById('itemGrid');
   const count = document.getElementById('itemCount');
   const state = {};
+  const showCards = initCardGrid(grid, (item, isFirst) => makeItemCard({ ...toCard(item), isFirst }));
   const saved = loadListState(); // 詳細ページから戻ったときは、前の検索と絞り込みに戻す
 
   bar.innerHTML = '';
@@ -129,11 +130,8 @@ function initItemList({ items, filters, toCard, noun, searchLabel = `${noun}名�
 
     count.textContent = `${hits.length}件 / 全${items.length}件`;
     sheet.update(hits.length, activeFilters());
-    grid.innerHTML = '';
-    if (hits.length) {
-      grid.append(...hits.map(item => makeItemCard(toCard(item))));
-      return;
-    }
+    showCards(hits);
+    if (hits.length) return;
     grid.innerHTML = `
       <div class="empty-state" style="grid-column:1/-1">
         <p>該当する${noun}はありません</p>

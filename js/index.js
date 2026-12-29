@@ -46,6 +46,7 @@ const filterState = {
 
 /* ── キャッシュ ── */
 let allCharacters = [];
+let showCards;   // 一覧のカードを並べる処理（js/list-common.js）
 let filterSheet; // スマホの「絞り込み」（js/list-common.js）
 
 /* ============================================================
@@ -318,7 +319,8 @@ function renderGrid(chars) {
   const loading = document.getElementById('loadingState');
   if (loading) loading.remove();
 
-  grid.innerHTML = '';
+  showCards ??= initCardGrid(grid, makeCard);
+  showCards(chars);
 
   /* ── 0件: 専用メッセージ ── */
   if (!chars.length) {
@@ -339,28 +341,27 @@ function renderGrid(chars) {
         フィルターをリセット
       </button>`;
     grid.appendChild(empty);
-    return;
   }
-
-  chars.forEach(c => grid.appendChild(makeCard(c)));
 }
 
 /* ============================================================
    キャラクターカード生成
    ============================================================ */
 
-function makeCard(c) {
+function makeCard(c, isFirst) {
   const elInfo = ALL_ELEMENTS.find(e => e.value === c.element) || { name: c.element };
   const stars  = '★'.repeat(c.rarity);
 
   const imageHTML = c.image
-    ? `<img src="${c.image}" alt="${c.name}" loading="lazy"
+    ? `<img src="${c.image}" alt="${c.name}" ${isFirst ? 'fetchpriority="high"' : 'loading="lazy"'}
          onerror="this.outerHTML=placeholderHTML('${c.element}')">`
     : placeholderHTML(c.element);
 
   const a = document.createElement('a');
   a.href = `character.html?id=${c.id}`;
   a.className = 'char-card';
+  // 指が触れた時点で詳細のデータを取り始める（離して移動するころには届いている）
+  a.addEventListener('pointerdown', () => { fetch(`data/${c.id}.json`).catch(() => {}); }, { once: true });
   a.dataset.rarity  = c.rarity;
   a.dataset.element = c.element;
   a.innerHTML = `

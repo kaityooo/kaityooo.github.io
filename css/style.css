@@ -1,4 +1,4 @@
-/* ---------- Google Fonts ---------- */
+/* ---------- フォント（css/fonts.css は js/fonts.js が読み込む） ---------- */
 
 /* ============================================================
    1. CSS 変数（デザイントークン）
@@ -50,8 +50,8 @@
   --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
 
   --max-width: 1600px;
-  /* 「魈」「兹」など Zen Kaku Gothic New に無い漢字は、Noto Sans JP で表示する */
-  --font-base: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+  /* css/fonts.css で読み込む。「魈」「兹」など Zen Kaku Gothic New に無い漢字は、同じ名前で Noto Sans JP の字を入れてある */
+  --font-base: 'Zen Kaku Gothic New', sans-serif;
   --tr: 0.18s ease;
 }
 
@@ -231,7 +231,6 @@ button { cursor: pointer; font-family: inherit; }
   border: 1px solid var(--border-faint); border-radius: var(--radius-lg);
   overflow: hidden; display: block; cursor: pointer;
   transition: transform var(--tr), box-shadow var(--tr), border-color var(--tr);
-  animation: fadeIn 0.3s ease both;
 }
 .char-card:hover { transform: translateY(-4px) scale(1.012); box-shadow: var(--shadow-md); border-color: var(--border-light); }
 
@@ -275,12 +274,6 @@ button { cursor: pointer; font-family: inherit; }
 .char-card__stars { font-size: 0.68rem; letter-spacing: -0.5px; color: var(--gold); }
 .char-card[data-rarity="4"] .char-card__stars { color: var(--star4); }
 
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.char-card:nth-child(1){animation-delay:.03s} .char-card:nth-child(2){animation-delay:.06s}
-.char-card:nth-child(3){animation-delay:.09s} .char-card:nth-child(4){animation-delay:.12s}
-.char-card:nth-child(5){animation-delay:.15s} .char-card:nth-child(6){animation-delay:.18s}
-.char-card:nth-child(7){animation-delay:.21s} .char-card:nth-child(8){animation-delay:.24s}
-.char-card:nth-child(n+9){animation-delay:.27s}
 
 /* ============================================================
    11. 詳細ページ レイアウト
@@ -343,6 +336,19 @@ button { cursor: pointer; font-family: inherit; }
 .stat-cell__value { font-size: 1.3rem; font-weight: 700; color: var(--bo); line-height: 1; font-feature-settings: "tnum"; }
 .stat-cell__value--text { font-size: 0.95rem; }
 .stat-cell__unit { font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px; }
+
+/* ============================================================
+   13.5 育成素材（キャラ詳細）
+   ============================================================ */
+.materials-section { background: var(--bg-card); border: 1px solid var(--border-faint); border-radius: var(--radius-lg); padding: 24px; }
+.material-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.material-link { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 10px 12px; background: var(--bg-surface); border: 1px solid var(--border-faint); border-radius: var(--radius-md); transition: border-color var(--tr), background var(--tr); }
+a.material-link:hover { border-color: var(--border-gold); background: var(--bg-hover); }
+a.material-link:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.material-link img { width: 48px; height: 48px; flex-shrink: 0; object-fit: contain; }
+.material-link__kind { display: block; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; }
+.material-link__days { display: inline-block; }
+.material-link__name { display: block; font-size: 0.86rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
 
 /* ============================================================
    14. 天賦
@@ -743,7 +749,7 @@ details.dmg-panel[open] > summary::after { content: '－'; }
   .char-info { gap: 8px; padding-top: 0; min-width: 0; }
   .char-info__name-ja { font-size: 1.35rem; }
   .char-info__description { padding-left: 10px; line-height: 1.7; }
-  .stats-section, .talents-section, .passives-section, .constellations-section { padding: 0; background: none; border: 0; border-radius: 0; }
+  .stats-section, .materials-section, .talents-section, .passives-section, .constellations-section { padding: 0; background: none; border: 0; border-radius: 0; }
   .section-title { margin-bottom: 12px; }
   .upgrade-toggle { padding: 14px 16px; }
 
@@ -753,7 +759,7 @@ details.dmg-panel[open] > summary::after { content: '－'; }
   }
   .section-tab {
     flex: 1; min-height: 46px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
-    background: none; color: var(--text-secondary); font-size: 0.86rem; white-space: nowrap;
+    background: none; color: var(--text-secondary); font-size: 0.82rem; white-space: nowrap; padding: 0;
     -webkit-tap-highlight-color: transparent;
   }
   .section-tab.is-active { color: var(--text-gold-light); font-weight: 700; border-bottom-color: var(--gold); }
@@ -763,6 +769,11 @@ details.dmg-panel[open] > summary::after { content: '－'; }
   .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .item-stats { grid-template-columns: repeat(2, 1fr); }
   .stat-cell { padding: 10px 4px; }
+  .material-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .material-link { gap: 8px; min-height: 76px; padding: 8px; }
+  .material-link img { width: 40px; height: 40px; }
+  .material-link__kind { font-size: 0.68rem; }
+  .material-link__name { font-size: 0.8rem; }
   .stat-cell__label { margin-bottom: 4px; font-size: 0.7rem; color: var(--text-secondary); letter-spacing: 0; }
   .stat-cell__value { font-size: 1.1rem; }
   .stat-cell__value--text { font-size: 0.8rem; line-height: 1.375; }
