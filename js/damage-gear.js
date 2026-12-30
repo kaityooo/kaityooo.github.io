@@ -15,7 +15,7 @@ const DamageGear = (() => {
   const CATEGORIES = { na: '通常攻撃', ca: '重撃', pa: '落下攻撃', sk: '元素スキル', bu: '元素爆発' };
   const ELEMENTS   = { pyro: '炎元素', hydro: '水元素', anemo: '風元素', electro: '雷元素', dendro: '草元素', cryo: '氷元素', geo: '岩元素', phys: '物理' };
   const STATS      = {
-    atk: '攻撃力', hp: 'HP上限', def: '防御力', fatk: '攻撃力', fhp: 'HP上限', fdef: '防御力',
+    atk: '攻撃力', hp: 'HP上限', def: '防御力', batk: '基礎攻撃力', fatk: '攻撃力', fhp: 'HP上限', fdef: '防御力',
     em: '元素熟知', er: '元素チャージ効率', cr: '会心率', cd: '会心ダメージ',
   };
   const TYPES      = { n: 'normal', s: 'skill', b: 'burst' };
@@ -168,6 +168,8 @@ const DamageGear = (() => {
     const add = {};
     const targeted = [];
     const raise = (to, amount) => {
+      if (to === 'batk' && base.batkUp) return; // 自動の計算では、もう基礎値に入っている（js/damage-panel.js）
+      if (to === 'batk') { out.batk += amount; out.atk += amount; return; } // 手入力では攻撃力%が分からないので、足すだけ
       if (base[to] !== undefined) out[to] += base[to] * amount;
       else if (base[to.slice(1)] !== undefined) out[to.slice(1)] += amount; // fatk、fhp、fdef
       else if (to === 'em' || to === 'er') out[to] += amount;
@@ -248,7 +250,7 @@ const DamageGear = (() => {
     const [head, tail] = partsOf(to);
     const damage = key => (CATEGORIES[key] || ELEMENTS[key] || REACTIONS[key] || SPECIAL[key]
       || { dmg: '与える', el: '全元素', own: '自分の元素の', conv: '変化した元素の', all: '与える' }[key]);
-    const isFlat = ['em', 'fatk', 'fhp', 'fdef'].includes(to) || to.startsWith('+');
+    const isFlat = ['em', 'batk', 'fatk', 'fhp', 'fdef'].includes(to) || to.startsWith('+');
     const amount = v => (isFlat ? String(Number(v.toFixed(1))) : percent(v));
     const plain  = head === 'x' && !from ? percent(1 + value) : percent(value);
     /** 「攻撃力100ごとに+0.7%（最大14%）」のように、もとの能力値から決まる量 */

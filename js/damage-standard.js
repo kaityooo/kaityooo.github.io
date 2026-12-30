@@ -23,8 +23,7 @@ const StandardArtifacts = (() => {
   /** 選んだ攻撃。選んでいないか、今の設定で出ない攻撃なら、一番強い攻撃 */
   function targetOf({ target }) {
     if (target === DamageOptimize.ROTATION ? DamageRotation.rowsFor(current.char.id).length : target && DamageOptimize.targetOf(target)) return target;
-    const { hits } = calculate();
-    return `h${hits.reduce((top, h, i) => (h.damage.average > hits[top].damage.average ? i : top), 0)}`;
+    return DamageOptimize.strongest();
   }
 
   /**

@@ -16,6 +16,8 @@
  *             scale は、さらに掛ける倍率（放浪者の元素スキル中の通常攻撃など） { type, values }
  *             react は、月反応か星反応のダメージとみなされるもの。
  *             'lc' 月感電、'lb' 月開花、'lcr' 月結晶、'sc' 星電導、'ss' 星拡散
+ *             src のあるものは、固有天賦や命ノ星座で増える攻撃（character-extras.js）。type が 'extra' なら天賦レベルは関係しない。
+ *             cons、until、upgrade は effects と同じ。無いときは出さない
  *   skipped … 計算できない攻撃の名前（ほかのキャラの攻撃力を使うもの）
  *   moonsign … 月兆キャラかどうか
  *   effects … 固有天賦、元素スキル、元素爆発、命ノ星座の強化効果（character-effects.js の表から作る）
@@ -35,6 +37,7 @@ const path = require('path');
 const talentLevels = require('./talent-levels.js');
 const { WEAPONS, NO_EFFECT, SETS, parseLine } = require('./gear-effects.js');
 const { buildEffects, IDS } = require('./character-effects.js');
+const { buildExtras, IDS: EXTRA_IDS } = require('./character-extras.js');
 const { STAGES, CHARACTER_PANEL, characterGrowth, weaponGrowth, weaponPanel, readPanel } = require('./panel-stats.js');
 
 const src = process.argv[2];
@@ -256,6 +259,7 @@ let count = 0;
 const upgrades  = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/upgrades.json'), 'utf8'));
 const panelIds  = new Set(Object.keys(CHARACTER_PANEL));
 const effectIds = new Set(IDS); // 表にあるのに、キャラがいないものを見つける
+const extraIds  = new Set(EXTRA_IDS);
 Object.keys(ja.talents).forEach(key => {
   const traveler = key.match(/^traveler(\w+)$/)?.[1];
   const c        = ja.characters[traveler ? 'aether' : key];
@@ -272,6 +276,8 @@ Object.keys(ja.talents).forEach(key => {
   const id      = SITE_IDS[key] || key;
   const skipped = merge('skipped');
   const char    = JSON.parse(fs.readFileSync(path.join(ROOT, `data/${id}.json`), 'utf8'));
+  all.push(...buildExtras(id, char, all));
+  extraIds.delete(id);
   const typed   = all.map(h => ({ ...h, cat: h.cat ?? TYPE_CATEGORY[h.type] }));
   effectIds.delete(id);
   panelIds.delete(id);
@@ -286,6 +292,7 @@ Object.keys(ja.talents).forEach(key => {
 });
 
 if (panelIds.size) throw new Error(`panel-stats.js に、知らないキャラがいます: ${[...panelIds].join(', ')}`);
+if (extraIds.size) throw new Error(`character-extras.js に、知らないキャラがいます: ${[...extraIds].join(', ')}`);
 if (effectIds.size) throw new Error(`character-effects.js に、知らないキャラがいます: ${[...effectIds].join(', ')}`);
 
 /* ── 敵 ── */

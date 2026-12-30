@@ -43,7 +43,7 @@ async function loadMate(id, index, read = load) {
   const [char, data] = await characterData(id);
   let saved = read(`gw_damage_${id}`);
   if (!saved) { // まだ入力していないキャラは、自分のページを初めて開いたときと同じ装備にする
-    saved = { statMode: 'auto' };
+    saved = { statMode: 'auto', effectStart: Defaults.get().effectStart };
     wearOwned(saved, id);
   }
   const { effects, set2, ...own } = saved;
@@ -55,7 +55,7 @@ async function loadMate(id, index, read = load) {
   const rounded = Object.fromEntries(Object.entries(stats).map(([key, value]) => [key, Math.round(value * 10) / 10]));
   return {
     index, char, data, base, ownWeapon: own.weapon,
-    input: { ...defaults(char), ...own, ...rounded, ...(set2 && { set1: '' }), ...worn, effects: {}, spread: '', ...read(mateKey(id)) },
+    input: { ...defaults(char), ...own, ...rounded, ...(set2 && { set1: '' }), ...worn, effects: {}, spread: '', effectStart: saved.effectStart ?? true, ...read(mateKey(id)) },
   };
 }
 
@@ -74,8 +74,11 @@ function saveMate(mate, key, value) {
 /* ── 仲間の効果 ── */
 const isTeamBuff  = b => Boolean(b.who);
 const teamBuffsOf = effects => effects.flatMap(e => e.buffs.filter(isTeamBuff));
-const activeTalents = ({ data, input }) => data.effects.filter(e => (e.cons || 0) <= input.constellation && !(e.until <= input.constellation)
-  && (e.upgrade === undefined || e.upgrade === input.upgraded));
+/** 命ノ星座と、任務で解放される効果の設定で、使える効果や攻撃か */
+const isUnlocked    = ({ cons = 0, until, upgrade }, input) => cons <= input.constellation && !(until <= input.constellation)
+  && (upgrade === undefined || upgrade === input.upgraded);
+const activeTalents = ({ data, input }) => data.effects.filter(e => isUnlocked(e, input));
+const activeHits    = ({ data, input }) => data.hits.filter(h => isUnlocked(h, input));
 const usesBaseAtk = mate => teamBuffsOf(activeTalents(mate)).some(b => [b.from, b.maxOf].includes('batk'));
 
 /** 仲間に選べる武器。チームに効く効果を持つものだけ。基礎攻撃力を使うキャラ（ベネットなど）は全部 */
@@ -160,14 +163,15 @@ function shownCount(label, max, char, mates) {
   return max; // HP の条件など
 }
 
-/** 仲間を選んでいれば、月兆の段階や「氷・風元素のキャラの数」のような人数が条件の効果を、チームに合わせた段階から始める */
+/** byTeam は、段階がチームで決まる効果の印。
+ *  仲間を選んでいれば、月兆の段階や「氷・風元素のキャラの数」のような人数が条件の効果を、チームに合わせた段階から始める */
 function withTeamCount(effect, { char, data, mates }) {
   const { label = '', max, mate } = effect;
   const shown = effect.shown && (mate || !isAuto());
   if (shown || effect.gear === 'team') return effect;
-  if (effect.shown) return { ...effect, first: Math.min(max, shownCount(label, max, char, mates.map(m => m.char))) };
+  if (effect.shown) return { ...effect, byTeam: true, first: Math.min(max, shownCount(label, max, char, mates.map(m => m.char))) };
   if (!mates.length) return effect;
-  const first = level => ({ ...effect, first: Math.min(max, level) });
+  const first = level => ({ ...effect, byTeam: true, first: Math.min(max, level) });
   if (label.includes('満照')) {
     const level = Math.min(2, moonsigns({ data, mates }));
     if (max === 1) return first(level - 1 > 0 ? 1 : 0);

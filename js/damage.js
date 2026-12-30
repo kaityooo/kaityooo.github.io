@@ -27,9 +27,10 @@ const STAT_FIELDS = [
   { key: 'convertedBonus', percent: true },
   { key: 'physicalBonus',  label: '物理ダメージ', percent: true },
 ];
-const CATEGORY_OF = { normal: 'na', skill: 'sk', burst: 'bu' }; // ダメージバフの種類。違う攻撃は、データの cat で決まる
+const EXTRA_NAME    = '固有天賦と命ノ星座の攻撃'; // 固有天賦や命ノ星座で増える攻撃（src がある）をまとめる欄
+const groupOf       = hit => (hit.src === TYPE_NAMES.burst ? hit.src : hit.src ? EXTRA_NAME : TYPE_NAMES[hit.type]);
+const CATEGORY_OF   = { normal: 'na', skill: 'sk', burst: 'bu' }; // ダメージバフの種類。違う攻撃は、データの cat で決まる
 const UPGRADE_NAMES = { hexerei: '魔導', oracle: '魔女の諭示', traveler: '旅人の強化' }; // 任務で解放される効果（キャラ詳細ページと同じ）
-const ENEMY_DEFAULT = { enemyLevel: 100, enemy: '', resistance: 10 };
 
 const $ = id => document.getElementById(id);
 const elementIcon = element => (element === 'physical' ? ''
@@ -96,6 +97,8 @@ const characterOptions = (filter = () => true) => options(ELEMENT_ORDER.filter(e
   items: characters.filter(c => c.element === e && filter(c)).map(c => [c.id, c.name]),
 })));
 
+const START_HINT = '<span data-start></span>'; // 効果が最初にオンかオフか。renderEffects で入れる
+
 function buildPage() {
   const byGroup = ['ボス', '精鋭', '普通の敵'].map(group => ({
     label: group, items: enemies.filter(e => e.group === group).map(e => [e.name, e.name]),
@@ -128,7 +131,7 @@ function buildPage() {
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">武器と聖遺物</h2>
-          <p class="dmg-hint">選ぶと、キャラ画面の数値に出ない効果を計算に入れます。最初は、条件をほぼすべて満たした状態です。合わない条件は外してください。</p>
+          <p class="dmg-hint">選ぶと、キャラ画面の数値に出ない効果を計算に入れます。${START_HINT}</p>
           <div class="dmg-fields">
             ${selectHTML('weapon', '武器', '')}
             <div class="dmg-field--wide" id="dmgRank">${selectHTML('rank', '精錬ランク', [1, 2, 3, 4, 5].map(n => `<option value="${n}">${n}</option>`).join(''))}</div>
@@ -140,7 +143,7 @@ function buildPage() {
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">天賦と命ノ星座の効果</h2>
-          <p class="dmg-hint">固有天賦はすべて解放したものとして計算します。最初は、条件をほぼすべて満たした状態です。合わない条件は外してください。</p>
+          <p class="dmg-hint">固有天賦はすべて解放したものとして計算します。${START_HINT}</p>
           <div class="dmg-fields">
             ${selectHTML('constellation', '命ノ星座', [0, 1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${n ? `第${n}重まで解放` : 'なし（無凸）'}</option>`).join(''))}
             <div class="dmg-field--wide" id="dmgUpgrade"></div>
@@ -271,9 +274,9 @@ async function openCharacter(id, read = load) {
     hasPhysical:  has('physical') || has('infusable'),
     hasInfusable: has('infusable'),
     hasConverted: has('converted'),
-    usesStat: stat => data.hits.some(h => h.terms.some(([name]) => name === stat)),
-    // 自動の計算ができる前に保存した内容は、入力した数値のまま使う
-    input: { ...defaults(char), ...DamagePanel.defaults(data, char.element), ...read('gw_damage_enemy'), ...(saved && { statMode: 'manual' }), ...saved },
+    usesStat: stat => activeHits(page).some(h => h.terms.some(([name]) => name === stat)),
+    // 自動の計算や初期値の設定ができる前に保存した内容は、そのときの決まりのまま使う
+    input: { ...defaults(char), ...DamagePanel.defaults(data, char.element), ...read('gw_damage_enemy'), ...(saved && { statMode: 'manual', effectStart: true }), ...saved },
   };
   if (!saved) wearOwned(page.input, id);
   page.buffs = DamageBuffs.rowsOf(page, read);
@@ -307,13 +310,13 @@ async function selectCharacter(id) {
 
 /** Lv.90、武器と聖遺物なしの能力値 */
 function defaults({ stats, element }) {
+  const { enemyLevel, resistance, ...starts } = Defaults.get();
   const input = {
     level: 90, hp: stats.baseHP, atk: stats.baseATK, def: stats.baseDEF, em: 0, critRate: 5, critDamage: 50, er: 100,
     bonus: 0, convertedBonus: 0, physicalBonus: 0,
-    normalLevel: 10, skillLevel: 10, burstLevel: 10,
-    weapon: '', rank: 1, set1: '', set2: '', constellation: 0, upgraded: false, effects: {}, team: [], polestar: '',
-    statMode: 'auto', artSource: 'standard', equip: {}, charStage: '90', weaponStage: '90', pieces: true, ...Object.fromEntries(DamagePanel.SUBS.map(({ key }) => [key, 0])),
-    reaction: '', infused: false, converted: 'pyro', buffs: [], ...ENEMY_DEFAULT,
+    weapon: '', set1: '', set2: '', upgraded: false, effects: {}, team: [], polestar: '',
+    statMode: 'auto', artSource: 'standard', equip: {}, ...starts, pieces: true, ...Object.fromEntries(DamagePanel.SUBS.map(({ key }) => [key, 0])),
+    reaction: '', infused: false, converted: 'pyro', buffs: [], ...Defaults.enemy(),
   };
   const add = (name, text) => {
     const value = parseFloat(text);
@@ -356,6 +359,11 @@ function equippedSets(input) {
   return { four: ids.find(id => count[id] > 3) || '', two: ids.filter(id => count[id] > 1) };
 }
 
+/** オンになっている固有天賦や命ノ星座の効果で増える基礎攻撃力（マーヴィカの第2重など） */
+const batkUpOf = owner => activeTalents(owner).filter(e => e.buffs.some(b => b.to === 'batk'))
+  .filter(e => !e.label || (owner.input.effects?.[`char|${e.label}`] ?? (owner.input.effectStart ? e.first : 0)))
+  .flatMap(e => e.buffs.filter(b => b.to === 'batk')).reduce((sum, b) => sum + b.v[0], 0);
+
 /** レベルと装備から計算した能力値 */
 function panelOf(owner) {
   const { input, trial } = owner; // trial は、聖遺物の最適化で試しているセット（js/damage-optimize.js）
@@ -364,7 +372,7 @@ function panelOf(owner) {
   return DamagePanel.calculate(owner, {
     stages, weapon: weaponOf(owner), sets: chosen, ...(trial ? { artifacts: [] } : usesEquip(input) ? { artifacts: equippedOf(input) }
       : StandardArtifacts.isUsed(input) && { artifacts: StandardArtifacts.listOf(input) }),
-  }, activeTalents(owner));
+  }, activeTalents(owner), batkUpOf(owner));
 }
 
 /** 選んだ装備と命ノ星座から、計算に入れる効果を集める */
@@ -383,7 +391,7 @@ function updateGear() {
     weapon,
     ...(isPair ? [set1, set2] : [set1]).filter(Boolean).map(s => ({ id: s.id, effects: isPair ? s.two : [...s.two, ...s.four] })),
   ].filter(Boolean);
-  const hits  = data.hits.map(hit => ({ ...hit, category: categoryOf(hit) }));
+  const hits  = activeHits(current).map(hit => ({ ...hit, category: categoryOf(hit) }));
   const own   = [...gears, { id: 'char', effects: activeTalents(current) }];
   const mates = mateGears(current.mates, char);
   findSpecials([...own, ...mates]);
@@ -398,22 +406,22 @@ function updateGear() {
 
 /** 月反応と星反応のうち、起こせるようにするキャラ（基礎ダメージを上げる固有天賦を持つ）がいるものを調べる */
 function findSpecials(gears) {
-  const { char, data, mates } = current;
+  const { char, mates } = current;
   const bases    = new Set(gears.flatMap(g => g.effects.flatMap(e => e.buffs)).filter(b => b.to.startsWith('base.')).map(b => b.to.slice(5)));
   const elements = [char, ...mates.map(m => m.char)].map(c => c.element);
   // 4人そろっていれば、反応に要る元素がチームにあるかも見る
   const enabled  = Object.entries(DamageCore.SPECIAL).filter(([id, { group, by }]) => (bases.has(id) || bases.has(group))
     && by.includes(char.element) && (elements.length < FULL_TEAM || by.every(e => elements.includes(e)))).map(([id]) => id);
   const rows     = enabled.flatMap(id => DamageCore.SPECIAL[id].rows.filter(r => !r.by || r.by === char.element).map(r => ({ id, ...r })));
-  const kinds    = [...data.hits.map(h => h.react).filter(Boolean), ...rows.map(r => r.id)];
+  const kinds    = [...activeHits(current).map(h => h.react).filter(Boolean), ...rows.map(r => r.id)];
   Object.assign(current, { enabled, specialRows: rows, specialKinds: new Set(kinds.flatMap(id => [id, DamageCore.SPECIAL[id].group])) });
 }
 
 /** 極星フィールドの、氷元素と雷元素の攻撃が当たった回数。-1 はフィールドの外、null は関係の無いキャラ */
 function polestarOf() {
-  const { char, data, input, mates, enabled } = current;
+  const { char, input, mates, enabled } = current;
   const elements = [char, ...mates.map(m => m.char)].map(c => c.element);
-  if (!data.hits.some(h => h.react === 'sc') && !enabled.includes('sc')) return null;
+  if (!activeHits(current).some(h => h.react === 'sc') && !enabled.includes('sc')) return null;
   if (input.polestar !== '') return Number(input.polestar);
   return mates.length && !['cryo', 'electro'].every(e => elements.includes(e)) ? -1 : 12;
 }
@@ -452,7 +460,9 @@ const reactingElements = () => [current.char.element, ...(current.hasConverted ?
 const reactsWith    = (id, element) => Boolean((DamageCore.REACTIONS[id].amplify || DamageCore.REACTIONS[id].additive)[element]);
 
 const settingsOf = effect => effect.mate?.input || current.input; // 効果のオンオフを覚えている所
-const countOf    = effect => Math.min(effect.max, settingsOf(effect).effects[effect.key] ?? effect.first);
+/** 選んでいない効果の最初の段階。設定で、条件付きの効果をオフから始めることもできる（js/defaults.js） */
+const firstOf    = effect => (settingsOf(effect).effectStart || effect.byTeam ? effect.first : 0);
+const countOf    = effect => Math.min(effect.max, settingsOf(effect).effects[effect.key] ?? firstOf(effect));
 const rankOf     = effect => (effect.gear === settingsOf(effect).weapon ? Number(settingsOf(effect).rank) : 1);
 const categoryOf = hit => hit.cat ?? CATEGORY_OF[hit.type];
 
@@ -487,6 +497,9 @@ const hintsHTML = hints => hints.filter(Boolean).map(text => `<p class="dmg-hint
 
 function renderEffects() {
   const { input, data, effects } = current;
+  document.querySelectorAll('#dmgInput [data-start]').forEach(el => {
+    el.textContent = input.effectStart ? '最初は、条件をほぼすべて満たした状態です。合わない条件は外してください。' : '最初は、条件を満たしていない状態です。満たす条件を選んでください。';
+  });
   const weapon = weaponOf();
   $('dmgRank').hidden = !weapon || Boolean(weapon.single);
   const worn   = usesEquip(input);
@@ -511,7 +524,7 @@ function renderEffects() {
   $('dmgUpgrade').innerHTML = $('dmgUpgrade').hidden ? '' : `
     <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>`;
   // ダメージの無い天賦は結果に出ないので、レベルはここで選ぶ
-  const buffOnly = ['normal', 'skill', 'burst'].filter(type => !hasHits(type) && own.some(e => e.buffs.some(b => b.lv === type)));
+  const buffOnly = ['normal', 'skill', 'burst'].filter(type => !valuesOf(type).length && own.some(e => e.buffs.some(b => b.lv === type)));
   $('dmgTalents').innerHTML = `
     ${buffOnly.map(type => levelSelect(type, `${TYPE_NAMES[type]}の`)).join('')}
     <ul class="dmg-effects">${own.map(effectRow).join('')}</ul>
@@ -529,9 +542,9 @@ function onEffect(el) {
   const effects = { ...(mate || current).input.effects, [el.dataset.effect]: el.type === 'checkbox' ? Number(el.checked) : Number(el.value) };
   if (mate) saveMate(mate, 'effects', effects);
   else current.input.effects = effects;
-  // チームに効く装備の効果をオフにすると、同じ装備を持つ別の仲間の効果が使えるようになる
+  // チームに効く装備の効果をオフにすると、同じ装備を持つ別の仲間の効果が使えるようになる。基礎攻撃力が増える効果は、能力値も計算し直す
   const { gear, buffs } = current.effects.find(e => e.key === el.dataset.effect && e.mate === mate);
-  if (gear !== 'char' && buffs.some(b => b.who)) {
+  if ((gear !== 'char' && buffs.some(b => b.who)) || buffs.some(b => b.to === 'batk')) {
     renderInputs();
     $('dmgInput').querySelector(`[data-effect="${el.dataset.effect}"]${mate ? `[data-mate="${mate.index}"]` : ':not([data-mate])'}`)?.focus({ preventScroll: true });
   } else updateEffectTexts();
@@ -739,9 +752,10 @@ const limit = (value, min, max) => Math.min(max, Math.max(min, value));
 
 /** 天賦レベルを選ぶ種類。特殊ダッシュとジャンプのレベルは、元素スキルなどと別に上げられないので Lv.1 の値だけを使う */
 const levelKey = type => ({ normal: 'normalLevel', skill: 'skillLevel', burst: 'burstLevel' }[type]);
-const hasHits  = type => current.data.hits.some(h => h.type === type);
-const maxOf    = type => Math.max(1, ...(hasHits(type)
-  ? current.data.hits.filter(h => h.type === type).flatMap(h => h.terms.map(([, values]) => values.length))
+/** その種類の天賦レベルで決まる倍率。3つ目があれば、攻撃と違う種類のレベルを使う（セトスの元素爆発中の矢など） */
+const valuesOf = type => current.data.hits.flatMap(h => h.terms.filter(([, , lv]) => (lv || h.type) === type).map(([, values]) => values));
+const maxOf    = type => Math.max(1, ...(valuesOf(type).length
+  ? valuesOf(type).map(values => values.length)
   : current.data.effects.flatMap(e => e.buffs.filter(b => b.lv === type).map(b => b.v.length)))); // 魈の元素爆発など、強化だけの天賦
 const levelOf  = type => (levelKey(type) ? limit(current.input[levelKey(type)], 1, maxOf(type)) : 1);
 const at       = (values, type) => values[Math.min(levelOf(type), values.length) - 1];
@@ -780,8 +794,8 @@ const hitBuffs = (buffs, raw, element, hit = {}) => DamageGear.forHit(buffs, {
 });
 /** 月反応と星反応のダメージの係数 */
 const specialFactor = (id, star = polestarOf()) => (id === 'sc' && star >= 0 ? DamageCore.polestar(star).factor : DamageCore.SPECIAL[id].direct);
-/** 攻撃の、能力値ごとの倍率 */
-const termsOf = hit => hit.terms.map(([stat, values]) => [stat, at(values, hit.type) * (hit.scale ? at(hit.scale.values, hit.scale.type) : 1)]);
+/** 攻撃の、能力値ごとの倍率。lv は、攻撃と違う種類の天賦レベルで決まる倍率（セトスの元素爆発中の矢など） */
+const termsOf = hit => hit.terms.map(([stat, values, lv]) => [stat, at(values, lv || hit.type) * (hit.scale ? at(hit.scale.values, hit.scale.type) : 1)]);
 
 function calculate() {
   const { input, data, char } = current;
@@ -810,15 +824,17 @@ function calculate() {
     }, buff, resistanceOf(element, buffsFor(undefined, element).resDown));
   };
 
-  const hits = data.hits.map(hit => {
+  const hits = activeHits(current).map(hit => {
     const element = elementOf(hit);
+    // key は、ローテーションなどで攻撃を覚えておく名前。raw は、元素変化を決める前の元素
+    const own = { ...hit, element, raw: hit.element, key: hit.src ? `x${hit.label}` : `h${data.hits.indexOf(hit)}` };
     if (hit.react) {
-      const baseOf = own => termsOf(hit).reduce((sum, [stat, rate]) => sum + own[stat] * rate, 0);
-      return { ...hit, element, damage: special(hit.react, element, baseOf, specialFactor(hit.react, star), hit) };
+      const baseOf = from => termsOf(hit).reduce((sum, [stat, rate]) => sum + from[stat] * rate, 0);
+      return { ...own, damage: special(hit.react, element, baseOf, specialFactor(hit.react, star), hit) };
     }
     const buff    = buffsFor(hit.element, element, { type: hit.type, label: hit.label, category: categoryOf(hit) });
     return {
-      ...hit, element,
+      ...own,
       damage: DamageCore.hitDamage({
         element,
         terms: termsOf(hit),
@@ -862,11 +878,12 @@ const levelSelect = (type, name = '') => `
     </select>
   </label>`;
 
-function resultRow({ label, element, times, damage, react }) {
+function resultRow({ label, element, times, damage, react, src }) {
   const name = react && DamageCore.SPECIAL[react].name;
+  const tag  = src && src !== TYPE_NAMES.burst && src.replace('命ノ星座 ', ''); // 元素爆発の間だけの攻撃は、見出しで分かる
   return `
     <tr>
-      <th scope="row">${elementIcon(element)}${label}${name && !label.includes(name) ? `<span class="dmg-tag">${name}</span>` : ''}${times ? `<span class="dmg-times">×${times}回</span>` : ''}</th>
+      <th scope="row">${elementIcon(element)}${label}${name && !label.includes(name) ? `<span class="dmg-tag">${name}</span>` : ''}${tag && !label.includes(tag) ? `<span class="dmg-tag">${tag}</span>` : ''}${times ? `<span class="dmg-times">×${times}回</span>` : ''}</th>
       <td>${number(damage.normal)}</td>
       <td class="dmg-crit">${number(damage.crit)}</td>
       <td>${number(damage.average)}</td>
@@ -891,7 +908,9 @@ function renderResults(changedKey) {
   const { hits, reactions, specials, typed, stats } = calculate();
   renderSheet();
   $('dmgTotals').textContent = totalsText(typed, stats);
-  const types = Object.keys(TYPE_NAMES).filter(type => hits.some(h => h.type === type));
+  const types = Object.keys(TYPE_NAMES).filter(type => hits.some(h => groupOf(h) === TYPE_NAMES[type]));
+  const extras = hits.filter(h => groupOf(h) === EXTRA_NAME);
+  const locked = [...new Set(data.hits.filter(h => h.cons > input.constellation && (h.upgrade ?? input.upgraded) === input.upgraded).map(h => `第${h.cons}重`))].sort();
 
   // 天賦レベルを変えたときに、選択欄から操作が外れないようにする
   const focused = $('dmgResult').contains(document.activeElement) && changedKey;
@@ -902,8 +921,14 @@ function renderResults(changedKey) {
           <h2 class="section-title">${TYPE_NAMES[type]}</h2>
           ${levelKey(type) ? levelSelect(type) : ''}
         </div>
-        ${resultTable('攻撃', hits.filter(h => h.type === type))}
+        ${resultTable('攻撃', hits.filter(h => groupOf(h) === TYPE_NAMES[type]))}
       </section>`).join('')}
+    ${extras.length || locked.length ? `
+      <section class="dmg-panel">
+        <h2 class="section-title">${EXTRA_NAME}</h2>
+        ${extras.length ? resultTable('攻撃', extras) : ''}
+        ${locked.length ? `<p class="dmg-hint">命ノ星座の${locked.join('、')}を解放すると、ここに攻撃が増えます。</p>` : ''}
+      </section>` : ''}
     ${specials.length ? `
       <section class="dmg-panel">
         <h2 class="section-title">月反応・星反応のダメージ</h2>
@@ -924,7 +949,7 @@ function renderResults(changedKey) {
         <li>数値は1ヒット分です。「×2回」は、同じダメージが2回当たる攻撃です。</li>
         <li>期待値は、会心率を考えた平均のダメージです。</li>
         <li>反応を選ぶと、対応する元素の攻撃すべてに反応が乗ったダメージになります。実際には、反応しないヒットもあります。</li>
-        <li>武器、聖遺物、天賦、命ノ星座の効果は、上で選んだものだけが入ります。これらが追加で発生させる攻撃のダメージは計算しません。</li>
+        <li>武器、聖遺物、天賦、命ノ星座の効果は、上で選んだものだけが入ります。武器と聖遺物が追加で発生させる攻撃のダメージは計算しません。</li>
         <li>命ノ星座の「スキルLv.+3」は、天賦レベルを上がった後の値に変えて計算してください。</li>
         ${isAuto() ? '' : '<li>「攻撃力+20%」のような割合の効果は、キャラと武器がLv.90のときの基礎値で計算しています。</li>'}
         <li>仲間のバフは、「チーム」で選んだ仲間のものだけが入ります。同じ武器や聖遺物の効果は、重なるもの以外は1人分だけを計算します。</li>

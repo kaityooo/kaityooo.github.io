@@ -21,13 +21,15 @@ const DamageOptimize = (() => {
   const attempt = (input, trial, run) => tryPage({ ...current, trial, input: { ...current.input, statMode: 'auto', ...input } }, run);
 
   /* ── 計算の手順を作る ── */
-  /** 選んだ攻撃と、そのダメージ。raw は、元素変化を決める前の元素 */
+  /** 選んだ攻撃と、そのダメージ */
   function targetOf(id, { hits, specials, reactions } = calculate()) {
     const [kind, name] = [id[0], id.slice(1)];
-    if (kind === 'h') return hits[name] && { kind, ...hits[name], raw: current.data.hits[name].element };
+    if (kind === 'h' || kind === 'x') return hits.filter(h => h.key === id).map(h => ({ kind: 'h', ...h }))[0];
     if (kind === 's') return specials.filter(s => s.label === name).map(s => ({ ...s, kind }))[0];
     return reactions.filter(r => r.id === name).map(r => ({ ...r, kind, raw: DamageCore.TRANSFORMATIVE.find(t => t.id === name).element }))[0];
   }
+  /** 期待値が一番高い攻撃 */
+  const strongest = () => calculate().hits.reduce((top, h) => (h.damage.average > top.damage.average ? h : top)).key;
   const valueOf = (target, crit) => (!target ? 0 : typeof target.damage === 'number' ? target.damage : crit ? target.damage.crit : target.damage.average);
 
   /** 攻撃の元素に合うダメージバフの番号 */
@@ -73,7 +75,7 @@ const DamageOptimize = (() => {
 
     const combat = new Float64Array(STATS.length);
     const gains = [], own = [], factors = [], sums = { add: {}, targeted: [] };
-    list.forEach(b => {
+    list.filter(b => b.to !== 'batk').forEach(b => { // 基礎攻撃力の分は、能力値の計算に入っている
       if (DamageGear.isStat(b)) {
         const [to, times] = statOf(b.to, target, base);
         if (isFixed(b)) combat[to] += fixed(b) * times;
@@ -251,18 +253,18 @@ const DamageOptimize = (() => {
     const { hits, specials, reactions } = calculate();
     const group = (label, items) => (items.length ? `<optgroup label="${label}">${items.map(([id, name]) => option(id, name, selected)).join('')}</optgroup>` : '');
     const rotation = DamageRotation.rowsFor(current.char.id).length;
-    return (rotation ? group('ローテーション', [[ROTATION, `${current.char.name}のローテーションの合計`]]) : '') + Object.entries(TYPE_NAMES).map(([type, name]) => group(name, hits.map((h, i) => [`h${i}`, h.label, h.type]).filter(h => h[2] === type))).join('')
+    return (rotation ? group('ローテーション', [[ROTATION, `${current.char.name}のローテーションの合計`]]) : '') + [...Object.values(TYPE_NAMES), EXTRA_NAME].map(name => group(name, hits.filter(h => groupOf(h) === name).map(h => [h.key, h.label]))).join('')
       + group('月反応・星反応のダメージ', specials.map(s => [`s${s.label}`, s.label])) + group('反応だけのダメージ', reactions.map(r => [`r${r.id}`, r.name]));
   }
 
   /** @param {string} [wanted] - 最初に選んでおく攻撃 */
   function open(wanted) {
-    const { char, input, data: { hits } } = current;
+    const { char, input } = current;
     const key  = `gw_optimize_${char.id}`;
-    const best = calculate().hits.reduce((top, h, i, all) => (h.damage.average > all[top].damage.average ? i : top), 0);
-    const old  = { target: `h${best}`, crit: false, set1: '', set2: '', mains: {}, minimums: {}, fixed: [], others: true, ...load(key) };
+    const best = strongest();
+    const old  = { target: best, crit: false, set1: '', set2: '', mains: {}, minimums: {}, fixed: [], others: true, ...load(key) };
     if (wanted) old.target = wanted;
-    if (old.target === ROTATION ? !rowsOf(ROTATION).length : !old.target.startsWith('h') ? !targetOf(old.target) : !hits[old.target.slice(1)]) old.target = `h${best}`;
+    if (old.target === ROTATION ? !rowsOf(ROTATION).length : !targetOf(old.target)) old.target = best;
     const all  = ArtifactStore.all();
     const worn = usesEquip(input) ? equippedOf(input) : [];
     const { body, close } = ArtifactUI.openPanel('聖遺物の最適化', !all.length ? `
@@ -372,7 +374,7 @@ const DamageOptimize = (() => {
     const setName = id => sets.find(s => s.id === id)?.name;
     const same = equip => usesEquip(current.input) && ArtifactStore.SLOTS.every(slot => (current.input.equip[slot] || null) === (equip[slot] || null));
     box.innerHTML = `
-      ${rows.length ? `<p class="dmg-hint">今の${usesEquip(current.input) ? '装備' : '入力'}では <strong>${number(now)}</strong> です。セットの効果は、条件をほぼすべて満たしたものとして計算しています。</p>` : ''}
+      ${rows.length ? `<p class="dmg-hint">今の${usesEquip(current.input) ? '装備' : '入力'}では <strong>${number(now)}</strong> です。${current.input.effectStart ? 'セットの効果は、条件をほぼすべて満たしたものとして計算しています。' : '条件付きのセットの効果は、オンにしたものだけを計算に入れています。'}</p>` : ''}
       ${complete ? '' : '<p class="dmg-hint">組み合わせがとても多いため、途中で打ち切りました。もっと高い組み合わせが残っているかもしれません。セットやメインステータスを指定すると、最後まで探せます。</p>'}
       ${rows.map(({ equip, damage, sheet, worn, sets: { four, two } }, i) => `
         <section class="opt-result">
@@ -391,5 +393,5 @@ const DamageOptimize = (() => {
     box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
-  return { FROM, targetOptions, open, attempt, problemOf, programOf, programsOf, targetOf, valueOf, scoreOf, vectorOf, rank, ROTATION };
+  return { FROM, targetOptions, open, attempt, problemOf, programOf, programsOf, targetOf, strongest, valueOf, scoreOf, vectorOf, rank, ROTATION };
 })();
