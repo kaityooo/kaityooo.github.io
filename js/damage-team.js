@@ -213,7 +213,7 @@ function teamGear({ char, data, sheet, mates }, polestar) {
 /** チームの月兆キャラの人数 */
 const moonsigns = ({ data, mates }) => [{ data }, ...mates].filter(m => m.data.moonsign).length;
 
-/** 自動の計算で、「元素が違う仲間」のような、画面の数値に入っていることのある効果を何段階から始めるか */
+/** 自動の計算で、「元素が違う仲間」のような、画面の数値に入っていることのある効果を何段階から始めるか。チームで決まらない条件は null */
 function shownCount(label, max, char, mates) {
   const count = (list, test) => list.filter(test).length;
   if (/上の代わり|2人未満/.test(label)) return 0; // どちらか1つだけを選ぶもの
@@ -230,7 +230,7 @@ function shownCount(label, max, char, mates) {
   if (/3名以上/.test(label)) return natlan > 2 ? 1 : 0;
   const [, names, kind] = label.match(/^([炎水風雷草氷岩](?:・[炎水風雷草氷岩])*)元素の(キャラ|仲間)/) || [];
   if (names) return count(kind === 'キャラ' ? [char, ...mates] : mates, c => names.includes(ELEMENT_NAMES[c.element]));
-  return max; // HP の条件など
+  return null; // HP の条件など、チームでは決まらないもの
 }
 
 /** byTeam は、段階がチームで決まる効果の印。
@@ -239,7 +239,10 @@ function withTeamCount(effect, { char, data, mates }) {
   const { label = '', max, mate } = effect;
   const shown = effect.shown && (mate || !isAuto());
   if (shown || effect.gear === 'team') return effect;
-  if (effect.shown) return { ...effect, byTeam: true, first: Math.min(max, shownCount(label, max, char, mates.map(m => m.char))) };
+  if (effect.shown) {
+    const level = shownCount(label, max, char, mates.map(m => m.char));
+    return level === null ? { ...effect, first: max } : { ...effect, byTeam: true, first: Math.min(max, level) };
+  }
   if (!mates.length) return effect;
   const first = level => ({ ...effect, byTeam: true, first: Math.min(max, level) });
   if (label.includes('満照')) {

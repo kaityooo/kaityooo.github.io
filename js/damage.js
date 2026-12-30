@@ -62,6 +62,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   await selectCharacter(characters.some(c => c.id === wanted) ? wanted : characters[0].id);
 });
 
+// 設定や聖遺物のページで変えてから「戻る」で戻ったとき、前の内容で上書きしないように読み直す
+addEventListener('pageshow', e => { if (e.persisted && current) selectCharacter(current.char.id); });
+
 /* ── 保存 ── */
 function load(key) {
   try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
