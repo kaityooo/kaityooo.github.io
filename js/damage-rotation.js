@@ -143,7 +143,7 @@ const DamageRotation = (() => {
         b.setAttribute('aria-pressed', String(b.dataset.member === focus));
       });
       body.querySelector('.rot-attacks').innerHTML = `
-        ${fresh.includes(focus) ? `<p class="dmg-hint">${nameOf(focus)}は、武器や聖遺物をまだ入れていないため、武器なしのダメージです。そのキャラのページで入力すると、ここにも反映されます。</p>` : ''}
+        ${fresh.includes(focus) ? `<p class="dmg-hint">${nameOf(focus)}は、まだ武器を選んでいないため、武器なしのダメージです。そのキャラのページで入力すると、ここにも反映されます。</p>` : ''}
         ${table[focus].physical ? '<p class="dmg-hint">元素付与がオフなので、通常攻撃などは物理ダメージです。元素付与は、そのキャラのページの「元素反応」で選べます。</p>' : ''}
         ${groups.map(group => `
           <h3 class="dmg-effects__title">${group}</h3>
