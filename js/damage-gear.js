@@ -281,7 +281,7 @@ const DamageGear = (() => {
     return head === 'res' ? `${name}-${plain}` : name + signed(amount(value));
   }
 
-  return { effectsOf, sourceStat, partsOf, matches, amountOf, resolve, isStat, total, forHit, forSpecial, describe };
+  return { effectsOf, sourceStat, partsOf, matches, amountOf, resolve, isStat, isAttribute, total, forHit, forSpecial, describe };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamageGear; // Node.js で計算を確かめるとき用
