@@ -111,31 +111,50 @@ const StandardArtifacts = (() => {
   }
 
   /* ── 画面 ── */
-  /** canFit は、おまかせの振り分けを出すか。仲間には出さない */
-  function html(input, mainsHTML, canFit = true) {
+  const nameOfTarget = target => (target === DamageOptimize.ROTATION ? 'ローテーションの合計' : `「${DamageOptimize.targetOf(target).label || DamageOptimize.targetOf(target).name}」`);
+  /** おまかせの条件で選んだ攻撃の名前。今の設定で出ない攻撃なら、一番強い攻撃を使う */
+  const fitName = target => (target && targetOf({ target }) === target ? nameOfTarget(target) : '一番強い攻撃');
+  /** 折りたたんでいるときに見せる、おまかせの条件 */
+  function fitText(input) {
+    const { target, er, mains } = { target: '', er: 0, mains: true, ...input.fit };
+    return [fitName(target), er ? `元素チャージ効率${er}%以上` : '', mains ? 'メインステータスも選ぶ' : 'メインステータスは変えない'].filter(Boolean).join('、');
+  }
+
+  /** owner は、表示中のキャラか仲間。おまかせの振り分けは、仲間には出さない */
+  function html(owner, mainsHTML) {
+    const { char, input } = owner;
     const four  = fourStars(input);
+    const free  = LIQUID - 2 * four;
     const rolls = DamagePanel.rollsOf(input, four);
-    const left  = LIQUID - 2 * four - Object.values(rolls).reduce((a, b) => a + b, 0);
+    const left  = free - Object.values(rolls).reduce((a, b) => a + b, 0);
     const list  = DamagePanel.standardMains(input);
     const fit   = { target: '', er: 0, mains: true, ...input.fit };
+    const nameOf = stat => DamagePanel.SUBS.find(s => s.to === stat).label;
+    const now   = STATS.filter(stat => rolls[stat]).sort((a, b) => rolls[b] - rolls[a]).map(stat => `${nameOf(stat)}${rolls[stat]}回`);
     return `
-      <p class="dmg-hint">持っていなくても、平均的な聖遺物を着けたときの強さを見られます。Lv.最大の聖遺物5つで、サブステータスは、全種類が2回ずつ伸びたうえに、好きな所へ${LIQUID - 2 * four}回分を振り分けます（KQM Standards の基準）。${
-        four ? '★4のセットなので、★4の部位の分だけ低くしています。' : ''}</p>
       ${mainsHTML}
-      <h4 class="std-title">サブステータスの振り分け<span class="${left ? 'std-left' : ''}">残り${left}回</span></h4>
-      <div class="dmg-fields">${STATS.map(stat => {
-        const max = Math.min(ROLL_CAP * list.filter(m => m !== stat).length, rolls[stat] + left);
-        return `<label class="dmg-field"><span class="dmg-field__label">${DamagePanel.SUBS.find(s => s.to === stat).label}</span>
-          <select class="dmg-input dmg-select" data-roll="${stat}">${Array.from({ length: max + 1 }, (_, n) => `<option value="${n}"${n === rolls[stat] ? ' selected' : ''}>${n}回</option>`).join('')}</select></label>`;
-      }).join('')}</div>
-      ${canFit ? `<h4 class="std-title">おまかせで振り分ける</h4>
-      <div class="dmg-fields">
-        <label class="dmg-field dmg-field--wide"><span class="dmg-field__label">上げたいダメージ</span>
-          <select class="dmg-input dmg-select" data-fit="target"><option value="">一番強い攻撃</option>${DamageOptimize.targetOptions(fit.target)}</select></label>
-        <label class="dmg-field dmg-field--wide"><span class="dmg-field__label">最低限ほしい元素チャージ効率</span><span class="dmg-field__box">
-          <input type="number" inputmode="decimal" step="any" min="0" class="dmg-input" data-fit="er" placeholder="指定なし" value="${fit.er || ''}"><span class="dmg-field__unit">%</span></span></label>
-        <label class="dmg-check"><input type="checkbox" data-fit="mains"${fit.mains ? ' checked' : ''}> メインステータスも選んでもらう</label>
-      </div>
+      <details class="dmg-fold" ${foldAttr(`rolls:${char.id}`)}>
+        <summary><span><b>サブステータスの振り分け</b><span class="dmg-mate__now">${[...now, ...(left ? [`残り${left}回`] : [])].join('、')}</span></span></summary>
+        <p class="dmg-hint">持っていなくても、平均的な聖遺物を着けたときの強さを見られます。Lv.最大の聖遺物5つで、サブステータスは、全種類が2回ずつ伸びたうえに、好きな所へ${free}回分を振り分けます（KQM Standards の基準）。${
+          four ? '★4のセットなので、★4の部位の分だけ低くしています。' : ''}</p>
+        <h4 class="std-title">回数<span class="${left ? 'std-left' : ''}">残り${left}回</span></h4>
+        <div class="dmg-fields">${STATS.map(stat => {
+          const max = Math.min(ROLL_CAP * list.filter(m => m !== stat).length, rolls[stat] + left);
+          return `<label class="dmg-field"><span class="dmg-field__label">${nameOf(stat)}</span>
+            <select class="dmg-input dmg-select" data-roll="${stat}">${Array.from({ length: max + 1 }, (_, n) => `<option value="${n}"${n === rolls[stat] ? ' selected' : ''}>${n}回</option>`).join('')}</select></label>`;
+        }).join('')}</div>
+      </details>
+      ${owner === current ? `
+      <details class="dmg-fold" ${foldAttr('fit')}>
+        <summary><span><b>おまかせの条件</b><span class="dmg-mate__now" id="dmgFitNow">${fitText(input)}</span></span></summary>
+        <div class="dmg-fields">
+          <label class="dmg-field dmg-field--wide"><span class="dmg-field__label">上げたいダメージ</span>
+            <select class="dmg-input dmg-select" data-fit="target"><option value="">一番強い攻撃</option>${DamageOptimize.targetOptions(fit.target)}</select></label>
+          <label class="dmg-field dmg-field--wide"><span class="dmg-field__label">最低限ほしい元素チャージ効率</span><span class="dmg-field__box">
+            <input type="number" inputmode="decimal" step="any" min="0" class="dmg-input" data-fit="er" placeholder="指定なし" value="${fit.er || ''}"><span class="dmg-field__unit">%</span></span></label>
+          <label class="dmg-check"><input type="checkbox" data-fit="mains"${fit.mains ? ' checked' : ''}> メインステータスも選んでもらう</label>
+        </div>
+      </details>
       <button type="button" class="relic-btn relic-btn--main std-fit" data-action="fit">一番強くなるように振り分ける</button>
       <p class="dmg-hint" id="dmgFit" role="status"></p>` : ''}`;
   }
@@ -153,7 +172,7 @@ const StandardArtifacts = (() => {
     const fit    = { target: '', er: 0, mains: true, ...current.input.fit };
     const target = targetOf(fit);
     const scoreOf = () => DamageOptimize.scoreOf({ target, crit: false });
-    const name   = target === DamageOptimize.ROTATION ? 'ローテーションの合計' : `「${DamageOptimize.targetOf(target).label || DamageOptimize.targetOf(target).name}」`;
+    const name   = nameOfTarget(target);
     const before = scoreOf();
     const best   = allocate(target, fit);
     if (!best) {
@@ -170,5 +189,5 @@ const StandardArtifacts = (() => {
     $('dmgInput').querySelector('[data-action="fit"]').focus({ preventScroll: true });
   }
 
-  return { isUsed, listOf, allocate, targetOf, html, onInput, runFit };
+  return { isUsed, listOf, allocate, targetOf, html, fitText, onInput, runFit };
 })();
