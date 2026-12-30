@@ -2,8 +2,8 @@
  * damage-panel.js — キャラ画面の能力値を、レベルと装備から自動で計算する（js/damage.js より先に読み込む）
  * ============================================================
  * 基礎値と常時効果のデータは data/gear.json と data/damage/{id}.json（tools/panel-stats.js で生成）。
- * 聖遺物は、登録したもの（js/artifact-store.js）を装備するか、★5のLv.20が5つそろっているものとして、
- * メインステータスの種類とサブステータスの合計を選んでもらう。
+ * 聖遺物は、登録したもの（js/artifact-store.js）を装備するか、仮の聖遺物（下の standard）を使うか、
+ * ★5のLv.20が5つそろっているものとして、メインステータスの種類とサブステータスの合計を選んでもらう。
  * 計算した結果は、手で入力する欄と同じ単位（割合は 46.6 のような%の数）で返す。
  * ============================================================
  */
@@ -47,6 +47,37 @@ const DamagePanel = (() => {
     { key: 'subEr',   to: 'er',   label: '元素チャージ効率', percent: true },
   ];
 
+  /**
+   * 仮の聖遺物。KQM Standards（https://compendium.keqingmains.com/）と同じ決まり:
+   * サブステータスは、10種類に2回ずつ（固定）と、好きな所に20回（振り分け）。1回の量は、伸び方4段階の平均。
+   * 振り分けの上限は、メインステータスが違う部位1つにつき2回。★4の部位は量が0.8倍で、振り分けが2回ずつ減る。
+   */
+  const ROLLS = { cr: 3.31, cd: 6.62, atk: 4.96, fatk: 16.54, hp: 4.96, fhp: 253.94, def: 6.2, fdef: 19.68, em: 19.82, er: 5.51 };
+  const FIXED = 2, LIQUID = 20, ROLL_CAP = 2;
+  const SLOT_ORDER = ['flower', 'plume', 'sands', 'circlet', 'goblet']; // ★4のセットは、この順に★4にする
+  const mainOf = (input, slot) => ({ flower: 'fhp', plume: 'fatk' }[slot] || input[slot]);
+  const standardMains = input => SLOT_ORDER.map(slot => mainOf(input, slot));
+  /** 振り分けた回数を、上限と合計に収める */
+  function rollsOf(input, fourStars) {
+    const mains = standardMains(input);
+    let left = LIQUID - 2 * fourStars;
+    return Object.fromEntries(Object.keys(ROLLS).map(stat => {
+      const n = Math.max(0, Math.min(left, ROLL_CAP * mains.filter(m => m !== stat).length, input.rolls?.[stat] || 0));
+      left -= n;
+      return [stat, n];
+    }));
+  }
+  /** 仮の聖遺物5つを、登録した聖遺物と同じ形で作る。サブステータスは、合計を1つ目にまとめる */
+  function standard(input, fourStars) {
+    const rolls = rollsOf(input, fourStars);
+    const scale = 1 - 0.2 * fourStars / SLOT_ORDER.length;
+    const subs  = Object.entries(ROLLS).map(([stat, value]) => [stat, value * scale * (FIXED + rolls[stat])]);
+    return SLOT_ORDER.map((slot, i) => {
+      const rarity = i < fourStars ? 4 : 5;
+      return { slot, rarity, level: MAX_LEVEL[rarity], main: mainOf(input, slot), subs: i ? [] : subs };
+    }).filter((a, i) => a.main || !i);
+  }
+
   const mainName = key => MAIN_NAMES[key] + (['hp', 'atk', 'def'].includes(key) ? '%' : '');
 
   /** 最初に選んでおくメインステータス。攻撃の倍率が一番多く参照する能力値に合わせる */
@@ -54,7 +85,7 @@ const DamagePanel = (() => {
     const count = { atk: 0, hp: 0, def: 0, em: 0 };
     hits.forEach(h => h.terms.forEach(([stat]) => { count[stat] += 1; }));
     const [main] = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
-    return { sands: main, goblet: element, circlet: 'cr' };
+    return { sands: main, goblet: element, circlet: 'cr', rolls: { cd: 8, cr: 6, [main]: 6 } };
   }
 
   /** レベルに合う値。一覧に無いレベル（85など）は、前後の値から求める */
@@ -77,7 +108,7 @@ const DamagePanel = (() => {
 
   /**
    * @param {object} owner - { char, data, input } キャラと、そのダメージ計算用データ、入力内容
-   * @param {object} gear  - { stages, weapon, sets: [2つ以上そろっているセット], artifacts: 登録した聖遺物を装備しているときだけ }
+   * @param {object} gear  - { stages, weapon, sets: [2つ以上そろっているセット], artifacts: 登録した聖遺物か、仮の聖遺物を使うときだけ }
    * @param {object[]} talents - 使っている固有天賦と命ノ星座の効果。キャラ画面の数値に入る変換（inScreen）だけを使う
    * @returns {object} { level, hp, atk, …（入力欄と同じ単位）, base: 基礎値, raw: 変換を足す前の能力値 }
    */
@@ -126,7 +157,7 @@ const DamagePanel = (() => {
     return { level: parseInt(input.charStage, 10), base, raw, ...result() };
   }
 
-  return { PIECES, SUBS, FLAT_STATS, mainName, mainValue, conversions, defaults, calculate };
+  return { PIECES, SUBS, FLAT_STATS, ROLLS, ROLL_CAP, LIQUID, rollsOf, standard, standardMains, mainName, mainValue, conversions, defaults, calculate };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamagePanel; // Node.js で計算を確かめるとき用

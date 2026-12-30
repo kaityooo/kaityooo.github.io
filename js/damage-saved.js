@@ -310,7 +310,7 @@ const SavedTeams = (() => {
           <h3 class="dmg-effects__title">同じキャラの攻撃を並べる</h3>
           <select class="dmg-input dmg-select" data-focus aria-label="並べるキャラ">${shared.map(id => optionHTML(id, nameOf(id), focus)).join('')}</select>
           ${table()}` : ''}
-        ${fresh.length ? `<p class="dmg-hint">${fresh.map(nameOf).join('、')}は、武器や聖遺物をまだ入れていないため、自分の攻撃は武器なしのダメージです。そのキャラのページで入力してから、上書き保存してください。</p>` : ''}`;
+        ${fresh.length ? `<p class="dmg-hint">${fresh.map(nameOf).join('、')}は、まだ武器を選んでいないため、自分の攻撃は武器なしのダメージです。そのキャラのページで入力してから、上書き保存してください。</p>` : ''}`;
     }
     body.addEventListener('change', e => {
       const { pick } = e.target.dataset;

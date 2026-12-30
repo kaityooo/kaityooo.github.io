@@ -43,7 +43,7 @@ async function loadMate(id, index, read = load) {
   const [char, data] = await characterData(id);
   const { effects, set2, ...own } = read(`gw_damage_${id}`) || {};
   // 本人のページで能力値を自動で計算していれば、その結果を使う
-  const panel = own.statMode === 'auto' && panelOf({ char, data, input: { ...defaults(char), ...own, set2 } });
+  const panel = own.statMode === 'auto' && panelOf({ char, data, input: { ...defaults(char), ...DamagePanel.defaults(data, char.element), ...own, set2 } });
   const { base, level, raw, ...stats } = panel || {};
   // 登録した聖遺物を装備していれば、4つそろっているときだけ、チームに効くセットとして扱う
   const worn = usesEquip({ ...defaults(char), ...own, statMode: own.statMode }) && { set1: equippedSets(own).four || '' };

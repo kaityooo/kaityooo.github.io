@@ -391,5 +391,5 @@ const DamageOptimize = (() => {
     box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
-  return { open, attempt, problemOf, programOf, programsOf, targetOf, valueOf, scoreOf, vectorOf, rank, ROTATION };
+  return { FROM, targetOptions, open, attempt, problemOf, programOf, programsOf, targetOf, valueOf, scoreOf, vectorOf, rank, ROTATION };
 })();

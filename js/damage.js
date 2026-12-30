@@ -205,6 +205,7 @@ function buildPage() {
     });
     if (action === 'import') ArtifactUI.openImport({ onDone: () => selectCharacter(current.char.id) });
     if (action === 'optimize') DamageOptimize.open();
+    if (action === 'fit') StandardArtifacts.runFit();
     if (action === 'rotation') DamageRotation.open();
     if (action === 'teams') SavedTeams.open();
     if (action === 'buff' || action === 'debuff') DamageBuffs.add(action);
@@ -311,7 +312,7 @@ function defaults({ stats, element }) {
     bonus: 0, convertedBonus: 0, physicalBonus: 0,
     normalLevel: 10, skillLevel: 10, burstLevel: 10,
     weapon: '', rank: 1, set1: '', set2: '', constellation: 0, upgraded: false, effects: {}, team: [], polestar: '',
-    statMode: 'auto', artSource: 'total', equip: {}, charStage: '90', weaponStage: '90', pieces: true, ...Object.fromEntries(DamagePanel.SUBS.map(({ key }) => [key, 0])),
+    statMode: 'auto', artSource: 'standard', equip: {}, charStage: '90', weaponStage: '90', pieces: true, ...Object.fromEntries(DamagePanel.SUBS.map(({ key }) => [key, 0])),
     reaction: '', infused: false, converted: 'pyro', buffs: [], ...ENEMY_DEFAULT,
   };
   const add = (name, text) => {
@@ -361,7 +362,8 @@ function panelOf(owner) {
   const ids    = trial ? trial.two : usesEquip(input) ? equippedSets(input).two : [input.set1, input.set2];
   const chosen = ids.map(id => sets.find(s => s.id === id)).filter(Boolean);
   return DamagePanel.calculate(owner, {
-    stages, weapon: weaponOf(owner), sets: chosen, ...(trial ? { artifacts: [] } : usesEquip(input) && { artifacts: equippedOf(input) }),
+    stages, weapon: weaponOf(owner), sets: chosen, ...(trial ? { artifacts: [] } : usesEquip(input) ? { artifacts: equippedOf(input) }
+      : StandardArtifacts.isUsed(input) && { artifacts: StandardArtifacts.listOf(input) }),
   }, activeTalents(owner));
 }
 
@@ -633,6 +635,8 @@ function renderPanel() {
           [...all].reverse().map(s => `<option value="${s}">${s.replace('+', '（突破後）')}</option>`).join('')}</select>
       </label>`;
   };
+  const mainsHTML = `<div class="dmg-fields">${DamagePanel.PIECES.map(({ key, label, mains }) => selectHTML(key, `${label}のメインステータス`,
+    mains.map(m => `<option value="${m}">${DamagePanel.mainName(m)}</option>`).join(''))).join('')}</div>`;
   $('dmgPanel').innerHTML = `
     <p class="dmg-hint">レベルと、上で選んだ武器と聖遺物から計算します。</p>
     <div class="dmg-fields">
@@ -641,14 +645,14 @@ function renderPanel() {
     </div>
     ${hintsHTML([!weapon && '武器を選ぶと、武器の攻撃力も入ります。'])}
     <h3 class="dmg-effects__title">聖遺物</h3>
-    <div class="dmg-modes" role="group" aria-label="聖遺物の決め方">
-      ${[['equip', '登録から選ぶ'], ['total', '合計を入力']].map(([source, name]) => `
+    <div class="dmg-modes dmg-modes--three" role="group" aria-label="聖遺物の決め方">
+      ${[['equip', '登録から選ぶ'], ['standard', '仮の聖遺物'], ['total', '合計を入力']].map(([source, name]) => `
         <button type="button" class="dmg-mode${source === input.artSource ? ' is-active' : ''}" data-source="${source}" aria-pressed="${source === input.artSource}">${name}</button>`).join('')}
     </div>
-    ${usesEquip(input) ? equipHTML(input) : `<label class="dmg-check"><input type="checkbox" data-key="pieces"> 聖遺物を5つ装備している（★5のLv.20）</label>`}
-    ${!usesEquip(input) && input.pieces ? `
-      <div class="dmg-fields">${DamagePanel.PIECES.map(({ key, label, mains }) => selectHTML(key, `${label}のメインステータス`,
-        mains.map(m => `<option value="${m}">${DamagePanel.mainName(m)}</option>`).join(''))).join('')}</div>
+    ${usesEquip(input) ? equipHTML(input) : StandardArtifacts.isUsed(input) ? StandardArtifacts.html(input, mainsHTML)
+      : `<label class="dmg-check"><input type="checkbox" data-key="pieces"> 聖遺物を5つ装備している（★5のLv.20）</label>`}
+    ${input.artSource === 'total' && input.pieces ? `
+      ${mainsHTML}
       <p class="dmg-hint dmg-panel__subs">サブステータスは、5つの聖遺物の合計を入力してください。</p>
       <div class="dmg-fields">${DamagePanel.SUBS.map(fieldHTML).join('')}</div>` : ''}
     <h3 class="dmg-effects__title">計算した能力値</h3>
@@ -687,13 +691,23 @@ function renderSheet() {
 }
 
 /** 選ぶと、使う能力値や効果の一覧が変わる欄 */
-const STRUCTURAL = ['pieces', 'weapon', 'rank', 'set1', 'set2', 'constellation', 'upgraded', 'converted', 'spread', 'infused'];
+const STRUCTURAL = ['pieces', 'sands', 'goblet', 'circlet', 'weapon', 'rank', 'set1', 'set2', 'constellation', 'upgraded', 'converted', 'spread', 'infused'];
 
 function onInput(e) {
   const el = e.target;
   const { key, effect, slot } = el.dataset;
   if (!current) return;
   if (slot) { onMateSelect(el); return; }
+  if (el.dataset.roll || el.dataset.fit) {
+    Object.assign(current.input, StandardArtifacts.onInput(el));
+    if (el.dataset.roll) { // 残りの回数で、ほかの欄の選べる数も変わる
+      renderInputs();
+      $('dmgInput').querySelector(`[data-roll="${el.dataset.roll}"]`).focus({ preventScroll: true });
+    }
+    saveInput();
+    renderResults();
+    return;
+  }
   if (el.dataset.buff) {
     DamageBuffs.onInput(el);
     saveInput();

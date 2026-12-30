@@ -648,6 +648,7 @@ label.dmg-effect { cursor: pointer; }
 .dmg-effect__source { margin-left: 8px; font-size: 0.72rem; color: var(--text-secondary); }
 .dmg-effect-lists .dmg-hint, .dmg-totals { margin: 12px 0 0; }
 .dmg-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 14px; padding: 4px; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+.dmg-modes--three { grid-template-columns: repeat(3, 1fr); }
 .dmg-mode { min-height: 40px; border: 0; border-radius: calc(var(--radius-md) - 3px); background: none; color: var(--text-secondary); font: inherit; font-size: 0.86rem; cursor: pointer; }
 .dmg-mode.is-active { background: var(--bg-hover); color: var(--text-gold-light); font-weight: 700; }
 .dmg-mode:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
@@ -661,6 +662,12 @@ label.dmg-effect { cursor: pointer; }
 .dmg-mate__count { margin-left: 8px; font-size: 0.76rem; font-weight: 500; color: var(--text-secondary); }
 .dmg-mate .dmg-effects { margin-top: 12px; }
 .dmg-field[hidden] { display: none; }
+/* 仮の聖遺物（js/damage-standard.js） */
+.std-title { display: flex; justify-content: space-between; margin: 20px 0 8px; font-size: 0.86rem; font-weight: 700; }
+.std-title span { font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); }
+.std-title .std-left { color: var(--text-gold-light); }
+.std-fit { width: 100%; margin-top: 14px; }
+.std-fit + .dmg-hint { margin-top: 10px; }
 /* 自分で足すバフ（js/damage-buffs.js） */
 .buff-rows { list-style: none; }
 .buff-row { display: grid; grid-template-columns: 22px minmax(0, 5fr) minmax(0, 6fr) 44px; align-items: center; gap: 8px 10px; padding: 12px 0; border-top: 1px solid var(--border-faint); }
