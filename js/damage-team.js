@@ -357,7 +357,7 @@ function teamTableHTML() {
           }).join('')}</tr>`).join('')}</tbody>
       </table>
       ${received.length ? `
-        <details class="team-received"${current.openReceived ? ' open' : ''}>
+        <details class="team-received" ${foldAttr('received')}>
           <summary>受け取っているバフを見る</summary>
           ${received.map(([{ char }, list]) => `
             <h3 class="dmg-effects__title">${char.name}</h3>
@@ -381,32 +381,30 @@ const markMate = (html, index) => html.replace(/ data-(key|roll|source|equip)=/g
 /** 仲間のレベル、武器、聖遺物、天賦。表示中のキャラと同じことを変えられる */
 function mateBuildHTML(mate) {
   const { index, char, data, input } = mate;
-  const weapon  = weaponOf(mate);
-  const levels  = ['normal', 'skill', 'burst'].filter(type => maxOf(type, data) > 1);
-  const byGroup = (list, name) => options([5, 4, 3, 2, 1].map(r => ({ label: `★${r}`, items: list.filter(x => x.rarity === r).map(x => [x.id, name(x)]) })).filter(g => g.items.length));
-  const setList = byGroup(sets, s => s.name);
-  const worn    = usesEquip(input);
+  const levels = ['normal', 'skill', 'burst'].filter(type => maxOf(type, data) > 1);
   return markMate(`
-    <div class="dmg-fields">
-      ${selectHTML('constellation', '命ノ星座', [0, 1, 2, 3, 4, 5, 6].map(n => optionHTML(n, n ? `第${n}重まで解放` : 'なし（無凸）')).join(''))}
-      ${levels.map(type => `
-        <label class="dmg-field">
-          <span class="dmg-field__label">${TYPE_NAMES[type]}のLv.</span>
-          <select class="dmg-input dmg-select" data-key="${type}Level">${Array.from({ length: maxOf(type, data) }, (_, i) => optionHTML(i + 1, i + 1)).join('')}</select>
-        </label>`).join('')}
-      ${selectHTML('weapon', '武器', `<option value="">なし</option>${byGroup(weapons.filter(w => w.type === char.weapon), w => w.name)}`)}
-      ${weapon && !weapon.single ? selectHTML('rank', '精錬ランク', [1, 2, 3, 4, 5].map(n => optionHTML(n, n)).join('')) : ''}
-      ${worn ? '' : selectHTML('set1', '聖遺物', `<option value="">なし</option>${setList}`)}
-      ${worn || !input.set1 ? '' : selectHTML('set2', 'もう1つのセット（2つずつのとき）', `<option value="">なし（4つとも同じセット）</option>${setList}`)}
-      ${data.effects.some(e => e.upgrade) ? `
-        <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>` : ''}
-    </div>
-    ${input.statMode === 'auto' ? panelHTML(mate) : `
+    ${buildHTML(mate)}
+    ${input.statMode === 'auto' ? '' : `
       <p class="dmg-hint">${char.name}のページで入力した、キャラ画面の数値を使っています。レベルと装備から計算することもできます。</p>
-      <button type="button" class="relic-btn dmg-mate__wide" data-action="mateAuto" data-mate="${index}">レベルと装備から計算する</button>`}`, index);
+      <button type="button" class="relic-btn dmg-mate__wide" data-action="mateAuto" data-mate="${index}">レベルと装備から計算する</button>`}
+    ${levels.length || data.effects.some(e => e.upgrade) ? `
+      <h3 class="dmg-effects__title">天賦</h3>
+      <div class="dmg-fields">
+        ${levels.map(type => selectHTML(`${type}Level`, `${TYPE_NAMES[type]}のLv.`, Array.from({ length: maxOf(type, data) }, (_, i) => optionHTML(i + 1, i + 1)).join(''), '')).join('')}
+        ${data.effects.some(e => e.upgrade) ? `
+          <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>` : ''}
+      </div>` : ''}`, index);
 }
 
-function mateHTML(mate) {
+/** 仲間の効果のうち、いくつがオンか */
+function effectCount(mate) {
+  const effects = current.effects.filter(e => e.mate === mate);
+  const on      = effects.filter(e => !e.label || countOf(e)).length;
+  return effects.length === on ? `効果${on}件` : `効果${effects.length}件のうち${on}件オン`;
+}
+
+/** 仲間の欄。閉じているときは、名前と装備と効果の数だけの1行 */
+function mateHTML(mate, selectSlot) {
   const { index, char } = mate;
   const effects = current.effects.filter(e => e.mate === mate);
   const stats   = mateStats(mate);
@@ -414,23 +412,26 @@ function mateHTML(mate) {
   const spreads = teamBuffsOf(mate.gears.flatMap(g => g.effects)).some(b => /^(conv|res\.converted)$/.test(b.to));
   current.rows.push(...own);
   return `
-    <details class="dmg-mate__body" data-open="${index}"${current.closedMates.has(char.id) ? '' : ' open'}>
-      <summary>${char.name}の設定と効果<span class="dmg-mate__count">${effects.length}件</span></summary>
-      <details class="dmg-mate__build" data-build="${index}"${current.openBuilds.has(char.id) ? ' open' : ''}>
-        <summary><span><b>レベルと装備を変える</b><span class="dmg-mate__now" data-summary="${index}">${mateSummary(mate)}</span></span></summary>
-        <p class="dmg-hint">ここで変えると、${char.name}のページの入力も変わります。</p>
-        ${mateBuildHTML(mate)}
-      </details>
-      ${spreads ? `<div class="dmg-fields">${mateSelect(mate, 'spread', '元素変化・拡散の元素', CONVERTIBLE.map(e => optionHTML(e, ELEMENT_NAMES[e], e === mate.converted)).join(''))}</div>` : ''}
-      <table class="dmg-table dmg-sheet">${SHEET_HEAD}<tbody data-sheet="${index}">${sheetHTML(mate)}</tbody></table>
+    <details class="dmg-mate__body" data-open="${index}" ${foldAttr(`mate:${char.id}`)}>
+      <summary>
+        <span class="team-icon">${itemImageHTML(char.image.replace('images/', 'images/small/'), '', '👤')}</span>
+        <span class="dmg-mate__line"><b>${char.name}</b><span class="dmg-mate__count" data-count="${index}">${effectCount(mate)}</span><span class="dmg-mate__now" data-summary="${index}">${mateSummary(mate)}</span></span>
+      </summary>
+      ${selectSlot}
       <h3 class="dmg-effects__title">${current.char.name}に与える効果</h3>
       <ul class="dmg-effects">${effects.map(effectRow).join('')}</ul>
       ${hintsHTML([!effects.length && `${current.char.name}のダメージに足す効果はありません。`])}
+      ${spreads ? `<div class="dmg-fields">${mateSelect(mate, 'spread', '元素変化・拡散の元素', CONVERTIBLE.map(e => optionHTML(e, ELEMENT_NAMES[e], e === mate.converted)).join(''))}</div>` : ''}
       ${own.length ? `
         <h3 class="dmg-effects__title">${char.name}の能力値を上げる効果</h3>
         <ul class="dmg-effects">${own.map(effectRow).join('')}</ul>` : ''}
+      <details class="dmg-mate__build" data-build="${index}" ${foldAttr(`build:${char.id}`)}>
+        <summary><b>レベルと装備を変える</b></summary>
+        <p class="dmg-hint">ここで変えると、${char.name}のページの入力も変わります。</p>
+        ${mateBuildHTML(mate)}
+      </details>
       ${stats.length ? `
-        <details class="dmg-mate__typed" data-typing="${index}"${current.openTyped.has(char.id) || stats.some(({ key }) => Number.isFinite(mate.input.typed[key])) ? ' open' : ''}>
+        <details class="dmg-mate__typed" data-typing="${index}" ${foldAttr(`typed:${char.id}`, current.folds.has(`typed:${char.id}`) || stats.some(({ key }) => Number.isFinite(mate.input.typed[key])))}>
         <summary>バフ込みの能力値を自分で入力する</summary>
         <p class="dmg-hint">自動の計算が実際と違うときに使います。空にすると、自動の計算に戻ります。</p>
         <div class="dmg-fields">${stats.map(({ key, label, percent }) => `
@@ -446,15 +447,14 @@ function mateHTML(mate) {
     </details>`;
 }
 
-/** 仲間の能力値の表示を、今の計算に合わせる。入力の途中で欄を作り直さないためのもの */
+/** 仲間の行と、自分で入力する欄の表示を、今の計算に合わせる */
 function updateMates() {
   current.mates.forEach(mate => {
     const find = selector => $('dmgTeam').querySelector(selector);
     const summary = find(`[data-summary="${mate.index}"]`);
     if (!summary) return;
     summary.textContent = mateSummary(mate);
-    const table = find(`[data-sheet="${mate.index}"]`);
-    if (table) table.innerHTML = sheetHTML(mate);
+    find(`[data-count="${mate.index}"]`).textContent = effectCount(mate);
     MATE_STATS.forEach(({ key, percent }) => {
       const input = find(`[data-typed="${key}"][data-mate="${mate.index}"]`);
       if (input) input.placeholder = `自動 ${statText(mate.source[key], percent)}`;
@@ -479,29 +479,17 @@ function renderTeam() {
   $('dmgTeam').innerHTML = `
     ${MATE_SLOTS.map(i => {
       const mate = mates.find(m => m.index === i);
-      return `
-        <div class="dmg-mate">
-          <label class="dmg-field">
-            <span class="dmg-field__label">${i + 1}人目の仲間</span>
-            <select class="dmg-input dmg-select" data-slot="${i}">
-              <option value="">なし</option>${characterOptions(c => c.id !== char.id && !mates.some(m => m !== mate && m.char.id === c.id))}
-            </select>
-          </label>
-          ${mate ? mateHTML(mate) : ''}
-        </div>`;
+      const selectSlot = `
+        <label class="dmg-field">
+          ${mate ? '<span class="dmg-field__label">仲間を変える</span>' : ''}
+          <select class="dmg-input dmg-select" data-slot="${i}" aria-label="${i + 1}人目の仲間">
+            <option value="">${mate ? '仲間を外す' : `${i + 1}人目の仲間を選ぶ`}</option>${characterOptions(c => c.id !== char.id && !mates.some(m => m !== mate && m.char.id === c.id))}
+          </select>
+        </label>`;
+      return `<div class="dmg-mate">${mate ? mateHTML(mate, selectSlot) : selectSlot}</div>`;
     }).join('')}
     ${shared.length ? `<h3 class="dmg-effects__title">チーム全体の効果</h3><ul class="dmg-effects">${shared.map(effectRow).join('')}</ul>` : ''}`;
   $('dmgTeam').querySelectorAll('[data-slot]').forEach(el => { el.value = mates.find(m => m.index === Number(el.dataset.slot))?.char.id || ''; });
-  $('dmgTeam').querySelectorAll('[data-open]').forEach(el => el.addEventListener('toggle', () => {
-    const { id } = mates.find(m => m.index === Number(el.dataset.open)).char;
-    current.closedMates[el.open ? 'delete' : 'add'](id);
-  }));
-  $('dmgTeam').querySelectorAll('[data-build]').forEach(el => el.addEventListener('toggle', () => {
-    current.openBuilds[el.open ? 'add' : 'delete'](mates.find(m => m.index === Number(el.dataset.build)).char.id);
-  }));
-  $('dmgTeam').querySelectorAll('[data-typing]').forEach(el => el.addEventListener('toggle', () => {
-    current.openTyped[el.open ? 'add' : 'delete'](mates.find(m => m.index === Number(el.dataset.typing)).char.id);
-  }));
   mates.forEach(mate => $('dmgTeam').querySelectorAll(`[data-key][data-mate="${mate.index}"]`).forEach(el => {
     if (el.dataset.key === 'spread') return;
     if (el.type === 'checkbox') el.checked = mate.input[el.dataset.key];
@@ -524,4 +512,5 @@ async function onMateSelect(el) {
   saveInput();
   renderInputs();
   renderResults();
+  $('dmgTeam').querySelector(`[data-open="${el.dataset.slot}"] > summary, [data-slot="${el.dataset.slot}"]`)?.focus({ preventScroll: true });
 }

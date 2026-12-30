@@ -703,7 +703,7 @@ a.material-card:focus-visible { outline: 2px solid var(--gold-light); outline-of
   background: var(--bg-input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8a8a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center / 18px no-repeat;
 }
 .dmg-select option, .dmg-select optgroup { background: var(--bg-hover); color: var(--text-primary); }
-.dmg-input:focus-visible, .dmg-reset:focus-visible, .dmg-char__image:focus-visible, .dmg-mate__body > summary:focus-visible, .dmg-mate__build > summary:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.dmg-input:focus-visible, .dmg-reset:focus-visible, .dmg-char__image:focus-visible, .dmg-mate__body > summary:focus-visible, .dmg-mate__build > summary:focus-visible, .dmg-fold > summary:focus-visible, .dmg-bar__select:focus-visible, .dmg-bar__pin:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
 .dmg-check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 0.86rem; line-height: 1.5; cursor: pointer; }
 .dmg-check input { flex-shrink: 0; width: 22px; height: 22px; accent-color: var(--gold); }
 .dmg-effects__title { margin: 18px 0 6px; font-size: 0.8rem; font-weight: 700; color: var(--text-gold-light); }
@@ -726,21 +726,27 @@ label.dmg-effect { cursor: pointer; }
 .dmg-mode:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
 .dmg-panel__subs { margin-top: 14px; }
 .dmg-mate + .dmg-mate { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-light); }
-.dmg-mate__body { margin-top: 6px; }
-.dmg-mate__body > summary { display: flex; align-items: center; min-height: 44px; font-size: 0.86rem; font-weight: 700; color: var(--text-gold-light); cursor: pointer; list-style: none; }
+.dmg-mate__body > summary { display: flex; align-items: center; gap: 12px; min-height: 52px; font-size: 0.92rem; cursor: pointer; list-style: none; }
 .dmg-mate__body > summary::-webkit-details-marker { display: none; }
 .dmg-mate__body > summary::after { content: '＋'; margin-left: auto; color: var(--text-secondary); }
 .dmg-mate__body[open] > summary::after { content: '－'; }
-.dmg-mate__count { margin-left: 8px; font-size: 0.76rem; font-weight: 500; color: var(--text-secondary); }
+.dmg-mate__line { min-width: 0; }
+.dmg-mate__count { margin-left: 8px; font-size: 0.76rem; color: var(--text-gold-light); }
+.dmg-mate__body > summary .team-icon { flex-shrink: 0; width: 44px; height: 44px; }
+.dmg-mate__body[open] > summary { margin-bottom: 12px; }
 .dmg-mate .dmg-effects { margin-top: 12px; }
-.dmg-mate__build { margin: 4px 0 12px; padding: 0 14px; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
-.dmg-mate__build[open] { padding-bottom: 14px; }
-.dmg-mate__build > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 0; font-size: 0.84rem; cursor: pointer; list-style: none; }
-.dmg-mate__build > summary::-webkit-details-marker { display: none; }
-.dmg-mate__build > summary::after { content: '＋'; margin-left: auto; color: var(--text-secondary); }
-.dmg-mate__build[open] > summary::after { content: '－'; }
-.dmg-mate__build .dmg-input, .dmg-mate__build .dmg-modes { background-color: var(--bg-card); }
+.dmg-mate__build, .dmg-fold { margin: 14px 0 0; padding: 0 14px; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+.dmg-mate__build[open], .dmg-fold[open] { padding-bottom: 14px; }
+.dmg-mate__build > summary, .dmg-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 0; font-size: 0.84rem; cursor: pointer; list-style: none; }
+.dmg-mate__build > summary::-webkit-details-marker, .dmg-fold > summary::-webkit-details-marker { display: none; }
+.dmg-mate__build > summary::after, .dmg-fold > summary::after { content: '＋'; margin-left: auto; color: var(--text-secondary); }
+.dmg-mate__build[open] > summary::after, .dmg-fold[open] > summary::after { content: '－'; }
+.dmg-mate__build .dmg-input, .dmg-mate__build .dmg-modes, .dmg-mate__build .dmg-fold, .dmg-fold .dmg-input { background-color: var(--bg-card); }
+.dmg-mate__build .dmg-fold .dmg-input { background-color: var(--bg-surface); }
 .dmg-mate__build .dmg-fields + .dmg-fields { margin-top: 12px; }
+.dmg-rows { display: grid; gap: 8px; }
+.dmg-field--row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: center; }
+.dmg-field--row .dmg-field__label { margin: 0; }
 .dmg-mate__now { display: block; margin-top: 2px; font-size: 0.76rem; line-height: 1.5; color: var(--text-secondary); }
 .dmg-mate__wide { width: 100%; margin-top: 14px; }
 .dmg-mate__typed, .team-received { margin-top: 14px; }
@@ -949,6 +955,22 @@ button.team-stats__face:focus-visible { outline: 2px solid var(--gold-light); ou
 .dmg-element { display: inline-block; width: 18px; height: 18px; margin-right: 6px; object-fit: contain; vertical-align: -4px; }
 .dmg-times { margin-left: 6px; font-size: 0.76rem; color: var(--text-secondary); white-space: nowrap; }
 .dmg-notes ul { padding-left: 1.2em; font-size: 0.8rem; line-height: 1.8; color: var(--text-secondary); }
+/* 画面の下に出し続けるダメージ（js/damage-bar.js） */
+.dmg-bar { position: sticky; bottom: 0; z-index: 110; display: flex; align-items: center; justify-content: center; gap: 8px 20px; margin-top: 16px; padding: 8px 16px; border: 1px solid var(--border-gold); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--bg-hover); }
+.dmg-bar[hidden] { display: none; }
+.dmg-bar__attack { flex: 0 1 300px; min-width: 0; }
+.dmg-bar__label { display: block; font-size: 0.68rem; line-height: 1.3; color: var(--text-secondary); white-space: nowrap; }
+.dmg-bar__select { display: block; width: 100%; height: 36px; padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; font-size: 16px; font-weight: 700; text-overflow: ellipsis; cursor: pointer; }
+.dmg-bar__select option, .dmg-bar__select optgroup { background: var(--bg-hover); color: var(--text-primary); }
+.dmg-bar__value { flex-shrink: 0; min-width: 9em; text-align: right; line-height: 1.35; font-feature-settings: "tnum"; }
+.dmg-bar__value b { display: block; font-size: 1.25rem; color: var(--text-gold-light); }
+.dmg-bar__value span { font-size: 0.76rem; color: var(--text-secondary); }
+.dmg-bar__value i { font-style: normal; }
+.dmg-bar__value .is-up { color: var(--text-good); }
+.dmg-bar__value .is-down { color: var(--text-bad); }
+.dmg-bar__pin { flex-shrink: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--border-medium); border-radius: var(--radius-md); background: none; color: var(--text-primary); font: inherit; font-size: 0.76rem; cursor: pointer; }
+.dmg-bar__pin[aria-pressed="true"] { border-color: var(--gold); color: var(--text-gold-light); font-weight: 700; }
+body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
 .dmg-link { margin: 0; align-self: flex-start; color: var(--text-gold-light); border-color: var(--border-gold); }
 
 /* ============================================================
@@ -1103,6 +1125,11 @@ button.team-stats__face:focus-visible { outline: 2px solid var(--gold-light); ou
   .user-list { grid-template-columns: repeat(4, 1fr); }
 
   .dmg-tabs { margin-bottom: 14px; }
+  /* 画面の下のメニューの上に置く */
+  .dmg-bar { bottom: calc(57px + env(safe-area-inset-bottom)); margin: 14px -14px 0; padding: 6px 10px 6px 14px; gap: 10px; border-width: 1px 0 0; border-radius: 0; }
+  .dmg-bar__attack { flex: 1; }
+  .dmg-bar__value { min-width: 0; }
+  .dmg-bar__pin { width: 64px; padding: 0 4px; font-size: 0.7rem; line-height: 1.4; }
   .relic-tools { grid-template-columns: 1fr 1fr; }
   .relic-list--page { grid-template-columns: minmax(0, 1fr); }
   .relic-panel { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding-bottom: env(safe-area-inset-bottom); }
@@ -1115,6 +1142,7 @@ button.team-stats__face:focus-visible { outline: 2px solid var(--gold-light); ou
 }
 
 @media (max-width: 380px) {
+  .dmg-bar__value i { display: none; }
   .character-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -1143,4 +1171,5 @@ button.team-stats__face:focus-visible { outline: 2px solid var(--gold-light); ou
 @media (max-width: 600px) {
   /* 画面の下のメニューの上に置く */
   .to-top { right: 14px; bottom: calc(71px + env(safe-area-inset-bottom)); }
+  body:has(.dmg-bar:not([hidden])) .to-top { bottom: calc(141px + env(safe-area-inset-bottom)); }
 }
