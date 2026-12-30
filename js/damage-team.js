@@ -164,7 +164,7 @@ function fillSources(page, mates, ownGears) {
     });
     m.rows = [...teamRows, ...(m === main ? ownRows : DamageBuffs.activeOf({ buffs: m.input.buffs || [] }))].filter(DamageGear.isStat);
   });
-  const typed = m => Object.fromEntries(MATE_STATS.filter(({ key }) => m.input.typed?.[key] > 0).map(({ key, percent }) => [key, m.input.typed[key] / (percent ? 100 : 1)]));
+  const typed = m => Object.fromEntries(MATE_STATS.filter(({ key }) => Number.isFinite(m.input.typed?.[key])).map(({ key, percent }) => [key, m.input.typed[key] / (percent ? 100 : 1)]));
   const sumOf = (m, keep = () => true) => DamageGear.total(
     [...DamageGear.resolve(m.boosts.map(e => ({ ...e, source: e.giver?.source })), m.levels, 0).filter(keep), ...m.rows], plainStats(m.sheet), baseOf(m)).stats;
   const constant = b => !b.from || b.from === 'batk';
@@ -363,7 +363,7 @@ function mateHTML(mate) {
           <label class="dmg-field">
             <span class="dmg-field__label">${label}</span>
             <span class="dmg-field__box">
-              <input type="number" inputmode="decimal" step="any" min="0" data-mate="${index}" data-typed="${key}" class="dmg-input" value="${mate.input.typed[key] || ''}" placeholder="自動 ${statText(mate.source[key], percent)}">
+              <input type="number" inputmode="decimal" step="any" min="0" data-mate="${index}" data-typed="${key}" class="dmg-input" value="${mate.input.typed[key] ?? ''}" placeholder="自動 ${statText(mate.source[key], percent)}">
               ${percent ? '<span class="dmg-field__unit">%</span>' : ''}
             </span>
           </label>`).join('')}</div>

@@ -777,7 +777,7 @@ function onInput(e) {
   }
   const mate = mateOf(el);
   if (el.dataset.typed) { // 仲間の戦闘中の能力値。空なら自動の計算に戻す
-    saveMate(mate, { typed: { ...mate.input.typed, [el.dataset.typed]: Math.max(0, Number(el.value) || 0) } });
+    saveMate(mate, { typed: { ...mate.input.typed, [el.dataset.typed]: el.value === '' ? null : Math.max(0, Number(el.value) || 0) } });
     updateGear();
     updateEffectTexts();
     renderResults();
