@@ -111,7 +111,8 @@ const StandardArtifacts = (() => {
   }
 
   /* ── 画面 ── */
-  function html(input, mainsHTML) {
+  /** canFit は、おまかせの振り分けを出すか。仲間には出さない */
+  function html(input, mainsHTML, canFit = true) {
     const four  = fourStars(input);
     const rolls = DamagePanel.rollsOf(input, four);
     const left  = LIQUID - 2 * four - Object.values(rolls).reduce((a, b) => a + b, 0);
@@ -127,7 +128,7 @@ const StandardArtifacts = (() => {
         return `<label class="dmg-field"><span class="dmg-field__label">${DamagePanel.SUBS.find(s => s.to === stat).label}</span>
           <select class="dmg-input dmg-select" data-roll="${stat}">${Array.from({ length: max + 1 }, (_, n) => `<option value="${n}"${n === rolls[stat] ? ' selected' : ''}>${n}回</option>`).join('')}</select></label>`;
       }).join('')}</div>
-      <h4 class="std-title">おまかせで振り分ける</h4>
+      ${canFit ? `<h4 class="std-title">おまかせで振り分ける</h4>
       <div class="dmg-fields">
         <label class="dmg-field dmg-field--wide"><span class="dmg-field__label">上げたいダメージ</span>
           <select class="dmg-input dmg-select" data-fit="target"><option value="">一番強い攻撃</option>${DamageOptimize.targetOptions(fit.target)}</select></label>
@@ -136,13 +137,12 @@ const StandardArtifacts = (() => {
         <label class="dmg-check"><input type="checkbox" data-fit="mains"${fit.mains ? ' checked' : ''}> メインステータスも選んでもらう</label>
       </div>
       <button type="button" class="relic-btn relic-btn--main std-fit" data-action="fit">一番強くなるように振り分ける</button>
-      <p class="dmg-hint" id="dmgFit" role="status"></p>`;
+      <p class="dmg-hint" id="dmgFit" role="status"></p>` : ''}`;
   }
 
   /** 振り分けか、おまかせの条件を変えたとき。変えた内容を返す */
-  function onInput(el) {
+  function onInput(el, input) {
     const { roll, fit } = el.dataset;
-    const { input } = current;
     if (roll) return { rolls: { ...DamagePanel.rollsOf(input, fourStars(input)), [roll]: Number(el.value) } };
     const value = el.type === 'checkbox' ? el.checked : fit === 'er' ? Math.max(0, Number(el.value) || 0) : el.value;
     return { fit: { mains: true, ...input.fit, [fit]: value } };

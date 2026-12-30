@@ -18,7 +18,7 @@ const DamageOptimize = (() => {
   const KEEP = 5, SECONDS = 40;
 
   /** 聖遺物とセットだけを変えて試す */
-  const attempt = (input, trial, run) => tryPage({ ...current, trial, input: { ...current.input, statMode: 'auto', ...input } }, run);
+  const attempt = (input, trial, run) => tryPage({ ...current, trial, fixedSource: current.fixedSource || current.mainSource, input: { ...current.input, statMode: 'auto', ...input } }, run);
 
   /* ── 計算の手順を作る ── */
   /** 選んだ攻撃と、そのダメージ */

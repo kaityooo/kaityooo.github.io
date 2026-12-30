@@ -128,6 +128,10 @@ const DamageGear = (() => {
     return Math.min(Math.max(0, source - over) / per * value, max === undefined ? Infinity : max * (buff.maxOf ? stats[buff.maxOf] : 1));
   }
 
+  const ELEMENTAL = new Set(['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo', 'phys', 'el', 'own']);
+  /** 能力値か元素ダメージを上げるバフか。ほかの能力値から決まった元素熟知などは、このバフのもとには数えない */
+  const isAttribute = b => !b.hit && Boolean(STATS[b.to] || ELEMENTAL.has(b.to));
+
   /**
    * オンになっている効果を、重ね数や精錬ランクで値の決まったバフの一覧にする
    * @param {object[]} effects - effectsOf の結果に、count（重ね数。0 はオフ）と rank（精錬ランク）を付けたもの。
@@ -145,7 +149,7 @@ const DamageGear = (() => {
       return effect.buffs.filter(b => b.to !== 'mul').map(buff => {
         const rank = buff.lv ? (effect.levels || levels)[buff.lv] : effect.rank;
         return {
-          ...buff, inScreen: effect.inScreen, light: effect.light, source: effect.source && { ...effect.source, cost },
+          ...buff, inScreen: effect.inScreen, light: effect.light, source: effect.source && { ...effect.source, ...(isAttribute(buff) && effect.source.plain), cost },
           value: valueOf(buff, rank, count) * times,
           max: buff.max && pick(buff.max, rank) * (Array.isArray(pick(buff.v, rank)) ? 1 : count) * times,
         };
