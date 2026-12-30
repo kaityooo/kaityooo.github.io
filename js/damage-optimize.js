@@ -372,7 +372,7 @@ const DamageOptimize = (() => {
     const setName = id => sets.find(s => s.id === id)?.name;
     const same = equip => usesEquip(current.input) && ArtifactStore.SLOTS.every(slot => (current.input.equip[slot] || null) === (equip[slot] || null));
     box.innerHTML = `
-      ${rows.length ? `<p class="dmg-hint">今の${usesEquip(current.input) ? '装備' : '入力'}では <strong>${number(now)}</strong> です。セットの効果は、条件をほぼすべて満たしたものとして計算しています。</p>` : ''}
+      ${rows.length ? `<p class="dmg-hint">今の${usesEquip(current.input) ? '装備' : '入力'}では <strong>${number(now)}</strong> です。${current.input.effectStart ? 'セットの効果は、条件をほぼすべて満たしたものとして計算しています。' : '条件付きのセットの効果は、オンにしたものだけを計算に入れています。'}</p>` : ''}
       ${complete ? '' : '<p class="dmg-hint">組み合わせがとても多いため、途中で打ち切りました。もっと高い組み合わせが残っているかもしれません。セットやメインステータスを指定すると、最後まで探せます。</p>'}
       ${rows.map(({ equip, damage, sheet, worn, sets: { four, two } }, i) => `
         <section class="opt-result">

@@ -383,8 +383,9 @@ const ArtifactUI = (() => {
     characters.forEach(({ id, build }) => {
       const key   = `gw_damage_${id}`;
       const equip = Object.fromEntries(artifacts.flatMap((a, i) => (a.owner === id ? [[a.slot, ids[i]]] : [])));
-      let old = {};
-      try { old = JSON.parse(localStorage.getItem(key)) || {}; } catch { /* 読めなければ作り直す */ }
+      let old = null;
+      try { old = JSON.parse(localStorage.getItem(key)); } catch { /* 読めなければ作り直す */ }
+      old = old || { effectStart: Defaults.get().effectStart };
       try {
         localStorage.setItem(key, JSON.stringify({ ...old, ...build, statMode: 'auto', artSource: 'equip', pieces: true, equip }));
       } catch { /* 聖遺物は保存できているので、装備はページで選べる */ }

@@ -29,7 +29,6 @@ const STAT_FIELDS = [
 ];
 const CATEGORY_OF = { normal: 'na', skill: 'sk', burst: 'bu' }; // ダメージバフの種類。違う攻撃は、データの cat で決まる
 const UPGRADE_NAMES = { hexerei: '魔導', oracle: '魔女の諭示', traveler: '旅人の強化' }; // 任務で解放される効果（キャラ詳細ページと同じ）
-const ENEMY_DEFAULT = { enemyLevel: 100, enemy: '', resistance: 10 };
 
 const $ = id => document.getElementById(id);
 const elementIcon = element => (element === 'physical' ? ''
@@ -96,6 +95,8 @@ const characterOptions = (filter = () => true) => options(ELEMENT_ORDER.filter(e
   items: characters.filter(c => c.element === e && filter(c)).map(c => [c.id, c.name]),
 })));
 
+const START_HINT = '<span data-start></span>'; // 効果が最初にオンかオフか。renderEffects で入れる
+
 function buildPage() {
   const byGroup = ['ボス', '精鋭', '普通の敵'].map(group => ({
     label: group, items: enemies.filter(e => e.group === group).map(e => [e.name, e.name]),
@@ -128,7 +129,7 @@ function buildPage() {
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">武器と聖遺物</h2>
-          <p class="dmg-hint">選ぶと、キャラ画面の数値に出ない効果を計算に入れます。最初は、条件をほぼすべて満たした状態です。合わない条件は外してください。</p>
+          <p class="dmg-hint">選ぶと、キャラ画面の数値に出ない効果を計算に入れます。${START_HINT}</p>
           <div class="dmg-fields">
             ${selectHTML('weapon', '武器', '')}
             <div class="dmg-field--wide" id="dmgRank">${selectHTML('rank', '精錬ランク', [1, 2, 3, 4, 5].map(n => `<option value="${n}">${n}</option>`).join(''))}</div>
@@ -140,7 +141,7 @@ function buildPage() {
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">天賦と命ノ星座の効果</h2>
-          <p class="dmg-hint">固有天賦はすべて解放したものとして計算します。最初は、条件をほぼすべて満たした状態です。合わない条件は外してください。</p>
+          <p class="dmg-hint">固有天賦はすべて解放したものとして計算します。${START_HINT}</p>
           <div class="dmg-fields">
             ${selectHTML('constellation', '命ノ星座', [0, 1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${n ? `第${n}重まで解放` : 'なし（無凸）'}</option>`).join(''))}
             <div class="dmg-field--wide" id="dmgUpgrade"></div>
@@ -272,8 +273,8 @@ async function openCharacter(id, read = load) {
     hasInfusable: has('infusable'),
     hasConverted: has('converted'),
     usesStat: stat => data.hits.some(h => h.terms.some(([name]) => name === stat)),
-    // 自動の計算ができる前に保存した内容は、入力した数値のまま使う
-    input: { ...defaults(char), ...DamagePanel.defaults(data, char.element), ...read('gw_damage_enemy'), ...(saved && { statMode: 'manual' }), ...saved },
+    // 自動の計算や初期値の設定ができる前に保存した内容は、そのときの決まりのまま使う
+    input: { ...defaults(char), ...DamagePanel.defaults(data, char.element), ...read('gw_damage_enemy'), ...(saved && { statMode: 'manual', effectStart: true }), ...saved },
   };
   if (!saved) wearOwned(page.input, id);
   page.buffs = DamageBuffs.rowsOf(page, read);
@@ -307,13 +308,13 @@ async function selectCharacter(id) {
 
 /** Lv.90、武器と聖遺物なしの能力値 */
 function defaults({ stats, element }) {
+  const { enemyLevel, resistance, ...starts } = Defaults.get();
   const input = {
     level: 90, hp: stats.baseHP, atk: stats.baseATK, def: stats.baseDEF, em: 0, critRate: 5, critDamage: 50, er: 100,
     bonus: 0, convertedBonus: 0, physicalBonus: 0,
-    normalLevel: 10, skillLevel: 10, burstLevel: 10,
-    weapon: '', rank: 1, set1: '', set2: '', constellation: 0, upgraded: false, effects: {}, team: [], polestar: '',
-    statMode: 'auto', artSource: 'standard', equip: {}, charStage: '90', weaponStage: '90', pieces: true, ...Object.fromEntries(DamagePanel.SUBS.map(({ key }) => [key, 0])),
-    reaction: '', infused: false, converted: 'pyro', buffs: [], ...ENEMY_DEFAULT,
+    weapon: '', set1: '', set2: '', upgraded: false, effects: {}, team: [], polestar: '',
+    statMode: 'auto', artSource: 'standard', equip: {}, ...starts, pieces: true, ...Object.fromEntries(DamagePanel.SUBS.map(({ key }) => [key, 0])),
+    reaction: '', infused: false, converted: 'pyro', buffs: [], ...Defaults.enemy(),
   };
   const add = (name, text) => {
     const value = parseFloat(text);
@@ -452,7 +453,9 @@ const reactingElements = () => [current.char.element, ...(current.hasConverted ?
 const reactsWith    = (id, element) => Boolean((DamageCore.REACTIONS[id].amplify || DamageCore.REACTIONS[id].additive)[element]);
 
 const settingsOf = effect => effect.mate?.input || current.input; // 効果のオンオフを覚えている所
-const countOf    = effect => Math.min(effect.max, settingsOf(effect).effects[effect.key] ?? effect.first);
+/** 選んでいない効果の最初の段階。設定で、条件付きの効果をオフから始めることもできる（js/defaults.js） */
+const firstOf    = effect => (settingsOf(effect).effectStart || effect.byTeam ? effect.first : 0);
+const countOf    = effect => Math.min(effect.max, settingsOf(effect).effects[effect.key] ?? firstOf(effect));
 const rankOf     = effect => (effect.gear === settingsOf(effect).weapon ? Number(settingsOf(effect).rank) : 1);
 const categoryOf = hit => hit.cat ?? CATEGORY_OF[hit.type];
 
@@ -487,6 +490,9 @@ const hintsHTML = hints => hints.filter(Boolean).map(text => `<p class="dmg-hint
 
 function renderEffects() {
   const { input, data, effects } = current;
+  document.querySelectorAll('#dmgInput [data-start]').forEach(el => {
+    el.textContent = input.effectStart ? '最初は、条件をほぼすべて満たした状態です。合わない条件は外してください。' : '最初は、条件を満たしていない状態です。満たす条件を選んでください。';
+  });
   const weapon = weaponOf();
   $('dmgRank').hidden = !weapon || Boolean(weapon.single);
   const worn   = usesEquip(input);
