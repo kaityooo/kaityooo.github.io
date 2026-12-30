@@ -34,6 +34,7 @@ const CHARACTER_PANEL = {
   dehya:               [{ to: 'hp', v: 0.2, cons: 1 }],
   traveleranemo:       [{ to: 'er', v: 0.16, cons: 2 }],
   flins:               [{ to: 'atk', v: 0.2, cons: 4 }],
+  citlali:             [{ to: 'em', v: 125, cons: 2 }],
 };
 /** 説明文の書き方が違う武器 */
 const WEAPON_PANEL = { swordofdescension: [{ to: 'fatk', v: [66], only: ['traveler'] }] };

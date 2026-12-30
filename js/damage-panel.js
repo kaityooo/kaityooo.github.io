@@ -83,7 +83,7 @@ const DamagePanel = (() => {
   /** 最初に選んでおくメインステータス。攻撃の倍率が一番多く参照する能力値に合わせる */
   function defaults({ hits }, element) {
     const count = { atk: 0, hp: 0, def: 0, em: 0 };
-    hits.forEach(h => h.terms.forEach(([stat]) => { count[stat] += 1; }));
+    hits.filter(h => !h.src).forEach(h => h.terms.forEach(([stat]) => { count[stat] += 1; }));
     const [main] = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
     return { sands: main, goblet: element, circlet: 'cr', rolls: { cd: 8, cr: 6, [main]: 6 } };
   }
@@ -110,14 +110,15 @@ const DamagePanel = (() => {
    * @param {object} owner - { char, data, input } キャラと、そのダメージ計算用データ、入力内容
    * @param {object} gear  - { stages, weapon, sets: [2つ以上そろっているセット], artifacts: 登録した聖遺物か、仮の聖遺物を使うときだけ }
    * @param {object[]} talents - 使っている固有天賦と命ノ星座の効果。キャラ画面の数値に入る変換（inScreen）だけを使う
+   * @param {number} batkUp - オンになっている効果で増える基礎攻撃力（マーヴィカの第2重など）
    * @returns {object} { level, hp, atk, …（入力欄と同じ単位）, base: 基礎値, raw: 変換を足す前の能力値 }
    */
-  function calculate({ char, data, input }, { stages, weapon, sets, artifacts }, talents) {
+  function calculate({ char, data, input }, { stages, weapon, sets, artifacts }, talents, batkUp = 0) {
     const valueOf = values => atStage(stages, input.charStage, values);
     const ofWeapon = values => atStage(stages, input.weaponStage, values);
     const rank   = Number(input.rank);
     const base   = {
-      hp: valueOf(data.base.hp), def: valueOf(data.base.def), atk: valueOf(data.base.atk) + (weapon ? ofWeapon(weapon.atks) : 0),
+      hp: valueOf(data.base.hp), def: valueOf(data.base.def), atk: valueOf(data.base.atk) + (weapon ? ofWeapon(weapon.atks) : 0) + batkUp, batkUp,
     };
     const sum = { cr: 0.05, cd: 0.5, er: 1 };
     const add = (to, value) => { sum[to] = (sum[to] || 0) + value; };

@@ -74,8 +74,11 @@ function saveMate(mate, key, value) {
 /* ── 仲間の効果 ── */
 const isTeamBuff  = b => Boolean(b.who);
 const teamBuffsOf = effects => effects.flatMap(e => e.buffs.filter(isTeamBuff));
-const activeTalents = ({ data, input }) => data.effects.filter(e => (e.cons || 0) <= input.constellation && !(e.until <= input.constellation)
-  && (e.upgrade === undefined || e.upgrade === input.upgraded));
+/** 命ノ星座と、任務で解放される効果の設定で、使える効果や攻撃か */
+const isUnlocked    = ({ cons = 0, until, upgrade }, input) => cons <= input.constellation && !(until <= input.constellation)
+  && (upgrade === undefined || upgrade === input.upgraded);
+const activeTalents = ({ data, input }) => data.effects.filter(e => isUnlocked(e, input));
+const activeHits    = ({ data, input }) => data.hits.filter(h => isUnlocked(h, input));
 const usesBaseAtk = mate => teamBuffsOf(activeTalents(mate)).some(b => [b.from, b.maxOf].includes('batk'));
 
 /** 仲間に選べる武器。チームに効く効果を持つものだけ。基礎攻撃力を使うキャラ（ベネットなど）は全部 */
