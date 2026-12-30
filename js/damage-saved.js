@@ -58,7 +58,8 @@ const SavedTeams = (() => {
   };
   /** チームの1人の、自分のページの入力 */
   function inputOf(team, id) {
-    const build = { statMode: 'auto', ...team.builds[id], team: team.members.filter(m => m !== id) };
+    // まだ入力していないキャラは、初期値の設定のとおりに始める
+    const build = { statMode: 'auto', ...(!team.builds[id] && { effectStart: Defaults.get().effectStart }), ...team.builds[id], team: team.members.filter(m => m !== id) };
     if (!team.builds[id]) wearOwned(build, id);
     return build;
   }
