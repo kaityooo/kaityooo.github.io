@@ -200,6 +200,13 @@ function buildPage() {
   $('dmgInput').addEventListener('submit', e => e.preventDefault());
   $('dmgInput').addEventListener('input', onInput);
   $('dmgResult').addEventListener('change', onInput); // 天賦レベル
+  $('dmgResult').addEventListener('click', e => {
+    const button = e.target.closest('[data-action="swap"]');
+    if (button && current) swapMate(mateOf(button), 'dmgResult');
+  });
+  $('dmgResult').addEventListener('toggle', e => {
+    if (e.target.matches('.team-received')) current.openReceived = e.target.open;
+  }, true);
   $('dmgChar').addEventListener('change', e => selectCharacter(e.target.value));
   $('dmgInput').addEventListener('click', e => {
     const button = e.target.closest('button');
@@ -224,6 +231,7 @@ function buildPage() {
     if (buffDelete) DamageBuffs.remove(Number(buffDelete));
     if (buffDelete || action === 'buff' || action === 'debuff') {
       saveInput();
+      updateGear(); // 仲間の能力値も変わる
       renderResults();
     }
   });
@@ -288,6 +296,7 @@ async function openCharacter(id, read = load) {
     char, data, mates,
     closedMates: new Set(), // 設定をたたんだ仲間
     openBuilds: new Set(), // レベルと装備の欄を開いた仲間
+    openTyped: new Set(), // 能力値を自分で入力する欄を開いた仲間
     hasPhysical:  has('physical') || has('infusable'),
     hasInfusable: has('infusable'),
     hasConverted: has('converted'),
@@ -712,9 +721,10 @@ function panelHTML(owner) {
       ${mainsHTML}
       <p class="dmg-hint dmg-panel__subs">サブステータスは、5つの聖遺物の合計を入力してください。</p>
       <div class="dmg-fields">${DamagePanel.SUBS.map(fieldHTML).join('')}</div>` : ''}
+    ${isMate ? '' : `
     <h3 class="dmg-effects__title">計算した能力値</h3>
-    <p class="dmg-hint">ゲームのキャラ画面に出る数値です。戦闘中だけの効果やチームの効果は含まず、ダメージの計算のときに足します。</p>
-    <table class="dmg-table dmg-sheet"><tbody ${isMate ? `data-sheet="${owner.index}">${sheetHTML(owner)}` : 'id="dmgSheet">'}</tbody></table>`;
+    <p class="dmg-hint">「画面」は、ゲームのキャラ画面に出る数値です。「バフ込み」は、戦闘中の効果とチームの効果を足した数値です。</p>
+    <table class="dmg-table dmg-sheet">${SHEET_HEAD}<tbody id="dmgSheet"></tbody></table>`}`;
 }
 
 /** 登録した聖遺物から、部位ごとに選ぶ欄 */
@@ -733,14 +743,15 @@ function equipHTML(input) {
 }
 
 /** 計算した能力値の表。HP と攻撃力と防御力は、基礎値とそれ以外に分けて出す */
-function sheetHTML({ char, data, sheet }) {
+const SHEET_HEAD = '<thead><tr><th scope="col">能力値</th><th scope="col">画面</th><th scope="col">バフ込み</th></tr></thead>';
+function sheetHTML({ char, data, sheet, after }) {
   return STAT_FIELDS.filter(({ key }) => key !== 'level' && (key !== 'convertedBonus' || data.hits.some(h => h.element === 'converted')))
     .map(({ key, label, percent }) => {
-      const base = sheet.base[key];
-      const text = percent ? `${sheet[key].toFixed(1)}%` : number(sheet[key]);
+      const base = sheet.base?.[key];
+      const show = value => (percent ? `${value.toFixed(1)}%` : number(value));
       const note = base === undefined ? '' : `<span class="dmg-times">${number(base)}+${number(Math.round(sheet[key]) - Math.round(base))}</span>`;
       const name = label || (key === 'bonus' ? `${ELEMENT_NAMES[char.element]}元素ダメージ` : '変化した元素のダメージ');
-      return `<tr><th scope="row">${name}${note}</th><td>${text}</td></tr>`;
+      return `<tr><th scope="row">${name}${note}</th><td>${show(sheet[key])}</td><td${gainText(sheet[key], after[key], percent) ? ' class="dmg-crit"' : ''}>${show(after[key])}</td></tr>`;
     }).join('');
 }
 function renderSheet() {
@@ -772,6 +783,8 @@ function onInput(e) {
   if (el.dataset.buff) {
     DamageBuffs.onInput(el);
     saveInput();
+    updateGear();
+    updateEffectTexts();
     renderResults();
     return;
   }
@@ -962,7 +975,7 @@ function renderResults(changedKey) {
   const { char, data, input } = current;
   const { hits, reactions, specials, typed, stats } = calculate();
   renderSheet();
-  $('dmgTotals').textContent = totalsText(typed, stats);
+  $('dmgTotals').textContent = isAuto() ? '' : totalsText(typed, stats); // 自動のときは、表の「バフ込み」に出ている
   const types = Object.keys(TYPE_NAMES).filter(type => hits.some(h => groupOf(h) === TYPE_NAMES[type]));
   const extras = hits.filter(h => groupOf(h) === EXTRA_NAME);
   const locked = [...new Set(data.hits.filter(h => h.cons > input.constellation && (h.upgrade ?? input.upgraded) === input.upgraded).map(h => `第${h.cons}重`))].sort();
@@ -970,6 +983,7 @@ function renderResults(changedKey) {
   // 天賦レベルを変えたときに、選択欄から操作が外れないようにする
   const focused = $('dmgResult').contains(document.activeElement) && changedKey;
   $('dmgResult').innerHTML = `
+    ${teamTableHTML()}
     ${types.map(type => `
       <section class="dmg-panel">
         <div class="dmg-result__head">

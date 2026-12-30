@@ -743,6 +743,23 @@ label.dmg-effect { cursor: pointer; }
 .dmg-mate__build .dmg-fields + .dmg-fields { margin-top: 12px; }
 .dmg-mate__now { display: block; margin-top: 2px; font-size: 0.76rem; line-height: 1.5; color: var(--text-secondary); }
 .dmg-mate__wide { width: 100%; margin-top: 14px; }
+.dmg-mate__typed, .team-received { margin-top: 14px; }
+.dmg-mate__typed > summary, .team-received > summary { display: flex; align-items: center; min-height: 44px; font-size: 0.82rem; color: var(--text-secondary); cursor: pointer; }
+.dmg-mate__typed > summary::before, .team-received > summary::before { content: '＋'; margin-right: 8px; }
+.dmg-mate__typed[open] > summary::before, .team-received[open] > summary::before { content: '－'; }
+.team-received ul { list-style: none; margin: 0; padding: 0; }
+.team-received li { padding: 8px 0; border-top: 1px solid var(--border-faint); font-size: 0.82rem; line-height: 1.5; }
+.team-received li span { display: block; font-size: 0.76rem; color: var(--text-secondary); }
+.dmg-table.team-stats { table-layout: fixed; }
+.dmg-table.team-stats th:first-child, .dmg-table.team-stats thead td { width: 18%; border-top-color: var(--border-faint); font-size: 0.72rem; white-space: nowrap; }
+.dmg-table.team-stats thead td { border-top: 0; }
+.dmg-table.team-stats th, .dmg-table.team-stats td { padding: 8px 3px; vertical-align: top; }
+.team-stats__face { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: 0.7rem; line-height: 1.3; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+button.team-stats__face { cursor: pointer; }
+.team-stats__face.is-active { color: var(--text-gold-light); font-weight: 700; }
+.team-stats__face.is-active .team-icon { outline: 2px solid var(--gold-light); }
+button.team-stats__face:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.team-stats__gain { display: block; font-size: 0.7rem; color: var(--text-gold-light); }
 .dmg-mate [data-typed]::placeholder { color: var(--text-secondary); opacity: 1; }
 .dmg-field[hidden] { display: none; }
 /* 設定（js/settings.js） */
