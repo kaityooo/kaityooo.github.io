@@ -292,6 +292,7 @@ const DamageGear = (() => {
     const name = to.endsWith('.once') ? `風元素の${SPECIAL[head]}1回のダメージ` : target ? `${target}の${STATS[head] || 'ダメージ'}`
       : tail ? (head === 'res' ? `${resName}耐性` : `${damage(tail)}${CATEGORIES[tail] ? '' : 'ダメージ'}の${STATS[head]}`)
         : STATS[head] || `${damage(head)}ダメージ`;
+    if (head === 'cr' && tail in REACTIONS) return `${damage(tail)}ダメージが会心率${plain}、会心ダメージ100%で会心`;
     if (from) return `${name}が${sourceText()}`;
     return head === 'res' ? `${name}-${plain}` : name + signed(amount(value));
   }

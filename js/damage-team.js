@@ -45,6 +45,7 @@ function buildOf(char, data, saved) {
   const start = { ...defaults(char), ...DamagePanel.defaults(data, char.element) };
   // 自動の計算や初期値の設定ができる前に保存した内容は、そのときの決まりのまま使う
   if (saved) return { ...start, statMode: 'manual', effectStart: true, ...saved };
+  raiseLevels(start, data, 0, start.constellation); // 設定の天賦レベルは、命ノ星座で上がる前の値
   wearOwned(start, char.id);
   return start;
 }
@@ -311,7 +312,7 @@ function withTeamCount(effect, { char, data, mates }) {
     const level = Math.min(2, moonsigns({ data, mates }));
     if (max === 1) return first(level - 1 > 0 ? 1 : 0);
     if (label.includes('初照')) return first(level);
-  }
+  } else if (label.includes('初照')) return first(moonsigns({ data, mates }) === 1 ? 1 : 0);
   const wearer   = mate?.char || char;
   const team     = [char, ...mates.map(m => m.char)];
   const [, names, kind] = label.match(/([炎水風雷草氷岩](?:・[炎水風雷草氷岩])*)元素の(キャラ|仲間)の数/) || [];

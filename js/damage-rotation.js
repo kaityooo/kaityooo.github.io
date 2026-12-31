@@ -36,7 +36,7 @@ const DamageRotation = (() => {
   function attacks() {
     const { hits, specials, reactions } = calculate();
     const row = (key, group, label, element, damage, more = {}) => ({
-      key, group, label, element, times: 1, ...more, ...(typeof damage === 'number' ? { average: damage, crit: damage } : { average: damage.average, crit: damage.crit }),
+      key, group, label, element, times: 1, ...more, average: damage.average, crit: damage.crit,
     });
     return [
       ...hits.map(h => row(h.key, groupOf(h), h.label, h.element, h.damage, { times: h.times || 1, plain: !h.react })),

@@ -108,9 +108,15 @@ const DamageCore = (() => {
     average: normal * (1 + Math.min(1, Math.max(0, critRate)) * critDamage),
   });
 
-  /** 過負荷などのダメージ。会心と防御力の影響は受けない */
-  function reactionDamage({ factor }, { em, level }, { resistance, reactionBonus = 0, flat = 0 }) {
-    return (factor * levelFactor(level) * (1 + 16 * em / (em + 2000) + reactionBonus) + flat) * resistanceFactor(resistance);
+  /**
+   * 過負荷などのダメージ。防御力とキャラの会心の影響は受けない。
+   * ラウマなどの効果で会心が発生するときは、会心ダメージが100%に決まっている
+   * @param {number} [env.critRate] - その効果の会心率（合計）
+   * @returns {object} { normal, crit, average, rate: 会心率 }
+   */
+  function reactionDamage({ factor }, { em, level }, { resistance, reactionBonus = 0, flat = 0, critRate = 0 }) {
+    const normal = (factor * levelFactor(level) * (1 + 16 * em / (em + 2000) + reactionBonus) + flat) * resistanceFactor(resistance);
+    return { ...withCrit(normal, critRate, critRate > 0 ? 1 : 0), rate: Math.min(1, critRate) };
   }
 
   /**

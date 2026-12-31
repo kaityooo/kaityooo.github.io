@@ -250,6 +250,17 @@ function scaleHits(hits, { type, label, target, values }) {
   }));
 }
 
+/** 命ノ星座の「スキルLv.+3」で、どの種類の天賦が上がるか { 3: 'burst', 5: 'skill' } */
+function raisesOf(char) {
+  return Object.fromEntries((char.constellations || []).flatMap(({ effect }, i) => {
+    const text = effect.replace(/<[^>]+>/g, '');
+    if (!/スキルLv\.\+3/.test(text)) return [];
+    const talent = char.talents.find(t => text.includes(t.name.replace(/<[^>]+>/g, '')) || (t.type === 'normal' && text.startsWith('通常攻撃')));
+    if (!talent) warnings.push(`${char.name}: 命ノ星座 第${i + 1}重で上がる天賦が分かりません（${text.slice(0, 40)}）`);
+    return talent ? [[i + 1, talent.type]] : [];
+  }));
+}
+
 /* ── キャラ ── */
 const outDir = path.join(ROOT, 'data/damage');
 fs.rmSync(outDir, { recursive: true, force: true });
@@ -283,8 +294,9 @@ Object.keys(ja.talents).forEach(key => {
   effectIds.delete(id);
   panelIds.delete(id);
   const effects = buildEffects(id, char, typed, skipped, w => warnings.push(w));
+  const raises  = raisesOf(char);
   write(`data/damage/${id}.json`, {
-    hits: all, skipped, effects,
+    hits: all, skipped, effects, ...(Object.keys(raises).length && { raises }),
     ...characterGrowth(db.stats.characters[traveler ? 'aether' : key], db.curve.characters),
     ...(CHARACTER_PANEL[id] && { panel: CHARACTER_PANEL[id] }),
     ...(upgrades[id] && { upgrade: upgrades[id].type }), ...(JSON.stringify(char).includes('月兆') && { moonsign: true }),

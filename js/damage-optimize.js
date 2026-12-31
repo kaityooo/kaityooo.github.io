@@ -30,7 +30,7 @@ const DamageOptimize = (() => {
   }
   /** 期待値が一番高い攻撃 */
   const strongest = () => calculate().hits.reduce((top, h) => (h.damage.average > top.damage.average ? h : top)).key;
-  const valueOf = (target, crit) => (!target ? 0 : typeof target.damage === 'number' ? target.damage : crit ? target.damage.crit : target.damage.average);
+  const valueOf = (target, crit) => (!target ? 0 : crit ? target.damage.crit : target.damage.average);
 
   /** 攻撃の元素に合うダメージバフの番号 */
   const bonusAt = element => FROM[element === current.char.element ? 'bonus' : element === 'physical' ? 'phys' : 'converted'];
@@ -176,7 +176,8 @@ const DamageOptimize = (() => {
   function programsOf(want, minimums) {
     const merged = new Map();
     eachTarget(want.target, (target, count) => {
-      const times = count * (want.target === ROTATION && target.share || 1); // 何人かで起こす反応は、本人の分が合計に入る割合だけを数える
+      // 何人かで起こす反応は、本人の分が合計に入る割合だけを数える。過負荷などの会心は、能力値で変わらないので、ここで掛ける
+      const times = count * (target.kind === 'r' ? valueOf(target, want.crit) / target.damage.normal : want.target === ROTATION && target.share || 1);
       const p     = programOf(target, want.crit, minimums);
       const flat  = PARTS.indexOf('flat');
       const key   = JSON.stringify({ ...p, terms: 0, level: 0, extra: p.extra.map((v, i) => (i === flat ? 0 : v)) });
