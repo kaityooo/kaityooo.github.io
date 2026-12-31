@@ -96,11 +96,6 @@ const selectHTML = (key, label, inner, size = 'dmg-field--wide') => `
     <select class="dmg-input dmg-select" data-key="${key}">${inner}</select>
   </label>`;
 
-const characterOptions = (filter = () => true) => options(ELEMENT_ORDER.filter(e => e !== 'physical').map(e => ({
-  label: `${ELEMENT_NAMES[e]}元素`,
-  items: characters.filter(c => c.element === e && filter(c)).map(c => [c.id, c.name]),
-})));
-
 /** 分けて出す画面。結果は、画面が広いときは入力の横にいつも出す。メニューは js/calc-header.js */
 const PAGES = ['gear', 'team', 'enemy', 'result'];
 
@@ -114,10 +109,10 @@ function buildPage() {
   $('dmgContent').innerHTML = `
     <div class="dmg-char">
       <a class="dmg-char__image" id="dmgCharLink"></a>
-      <label class="dmg-field">
+      <div class="dmg-field">
         <span class="dmg-field__label">キャラクター</span>
-        <select class="dmg-input dmg-select" id="dmgChar">${characterOptions()}</select>
-      </label>
+        <button type="button" class="dmg-input dmg-select dmg-char__name" id="dmgChar"></button>
+      </div>
     </div>
     <div class="dmg-layout">
       <form class="dmg-inputs" id="dmgInput" autocomplete="off">
@@ -157,7 +152,7 @@ function buildPage() {
         </div>
         <section class="dmg-panel">
           <h2 class="section-title">チーム</h2>
-          <p class="dmg-hint">仲間を選ぶと、仲間のバフを計算に入れます。押して開くと、効果のオンオフや装備を変えられます。元素共鳴は、4人そろうと加わります。</p>
+          <p class="dmg-hint">枠を押すと、キャラを選べます。仲間のバフも計算に入ります。下の仲間の名前を押すと、効果のオンオフや装備を変えられます。元素共鳴は、4人そろうと加わります。</p>
           <div id="dmgTeam"></div>
         </section>
       </div>
@@ -198,11 +193,15 @@ function buildPage() {
   $('dmgContent').addEventListener('toggle', e => {
     if (current && e.target.dataset.fold) current.folds[e.target.open ? 'add' : 'delete'](e.target.dataset.fold);
   }, true);
-  $('dmgChar').addEventListener('change', e => selectCharacter(e.target.value));
+  $('dmgChar').addEventListener('click', () => CharacterPicker.open({
+    members: [current?.char.id || ''], single: true, onDone: ([id]) => selectCharacter(id),
+  }));
   $('dmgContent').addEventListener('click', e => {
     const button = e.target.closest('button');
     if (!current || !button) return;
     const { mode, source, equip, action, buffDelete } = button.dataset;
+    if (button.dataset.pickSlot) openTeamPicker(Number(button.dataset.pickSlot));
+    if (button.dataset.pickRemove) setMates(teamIds().slice(1).map((id, i) => (i + 1 === Number(button.dataset.pickRemove) ? '' : id)));
     if (mode) change({ statMode: mode });
     const mate   = mateOf(button);
     const update = values => (mate ? changeMate(mate, values) : change(values));
@@ -603,7 +602,8 @@ function renderInputs() {
   const { char, input } = current;
   const own = ELEMENT_NAMES[char.element];
   if (input.enemy !== 'custom' && !enemies.some(e => e.name === input.enemy)) input.enemy = ''; // 一覧から消えた敵
-  $('dmgChar').value = char.id;
+  $('dmgChar').textContent = char.name;
+  $('dmgChar').setAttribute('aria-label', `キャラクター: ${char.name}。押すと選び直せます`);
   $('dmgCharLink').href = `character.html?id=${char.id}`;
   $('dmgCharLink').setAttribute('aria-label', `${char.name}の詳細を見る`);
   $('dmgCharLink').innerHTML = itemImageHTML(char.image, '', '👤');
@@ -803,9 +803,8 @@ const STRUCTURAL = ['pieces', 'sands', 'goblet', 'circlet', 'weapon', 'rank', 's
 
 function onInput(e) {
   const el = e.target;
-  const { key, effect, slot } = el.dataset;
+  const { key, effect } = el.dataset;
   if (!current) return;
-  if (slot) { onMateSelect(el); return; }
   if (el.dataset.roll || el.dataset.fit) {
     const owner  = mateOf(el);
     const values = StandardArtifacts.onInput(el, (owner || current).input);

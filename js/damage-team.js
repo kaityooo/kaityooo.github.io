@@ -400,7 +400,7 @@ function effectCount(mate) {
 }
 
 /** 仲間の欄。閉じているときは、名前と装備と効果の数だけの1行 */
-function mateHTML(mate, selectSlot) {
+function mateHTML(mate) {
   const { index, char } = mate;
   const effects = current.effects.filter(e => e.mate === mate);
   const stats   = mateStats(mate);
@@ -413,7 +413,6 @@ function mateHTML(mate, selectSlot) {
         <span class="team-icon">${itemImageHTML(char.image.replace('images/', 'images/small/'), '', '👤')}</span>
         <span class="dmg-mate__line"><b>${char.name}</b><span class="dmg-mate__count" data-count="${index}">${effectCount(mate)}</span><span class="dmg-mate__now" data-summary="${index}">${mateSummary(mate)}</span></span>
       </summary>
-      ${selectSlot}
       <h3 class="dmg-effects__title">${current.char.name}に与える効果</h3>
       <ul class="dmg-effects">${effects.map(effectRow).join('')}</ul>
       ${hintsHTML([!effects.length && `${current.char.name}のダメージに足す効果はありません。`])}
@@ -473,19 +472,12 @@ function renderTeam() {
   const shared = effects.filter(e => e.gear === 'team' && !e.hidden);
   current.rows = [...effects]; // 画面に出ている効果。仲間の本人だけに効く効果は、この後ろに足す
   $('dmgTeam').innerHTML = `
+    ${CharacterPicker.slotsHTML([char.id, ...MATE_SLOTS.map(i => mates.find(m => m.index === i)?.char.id || '')])}
     ${MATE_SLOTS.map(i => {
       const mate = mates.find(m => m.index === i);
-      const selectSlot = `
-        <label class="dmg-field">
-          ${mate ? '<span class="dmg-field__label">仲間を変える</span>' : ''}
-          <select class="dmg-input dmg-select" data-slot="${i}" aria-label="${i + 1}人目の仲間">
-            <option value="">${mate ? '仲間を外す' : `${i + 1}人目の仲間を選ぶ`}</option>${characterOptions(c => c.id !== char.id && !mates.some(m => m !== mate && m.char.id === c.id))}
-          </select>
-        </label>`;
-      return `<div class="dmg-mate">${mate ? mateHTML(mate, selectSlot) : selectSlot}</div>`;
+      return mate ? `<div class="dmg-mate">${mateHTML(mate)}</div>` : '';
     }).join('')}
     ${shared.length ? `<h3 class="dmg-effects__title">チーム全体の効果</h3><ul class="dmg-effects">${shared.map(effectRow).join('')}</ul>` : ''}`;
-  $('dmgTeam').querySelectorAll('[data-slot]').forEach(el => { el.value = mates.find(m => m.index === Number(el.dataset.slot))?.char.id || ''; });
   mates.forEach(mate => $('dmgTeam').querySelectorAll(`[data-key][data-mate="${mate.index}"]`).forEach(el => {
     if (el.dataset.key === 'spread') return;
     if (el.type === 'checkbox') el.checked = mate.input[el.dataset.key];
@@ -493,12 +485,30 @@ function renderTeam() {
   }));
 }
 
+/** 選んでいる4人（仲間のデータを読み込んでいる途中でも、選んだ後の4人）。空いている枠は '' */
+const teamIds = () => [current.char.id, ...MATE_SLOTS.map(i => current.input.team[i]).map(id => (id !== current.char.id && characters.some(c => c.id === id) ? id : ''))];
+
+/** チームのキャラを選ぶパネルを開く。slot は、最初に選んでおく枠 */
+function openTeamPicker(slot) {
+  CharacterPicker.open({ members: teamIds(), active: slot, onDone: applyTeam });
+}
+
+/** 選んだ4人にする。表示中のキャラが変わったときは、そのキャラのページに同じチームを入れて開く */
+async function applyTeam([main, ...team]) {
+  if (main === current.char.id) { await setMates(team); return; }
+  saveInput();
+  try {
+    const [char, data] = await characterData(main);
+    save(`gw_damage_${main}`, { ...splitInput(buildOf(char, data, load(`gw_damage_${main}`))).own, team });
+  } catch { /* 読み込めなかったことは、selectCharacter が伝える */ }
+  await selectCharacter(main);
+}
+
 /** 仲間を選び直したとき */
 let mateRequest = 0;
-async function onMateSelect(el) {
+async function setMates(team) {
   const mine = ++mateRequest;
   const page = current;
-  const team = MATE_SLOTS.map(i => (i === Number(el.dataset.slot) ? el.value : page.mates.find(m => m.index === i)?.char.id || ''));
   page.input.team = team;
   saveInput();
   const mates = await loadMates(team, page.char.id);
@@ -506,7 +516,8 @@ async function onMateSelect(el) {
   page.mates = mates;
   DamageBuffs.onTeamChange();
   saveInput();
+  const { pickSlot, pickRemove } = document.activeElement.dataset;
   renderInputs();
   renderResults();
-  $('dmgTeam').querySelector(`[data-open="${el.dataset.slot}"] > summary, [data-slot="${el.dataset.slot}"]`)?.focus({ preventScroll: true });
+  $('dmgTeam').querySelector(`[data-pick-slot="${pickSlot || pickRemove}"]`)?.focus({ preventScroll: true }); // 欄を作り直しても、押した枠から続けられるようにする
 }
