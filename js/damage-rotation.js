@@ -28,8 +28,10 @@ const DamageRotation = (() => {
     save(keyOf(ids), rotation);
     save(LAST, keyOf(ids));
   }
-  /** 今のチームのローテーションのうち、1人の分 */
-  const rowsFor = id => rotationOf(members()).rows.filter(r => r.char === id && r.count > 0);
+  /** 今のチームのローテーション */
+  const rows    = () => rotationOf(members()).rows.filter(r => r.count > 0);
+  /** そのうち、1人の分 */
+  const rowsFor = id => rows().filter(r => r.char === id);
 
   /* ── 計算 ── */
   /** 今の current の攻撃の一覧。times は、同じダメージが何回当たるか */
@@ -134,6 +136,7 @@ const DamageRotation = (() => {
       const has = rotation.rows.some(r => r.char === focus && r.count > 0);
       body.querySelector('[data-do="optimize"]').hidden = !has;
       body.querySelector('[data-do="clear"]').hidden = !has;
+      body.querySelector('[data-do="team"]').hidden  = !rotation.rows.some(r => r.count > 0);
     }
 
     function renderAttacks() {
@@ -151,6 +154,7 @@ const DamageRotation = (() => {
           <ul class="rot-list">${list.filter(a => a.group === group).map(attackHTML).join('')}</ul>`).join('')}`;
       body.querySelector('[data-do="optimize"]').textContent = focus === current.char.id ? `この合計で${nameOf(focus)}の聖遺物を最適化`
         : `${nameOf(focus)}に切り替えて、聖遺物を最適化`;
+      body.querySelector('[data-do="team"]').textContent = `チーム全体の合計で${nameOf(focus)}の聖遺物を最適化`;
       updateTotal();
     }
 
@@ -169,7 +173,8 @@ const DamageRotation = (() => {
       <p class="dmg-hint">1周の間に使う攻撃の回数を入れてください。武器や仲間の効果は、「スキル」で選んだものが、ずっと効いているものとして計算します。蒸発などの反応は、乗る回数を分けて入れてください。</p>
       <div class="rot-attacks"></div>
       <button type="button" class="relic-btn team-wide" data-do="clear">このキャラの回数を0に戻す</button>
-      <button type="button" class="relic-btn relic-btn--main team-wide" data-do="optimize"></button>`;
+      <button type="button" class="relic-btn relic-btn--main team-wide" data-do="optimize"></button>
+      <button type="button" class="relic-btn team-wide" data-do="team"></button>`;
     renderAttacks();
 
     /** 回数を変える */
@@ -209,12 +214,12 @@ const DamageRotation = (() => {
         store(ids, rotation);
         renderAttacks();
       }
-      if (act === 'optimize') {
+      if (act === 'optimize' || act === 'team') {
         if (focus !== current.char.id) {
           await applyTeam(focus);
           if (current.char.id !== focus) return;
         }
-        showOptimize('simple', DamageOptimize.ROTATION);
+        showOptimize('simple', act === 'team' ? DamageOptimize.TEAM : DamageOptimize.ROTATION);
       }
     });
     body.addEventListener('change', e => {
@@ -232,5 +237,5 @@ const DamageRotation = (() => {
     });
   }
 
-  return { show, rowsFor, saved, keyOf, attacks, attacksOf, sum, totalOf };
+  return { show, rows, rowsFor, saved, keyOf, attacks, attacksOf, sum, totalOf };
 })();

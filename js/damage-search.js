@@ -6,6 +6,7 @@
  * 聖遺物1つも同じ10個の数で、キャラの分に5つを足すと合計になる。
  * セットごとに、能力値からダメージを出す計算の手順（program）を、js/damage-optimize.js が js/damage.js と同じ内容で作る。
  * ローテーションの合計のように、いくつかの攻撃を足したダメージを比べるときは、program が2つ以上になる。
+ * チーム全体の合計を比べるときは、仲間の分を、能力値ごとの折れ線の掛け算で表した program（kind が team）も加える（js/damage-optimize-team.js）。
  *
  * 探し方: 部位ごとの候補から、能力値ごとに一番高い値を集めた「実際には無い理想の5つ」のダメージを上限とする。
  * 上限が、もう見つかっている組み合わせに届かなければ、その候補の中は調べない。届くときは、候補を2つに分けてくり返す。
@@ -43,6 +44,30 @@ const DamageSearch = (() => {
 
   const resistance = res => (res < 0 ? 1 - res / 2 : res < 0.75 ? 1 - res : 1 / (1 + 4 * res));
 
+  /** 折れ線の高さ。両端の外は、端の値のまま */
+  function heightOf({ xs, ys }, x) {
+    const last = xs.length - 1;
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[last]) return ys[last];
+    let i = 1;
+    while (xs[i] < x) i++;
+    return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+  }
+  /** 折れ線の from から to までを、上から押さえる凸な折れ線 */
+  function hullOf(curve, from, to) {
+    const points = [[from, heightOf(curve, from)], ...curve.xs.map((x, i) => [x, curve.ys[i]]).filter(([x]) => x > from && x < to), ...(to > from ? [[to, heightOf(curve, to)]] : [])];
+    const kept = [];
+    points.forEach(p => {
+      while (kept.length > 1) {
+        const [[ax, ay], [bx, by]] = kept.slice(-2);
+        if ((by - ay) * (p[0] - ax) > (p[1] - ay) * (bx - ax)) break;
+        kept.pop();
+      }
+      kept.push(p);
+    });
+    return { xs: kept.map(p => p[0]), ys: kept.map(p => p[1]) };
+  }
+
   /**
    * @param {object} p - 計算の手順
    * @param {Float64Array} total - キャラと聖遺物5つの能力値の合計
@@ -57,6 +82,11 @@ const DamageSearch = (() => {
     }
     if (!record) for (const [stat, value] of p.minimums) if (now[stat] < value - 1e-9) return -1;
     sheet.set(now);
+    if (p.kind === 'team') {
+      let damage = p.scale;
+      for (const curve of p.curves) damage *= heightOf(curve, now[curve.stat]);
+      return damage;
+    }
     for (let i = 0; i < SIZE; i++) now[i] += p.combat[i];
     for (const op of p.gains) now[op.to] += (amount(op, now, op.less) - (op.minus ? amount(op, sheet) : 0)) * op.times;
 
@@ -87,6 +117,12 @@ const DamageSearch = (() => {
     return normal * (1 + rate * (now[CD] + critDamage));
   }
 
+  /** キャラ画面の能力値 */
+  function screenOf(p, total) {
+    evaluate({ ...p, minimums: [], kind: 'team', scale: 0, curves: [] }, total);
+    return Array.from(sheet);
+  }
+
   /** いくつかの手順のダメージの合計 */
   function evaluateAll(programs, total) {
     let sum = 0;
@@ -105,6 +141,7 @@ const DamageSearch = (() => {
     record = to.source;
     evaluate(p, total);
     record = null;
+    if (p.kind === 'team') { to.sheet = now.slice(); return; }
     const [, critRate, critDamage, flat, , defIgnore, defDown, resDown, reaction] = extra;
     to.rate = p.crit ? 1 : Math.min(1, Math.max(0, now[CR] + critRate));
     to.minus = now[CR] + critRate < 0; // 会心率が下がる珊瑚宮心海など
@@ -139,6 +176,11 @@ const DamageSearch = (() => {
       if (!list.length) continue;
       before.set(now);
       for (const op of list) now[op.to] += relaxedAmount(op, before) * op.times;
+    }
+    if (p.kind === 'team') {
+      let g = Math.log(p.scale);
+      p.curves.forEach((curve, i) => { g += Math.log(heightOf(high.hulls[i], now[curve.stat])); });
+      return g;
     }
     sheet.set(now);
     for (let i = 0; i < SIZE; i++) now[i] += p.combat[i];
@@ -180,11 +222,16 @@ const DamageSearch = (() => {
       [...from, ...(op.maxOf < 0 ? [] : [op.maxOf])].forEach(s => used.add(s));
     };
     programs.forEach(p => {
+      p.minimums.forEach(([s]) => used.add(s));
+      if (p.kind === 'team') {
+        p.curves.forEach(c => used.add(c.stat));
+        for (let i = 0; i < 3; i++) p.screen.flat().forEach(op => { if (used.has(op.to)) mark(op); });
+        return;
+      }
       p.terms.forEach((t, s) => t && used.add(s));
       if (p.kind !== 'reaction') { used.add(CD); if (!p.crit) used.add(CR); }
       if (p.kind === 'hit') used.add(p.bonusAt);
       if (p.kind !== 'hit' || p.additive || p.amplify) used.add(EM);
-      p.minimums.forEach(([s]) => used.add(s));
       [...p.own, ...p.factors.map(f => f.op)].forEach(mark);
       for (let i = 0; i < 3; i++) [...p.gains, ...p.screen.flat()].forEach(op => { if (used.has(op.to)) mark(op); });
     });
@@ -210,7 +257,7 @@ const DamageSearch = (() => {
    * @returns {{ results: [{ ids, plan, damage }], complete: boolean }}
    */
   function search(slots, plans, { keep = 5, deadline = Infinity, onProgress = () => {} } = {}) {
-    plans.forEach(({ programs }) => programs.forEach(p => [...p.screen.flat(), ...p.gains, ...p.own, ...p.factors.map(f => f.op)].forEach((op, n) => { op.n = n; })));
+    plans.forEach(({ programs }) => programs.forEach(p => [...p.screen.flat(), ...(p.gains || []), ...(p.own || []), ...(p.factors || []).map(f => f.op)].forEach((op, n) => { op.n = n; })));
     const used  = usedStats(plans.flatMap(p => p.programs));
     const empty = { id: null, set: '', v: new Float64Array(SIZE) };
     /** 能力値ごとの、一番高い値と低い値 */
@@ -326,6 +373,7 @@ const DamageSearch = (() => {
         high = p.high = { source: [] };
         survey(p, min, low);
         survey(p, top, high);
+        if (p.kind === 'team') { high.hulls = p.curves.map(c => hullOf(c, low.sheet[c.stat], high.sheet[c.stat])); continue; }
         high.inner = relaxed(p, top, true);
         low.inner  = Math.max(high.inner - 50, relaxed(p, min, true)); // 0 の対数を避ける。ここまで低い組み合わせは、どうせ上位に入らない
       }
@@ -438,7 +486,7 @@ const DamageSearch = (() => {
     return { results: found.map(({ ids, plan, damage }) => ({ ids, plan, damage })), complete: !stopped };
   }
 
-  return { evaluate, evaluateAll, search, usedStats, HP40, ERX, EM_ATK, HEAL_HP };
+  return { evaluate, evaluateAll, screenOf, search, usedStats, HP40, ERX, EM_ATK, HEAL_HP };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamageSearch; // Node.js で計算を確かめるとき用
