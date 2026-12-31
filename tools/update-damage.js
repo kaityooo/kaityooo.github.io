@@ -35,7 +35,7 @@
 const fs   = require('fs');
 const path = require('path');
 const talentLevels = require('./talent-levels.js');
-const { WEAPONS, NO_EFFECT, SETS, parseLine } = require('./gear-effects.js');
+const { WEAPONS, NO_EFFECT, SETS, PROCS, PROC_CHECKED, parseLine, parseProc } = require('./gear-effects.js');
 const { buildEffects, IDS } = require('./character-effects.js');
 const { buildExtras, IDS: EXTRA_IDS } = require('./character-extras.js');
 const { STAGES, CHARACTER_PANEL, characterGrowth, weaponGrowth, weaponPanel, readPanel } = require('./panel-stats.js');
@@ -299,6 +299,7 @@ Object.keys(ja.talents).forEach(key => {
     hits: all, skipped, effects, ...(Object.keys(raises).length && { raises }),
     ...characterGrowth(db.stats.characters[traveler ? 'aether' : key], db.curve.characters),
     ...(CHARACTER_PANEL[id] && { panel: CHARACTER_PANEL[id] }),
+    ...(/「アルケー」|プネウマ|ウーシア/.test(JSON.stringify(char.talents)) && { arkhe: true }),
     ...(upgrades[id] && { upgrade: upgrades[id].type }), ...(JSON.stringify(char).includes('月兆') && { moonsign: true }),
   });
   count += hits.length + scaled.length;
@@ -330,6 +331,12 @@ const parseGear = (name, lines, ranks) => {
   if (new Set(labels).size !== labels.length) throw new Error(`${name}: 同じ名前の条件があります`);
   return effects;
 };
+/** 武器と聖遺物が、自分で出す攻撃。表に書き忘れていそうなら「要確認」を出す */
+const PROC_TEXT = /(攻撃力|HP上限|防御力|元素熟知|回復量)の?[^。、]{0,12}(分|相当)?の(範囲|狭範囲|追加|物理)*ダメージを(与える|受ける)|(を基に(範囲)?|追加で攻撃力.{0,6}の)ダメージを与え/;
+function procsOf(id, name, text, ranks = []) {
+  if (!PROCS[id] && !PROC_CHECKED.has(id) && PROC_TEXT.test(text.replace(/<[^>]+>/g, ''))) warnings.push(`「${name}」: 追加の攻撃がありそうです。gear-effects.js の PROCS を確認してください`);
+  return PROCS[id] ? { hits: PROCS[id].map(line => parseProc(line, ranks)) } : {};
+}
 const weapons = readList('weapons').map(({ id, name, type, rarity }) => {
   const source = ja.weapons[id];
   const ranks  = [1, 2, 3, 4, 5].map(n => source[`r${n}`]?.values).filter(Boolean);
@@ -338,7 +345,7 @@ const weapons = readList('weapons').map(({ id, name, type, rarity }) => {
   return {
     id, name, type, rarity, ...weaponGrowth(db.stats.weapons[id], db.curve.weapons), ...(panel.length && { panel }), ...(ranks.length < 5 && { single: true }),
     ...(/同じ武器によるこの効果は.*重ねる/.test(JSON.stringify(source)) && { stacks: true }), // 仲間の分も重なる
-    effects: WEAPONS[id] ? parseGear(name, WEAPONS[id], ranks) : [],
+    effects: WEAPONS[id] ? parseGear(name, WEAPONS[id], ranks) : [], ...procsOf(id, name, source.r1?.description || '', ranks),
   };
 });
 const sets = readList('artifacts').flatMap(({ id, name, rarity, effects }) => {
@@ -346,7 +353,7 @@ const sets = readList('artifacts').flatMap(({ id, name, rarity, effects }) => {
   if (!SETS[id]) warnings.push(`聖遺物「${name}」: 効果が gear-effects.js にありません`);
   const of = count => parseGear(name, SETS[id]?.[count] || [], [[]]);
   const panel = readPanel(effects.find(e => e.count === 2)?.text || '');
-  return [{ id, name, rarity, two: of(2), four: of(4), ...(panel.length && { panel }) }];
+  return [{ id, name, rarity, two: of(2), four: of(4), ...(panel.length && { panel }), ...procsOf(id, name, effects.find(e => e.count === 4)?.text || '') }];
 });
 write('data/gear.json', { stages: STAGES, weapons, sets });
 

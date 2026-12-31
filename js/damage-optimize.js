@@ -24,12 +24,12 @@ const DamageOptimize = (() => {
   /** 選んだ攻撃と、そのダメージ */
   function targetOf(id, { hits, specials, reactions } = calculate(), shares = {}) {
     const [kind, name] = [id[0], id.slice(1)];
-    if (kind === 'h' || kind === 'x') return hits.filter(h => h.key === id).map(h => ({ kind: 'h', ...h }))[0];
+    if ('hxg'.includes(kind)) return hits.filter(h => h.key === id).map(h => ({ kind: h.fixed ? 'f' : 'h', ...h }))[0]; // f は、能力値で変わらないダメージ
     if (kind === 's') return specials.filter(s => s.label === name).map(s => ({ ...s, kind, share: shares[name] ?? s.share }))[0];
-    return reactions.filter(r => r.id === name).map(r => ({ ...r, kind, raw: DamageCore.TRANSFORMATIVE.find(t => t.id === name).element }))[0];
+    return reactions.filter(r => r.id === name).map(r => ({ ...r, kind }))[0];
   }
   /** 期待値が一番高い攻撃 */
-  const strongest = () => calculate().hits.reduce((top, h) => (h.damage.average > top.damage.average ? h : top)).key;
+  const strongest = () => calculate().hits.filter(h => h.type !== 'gear').reduce((top, h) => (h.damage.average > top.damage.average ? h : top)).key;
   const valueOf = (target, crit) => (!target ? 0 : crit ? target.damage.crit : target.damage.average);
 
   /** 攻撃の元素に合うダメージバフの番号 */
@@ -75,7 +75,7 @@ const DamageOptimize = (() => {
         const parts = DamageGear.forSpecial(buffs, [special, DamageCore.SPECIAL[special].group], { ...(target.react && target), element: target.element });
         return { ...parts, flat: parts.flat + (target.share === 1 ? parts.once : 0), resDown };
       }
-      return { resDown, flat: buffs.add[`+${target.id}`] || 0, reaction: reaction(target.id), multiplier: 1 };
+      return { resDown, flat: (target.kind === 'r' && buffs.add[`+${target.id}`]) || 0, reaction: reaction(target.id), multiplier: 1 };
     };
     const only = (b, value) => (b.hit ? { add: {}, targeted: [{ hit: b.hit, to: b.to, value }] } : { add: { [b.to]: value }, targeted: [] });
 
@@ -106,12 +106,13 @@ const DamageOptimize = (() => {
     const terms = new Float64Array(STATS.length);
     if (target.terms) termsOf(target).forEach(([stat, rate]) => { terms[FROM[stat]] += rate; });
     const extra = Float64Array.from(PARTS, name => parts[name] || 0);
+    if (target.fixed) extra[PARTS.indexOf('flat')] = target.fixed;
 
     const level    = limit(sheet.level, 1, 100);
     const reaction = isHit && DamageCore.REACTIONS[input.reaction];
     const [forWeapon, forTalents] = DamagePanel.conversions(weaponOf(), Number(input.rank), activeTalents(current));
     return {
-      kind: isHit ? 'hit' : special ? 'special' : 'reaction', crit,
+      kind: isHit ? 'hit' : special ? 'special' : 'reaction', crit: crit || Boolean(target.crit),
       start: Float64Array.from([raw.hp, raw.atk, raw.def, raw.em, raw.er / 100, raw.critRate / 100, raw.critDamage / 100, raw.bonus / 100, raw.physicalBonus / 100, raw.convertedBonus / 100]),
       bonusAt: isHit ? bonusAt(target.element) : FROM.bonus,
       screen: [forWeapon, forTalents].map(bs => bs.map(b => [b, statOf(b.to, target, base)]).filter(([, s]) => s)
@@ -268,7 +269,7 @@ const DamageOptimize = (() => {
     const { hits, specials, reactions } = calculate();
     const group = (label, items) => (items.length ? `<optgroup label="${label}">${items.map(([id, name]) => option(id, name, selected)).join('')}</optgroup>` : '');
     const rotation = DamageRotation.rowsFor(current.char.id).length;
-    return (rotation ? group('ローテーション', [[ROTATION, `${current.char.name}のローテーションの合計`]]) : '') + [...Object.values(TYPE_NAMES), EXTRA_NAME].map(name => group(name, hits.filter(h => groupOf(h) === name).map(h => [h.key, h.label]))).join('')
+    return (rotation ? group('ローテーション', [[ROTATION, `${current.char.name}のローテーションの合計`]]) : '') + GROUP_NAMES.map(name => group(name, hits.filter(h => groupOf(h) === name).map(h => [h.key, h.label]))).join('')
       + group('月反応・星反応のダメージ（起こした人の合計）', specials.map(s => [`s${s.label}`, s.label])) + group('反応だけのダメージ', reactions.map(r => [`r${r.id}`, r.name]));
   }
 

@@ -28,7 +28,9 @@ const STAT_FIELDS = [
   { key: 'physicalBonus',  label: '物理ダメージ', percent: true },
 ];
 const EXTRA_NAME    = '固有天賦と命ノ星座の攻撃'; // 固有天賦や命ノ星座で増える攻撃（src がある）をまとめる欄
-const groupOf       = hit => (hit.src === TYPE_NAMES.burst ? hit.src : hit.src ? EXTRA_NAME : TYPE_NAMES[hit.type]);
+const GEAR_NAME     = '武器と聖遺物の攻撃'; // 武器や聖遺物が自分で出す攻撃（type が gear）
+const groupOf       = hit => (hit.type === 'gear' ? GEAR_NAME : hit.src === TYPE_NAMES.burst ? hit.src : hit.src ? EXTRA_NAME : TYPE_NAMES[hit.type]);
+const GROUP_NAMES   = [...Object.values(TYPE_NAMES), EXTRA_NAME, GEAR_NAME];
 const CATEGORY_OF   = { normal: 'na', skill: 'sk', burst: 'bu' }; // ダメージバフの種類。違う攻撃は、データの cat で決まる
 const UPGRADE_NAMES = { hexerei: '魔導', oracle: '魔女の諭示', traveler: '旅人の強化' }; // 任務で解放される効果（キャラ詳細ページと同じ）
 
@@ -498,6 +500,19 @@ function gearsOf(owner) {
     ...(isPair ? [set1, set2] : [set1]).filter(Boolean).map(s => ({ id: s.id, effects: isPair ? s.two : [...s.two, ...s.four] })),
     { id: 'char', effects: activeTalents(owner) },
   ].filter(Boolean);
+}
+
+/** 装備している武器と聖遺物（4セット効果）が、自分で出す攻撃。通常攻撃や元素スキルなどのバフは乗らない物理ダメージ */
+function gearHits(owner) {
+  const { input, data } = owner;
+  const worn   = owner.trial || (usesEquip(input) && equippedSets(input));
+  const four   = worn ? worn.four : input.set2 ? '' : input.set1;
+  const weapon = weaponOf(owner);
+  return [weapon, sets.find(s => s.id === four)].flatMap(gear => (gear?.hits || []).map((hit, i) => ({ gear, hit, i })))
+    .filter(({ hit }) => !(hit.noArkhe && data.arkhe)).map(({ gear, hit: { stat, v, ...hit }, i }) => ({
+      ...hit, type: 'gear', cat: '', element: 'physical', src: gear.name, id: `${gear.id}|${i}`,
+      terms: stat ? [[stat, [v[Math.min(gear === weapon ? Number(input.rank) : 1, v.length) - 1]]]] : [],
+    }));
 }
 
 /** 選んだ装備と命ノ星座から、計算に入れる効果を集める */
@@ -1043,12 +1058,10 @@ function calculate() {
   const special = (id, element, baseOf, factor, hit = {}, who = { stats, buffs }) => {
     const buff = DamageGear.forSpecial(who.buffs, [id, DamageCore.SPECIAL[id].group], { ...hit, element });
     const rate = who.stats.critRate + buff.critRate;
-    return {
-      ...DamageCore.specialDamage(baseOf({ ...who.stats, atk: who.stats.atk + buff.atk }), factor, {
-        em: who.stats.em, critRate: rate, critDamage: who.stats.critDamage + buff.critDamage,
-      }, hit.once ? { ...buff, flat: buff.flat + buff.once } : buff, resistanceOf(element, buffsFor(undefined, element).resDown)),
-      rate: limit(rate, 0, 1),
-    };
+    const calc = [baseOf({ ...who.stats, atk: who.stats.atk + buff.atk }), factor, {
+      em: who.stats.em, critRate: rate, critDamage: who.stats.critDamage + buff.critDamage,
+    }, hit.once ? { ...buff, flat: buff.flat + buff.once } : buff, resistanceOf(element, buffsFor(undefined, element).resDown)];
+    return { ...DamageCore.specialDamage(...calc), rate: limit(rate, 0, 1), calc };
   };
   /** 反応そのもののダメージ。いっしょに起こす仲間の分も合わせる */
   const shared = ({ id, name, factor, element }) => {
@@ -1058,35 +1071,35 @@ function calculate() {
     parts[0]     = partOf(parts[0].who, { once: true }); // 1回の反応に1度だけ足す値は、いちばん大きい人の分に入れる
     return {
       id, factor, label: name, element, damage: DamageCore.sharedDamage(parts),
-      parts: parts.map(({ who, ...part }) => part), share: DamageCore.SHARES[parts.findIndex(p => p.char === char)],
+      parts, share: DamageCore.SHARES[parts.findIndex(p => p.char === char)],
     };
   };
 
   const hits = activeHits(current).map(hit => {
     const element = elementOf(hit);
     // key は、ローテーションなどで攻撃を覚えておく名前。raw は、元素変化を決める前の元素
-    const own = { ...hit, element, raw: hit.element, key: hit.src ? `x${hit.label}` : `h${data.hits.indexOf(hit)}` };
+    const own = { ...hit, element, raw: hit.element, key: hit.type === 'gear' ? `g${hit.id}` : hit.src ? `x${hit.label}` : `h${data.hits.indexOf(hit)}` };
     if (hit.react) {
       const baseOf = from => termsOf(hit).reduce((sum, [stat, rate]) => sum + from[stat] * rate, 0);
-      return { ...own, damage: special(hit.react, element, baseOf, specialFactor(hit.react, star), hit) };
+      const { calc, ...damage } = special(hit.react, element, baseOf, specialFactor(hit.react, star), hit);
+      return { ...own, calc, damage };
     }
     const buff    = buffsFor(hit.element, element, { type: hit.type, label: hit.label, category: categoryOf(hit) });
-    return {
-      ...own,
-      damage: DamageCore.hitDamage({
-        element,
-        terms: termsOf(hit),
-        bonus: bonusOf(element) + buff.bonus,
-        multiplier: buff.multiplier,
-      }, {
-        ...stats, atk: stats.atk + buff.atk, critRate: stats.critRate + buff.critRate, critDamage: stats.critDamage + buff.critDamage,
-      }, {
-        enemyLevel: limit(input.enemyLevel, 1, 200),
-        defDown: Math.min(1, buff.defDown), defIgnore: Math.min(1, buff.defIgnore),
-        reaction: input.reaction, reactionBonus: reactionBonus(input.reaction),
-        flat: buff.flat, resistance: resistanceOf(element, buff.resDown),
-      }),
-    };
+    if (hit.fixed) { // 能力値や会心、敵の防御力で変わらないダメージ
+      const damage = hit.fixed * DamageCore.resistanceFactor(resistanceOf(element, buff.resDown));
+      return { ...own, damage: { normal: damage, crit: damage, average: damage } };
+    }
+    const calc = [{
+      element, terms: termsOf(hit), bonus: bonusOf(element) + buff.bonus, multiplier: buff.multiplier,
+    }, {
+      ...stats, atk: stats.atk + buff.atk, critRate: hit.crit ? 1 : stats.critRate + buff.critRate, critDamage: stats.critDamage + buff.critDamage,
+    }, {
+      enemyLevel: limit(input.enemyLevel, 1, 200),
+      defDown: Math.min(1, buff.defDown), defIgnore: Math.min(1, buff.defIgnore),
+      reaction: input.reaction, reactionBonus: reactionBonus(input.reaction),
+      flat: buff.flat, resistance: resistanceOf(element, buff.resDown),
+    }];
+    return { ...own, calc, damage: DamageCore.hitDamage(...calc) };
   });
   const reactions = DamageCore.TRANSFORMATIVE
     .filter(r => canTrigger(r, char))
@@ -1095,24 +1108,25 @@ function calculate() {
     .map(r => {
       const element = r.element === 'converted' ? input.converted : r.element;
       const resistance = resistanceOf(element, buffsFor(r.element, element).resDown);
-      return {
-        ...r, element,
-        damage: DamageCore.reactionDamage(r, stats, { resistance, reactionBonus: reactionBonus(r.id), flat: buffs.add[`+${r.id}`], critRate: buffs.add[`cr.${r.id}`] }),
-      };
+      const calc = [r, stats, { resistance, reactionBonus: reactionBonus(r.id), flat: buffs.add[`+${r.id}`], critRate: buffs.add[`cr.${r.id}`] }];
+      return { ...r, element, raw: r.element, calc, damage: DamageCore.reactionDamage(...calc) };
     });
   const specials = current.specialRows.map(shared);
-  return { hits, reactions, specials, typed, stats };
+  return { hits, reactions, specials, typed, stats, buffs };
 }
 
 /* ── 結果 ── */
 const number = v => Math.max(0, Math.round(v)).toLocaleString('ja-JP');
 
-function resultRow({ label, element, times, damage, react, src }) {
+/** 押すと計算の内訳を出す、攻撃の名前（js/damage-explain.js） */
+const whyButton = (why, element, label) => `<button type="button" class="dmg-why" data-why="${why}" aria-label="${label}の計算の内訳">${elementIcon(element)}${label}</button>`;
+
+function resultRow({ label, element, times, damage, react, src, key }) {
   const name = react && DamageCore.SPECIAL[react].name;
   const tag  = src && src !== TYPE_NAMES.burst && src.replace('命ノ星座 ', ''); // 元素爆発の間だけの攻撃は、見出しで分かる
   return `
     <tr>
-      <th scope="row">${elementIcon(element)}${label}${name && !label.includes(name) ? `<span class="dmg-tag">${name}</span>` : ''}${tag && !label.includes(tag) ? `<span class="dmg-tag">${tag}</span>` : ''}${times ? `<span class="dmg-times">×${times}回</span>` : ''}</th>
+      <th scope="row">${whyButton(key, element, label)}${name && !label.includes(name) ? `<span class="dmg-tag">${name}</span>` : ''}${tag && !label.includes(tag) ? `<span class="dmg-tag">${tag}</span>` : ''}${times ? `<span class="dmg-times">×${times}回</span>` : ''}</th>
       <td>${number(damage.normal)}</td>
       <td class="dmg-crit">${number(damage.crit)}</td>
       <td>${number(damage.average)}</td>
@@ -1129,10 +1143,10 @@ const resultTable = (title, rows) => `
 function reactionTables(reactions) {
   const plain = reactions.filter(r => !r.damage.rate);
   const crits = reactions.filter(r => r.damage.rate);
-  return (crits.length ? resultTable('反応', crits.map(r => ({ ...r, label: `${r.name}（会心率${Math.round(r.damage.rate * 100)}%）` }))) : '')
+  return (crits.length ? resultTable('反応', crits.map(r => ({ ...r, key: `r${r.id}`, label: `${r.name}（会心率${Math.round(r.damage.rate * 100)}%）` }))) : '')
     + (plain.length ? `
         <table class="dmg-table dmg-table--reaction">
-          <tbody>${plain.map(r => `<tr><th scope="row">${elementIcon(r.element)}${r.name}</th><td>${number(r.damage.normal)}</td></tr>`).join('')}</tbody>
+          <tbody>${plain.map(r => `<tr><th scope="row">${whyButton(`r${r.id}`, r.element, r.name)}</th><td>${number(r.damage.normal)}</td></tr>`).join('')}</tbody>
         </table>` : '');
 }
 
@@ -1164,6 +1178,7 @@ function renderResults(el) {
   updateMates();
   const types = Object.keys(TYPE_NAMES).filter(type => hits.some(h => groupOf(h) === TYPE_NAMES[type]));
   const extras = hits.filter(h => groupOf(h) === EXTRA_NAME);
+  const gear   = hits.filter(h => groupOf(h) === GEAR_NAME);
   const locked = [...new Set(data.hits.filter(h => h.cons > input.constellation && (h.upgrade ?? input.upgraded) === input.upgraded).map(h => `第${h.cons}重`))].sort();
 
   $('dmgResult').innerHTML = `
@@ -1181,10 +1196,16 @@ function renderResults(el) {
         ${extras.length ? resultTable('攻撃', extras) : ''}
         ${locked.length ? `<p class="dmg-hint">命ノ星座の${locked.join('、')}を解放すると、ここに攻撃が増えます。</p>` : ''}
       </section>` : ''}
+    ${gear.length ? `
+      <section class="dmg-panel">
+        <h2 class="section-title">${GEAR_NAME}</h2>
+        ${resultTable('攻撃', gear)}
+        <p class="dmg-hint">発動1回分の物理ダメージです。通常攻撃や元素スキルなどのダメージバフは乗りません。</p>
+      </section>` : ''}
     ${specials.length ? `
       <section class="dmg-panel">
         <h2 class="section-title">月反応・星反応のダメージ</h2>
-        ${resultTable('反応', specials)}
+        ${resultTable('反応', specials.map(s => ({ ...s, key: `s${s.label}` })))}
         ${partnersHTML(specials)}
       </section>` : ''}
     ${reactions.length ? `
@@ -1196,10 +1217,11 @@ function renderResults(el) {
     <section class="dmg-panel dmg-notes">
       <h2 class="section-title">計算について</h2>
       <ul>
+        <li>攻撃の名前を押すと、計算の内訳が見られます。</li>
         <li>数値は1ヒット分です。「×2回」は、同じダメージが2回当たる攻撃です。</li>
         <li>期待値は、会心率を考えた平均のダメージです。</li>
         <li>反応を選ぶと、対応する元素の攻撃すべてに反応が乗ったダメージになります。実際には、反応しないヒットもあります。</li>
-        <li>武器、聖遺物、天賦、命ノ星座の効果は、「スキル」で選んだものだけが入ります。武器と聖遺物が追加で発生させる攻撃のダメージは計算しません。</li>
+        <li>武器、聖遺物、天賦、命ノ星座の効果は、「スキル」で選んだものだけが入ります。</li>
         <li>命ノ星座の数を変えると、「スキルLv.+3」の分も天賦レベルに入ります。</li>
         ${isAuto() ? '' : '<li>「攻撃力+20%」のような割合の効果は、キャラと武器がLv.90のときの基礎値で計算しています。</li>'}
         <li>仲間のバフは、「編成」で選んだ仲間のものだけが入ります。同じ武器や聖遺物の効果は、重なるもの以外は1人分だけを計算します。</li>

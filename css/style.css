@@ -1040,6 +1040,26 @@ button.pick-face { cursor: pointer; }
 .dmg-table td:last-child, .dmg-table thead th:last-child { padding-right: 0; }
 .dmg-crit { font-weight: 700; color: var(--text-gold-light); }
 .dmg-table--reaction td { font-weight: 700; }
+/* 計算の内訳（js/damage-explain.js） */
+.dmg-why { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted var(--text-secondary); text-underline-offset: 4px; }
+.dmg-table tr:has(.dmg-why) { cursor: pointer; }
+.why-total { display: flex; margin: 0 0 12px; padding: 10px 0; border: 1px solid var(--border-faint); border-radius: var(--radius-sm); text-align: center; }
+.why-total > div { flex: 1; }
+.why-total dt { font-size: 0.74rem; color: var(--text-secondary); }
+.why-total dd { margin: 2px 0 0; font-size: 1.02rem; font-weight: 700; font-feature-settings: "tnum"; }
+.why-steps, .why-from { list-style: none; margin: 0; padding: 0; }
+.why-steps > li { padding: 10px 0; border-top: 1px solid var(--border-faint); }
+.why-steps > li:first-child { border-top: 0; }
+.why-step, .why-from li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.why-step { font-size: 0.9rem; }
+.why-step b { white-space: nowrap; font-feature-settings: "tnum"; }
+.why-step small, .why-person small { margin-left: 8px; font-size: 0.74rem; font-weight: 400; color: var(--text-secondary); }
+.why-from { margin-top: 4px; padding-left: 12px; border-left: 2px solid var(--border-faint); }
+.why-from li { padding: 2px 0; font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); }
+.why-from li span:last-child { white-space: nowrap; font-feature-settings: "tnum"; }
+.why-person { border-top: 1px solid var(--border-medium); }
+.why-person > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+.why-person > summary::-webkit-details-marker { display: none; }
 .dmg-table--reaction tr:first-child > * { border-top: 0; }
 .dmg-element { display: inline-block; width: 18px; height: 18px; margin-right: 6px; object-fit: contain; vertical-align: -4px; }
 .dmg-times { margin-left: 6px; font-size: 0.76rem; color: var(--text-secondary); white-space: nowrap; }
