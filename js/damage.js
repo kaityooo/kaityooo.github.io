@@ -165,7 +165,7 @@ function buildPage() {
       <div class="dmg-page" data-name="skill">
         <section class="dmg-panel">
           <h3 class="section-title">本人の効果</h3>
-          <p class="dmg-hint">固有天賦はすべて解放したものとして計算します。${START_HINT}</p>
+          <p class="dmg-hint">${START_HINT}ここで変えた条件は、チームのほかのキャラのダメージにも反映します。</p>
           <div class="dmg-effect-lists" id="dmgEffects"></div>
         </section>
         <section class="dmg-panel">
@@ -663,8 +663,11 @@ function updateEffectTexts() {
 function onEffect(el) {
   const mate    = mateOf(el);
   const effects = { ...(mate || current).input.effects, [el.dataset.effect]: el.type === 'checkbox' ? Number(el.checked) : Number(el.value) };
-  if (mate) saveMate(mate, { effects });
+  if (mate) saveMateBuild(mate, { effects });
   else current.input.effects = effects;
+  if (el.dataset.effect.startsWith('team|')) { // 元素共鳴などは4人に共通
+    current.mates.forEach(m => saveMateBuild(m, { effects: { ...m.input.effects, [el.dataset.effect]: effects[el.dataset.effect] } }));
+  }
   // チームに効く装備の効果をオフにすると、同じ装備を持つ別の仲間の効果が使えるようになる。基礎攻撃力が増える効果は、能力値も計算し直す
   const { gear, buffs } = current.rows.find(e => e.key === el.dataset.effect && e.mate === mate);
   if ((gear !== 'char' && buffs.some(b => b.who)) || buffs.some(b => b.to === 'batk')) {
@@ -965,6 +968,7 @@ function onInput(e) {
     else {
       if (key === 'constellation') raiseLevels(current.input, current.data, current.input.constellation, value);
       current.input[key] = value;
+      if (key === 'polestar') current.mates.forEach(m => saveMateBuild(m, { polestar: value })); // 極星フィールドは4人に共通
     }
     if (STRUCTURAL.includes(key)) {
       renderInputs();

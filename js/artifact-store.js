@@ -8,7 +8,7 @@
  *
  * 読み込める形:
  *   GOOD       … Inventory Kamera や Genshin Optimizer の形。キャラと武器も入っていれば、それも読む。バックアップもこの形で書き出す
- *   原神シミュII … ii.gensim.work の「バックアップを作成」のファイル。聖遺物だけが入っている
+ *   原神シミュ2 … ii.gensim.work の「バックアップを作成」のファイル。聖遺物だけが入っている
  *   enka.network … UID で取得したデータ。キャラのレベル、武器、天賦、命ノ星座も入っている
  * ============================================================
  */
@@ -33,7 +33,7 @@ const ArtifactStore = (() => {
   const SITE_IDS  = { raidenshogun: 'raiden', kaedeharakazuha: 'kazuha' };
   const GOOD_NAMES = { raiden: 'RaidenShogun', kazuha: 'KaedeharaKazuha' };
 
-  /** 原神シミュIIのステータスの名前。[サイト, 原神シミュII] */
+  /** 原神シミュ2のステータスの名前。[サイト, 原神シミュ2] */
   const FROM_GENSIM = Object.fromEntries([
     ['fhp', 'HP'], ['hp', 'HP%'], ['fatk', 'ATK'], ['atk', 'ATK%'], ['fdef', 'DEF'], ['def', 'DEF%'], ['em', 'Elemental Mastery'], ['er', 'Energy Recharge%'],
     ['cr', 'CRIT Rate%'], ['cd', 'CRIT DMG%'], ['heal', 'Healing%'],
@@ -146,7 +146,7 @@ const ArtifactStore = (() => {
     });
   }
 
-  /** 原神シミュIIの1個 */
+  /** 原神シミュ2の1個 */
   function fromGensim({ setId, piece, star, lv, main, sub, owner }, { sets, characters }) {
     return {
       set: sets[setId], slot: SLOTS[piece], rarity: star, level: lv, main: FROM_GENSIM[main],
@@ -226,7 +226,7 @@ const ArtifactStore = (() => {
       };
     }
     if (data?.app === 'genshin-wiki-backup') throw new Error('全部をまとめて保存したファイルです。設定の「ファイルから戻す」で選んでください');
-    throw new Error('読み込めるデータではありません。UID のデータ、Inventory Kamera などの GOOD 形式のファイル、原神シミュIIのバックアップのどれかを選んでください');
+    throw new Error('読み込めるデータではありません。UID のデータ、Inventory Kamera などの GOOD 形式のファイル、原神シミュ2のバックアップのどれかを選んでください');
   }
 
   /** バックアップ。ほかのツールでも読み込める GOOD 形式 */
@@ -238,6 +238,7 @@ const ArtifactStore = (() => {
         setKey: pascal(a.set, setNames[a.set]), slotKey: a.slot, level: a.level, rarity: a.rarity, mainStatKey: TO_GOOD[a.main],
         location: a.owner ? GOOD_NAMES[a.owner] || pascal(a.owner) : '', lock: false,
         substats: a.subs.map(([stat, value]) => ({ key: TO_GOOD[stat], value })),
+        ...(a.next && a.level < 4 && a.subs.length < 4 && { unactivatedSubstats: [{ key: TO_GOOD[a.next[0]], value: a.next[1] }] }),
       })),
     };
   }

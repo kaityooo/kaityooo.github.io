@@ -4,7 +4,7 @@
  * 仲間3人の装備や天賦のうち、チームやほかのキャラに効くもの（who が team か others の効果）と、
  * 元素共鳴、月兆・満照、極星フィールドの効果を集める。計算は js/damage-gear.js。
  * 仲間のレベルや装備は、そのキャラ自身のページの入力（gw_damage_{id}）と同じもの。変えるときは、そのキャラに切り替える（viewMember）。
- * 仲間としての設定（gw_damage_mate_{id}）には、効果のオンオフ、拡散の元素、自分で入力した能力値、反応に加わるかだけを保存する。
+ * 仲間としての設定（gw_damage_mate_{id}）には、拡散の元素、自分で入力した能力値、反応に加わるかだけを保存する。効果のオンオフは、本人のページの入力と共通。
  * 仲間の能力値は、本人の効果と、チームのほかの人からもらう効果を足した、戦闘中の数値を計算する（fillSources）。
  * ============================================================
  */
@@ -51,7 +51,7 @@ function buildOf(char, data, saved) {
 }
 
 /** 仲間の計算に使う入力。own は本人のページの入力、extra は仲間としての設定 */
-const mateInput = (own, extra) => ({ ...own, effects: {}, spread: '', typed: {}, ...extra });
+const mateInput = (own, extra) => ({ ...own, spread: '', typed: {}, ...extra });
 
 /** read は、保存した内容を読む関数。保存したチームを計算するときは、そのチームの内容から読む（js/damage-saved.js） */
 async function loadMate(id, index, read = load) {
@@ -69,25 +69,38 @@ async function loadMates(ids, mainId, read) {
 }
 
 /** 仲間としての設定の名前。ほかは、本人のページの入力 */
-const MATE_KEYS = ['effects', 'spread', 'typed', 'apart']; // apart は、月反応と星反応に加わらない印
+const MATE_KEYS = ['spread', 'typed', 'apart']; // apart は、月反応と星反応に加わらない印
 /** 仲間としての設定を変える */
 function saveMate(mate, values) {
   Object.assign(mate.input, values);
   mate.sheet = null; // 能力値を計算し直す
   save(mateKey(mate.char.id), { ...load(mateKey(mate.char.id)), ...values });
 }
+/** 仲間の、本人のページの入力を変える。効果のオンオフは、どのキャラの画面で変えても同じになるように、ここに保存する */
+function saveMateBuild(mate, values) {
+  Object.assign(mate.input, values);
+  mate.sheet = null;
+  const { id } = mate.char;
+  const own  = Object.fromEntries(Object.entries(splitInput(mate.input).own).filter(([key]) => !MATE_KEYS.includes(key)));
+  save(`gw_damage_${id}`, { ...(load(`gw_damage_${id}`) || own), ...values });
+}
 
-/** 仲間としての設定に、レベルや装備も入っていたころの内容を、本人のページの入力に移す。どちらも直した内容を返す */
+/** 仲間としての設定に、レベルや装備、効果のオンオフも入っていたころの内容を、本人のページの入力に移す。どちらも直した内容を返す */
 function splitOldMate(id, build, mate) {
   const moved = ['constellation', 'rank', 'weapon', 'upgraded', 'normalLevel', 'skillLevel', 'burstLevel'].filter(key => key in (mate || {}) && mate[key] !== '');
   const typed = Object.fromEntries(MATE_STATS.filter(({ key }) => key in (mate || {})).map(({ key }) => [key, mate[key]]));
-  if (!moved.length && !Object.keys(typed).length && !mate?.set1) return [build, mate];
+  if (!moved.length && !Object.keys(typed).length && !mate?.set1 && !mate?.effects) return [build, mate];
+  if (!build && !moved.length && !mate.set1 && !Object.keys(mate.effects || {}).length) return [build, onlyMateKeys(mate, typed)];
   const own = build ? { ...build } : { statMode: 'auto', effectStart: Defaults.get().effectStart, artSource: 'standard' };
   if (!build) wearOwned(own, id);
   moved.forEach(key => { own[key] = mate[key]; });
   if (mate.set1 && !usesEquip(own)) Object.assign(own, { set1: mate.set1, set2: '' });
-  return [own, { ...Object.fromEntries(Object.entries(mate).filter(([key]) => MATE_KEYS.includes(key))), ...(Object.keys(typed).length && { typed: { ...typed, ...mate.typed } }) }];
+  if (mate.effects) own.effects = { ...own.effects, ...mate.effects };
+  return [own, onlyMateKeys(mate, typed)];
 }
+const onlyMateKeys = (mate, typed) => ({
+  ...Object.fromEntries(Object.entries(mate).filter(([key]) => MATE_KEYS.includes(key))), ...(Object.keys(typed).length && { typed: { ...typed, ...mate.typed } }),
+});
 function migrateMates() {
   characters.forEach(({ id }) => {
     const [build, mate] = [load(`gw_damage_${id}`), load(mateKey(id))];

@@ -8,7 +8,7 @@
  *                旅人は元素ごとに番号が違う。天賦の番号は決まった順なので、書かない
  *   weapons、sets … { 番号: ID }
  *   raises … { キャラID: 天賦レベル+3の命ノ星座 }（data/damage と同じ）。GOOD 形式の天賦レベルは、+3の前の値なので使う
- *   gensim … { sets, characters: { 番号: ID } } 原神シミュIIのバックアップ用。新しい番号は、下の GENSIM に足す
+ *   gensim … { sets, characters: { 番号: ID } } 原神シミュ2のバックアップ用。新しい番号は、下の GENSIM に足す
  *
  * 天賦の番号は genshin-db に無いので、ゲーム内データ（gitlab の animegamedata2）から取得します。
  * 取得できなかったときは前の値を残し、足りないキャラを「要確認」と表示します。
@@ -24,7 +24,7 @@ const SITE_IDS = { raidenshogun: 'raiden', kaedeharakazuha: 'kazuha' }; // updat
 /** 天賦の番号の下2けた。通常攻撃、元素スキル、元素爆発の順 */
 const SLOT_GROUPS = [31, 32, 39];
 
-/** 原神シミュII（ii.gensim.work）のバックアップの番号。セットは3番から、キャラは10番から順に並ぶ。- は、このサイトに無いもの。旅人は元素が分からないので入れない */
+/** 原神シミュ2（ii.gensim.work）のバックアップの番号。セットは3番から、キャラは10番から順に並ぶ。- は、このサイトに無いもの。旅人は元素が分からないので入れない */
 const GENSIM = {
   sets: [3, `
   resolutionofsojourner tinymiracle berserker instructor theexile defenderswill braveheart martialartist gambler scholar - - - - blizzardstrayer
@@ -89,8 +89,8 @@ async function main() {
   Object.entries(gensim).forEach(([name, table]) => {
     const missing = known[name].filter(id => !Object.values(table).includes(id) && !id.startsWith('traveler'));
     const wrong   = Object.values(table).filter(id => !known[name].includes(id));
-    if (missing.length) console.log(`原神シミュIIの番号がまだ無い ${name}: ${missing.join('、')}`);
-    if (wrong.length) console.log(`要確認: 原神シミュIIの表の ${name} に、サイトに無いIDがあります: ${wrong.join('、')}`);
+    if (missing.length) console.log(`原神シミュ2の番号がまだ無い ${name}: ${missing.join('、')}`);
+    if (wrong.length) console.log(`要確認: 原神シミュ2の表の ${name} に、サイトに無いIDがあります: ${wrong.join('、')}`);
   });
   fs.writeFileSync(OUTPUT, `${JSON.stringify({ characters, weapons: byNumber('weapons'), sets: byNumber('artifacts'), raises, gensim })}\n`);
   console.log(`UID の読み込み用の表: キャラ ${Object.keys(characters).length} 件`);

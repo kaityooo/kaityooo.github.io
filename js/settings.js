@@ -96,8 +96,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const button  = (id, label, main) => `<button type="button" class="relic-btn${main ? ' relic-btn--main' : ''}" id="${id}">${label}</button>`;
 
   document.getElementById('backupSave').addEventListener('click', async () => {
-    await Backup.download('genshin_wiki', Backup.toText());
-    say(`${listOf(Backup.summary(Backup.read()))}と、設定を保存しました。`);
+    const saved = await Backup.download('genshin_wiki', Backup.toText());
+    say(!saved ? 'ファイルは保存していません。もう一度「ファイルに保存する」を押して、保存先を選んでください。' : `${listOf(Backup.summary(Backup.read()))}と、設定を保存しました。`);
   });
   document.getElementById('backupFile').addEventListener('change', async ({ target }) => {
     const [file] = target.files;

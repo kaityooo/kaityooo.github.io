@@ -48,17 +48,18 @@ const Backup = (() => {
   }
 
   const stamp = (date = new Date()) => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(n => String(n).padStart(2, '0')).join('');
-  /** ファイルを保存してもらう。ホーム画面のアプリでは、ダウンロードの代わりに共有の画面を出す */
+  /** ファイルを保存してもらう。ホーム画面のアプリでは、ダウンロードの代わりに共有の画面を出す。@returns {boolean} 共有の画面を閉じて、保存しなかったときは false */
   async function download(name, text) {
     const file = new File([text], `${name}_${stamp()}.json`, { type: 'application/json' });
     if (matchMedia('(display-mode: standalone)').matches && navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+      try { await navigator.share({ files: [file] }); return true; } catch (e) { if (e.name === 'AbortError') return false; }
     }
     const link = document.createElement('a');
     link.href = URL.createObjectURL(file);
     link.download = file.name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    return true;
   }
 
   return { summary, read, toText, parse, restore, download };
