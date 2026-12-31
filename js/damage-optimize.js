@@ -24,7 +24,7 @@ const DamageOptimize = (() => {
   /** 選んだ攻撃と、そのダメージ */
   function targetOf(id, { hits, specials, reactions } = calculate(), shares = {}) {
     const [kind, name] = [id[0], id.slice(1)];
-    if ('hxg'.includes(kind)) return hits.filter(h => h.key === id).map(h => ({ kind: h.fixed ? 'f' : 'h', ...h }))[0]; // f は、能力値で変わらないダメージ
+    if ('hxgm'.includes(kind)) return hits.filter(h => h.key === id).map(h => ({ kind: h.fixed ? 'f' : 'h', ...h }))[0]; // f は、能力値で変わらないダメージ
     if (kind === 's') return specials.filter(s => s.label === name).map(s => ({ ...s, kind, share: shares[name] ?? s.share }))[0];
     return reactions.filter(r => r.id === name).map(r => ({ ...r, kind }))[0];
   }
@@ -202,7 +202,7 @@ const DamageOptimize = (() => {
 
   /**
    * 探す内容を作る
-   * @param {object} want - { target, crit, set1, set2, mains: { sands … }, minimums: { er … }, fixed: [部位], others: ほかのキャラの装備も使うか }
+   * @param {object} want - { target, crit, set1, set2, mains: { sands … }, minimums: { er … }, fixed: [部位], others: ほかのキャラの装備も使うか, grow: 最大まで強化した見込みで比べるか }
    */
   function problemOf(want) {
     const { char, input } = current;
@@ -220,7 +220,7 @@ const DamageOptimize = (() => {
     });
     const slots = attempt({ artSource: 'equip', equip: {} }, none, () => {
       const { base } = current.sheet;
-      return ArtifactStore.SLOTS.map(slot => pool.filter(a => a.slot === slot).map(a => ({ id: a.id, set: a.set, v: vectorOf(a, base) })));
+      return ArtifactStore.SLOTS.map(slot => pool.filter(a => a.slot === slot).map(a => ({ id: a.id, set: a.set, v: vectorOf(want.grow ? DamagePanel.grown(a) : a, base) })));
     });
 
     const count = id => slots.filter(list => list.some(a => a.set === id)).length;
@@ -257,6 +257,8 @@ const DamageOptimize = (() => {
     ].filter(a => a && !own.includes(a)));
   }
 
+  const isGrowing = a => a.level < DamagePanel.MAX_LEVEL[a.rarity];
+
   /* ── 画面 ── */
   let worker = null;
   const stop = () => { worker?.terminate(); worker = null; };
@@ -282,7 +284,7 @@ const DamageOptimize = (() => {
     const { char, input } = current;
     const key  = `gw_optimize_${char.id}`;
     const best = strongest();
-    const old  = { target: best, crit: false, set1: '', set2: '', mains: {}, minimums: {}, fixed: [], others: true, ...load(key) };
+    const old  = { target: best, crit: false, set1: '', set2: '', mains: {}, minimums: {}, fixed: [], others: true, grow: false, ...load(key) };
     if (wanted) old.target = wanted;
     if (old.target === ROTATION ? !rowsOf(ROTATION).length : !targetOf(old.target)) old.target = best;
     const all  = ArtifactStore.all();
@@ -312,6 +314,7 @@ const DamageOptimize = (() => {
           <div class="opt-fixed">${worn.map(a => `<label class="dmg-check"><input type="checkbox" name="fixed" value="${a.slot}"${old.fixed.includes(a.slot) ? ' checked' : ''}> ${PIECE_SLOTS[a.slot].name}</label>`).join('')}</div>` : ''}
           <label class="dmg-check"><input type="checkbox" name="alone"${old.others ? '' : ' checked'}> ほかのキャラが装備しているものは使わない</label>
         </details>
+        ${all.some(isGrowing) ? `<label class="dmg-check opt-grow"><input type="checkbox" name="grow"${old.grow ? ' checked' : ''}> 強化途中の聖遺物も、最大まで強化した見込みで比べる</label>` : ''}
         <button type="submit" class="relic-btn relic-btn--main opt-start">探す</button>
         <p class="relic-form__error" role="alert"></p>
         <div class="opt-results" aria-live="polite"></div>
@@ -334,6 +337,7 @@ const DamageOptimize = (() => {
         mains: Object.fromEntries(DamagePanel.PIECES.map(p => [p.key, elements[p.key].value])),
         minimums: Object.fromEntries(MINIMUMS.map(m => [m.key, Number(elements[`min-${m.key}`].value) || 0])),
         fixed: [...form.querySelectorAll('[name="fixed"]:checked')].map(el => el.value), others: !elements.alone.checked,
+        grow: Boolean(elements.grow?.checked),
       };
       save(key, want);
       start(form, want);
@@ -378,19 +382,21 @@ const DamageOptimize = (() => {
   function rank(results, want) {
     return results.map(({ ids }) => {
       const equip = Object.fromEntries(ArtifactStore.SLOTS.map((slot, i) => [slot, ids[i]]).filter(([, id]) => id));
-      return attempt({ artSource: 'equip', equip }, null, () => ({
-        equip, damage: scoreOf(want), sheet: current.sheet, worn: equippedOf(current.input), sets: equippedSets(current.input),
+      return attempt({ artSource: 'equip', equip, grown: want.grow }, null, () => ({
+        equip, damage: scoreOf(want), sheet: current.sheet, worn: equippedOf({ ...current.input, grown: false }), sets: equippedSets(current.input),
       }));
     }).sort((a, b) => b.damage - a.damage);
   }
 
   function showResults(box, want, { results, complete }) {
-    const now  = scoreOf(want);
+    // 見込みで比べるときは、今の装備も最大まで強化した見込みにする
+    const grown = want.grow && usesEquip(current.input) && equippedOf(current.input).some(isGrowing);
+    const now  = grown ? attempt({ grown }, null, () => scoreOf(want)) : scoreOf(want);
     const rows = rank(results, want);
     const setName = id => sets.find(s => s.id === id)?.name;
     const same = equip => usesEquip(current.input) && ArtifactStore.SLOTS.every(slot => (current.input.equip[slot] || null) === (equip[slot] || null));
     box.innerHTML = `
-      ${rows.length ? `<p class="dmg-hint">今の${usesEquip(current.input) ? '装備' : '入力'}では <strong>${number(now)}</strong> です。${current.input.effectStart ? 'セットの効果は、条件をほぼすべて満たしたものとして計算しています。' : '条件付きのセットの効果は、オンにしたものだけを計算に入れています。'}</p>` : ''}
+      ${rows.length ? `<p class="dmg-hint">今の${usesEquip(current.input) ? '装備' : '入力'}${grown ? 'を最大まで強化した見込み' : ''}では <strong>${number(now)}</strong> です。${want.grow ? '聖遺物は、サブステータスが平均どおりに伸びたものとして計算しています。装備した後の画面では、今のレベルのダメージに戻ります。' : ''}${current.input.effectStart ? 'セットの効果は、条件をほぼすべて満たしたものとして計算しています。' : '条件付きのセットの効果は、オンにしたものだけを計算に入れています。'}</p>` : ''}
       ${complete ? '' : '<p class="dmg-hint">組み合わせがとても多いため、途中で打ち切りました。もっと高い組み合わせが残っているかもしれません。セットやメインステータスを指定すると、最後まで探せます。</p>'}
       ${rows.map(({ equip, damage, sheet, worn, sets: { four, two } }, i) => `
         <section class="opt-result">
@@ -400,6 +406,7 @@ const DamageOptimize = (() => {
           <p class="opt-result__stats">${[['HP', 'hp'], ['攻撃力', 'atk'], ['防御力', 'def'], ['元素熟知', 'em']].filter(([, k]) => k === 'atk' || k === 'em' || current.usesStat(k)).map(([n, k]) => `<span>${n} ${number(sheet[k])}</span>`).join('')}${
             [['会心率', 'critRate'], ['会心ダメージ', 'critDamage'], ['元素チャージ', 'er']].map(([n, k]) => `<span>${n} ${sheet[k].toFixed(1)}%</span>`).join('')}</p>
           <details${i ? '' : ' open'}><summary>聖遺物を見る</summary><div class="relic-list">${worn.map(a => `<div class="relic">${ArtifactUI.cardHTML(a)}</div>`).join('')}</div></details>
+          ${want.grow && worn.some(isGrowing) ? `<p class="dmg-hint">強化が必要: ${worn.filter(isGrowing).map(a => `${PIECE_SLOTS[a.slot].name}（今は+${a.level}）`).join('、')}</p>` : ''}
           ${same(equip) ? '' : `<button type="button" class="relic-btn${i ? '' : ' relic-btn--main'}" data-wear="${i}">これを装備する</button>`}
         </section>`).join('')}`;
     box.querySelectorAll('[data-wear]').forEach(button => button.addEventListener('click', () => {

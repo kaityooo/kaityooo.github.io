@@ -1,4 +1,4 @@
-/* settings.js — 設定のページ（テーマは js/theme.js、ダメージ計算の初期値は js/defaults.js） */
+/* settings.js — 設定のページ（テーマは js/theme.js、ダメージ計算の初期値は js/defaults.js、ファイルへの保存は js/backup.js） */
 document.addEventListener('DOMContentLoaded', () => {
   const box = document.getElementById('settingsContent');
   const THEMES = [
@@ -42,6 +42,15 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="dmg-fields">${field('enemyLevel', '敵のLv.', 1, 200)}${field('resistance', '敵の耐性', -500, 500, '%')}</div>
       <button type="button" class="dmg-reset" id="defaultsReset">初期値を元に戻す</button>
       <p class="dmg-hint" id="settingsMessage" role="status"></p>
+    </section>
+    <section class="dmg-panel" id="backup">
+      <h2 class="section-title">データの保存と引っ越し</h2>
+      <p class="dmg-hint">チーム、キャラごとの入力、聖遺物、設定を、1つのファイルにまとめて保存します。機種変更のときや、ブラウザで入力した内容をホーム画面のアプリに移すときに使えます。</p>
+      <div class="backup-actions">
+        <button type="button" class="relic-btn relic-btn--main" id="backupSave">ファイルに保存する</button>
+        <label class="relic-btn relic-file">ファイルから戻す<input type="file" id="backupFile" accept=".json,application/json"></label>
+      </div>
+      <div id="backupResult" role="status"></div>
     </section>`;
 
   const message = text => { document.getElementById('settingsMessage').textContent = text; };
@@ -79,4 +88,44 @@ document.addEventListener('DOMContentLoaded', () => {
     message('初期値を元に戻しました。');
   });
   show();
+
+  /* ── データの保存と引っ越し ── */
+  const result  = document.getElementById('backupResult');
+  const listOf  = ({ teams, chars, relics }) => `チーム ${teams}個、入力したキャラ ${chars}人、聖遺物 ${relics}個`;
+  const say     = text => { result.innerHTML = `<p class="dmg-hint">${text}</p>`; };
+  const button  = (id, label, main) => `<button type="button" class="relic-btn${main ? ' relic-btn--main' : ''}" id="${id}">${label}</button>`;
+
+  document.getElementById('backupSave').addEventListener('click', async () => {
+    await Backup.download('genshin_wiki', Backup.toText());
+    say(`${listOf(Backup.summary(Backup.read()))}と、設定を保存しました。`);
+  });
+  document.getElementById('backupFile').addEventListener('change', async ({ target }) => {
+    const [file] = target.files;
+    if (!file) return;
+    const text = await file.text();
+    target.value = ''; // 同じファイルをもう一度選べるようにする
+    let backup;
+    try { backup = Backup.parse(text); } catch (e) { say(e.message); return; }
+    const date = new Date(backup.saved);
+    result.innerHTML = `
+      <div class="relic-preview__box">
+        <p><strong>ファイルの中身${Number.isNaN(date.getTime()) ? '' : `（${date.toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' })}に保存）`}</strong><br>${listOf(Backup.summary(backup.data))}</p>
+        <p><strong>今この端末にあるもの</strong><br>${listOf(Backup.summary(Backup.read()))}</p>
+        <p class="dmg-hint">今この端末にあるものは消えて、ファイルの中身に置き換わります。</p>
+        ${button('backupApply', '置き換える', true)}
+      </div>`;
+    document.getElementById('backupApply').addEventListener('click', () => replaceWith(backup.data));
+  });
+  /** 置き換えた後は、このページを開いている間だけ、元に戻せる */
+  function replaceWith(data, undone) {
+    const before = Backup.restore(data);
+    if (!before) { say('端末の空きが足りないため、戻せませんでした。今までの内容はそのままです。'); return; }
+    Theme.apply();
+    box.querySelectorAll('[name="theme"]').forEach(el => { el.checked = el.value === Theme.get(); });
+    show();
+    if (undone) { say('元の内容に戻しました。'); return; }
+    result.innerHTML = `<p class="dmg-hint">ファイルの内容に置き換えました（${listOf(Backup.summary(data))}）。</p>
+      <div class="backup-actions"><a class="relic-btn relic-btn--main" href="damage.html">ダメージ計算を開く</a>${button('backupUndo', '置き換える前に戻す')}</div>`;
+    document.getElementById('backupUndo').addEventListener('click', () => replaceWith(before, true));
+  }
 });

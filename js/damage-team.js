@@ -113,10 +113,16 @@ function migrateMates() {
 const isTeamBuff  = b => Boolean(b.who);
 const teamBuffsOf = effects => effects.flatMap(e => e.buffs.filter(isTeamBuff));
 /** 命ノ星座と、任務で解放される効果の設定で、使える効果や攻撃か */
-const isUnlocked    = ({ cons = 0, until, upgrade }, input) => cons <= input.constellation && !(until <= input.constellation)
+const ascensionOf   = input => (input.statMode === 'auto' ? stages.slice(0, stages.indexOf(input.charStage) + 1).filter(s => s.endsWith('+')).length : 6);
+const isUnlocked    = ({ cons = 0, until, upgrade, asc = 0 }, input) => cons <= input.constellation && !(until <= input.constellation) && asc <= ascensionOf(input)
   && (upgrade === undefined || upgrade === input.upgraded);
 const activeTalents = ({ data, input }) => data.effects.filter(e => isUnlocked(e, input));
-const activeHits    = owner => [...owner.data.hits.filter(h => isUnlocked(h, owner.input)), ...gearHits(owner)];
+const activeHits    = owner => [...owner.data.hits.filter(h => isUnlocked(h, owner.input)), ...giftHits(owner), ...gearHits(owner)];
+/** 仲間の効果で出る、このキャラが与えたことになる攻撃（ニコの「ミステリウムの影」）。倍率は仲間の天賦レベルで決まり、元素はこのキャラの元素 */
+const giftHits = owner => (owner.mates || []).flatMap(mate => mate.data.hits.filter(h => h.gift && isUnlocked(h, mate.input)).map(({ element, ...hit }) => ({
+  ...hit, label: hit.label.replace(/（.*/, ''), id: `${mate.char.id}|${hit.label}`, src: mate.char.name, giver: mate,
+  terms: hit.terms.map(([stat, values, lv]) => [stat, [values[Math.min(lv ? Number(mate.input[levelKey(lv)]) : 1, values.length) - 1]]]),
+})));
 
 /** 仲間が拡散などで強化する元素。選んでいなければ、効果を受けるキャラの元素 */
 const spreadOf = ({ input }, { element }) => input.spread || (CONVERTIBLE.includes(element) ? element : CONVERTIBLE[0]);
@@ -264,7 +270,7 @@ function teamGear({ char, data, sheet, mates }, polestar) {
     effects.push(teamEffect({ label: '月兆キャラ以外がスキルか爆発を使った後', src: '月兆・満照', light, buffs: [['lunar', Math.max(...others.map(lightOf))]] }));
   }
   if (polestar) {
-    effects.push({ hidden: true, buffs: [['cryo', polestar.bonus], ['electro', polestar.bonus], ['res.phys', polestar.physical]].map(([to, v]) => ({ to, v: [v] })) });
+    effects.push({ hidden: true, src: '極星フィールド', buffs: [['cryo', polestar.bonus], ['electro', polestar.bonus], ['res.phys', polestar.physical]].map(([to, v]) => ({ to, v: [v] })) });
   }
   return { id: 'team', effects };
 }

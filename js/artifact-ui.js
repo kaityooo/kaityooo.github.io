@@ -16,6 +16,7 @@ const ArtifactUI = (() => {
   const setOf  = id => sets.find(s => s.id === id);
   const escape = text => String(text).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 
+  const NAMES_SHOWN = 8; // 読み込む前の確認に出す名前の数
   const SUB_STATS = DamagePanel.SUBS.map(({ to, percent }) => ({ to, percent }));
   const mainsOf   = slot => ({ flower: ['fhp'], plume: ['fatk'] }[slot] || DamagePanel.PIECES.find(p => p.key === slot).mains);
   const isPercent = stat => !ArtifactStore.FLAT.has(stat);
@@ -27,6 +28,8 @@ const ArtifactUI = (() => {
   const statName  = stat => DamagePanel.mainName(stat).replace('%', '');
   const option    = (value, label, selected) => `<option value="${value}"${selected ? ' selected' : ''}>${label}</option>`;
 
+  /** Lv.4で付くと分かっているサブステータス */
+  const nextHTML = (a, next = DamagePanel.nextSub(a)) => (next ? `<span class="is-next">${statName(next[0])} ${valueText(...next)}（+4で解放）</span>` : '');
   /** 聖遺物1個の中身。ボタンや一覧の項目の中に入れて使う */
   function cardHTML(a) {
     const score = ArtifactStore.score(a);
@@ -38,7 +41,7 @@ const ArtifactUI = (() => {
       <span class="relic__body">
         <span class="relic__name">${setOf(a.set)?.name || a.set}</span>
         <span class="relic__main">${PIECE_SLOTS[a.slot].name}　${statName(a.main)} <b>${mainText(a)}</b></span>
-        <span class="relic__subs">${a.subs.map(([stat, value]) => `<span${stat === 'cr' || stat === 'cd' ? ' class="is-crit"' : ''}>${statName(stat)} ${valueText(stat, value)}</span>`).join('')}</span>
+        <span class="relic__subs">${a.subs.map(([stat, value]) => `<span${stat === 'cr' || stat === 'cd' ? ' class="is-crit"' : ''}>${statName(stat)} ${valueText(stat, value)}</span>`).join('')}${nextHTML(a)}</span>
         <span class="relic__meta">会心スコア ${score.toFixed(1)}${a.owner && names[a.owner] ? `・${names[a.owner]}` : ''}</span>
       </span>`;
   }
@@ -271,7 +274,7 @@ const ArtifactUI = (() => {
       </section>
       <section class="relic-import">
         <h3 class="dmg-effects__title">ファイルから読み込む</h3>
-        <p class="dmg-hint">このサイトのバックアップか、PC用ツール「Inventory Kamera」などの GOOD 形式のファイルを選んでください。</p>
+        <p class="dmg-hint">このサイトのバックアップ、「原神シミュII」のバックアップ、PC用ツール「Inventory Kamera」などの GOOD 形式のファイルを読み込めます。GOOD 形式なら、キャラのレベル、天賦、命ノ星座、武器も入ります。</p>
         <label class="relic-btn relic-file">ファイルを選ぶ<input type="file" accept=".json,application/json"></label>
       </section>
       <p class="relic-form__error" role="alert"></p>
@@ -333,11 +336,12 @@ const ArtifactUI = (() => {
         <div class="relic-preview__box">
           <p><strong>${player ? `${escape(player)} さんのデータ` : 'ファイルの中身'}</strong><br>${text}</p>
           ${characters.length ? `
-            <p class="relic-preview__names">${characters.map(c => names[c.id] || c.id).join('、')}</p>
-            <label class="dmg-check"><input type="checkbox" data-role="builds" checked> この${characters.length}人のレベル、武器、天賦、命ノ星座、装備も、ダメージ計算に入れる（今の入力は置き換わります）</label>` : `
+            <p class="relic-preview__names">${characters.slice(0, NAMES_SHOWN).map(c => names[c.id] || c.id).join('、')}${characters.length > NAMES_SHOWN ? `、ほか${characters.length - NAMES_SHOWN}人` : ''}</p>
+            <label class="dmg-check"><input type="checkbox" data-role="builds" checked> この${characters.length}人のレベル、武器、天賦、命ノ星座、装備も、ダメージ計算に入れる（今の入力は置き換わります）</label>` : ''}
+          ${player ? '' : `
             <label class="dmg-check"><input type="checkbox" data-role="replace"> 今登録している聖遺物を消して、入れ替える</label>`}
           ${skipped ? `<p class="dmg-hint">★2以下など、読み込めないもの ${skipped}個は飛ばします。</p>` : ''}
-          ${missing ? `<p class="dmg-hint">このサイトにまだ無いキャラ ${missing}人は飛ばします。</p>` : ''}
+          ${missing ? `<p class="dmg-hint">${player ? 'このサイトにまだ無いキャラ' : '元素が分からない旅人など、入れられないキャラ'} ${missing}人は飛ばします。</p>` : ''}
           <button type="button" class="relic-btn relic-btn--main" data-action="apply">読み込む</button>
         </div>`;
       preview.scrollIntoView({ block: 'end', behavior: 'smooth' });
@@ -345,7 +349,7 @@ const ArtifactUI = (() => {
         const replace = preview.querySelector('[data-role="replace"]')?.checked;
         const { list, ids } = ArtifactStore.merge(artifacts, { replace });
         if (!ArtifactStore.save(list)) { fail('端末の空きが足りないため、保存できませんでした。'); return; }
-        if (preview.querySelector('[data-role="builds"]')?.checked) saveBuilds(characters, artifacts, ids);
+        if (preview.querySelector('[data-role="builds"]')?.checked) saveBuilds(characters, artifacts, ids, Boolean(player));
         if (player) rememberUid();
         close();
         onDone({ ...result, characters });
@@ -378,8 +382,8 @@ const ArtifactUI = (() => {
     });
   }
 
-  /** 読み込んだキャラの設定を、ダメージ計算ページの入力として保存する。効果のオンオフなどは残す */
-  function saveBuilds(characters, artifacts, ids) {
+  /** 読み込んだキャラの設定を、ダメージ計算ページの入力として保存する。効果のオンオフなどは残す。聖遺物が1つも無いキャラの装備は、always のときだけ外す */
+  function saveBuilds(characters, artifacts, ids, always) {
     characters.forEach(({ id, build }) => {
       const key   = `gw_damage_${id}`;
       const equip = Object.fromEntries(artifacts.flatMap((a, i) => (a.owner === id ? [[a.slot, ids[i]]] : [])));
@@ -387,7 +391,7 @@ const ArtifactUI = (() => {
       try { old = JSON.parse(localStorage.getItem(key)); } catch { /* 読めなければ作り直す */ }
       old = old || { effectStart: Defaults.get().effectStart };
       try {
-        localStorage.setItem(key, JSON.stringify({ ...old, ...build, statMode: 'auto', artSource: 'equip', pieces: true, equip }));
+        localStorage.setItem(key, JSON.stringify({ ...old, ...build, statMode: 'auto', ...((always || Object.keys(equip).length) && { artSource: 'equip', pieces: true, equip }) }));
       } catch { /* 聖遺物は保存できているので、装備はページで選べる */ }
     });
   }

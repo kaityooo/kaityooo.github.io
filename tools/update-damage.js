@@ -38,7 +38,7 @@ const talentLevels = require('./talent-levels.js');
 const { WEAPONS, NO_EFFECT, SETS, PROCS, PROC_CHECKED, parseLine, parseProc } = require('./gear-effects.js');
 const { buildEffects, IDS } = require('./character-effects.js');
 const { buildExtras, IDS: EXTRA_IDS } = require('./character-extras.js');
-const { STAGES, CHARACTER_PANEL, characterGrowth, weaponGrowth, weaponPanel, readPanel } = require('./panel-stats.js');
+const { STAGES, CHARACTER_PANEL, TRAVELER_PANEL, characterGrowth, weaponGrowth, weaponPanel, readPanel } = require('./panel-stats.js');
 
 const src = process.argv[2];
 if (!src) {
@@ -298,7 +298,7 @@ Object.keys(ja.talents).forEach(key => {
   write(`data/damage/${id}.json`, {
     hits: all, skipped, effects, ...(Object.keys(raises).length && { raises }),
     ...characterGrowth(db.stats.characters[traveler ? 'aether' : key], db.curve.characters),
-    ...(CHARACTER_PANEL[id] && { panel: CHARACTER_PANEL[id] }),
+    ...((CHARACTER_PANEL[id] || traveler) && { panel: [...(CHARACTER_PANEL[id] || []), ...(traveler ? TRAVELER_PANEL : [])] }),
     ...(/「アルケー」|プネウマ|ウーシア/.test(JSON.stringify(char.talents)) && { arkhe: true }),
     ...(upgrades[id] && { upgrade: upgrades[id].type }), ...(JSON.stringify(char).includes('月兆') && { moonsign: true }),
   });

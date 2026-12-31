@@ -15,7 +15,8 @@
  *              '+atk=60%' を続けると、もとの攻撃に足す。値を '&b名前' にすると、その天賦（n s b）の、名前が合う倍率をレベルごとに使う
  *   そのほか … x2（2回当たる）、conv（変化した元素）、phys（物理）、own（キャラの元素）、
  *              n s b（天賦の種類。character-effects.js の {s/名前} のバフを乗せるとき）、
- *              hide=s/名前（この攻撃に置き換わって、出なくなる攻撃）
+ *              hide=s/名前（この攻撃に置き換わって、出なくなる攻撃）、
+ *              gift（仲間の攻撃でも出て、その仲間が自分の能力値と元素で与えたことになる攻撃。仲間のページにも出す）
  *
  * ダメージの種類は説明文に従う。書かれていないものは、公開されている計算ツール gcsim の扱いに合わせた。
  * ============================================================
@@ -29,7 +30,7 @@ const EXTRAS = {
   sandrone: ['P1|$（演算負荷50超えの2発目）|=|s/^プリズム弾.*星*400%', 'C4|プリズム共振砲（星電導）|sc|atk=125%', 'C4|プリズム共振砲（星拡散）|ss|atk=187.5%',
     'C6|集束型冷却ビーム|ca|atk=100%|x4', 'C6|集束型冷却ビーム（星電導）|sc|atk=80%|x4', 'C6|集束型冷却ビーム（星拡散）|ss|atk=120%|x4'],
   lohen: ['C2|「破邪の刃」の追加攻撃|-|atk=500%'],
-  nicole: ['B|ミステリウムの影（ニコの攻撃が命中）|-|atk=&bミステリウムの影のダメージ', 'C1|ミステリウムの影・合性（ニコの攻撃が命中）|-|atk=600%'],
+  nicole: ['B|ミステリウムの影（ニコの攻撃が命中）|-|atk=&bミステリウムの影のダメージ|gift', 'C1|ミステリウムの影・合性（ニコの攻撃が命中）|-|atk=600%|gift'],
   varka: ['C1|$（謳われる美酒）|=|s/^(出づる四風|蒼牙)*200%', 'C2|四風・蒼牙の追加攻撃|-|atk=800%'],
   zibai: ['C1|$（初回）|=|s/^翔ける霊駒の2段目*100%', 'C4|$（月の華）|=|s/^隙を過ぐる月の4段目追加*250%'],
   nefer: ['C6|幻の戯の2段目（第6重）|lb|em=85%|s hide=s/^自身の幻の戯2段', 'C6|幻の戯の終わりの追加攻撃（第6重）|lb|em=120%|s'],
@@ -119,6 +120,7 @@ const CHECKED = new Set([]);
 
 /* ── 読み取り ── */
 const { toValue } = require('./gear-effects.js');
+const { ascOf } = require('./character-effects.js');
 const SLOTS = { n: 'normal', s: 'skill', b: 'burst' };
 const REACTIONS = new Set(['lc', 'lb', 'lcr', 'sc', 'ss']);
 const round = v => Number(v.toFixed(6));
@@ -174,7 +176,7 @@ function buildExtras(id, char, hits, warn) {
       return {
         type: base.type, label: label.replace('$', base.label.replace(suffix, '')) + (bases.length > 1 || label.includes('$') ? suffix : ''),
         cat, ...(react && { react }), ...(element && { element }), ...(count > 1 && { times: count }), terms, ...(base.scale && { scale: base.scale }),
-        src, ...(cons && { cons }), ...(until && { until: Number(until) }), ...((upgrade || tag === 'PU') && { upgrade: upgrade !== '!' }),
+        src, ...(cons && { cons }), ...(until && { until: Number(until) }), ...((upgrade || tag === 'PU') && { upgrade: upgrade !== '!' }), ...ascOf(char, tag), ...(has('gift') && { gift: true }),
       };
     });
   });

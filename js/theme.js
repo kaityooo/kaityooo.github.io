@@ -27,5 +27,5 @@ const Theme = (() => {
   system.addEventListener('change', () => apply());
   addEventListener('storage', e => { if (e.key === KEY) apply(); });        // 別のタブで変えたとき
   addEventListener('pageshow', e => { if (e.persisted) apply(); });         // 設定を変えて、前のページに戻ったとき
-  return { get, set };
+  return { get, set, apply };
 })();

@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     <div class="relic-actions">
       <button type="button" class="relic-btn relic-btn--main" data-action="import">UIDや画像から読み込む</button>
       <button type="button" class="relic-btn" data-action="add">1個ずつ登録</button>
-      <button type="button" class="relic-btn" data-action="backup">バックアップ</button>
+      <button type="button" class="relic-btn" data-action="backup">聖遺物をファイルに保存</button>
     </div>
     <p class="relic-notice" id="relicNotice" role="status" hidden></p>
     <div class="relic-tools">
@@ -69,15 +69,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     update();
   }
 
-  function backup() {
-    const now  = new Date();
-    const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('');
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([JSON.stringify(ArtifactStore.toGood(ArtifactStore.all(), setNames))], { type: 'application/json' }));
-    link.download = `seiibutsu_${date}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
-  }
+  const backup = () => Backup.download('seiibutsu', JSON.stringify(ArtifactStore.toGood(ArtifactStore.all(), setNames)));
 
   box.addEventListener('click', e => {
     const action = e.target.closest('[data-action]')?.dataset.action;

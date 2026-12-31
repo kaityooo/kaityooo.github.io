@@ -29,8 +29,9 @@ const STAT_FIELDS = [
 ];
 const EXTRA_NAME    = '固有天賦と命ノ星座の攻撃'; // 固有天賦や命ノ星座で増える攻撃（src がある）をまとめる欄
 const GEAR_NAME     = '武器と聖遺物の攻撃'; // 武器や聖遺物が自分で出す攻撃（type が gear）
-const groupOf       = hit => (hit.type === 'gear' ? GEAR_NAME : hit.src === TYPE_NAMES.burst ? hit.src : hit.src ? EXTRA_NAME : TYPE_NAMES[hit.type]);
-const GROUP_NAMES   = [...Object.values(TYPE_NAMES), EXTRA_NAME, GEAR_NAME];
+const GIFT_NAME     = '仲間の効果で出る攻撃'; // giver がある
+const groupOf       = hit => (hit.type === 'gear' ? GEAR_NAME : hit.giver ? GIFT_NAME : hit.src === TYPE_NAMES.burst ? hit.src : hit.src ? EXTRA_NAME : TYPE_NAMES[hit.type]);
+const GROUP_NAMES   = [...Object.values(TYPE_NAMES), EXTRA_NAME, GIFT_NAME, GEAR_NAME];
 const CATEGORY_OF   = { normal: 'na', skill: 'sk', burst: 'bu' }; // ダメージバフの種類。違う攻撃は、データの cat で決まる
 const UPGRADE_NAMES = { hexerei: '魔導', oracle: '魔女の諭示', traveler: '旅人の強化' }; // 任務で解放される効果（キャラ詳細ページと同じ）
 
@@ -452,7 +453,8 @@ const usesEquip = input => input.statMode === 'auto' && input.artSource === 'equ
 /** 装備している聖遺物。消した聖遺物は、装備していないことになる */
 function equippedOf(input) {
   const list = ArtifactStore.all();
-  return ArtifactStore.SLOTS.map(slot => list.find(a => a.id === input.equip[slot] && a.slot === slot)).filter(Boolean);
+  const worn = ArtifactStore.SLOTS.map(slot => list.find(a => a.id === input.equip[slot] && a.slot === slot)).filter(Boolean);
+  return input.grown ? worn.map(DamagePanel.grown) : worn; // grown は、聖遺物の最適化で、最大まで強化した見込みを使うとき
 }
 /** 装備している聖遺物でそろっているセット。4つそろったら1つ、2つずつなら2つ */
 function equippedSets(input) {
@@ -633,11 +635,12 @@ function renderEffects() {
   const weapon = weaponOf();
   const rows   = effects.filter(e => !e.inScreen && !e.mate && e.gear !== 'team');
   const own    = rows.filter(e => e.gear === 'char');
+  const closed = [...new Set([...current.data.effects, ...current.data.hits].filter(e => e.asc > ascensionOf(input)).map(e => e.src))]; // まだ解放されていない固有天賦
   const groups = [weapon, ...sets].filter(gear => rows.some(e => e.gear === gear?.id)); // 武器、聖遺物の順に分ける
   $('dmgEffects').innerHTML = `
     <h3 class="dmg-effects__title">固有天賦と命ノ星座</h3>
     <ul class="dmg-effects">${own.map(effectRow).join('')}</ul>
-    ${hintsHTML([!own.length && '計算に足す効果はありません。'])}
+    ${hintsHTML([!own.length && '計算に足す効果はありません。', closed.length && `${closed.map(name => `「${name}」`).join('と')}は、このレベルではまだ解放されていないので、入れていません。`])}
     ${groups.map(({ id, name }) => `
       <h3 class="dmg-effects__title">${name}</h3>
       <ul class="dmg-effects">${rows.filter(e => e.gear === id).map(effectRow).join('')}</ul>`).join('')}
@@ -793,9 +796,9 @@ function renderChara() {
     </div>
     ${types.length ? `<h3 class="dmg-effects__title">天賦レベル</h3><div class="dmg-fields">${types.map(type => rangeHTML(levelKey(type), TYPE_NAMES[type], 1, maxOf(type))).join('')}</div>` : ''}
     ${raised.length ? `<p class="dmg-hint">${raised.map(([cons, type]) => `${TYPE_NAMES[type]}は第${cons}重`).join('、')}の+3を足した後のLv.です（もとがLv.10なら13）。</p>` : ''}`;
-  $('dmgUpgrade').hidden = !data.effects.some(e => e.upgrade);
+  $('dmgUpgrade').hidden = ![...data.effects, ...data.hits, ...(data.panel || [])].some(e => e.upgrade);
   $('dmgUpgrade').innerHTML = $('dmgUpgrade').hidden ? '' : `
-    <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>`;
+    <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>${char.id.startsWith('traveler') ? '<p class="dmg-hint">7つの元素すべてと共鳴した後の、能力値のアップも入ります。</p>' : ''}`;
 }
 
 /* 「武器」の画面 */
@@ -905,7 +908,7 @@ function sheetHTML({ char, data, sheet, after }) {
     }).join('');
 }
 /** 選ぶと、使う能力値や効果の一覧が変わる欄 */
-const STRUCTURAL = ['pieces', 'sands', 'goblet', 'circlet', 'weapon', 'rank', 'set1', 'set2', 'constellation', 'upgraded', 'converted', 'spread', 'infused'];
+const STRUCTURAL = ['charStage', 'pieces', 'sands', 'goblet', 'circlet', 'weapon', 'rank', 'set1', 'set2', 'constellation', 'upgraded', 'converted', 'spread', 'infused'];
 
 function onInput(e) {
   const el = e.target;
@@ -1078,7 +1081,7 @@ function calculate() {
   const hits = activeHits(current).map(hit => {
     const element = elementOf(hit);
     // key は、ローテーションなどで攻撃を覚えておく名前。raw は、元素変化を決める前の元素
-    const own = { ...hit, element, raw: hit.element, key: hit.type === 'gear' ? `g${hit.id}` : hit.src ? `x${hit.label}` : `h${data.hits.indexOf(hit)}` };
+    const own = { ...hit, element, raw: hit.element, key: hit.type === 'gear' ? `g${hit.id}` : hit.giver ? `m${hit.id}` : hit.src ? `x${hit.label}` : `h${data.hits.indexOf(hit)}` };
     if (hit.react) {
       const baseOf = from => termsOf(hit).reduce((sum, [stat, rate]) => sum + from[stat] * rate, 0);
       const { calc, ...damage } = special(hit.react, element, baseOf, specialFactor(hit.react, star), hit);
@@ -1179,6 +1182,7 @@ function renderResults(el) {
   const types = Object.keys(TYPE_NAMES).filter(type => hits.some(h => groupOf(h) === TYPE_NAMES[type]));
   const extras = hits.filter(h => groupOf(h) === EXTRA_NAME);
   const gear   = hits.filter(h => groupOf(h) === GEAR_NAME);
+  const gifts  = hits.filter(h => groupOf(h) === GIFT_NAME);
   const locked = [...new Set(data.hits.filter(h => h.cons > input.constellation && (h.upgrade ?? input.upgraded) === input.upgraded).map(h => `第${h.cons}重`))].sort();
 
   $('dmgResult').innerHTML = `
@@ -1195,6 +1199,12 @@ function renderResults(el) {
         <h2 class="section-title">${EXTRA_NAME}</h2>
         ${extras.length ? resultTable('攻撃', extras) : ''}
         ${locked.length ? `<p class="dmg-hint">命ノ星座の${locked.join('、')}を解放すると、ここに攻撃が増えます。</p>` : ''}
+      </section>` : ''}
+    ${gifts.length ? `
+      <section class="dmg-panel">
+        <h2 class="section-title">${GIFT_NAME}</h2>
+        ${resultTable('攻撃', gifts)}
+        <p class="dmg-hint">${char.name}の攻撃が命中すると出て、${char.name}が与えたダメージになります。</p>
       </section>` : ''}
     ${gear.length ? `
       <section class="dmg-panel">

@@ -25,17 +25,19 @@ const NAMES = {
 };
 
 /**
- * 固有天賦と命ノ星座のうち、キャラ画面の数値にいつも出ているもの（手書き）。cons は必要な命ノ星座。
+ * 固有天賦と命ノ星座のうち、キャラ画面の数値にいつも出ているもの（手書き）。cons は必要な命ノ星座、asc は必要な突破段階。
  * もとの能力値から決まるもの（ニィロウの第6重など）は character-effects.js に、重ね数を s にして書く
  */
 const CHARACTER_PANEL = {
-  xingqiu:             [{ to: 'hydro', v: 0.2 }],
+  xingqiu:             [{ to: 'hydro', v: 0.2, asc: 4 }],
   sangonomiyakokomi:   [{ to: 'cr', v: -1 }, { to: 'heal', v: 0.25 }],
   dehya:               [{ to: 'hp', v: 0.2, cons: 1 }],
   traveleranemo:       [{ to: 'er', v: 0.16, cons: 2 }],
   flins:               [{ to: 'atk', v: 0.2, cons: 4 }],
   citlali:             [{ to: 'em', v: 125, cons: 2 }],
 };
+/** 旅人の、任務で解放される固有天賦「異邦の…」。共鳴したことのある元素の数だけ能力値が上がる。7元素すべてと共鳴した後の値にする */
+const TRAVELER_PANEL = [['cr', 0.1], ['def', 0.2], ['er', 0.2], ['em', 60], ['hp', 0.2], ['atk', 0.2], ['cd', 0.2]].map(([to, v]) => ({ to, v, upgrade: true }));
 /** 説明文の書き方が違う武器 */
 const WEAPON_PANEL = { swordofdescension: [{ to: 'fatk', v: [66], only: ['traveler'] }] };
 
@@ -106,4 +108,4 @@ function weaponPanel(id, texts) {
   return [...(ranks[0] || []).map(({ to }, i) => ({ to, v: ranks.map(list => list[i].v) })), ...(WEAPON_PANEL[id] || [])];
 }
 
-module.exports = { STAGES, CHARACTER_PANEL, characterGrowth, weaponGrowth, weaponPanel, readPanel };
+module.exports = { STAGES, CHARACTER_PANEL, TRAVELER_PANEL, characterGrowth, weaponGrowth, weaponPanel, readPanel };

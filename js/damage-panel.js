@@ -78,6 +78,33 @@ const DamagePanel = (() => {
     }).filter((a, i) => a.main || !i);
   }
 
+  /** サブステータスの付きやすさ（ゲーム内データの重み）と、★ごとの1回の量の割合。実数は、★3だけ割合が違う */
+  const SUB_WEIGHTS = { fhp: 6, fatk: 6, fdef: 6, hp: 4, atk: 4, def: 4, em: 4, er: 4, cr: 3, cd: 3 };
+  const rollOf = (stat, rarity) => ROLLS[stat] * (rarity === 3 && ['fhp', 'fatk', 'fdef'].includes(stat) ? 0.48 : { 5: 1, 4: 0.8, 3: 0.6 }[rarity]);
+  /**
+   * 強化途中の聖遺物を、最大まで強化したときの見込み（平均）にする。Lv.4ごとに1回、サブステータスが4つになるまでは新しく付き、
+   * その後は4つのどれかが同じ確率で伸びる。まだ付いていないものは、付きやすさで重みを付けた平均にするので、サブステータスは4つより多くなる
+   */
+  function grown(a) {
+    const level = MAX_LEVEL[a.rarity];
+    if (a.level >= level) return a;
+    const subs  = a.subs.map(([stat, value]) => [stat, value]);
+    const rolls = Math.floor(level / 4) - Math.floor(a.level / 4);
+    const next  = nextSub(a);
+    if (next && rolls) subs.push([...next]);
+    const fresh = Math.min(4 - subs.length, rolls - (subs.length - a.subs.length));
+    const each  = (rolls - (subs.length - a.subs.length) - fresh) / 4;
+    subs.forEach(sub => { sub[1] += each * rollOf(sub[0], a.rarity); });
+    if (fresh > 0) {
+      const open  = Object.keys(SUB_WEIGHTS).filter(stat => stat !== a.main && !subs.some(s => s[0] === stat));
+      const total = open.reduce((sum, stat) => sum + SUB_WEIGHTS[stat], 0);
+      open.forEach(stat => subs.push([stat, fresh * SUB_WEIGHTS[stat] / total * (1 + each) * rollOf(stat, a.rarity)]));
+    }
+    return { ...a, level, subs };
+  }
+  /** Lv.4で付くと分かっている4つ目のサブステータス（読み込んだファイルに入っているときだけ） */
+  const nextSub = ({ next, level, subs }) => (next && level < 4 && subs.length < 4 && !subs.some(s => s[0] === next[0]) ? next : null);
+
   const mainName = key => MAIN_NAMES[key] + (['hp', 'atk', 'def'].includes(key) ? '%' : '');
 
   /** 最初に選んでおくメインステータス。攻撃の倍率が一番多く参照する能力値に合わせる */
@@ -126,7 +153,7 @@ const DamagePanel = (() => {
     add(data.bonus.to, valueOf(data.bonus.v));
     // 基礎元素熟知（ラウマなど）は、突破とは別に最初から持っている
     if (char.stats.specialStat === '元素熟知') add('em', parseFloat(char.stats.specialValue));
-    (data.panel || []).filter(p => (p.cons || 0) <= input.constellation).forEach(p => add(p.to, p.v));
+    (data.panel || []).filter(p => isUnlocked(p, input)).forEach(p => add(p.to, p.v));
     if (weapon) {
       if (weapon.sub) add(weapon.sub.to, ofWeapon(weapon.sub.v));
       (weapon.panel || []).filter(p => !p.only || p.only.some(x => char.id.startsWith(x)))
@@ -158,7 +185,7 @@ const DamagePanel = (() => {
     return { level: parseInt(input.charStage, 10), base, raw, ...result() };
   }
 
-  return { PIECES, SUBS, FLAT_STATS, ROLLS, ROLL_CAP, LIQUID, rollsOf, standard, standardMains, mainName, mainValue, conversions, defaults, calculate };
+  return { PIECES, SUBS, FLAT_STATS, ROLLS, ROLL_CAP, LIQUID, rollsOf, standard, standardMains, mainName, mainValue, grown, nextSub, MAX_LEVEL, conversions, defaults, calculate };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamagePanel; // Node.js で計算を確かめるとき用
