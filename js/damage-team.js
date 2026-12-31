@@ -381,19 +381,15 @@ const markMate = (html, index) => html.replace(/ data-(key|roll|source|equip)=/g
 /** 仲間のレベル、武器、聖遺物、天賦。表示中のキャラと同じことを変えられる */
 function mateBuildHTML(mate) {
   const { index, char, data, input } = mate;
-  const levels = ['normal', 'skill', 'burst'].filter(type => maxOf(type, data) > 1);
+  const levels = levelsHTML(data);
   return markMate(`
     ${buildHTML(mate)}
     ${input.statMode === 'auto' ? '' : `
       <p class="dmg-hint">${char.name}のページで入力した、キャラ画面の数値を使っています。レベルと装備から計算することもできます。</p>
       <button type="button" class="relic-btn dmg-mate__wide" data-action="mateAuto" data-mate="${index}">レベルと装備から計算する</button>`}
-    ${levels.length || data.effects.some(e => e.upgrade) ? `
-      <h3 class="dmg-effects__title">天賦</h3>
-      <div class="dmg-fields">
-        ${levels.map(type => selectHTML(`${type}Level`, `${TYPE_NAMES[type]}のLv.`, Array.from({ length: maxOf(type, data) }, (_, i) => optionHTML(i + 1, i + 1)).join(''), '')).join('')}
-        ${data.effects.some(e => e.upgrade) ? `
-          <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>` : ''}
-      </div>` : ''}`, index);
+    ${levels ? `<h3 class="dmg-effects__title">天賦</h3>${levels}` : ''}
+    ${data.effects.some(e => e.upgrade) ? `
+      <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>` : ''}`, index);
 }
 
 /** 仲間の効果のうち、いくつがオンか */
@@ -462,14 +458,14 @@ function updateMates() {
   });
 }
 
-/** 仲間を表示中のキャラにして、今のキャラを仲間にする。place は、切り替えたあとに見せる所 */
-async function swapMate(mate, place = 'dmgContent') {
+/** 仲間を表示中のキャラにして、今のキャラを仲間にする。切り替えたあとは、結果を見せる */
+async function swapMate(mate) {
   const { char, mates } = current;
   const team = MATE_SLOTS.map(i => (i === mate.index ? char.id : mates.find(m => m.index === i)?.char.id || ''));
   saveInput();
   save(`gw_damage_${mate.char.id}`, { ...splitInput(mate.own).own, team });
   await selectCharacter(mate.char.id);
-  $(place).scrollIntoView();
+  openPage(wide.matches ? shownPage : 'result', true);
 }
 
 function renderTeam() {

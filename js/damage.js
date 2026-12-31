@@ -101,6 +101,9 @@ const characterOptions = (filter = () => true) => options(ELEMENT_ORDER.filter(e
   items: characters.filter(c => c.element === e && filter(c)).map(c => [c.id, c.name]),
 })));
 
+/** 分けて出す画面。結果は、画面が広いときは入力の横にいつも出す。メニューは js/calc-header.js */
+const PAGES = ['gear', 'team', 'enemy', 'result'];
+
 const START_HINT = '<span data-start></span>'; // 効果が最初にオンかオフか。renderEffects で入れる
 
 function buildPage() {
@@ -109,26 +112,20 @@ function buildPage() {
   }));
 
   $('dmgContent').innerHTML = `
-    <nav class="section-tabs dmg-tabs" aria-label="ページ内の移動">
-      <button type="button" class="section-tab" data-to="dmgInput">入力</button>
-      <button type="button" class="section-tab" data-to="dmgResult">結果</button>
-    </nav>
+    <div class="dmg-char">
+      <a class="dmg-char__image" id="dmgCharLink"></a>
+      <label class="dmg-field">
+        <span class="dmg-field__label">キャラクター</span>
+        <select class="dmg-input dmg-select" id="dmgChar">${characterOptions()}</select>
+      </label>
+    </div>
     <div class="dmg-layout">
       <form class="dmg-inputs" id="dmgInput" autocomplete="off">
-        <section class="dmg-panel">
-          <div class="dmg-char">
-            <a class="dmg-char__image" id="dmgCharLink"></a>
-            <label class="dmg-field">
-              <span class="dmg-field__label">キャラクター</span>
-              <select class="dmg-input dmg-select" id="dmgChar">${characterOptions()}</select>
-            </label>
-          </div>
-          <button type="button" class="relic-btn dmg-import" data-action="import">UIDからキャラと聖遺物を読み込む</button>
-          <button type="button" class="relic-btn dmg-import" data-action="optimize">一番強い聖遺物の組み合わせを探す</button>
-          <button type="button" class="relic-btn dmg-import" data-action="rotation">ローテーションの合計を出す</button>
-          <button type="button" class="relic-btn dmg-import" data-action="teams">チームを保存・比べる</button>
-          <p class="dmg-hint team-open" id="dmgTeamName" hidden></p>
-        </section>
+      <div class="dmg-page" data-name="gear">
+        <div class="relic-actions">
+          <button type="button" class="relic-btn" data-action="import">UIDから読み込む</button>
+          <button type="button" class="relic-btn" data-action="optimize">一番強い聖遺物を探す</button>
+        </div>
         <section class="dmg-panel">
           <h2 class="section-title">レベルと装備</h2>
           <div class="dmg-modes" role="group" aria-label="能力値の決め方">
@@ -146,16 +143,25 @@ function buildPage() {
           <button type="button" class="dmg-reset" id="dmgReset">このキャラの入力を最初に戻す</button>
         </section>
         <section class="dmg-panel">
-          <h2 class="section-title">天賦と命ノ星座の効果</h2>
+          <h2 class="section-title">天賦と命ノ星座</h2>
+          <div id="dmgLevels"></div>
           <p class="dmg-hint">固有天賦はすべて解放したものとして計算します。${START_HINT}</p>
           <div class="dmg-fields" id="dmgUpgrade"></div>
           <div class="dmg-effect-lists" id="dmgTalents"></div>
         </section>
+      </div>
+      <div class="dmg-page" data-name="team">
+        <div>
+          <button type="button" class="relic-btn dmg-wide" data-action="teams">チームを保存・比べる</button>
+          <p class="dmg-hint team-open" id="dmgTeamName" hidden></p>
+        </div>
         <section class="dmg-panel">
           <h2 class="section-title">チーム</h2>
           <p class="dmg-hint">仲間を選ぶと、仲間のバフを計算に入れます。押して開くと、効果のオンオフや装備を変えられます。元素共鳴は、4人そろうと加わります。</p>
           <div id="dmgTeam"></div>
         </section>
+      </div>
+      <div class="dmg-page" data-name="enemy">
         <section class="dmg-panel">
           <h2 class="section-title">元素反応</h2>
           <div class="dmg-fields" id="dmgReaction"></div>
@@ -171,30 +177,29 @@ function buildPage() {
         </section>
         <section class="dmg-panel">
           <h2 class="section-title">バフとデバフを自分で足す</h2>
-          <p class="dmg-hint">上の一覧に無い効果を足せます。料理や、イベントの効果などに使ってください。能力値に入っている分や、上で選んだ効果は、二重になるので足さないでください。</p>
+          <p class="dmg-hint">「装備」と「チーム」に無い効果を足せます。料理や、イベントの効果などに使ってください。能力値に入っている分や、ほかの画面で選んだ効果は、二重になるので足さないでください。</p>
           <ul class="buff-rows" id="dmgBuffRows"></ul>
           <div class="relic-actions">
             <button type="button" class="relic-btn" data-action="buff">バフを足す</button>
             <button type="button" class="relic-btn" data-action="debuff">デバフを足す</button>
           </div>
         </section>
+      </div>
       </form>
-      <div class="dmg-results" id="dmgResult"></div>
+      <div class="dmg-results">
+        <button type="button" class="relic-btn" data-action="rotation">ローテーションの合計を出す</button>
+        <div class="dmg-results" id="dmgResult"></div>
+      </div>
     </div>
     ${DamageBar.html()}`;
 
   $('dmgInput').addEventListener('submit', e => e.preventDefault());
   $('dmgInput').addEventListener('input', onInput);
-  $('dmgResult').addEventListener('change', onInput); // 天賦レベル
-  $('dmgResult').addEventListener('click', e => {
-    const button = e.target.closest('[data-action="swap"]');
-    if (button && current) swapMate(mateOf(button), 'dmgResult');
-  });
   $('dmgContent').addEventListener('toggle', e => {
     if (current && e.target.dataset.fold) current.folds[e.target.open ? 'add' : 'delete'](e.target.dataset.fold);
   }, true);
   $('dmgChar').addEventListener('change', e => selectCharacter(e.target.value));
-  $('dmgInput').addEventListener('click', e => {
+  $('dmgContent').addEventListener('click', e => {
     const button = e.target.closest('button');
     if (!current || !button) return;
     const { mode, source, equip, action, buffDelete } = button.dataset;
@@ -226,7 +231,7 @@ function buildPage() {
     selectCharacter(current.char.id);
   });
   DamageBar.init();
-  initTabs();
+  initPages();
 }
 
 /** 入力内容を変えて、画面全体を作り直す */
@@ -244,19 +249,38 @@ function changeMate(mate, values) {
   renderResults();
 }
 
-function initTabs() {
-  const tabs = [...document.querySelectorAll('.dmg-tabs .section-tab')];
-  tabs.forEach(tab => tab.addEventListener('click', () => $(tab.dataset.to).scrollIntoView()));
-  const mark = () => {
-    const onResult = $('dmgResult').getBoundingClientRect().top < innerHeight / 2;
-    tabs.forEach((tab, i) => {
-      const active = (i === 1) === onResult;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-current', String(active));
-    });
-  };
-  addEventListener('scroll', mark, { passive: true });
-  mark();
+/* ── 画面の切り替え ── */
+const wide = matchMedia('(min-width: 901px)'); // 結果を、入力の横にいつも出す広さ（css と同じ）
+const scrolls = {}; // 画面ごとの、離れたときの位置
+let shownPage = '';
+const pageLinks = () => [...document.querySelectorAll('.header-nav a[href^="damage.html#"]')];
+
+/** 画面を切り替える。fromTop は、前に見ていた位置に戻さず、一番上から見せるか */
+function openPage(name, fromTop = false) {
+  const known = PAGES.includes(name) ? name : PAGES[0];
+  const next  = wide.matches && known === 'result' ? PAGES[0] : known;
+  if (shownPage) scrolls[shownPage] = scrollY;
+  $('dmgContent').dataset.page = shownPage = next;
+  pageLinks().forEach(link => {
+    const active = link.hash === `#${next}`;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  history.replaceState(null, '', `${location.search}#${next}`);
+  scrollTo({ top: (!fromTop && scrolls[next]) || 0, behavior: 'instant' });
+}
+
+function initPages() {
+  pageLinks().forEach(link => link.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // 新しいタブで開くとき
+    e.preventDefault();
+    const name = link.hash.slice(1);
+    openPage(name, name === shownPage); // 見ている画面をもう一度押すと、一番上に戻る
+  }));
+  addEventListener('hashchange', () => openPage(location.hash.slice(1)));
+  wide.addEventListener('change', () => openPage(shownPage));
+  openPage(location.hash.slice(1));
 }
 
 /* ── キャラの切り替え ── */
@@ -304,13 +328,15 @@ async function selectCharacter(id) {
     console.error('[damage.js]', e);
     current = null;
     $('dmgBar').hidden = true;
+    $('dmgContent').classList.add('is-error');
     showItemError($('dmgResult'), 'キャラのデータを読み込めませんでした');
     return;
   }
   save('gw_damage_last', id);
-  history.replaceState(null, '', `?id=${id}`);
+  history.replaceState(null, '', `?id=${id}${location.hash}`);
+  $('dmgContent').classList.remove('is-error');
   $('dmgBar').hidden = false;
-  document.title = `${current.char.name}のダメージ計算 — 原神 Wiki`;
+  document.title = `${current.char.name} — 原神 ダメージ計算`;
   SavedTeams.showName();
   renderInputs();
   renderResults();
@@ -537,10 +563,8 @@ function renderEffects() {
   $('dmgUpgrade').hidden = !data.effects.some(e => e.upgrade);
   $('dmgUpgrade').innerHTML = $('dmgUpgrade').hidden ? '' : `
     <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>`;
-  // ダメージの無い天賦は結果に出ないので、レベルはここで選ぶ
-  const buffOnly = ['normal', 'skill', 'burst'].filter(type => !valuesOf(type).length && own.some(e => e.buffs.some(b => b.lv === type)));
+  $('dmgLevels').innerHTML = levelsHTML(data);
   $('dmgTalents').innerHTML = `
-    ${buffOnly.map(type => levelSelect(type, `${TYPE_NAMES[type]}の`)).join('')}
     <ul class="dmg-effects">${own.map(effectRow).join('')}</ul>
     ${hintsHTML([!own.length && '計算に足す効果はありません。'])}`;
 }
@@ -653,6 +677,13 @@ const tryPage = (page, run) => withPage(page, () => {
 
 /** 折りたたむ欄の印。開いているかは current.folds に覚える */
 const foldAttr = (name, isOpen = current.folds.has(name)) => `data-fold="${name}"${isOpen ? ' open' : ''}`;
+
+/** 天賦レベルを選ぶ欄。レベルの無い天賦は出さない */
+const levelsHTML = data => {
+  const types = Object.keys(TYPE_NAMES).filter(type => levelKey(type) && maxOf(type, data) > 1);
+  return types.length ? `<div class="dmg-fields dmg-levels">${types.map(type => selectHTML(levelKey(type), `${TYPE_NAMES[type]}Lv.`,
+    Array.from({ length: maxOf(type, data) }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join(''), '')).join('')}</div>` : '';
+};
 
 /** レベル、武器、聖遺物の欄 */
 function renderPanel() {
@@ -952,13 +983,6 @@ function calculate() {
 /* ── 結果 ── */
 const number = v => Math.max(0, Math.round(v)).toLocaleString('ja-JP');
 
-const levelSelect = (type, name = '') => `
-  <label class="dmg-level">${name}天賦Lv.
-    <select class="dmg-input dmg-select" data-key="${levelKey(type)}">
-      ${Array.from({ length: maxOf(type) }, (_, i) => `<option${i + 1 === levelOf(type) ? ' selected' : ''}>${i + 1}</option>`).join('')}
-    </select>
-  </label>`;
-
 function resultRow({ label, element, times, damage, react, src }) {
   const name = react && DamageCore.SPECIAL[react].name;
   const tag  = src && src !== TYPE_NAMES.burst && src.replace('命ノ星座 ', ''); // 元素爆発の間だけの攻撃は、見出しで分かる
@@ -984,27 +1008,24 @@ function totalsText(typed, stats) {
   return changed.length ? `計算に使う能力値: ${changed.map(f => `${f.label} ${show(f, typed)} → ${show(f, stats)}`).join('、')}` : '';
 }
 
-/** el は、操作した欄。結果の欄を操作したときは、作り直したあとも操作を続けられるようにする */
+/** el は、操作した欄 */
 function renderResults(el) {
   const { char, data, input } = current;
   const results = calculate();
   const { hits, reactions, specials, typed, stats } = results;
-  const changedKey = el?.dataset.key;
   renderSheets();
   $('dmgTotals').textContent = isAuto() ? '' : totalsText(typed, stats); // 自動のときは、表の「バフ込み」に出ている
   const types = Object.keys(TYPE_NAMES).filter(type => hits.some(h => groupOf(h) === TYPE_NAMES[type]));
   const extras = hits.filter(h => groupOf(h) === EXTRA_NAME);
   const locked = [...new Set(data.hits.filter(h => h.cons > input.constellation && (h.upgrade ?? input.upgraded) === input.upgraded).map(h => `第${h.cons}重`))].sort();
 
-  // 天賦レベルを変えたときに、選択欄から操作が外れないようにする
-  const focused = $('dmgResult').contains(document.activeElement) && changedKey;
   $('dmgResult').innerHTML = `
     ${teamTableHTML()}
     ${types.map(type => `
       <section class="dmg-panel">
         <div class="dmg-result__head">
           <h2 class="section-title">${TYPE_NAMES[type]}</h2>
-          ${levelKey(type) ? levelSelect(type) : ''}
+          ${levelKey(type) && maxOf(type) > 1 ? `<span class="dmg-level">天賦Lv.${levelOf(type)}</span>` : ''}
         </div>
         ${resultTable('攻撃', hits.filter(h => groupOf(h) === TYPE_NAMES[type]))}
       </section>`).join('')}
@@ -1034,7 +1055,7 @@ function renderResults(el) {
         <li>数値は1ヒット分です。「×2回」は、同じダメージが2回当たる攻撃です。</li>
         <li>期待値は、会心率を考えた平均のダメージです。</li>
         <li>反応を選ぶと、対応する元素の攻撃すべてに反応が乗ったダメージになります。実際には、反応しないヒットもあります。</li>
-        <li>武器、聖遺物、天賦、命ノ星座の効果は、上で選んだものだけが入ります。武器と聖遺物が追加で発生させる攻撃のダメージは計算しません。</li>
+        <li>武器、聖遺物、天賦、命ノ星座の効果は、「装備」で選んだものだけが入ります。武器と聖遺物が追加で発生させる攻撃のダメージは計算しません。</li>
         <li>命ノ星座の「スキルLv.+3」は、天賦レベルを上がった後の値に変えて計算してください。</li>
         ${isAuto() ? '' : '<li>「攻撃力+20%」のような割合の効果は、キャラと武器がLv.90のときの基礎値で計算しています。</li>'}
         <li>仲間のバフは、「チーム」で選んだ仲間のものだけが入ります。同じ武器や聖遺物の効果は、重なるもの以外は1人分だけを計算します。</li>
@@ -1051,7 +1072,6 @@ function renderResults(el) {
       : `星電導の係数${factor.toFixed(2)}、氷・雷元素ダメージ+${Math.round(bonus * 100)}%、敵の物理耐性-${physical * 100}%として計算します。`;
   }
   DamageBar.update(results, el);
-  if (focused) $('dmgResult').querySelector(`[data-key="${changedKey}"]`)?.focus();
 
   $('dmgResistance').hidden = input.enemy !== 'custom';
   const foe = enemies.find(e => e.name === input.enemy);

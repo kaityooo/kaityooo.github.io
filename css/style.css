@@ -167,6 +167,11 @@ button { cursor: pointer; font-family: inherit; }
 .settings-link:hover, .settings-link.active { color: var(--text-gold-light); }
 .settings-link:focus-visible { outline: 2px solid var(--gold-light); outline-offset: -2px; }
 .header-nav { margin-left: auto; }
+/* ダメージ計算の見出し（js/calc-header.js） */
+.wiki-link { flex-shrink: 0; padding: 5px 12px; border: 1px solid var(--border-light); border-radius: var(--radius-pill); font-size: 0.76rem; color: var(--text-secondary); }
+.wiki-link:hover { color: var(--text-primary); background: var(--bg-hover); }
+.wiki-link:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ============================================================
    5. フッター
@@ -674,14 +679,21 @@ a.material-card:focus-visible { outline: 2px solid var(--gold-light); outline-of
    18.7 ダメージ計算
    ============================================================ */
 .dmg-layout { display: grid; grid-template-columns: minmax(300px, 460px) minmax(0, 1fr); gap: 20px; align-items: start; }
-.dmg-inputs, .dmg-results { display: grid; gap: 16px; }
+.dmg-inputs, .dmg-results, .dmg-page { display: grid; gap: 16px; }
+/* 画面の切り替え（js/damage.js の openPage） */
+.dmg-page { display: none; }
+.dmg-page > .relic-actions { margin: 0; }
+[data-page="gear"] .dmg-page[data-name="gear"], [data-page="team"] .dmg-page[data-name="team"], [data-page="enemy"] .dmg-page[data-name="enemy"] { display: grid; }
+.is-error .dmg-inputs, .is-error .dmg-results > .relic-btn { visibility: hidden; }
+.dmg-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 16px; }
+.dmg-wide { width: 100%; }
 .dmg-panel { min-width: 0; padding: 20px; background: var(--bg-card); border: 1px solid var(--border-faint); border-radius: var(--radius-lg); }
 .dmg-hint { margin-bottom: 14px; font-size: 0.8rem; line-height: 1.7; color: var(--text-secondary); }
 .dmg-hint:last-child { margin: 12px 0 0; }
 .dmg-hint:empty { display: none; }
-.dmg-char { display: flex; align-items: center; gap: 14px; }
+.dmg-char { display: flex; align-items: center; gap: 14px; max-width: 460px; margin-bottom: 12px; }
 .dmg-char .dmg-field { flex: 1; min-width: 0; }
-.dmg-char__image { flex-shrink: 0; width: 72px; height: 72px; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+.dmg-char__image { flex-shrink: 0; width: 64px; height: 64px; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
 .dmg-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
 .dmg-fields[hidden] { display: none; }
 .dmg-field--wide, .dmg-check { grid-column: 1 / -1; }
@@ -803,7 +815,6 @@ button.team-stats__face:focus-visible { outline: 2px solid var(--gold-light); ou
 .relic-btn--main:hover { background: var(--gold-light); }
 .relic-btn--danger { color: var(--text-bad); border-color: rgba(240,144,128,0.4); }
 .relic-entry { margin-bottom: 16px; }
-.dmg-import { width: 100%; margin-top: 14px; }
 .relic-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 .relic-actions > * { flex: 1 1 140px; }
 .relic-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
@@ -887,7 +898,6 @@ button.team-stats__face:focus-visible { outline: 2px solid var(--gold-light); ou
 .team-table td.is-best { color: var(--text-gold-light); font-weight: 700; }
 .team-table__group th { padding-top: 16px; color: var(--text-secondary); font-size: 0.76rem; font-weight: 700; }
 /* 聖遺物の最適化（js/damage-optimize.js） */
-.dmg-import + .dmg-import { margin-top: 8px; }
 .relic-scan canvas { display: block; max-width: 100%; max-height: 38vh; margin: 0 auto 10px; border-radius: var(--radius-sm); }
 .relic-scan .dmg-hint { margin-bottom: 14px; }
 .is-doubt .dmg-input { border-color: #e0a030; background: rgba(224, 160, 48, 0.14); }
@@ -943,7 +953,6 @@ button.team-stats__face:focus-visible { outline: 2px solid var(--gold-light); ou
 .dmg-result__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
 .dmg-result__head .section-title { margin: 0; padding: 0; border: 0; }
 .dmg-level { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-secondary); white-space: nowrap; }
-.dmg-level .dmg-select { width: 78px; }
 .dmg-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-feature-settings: "tnum"; }
 .dmg-table th, .dmg-table td { padding: 9px 8px; border-top: 1px solid var(--border-faint); text-align: right; white-space: nowrap; }
 .dmg-table thead th { border-top: 0; font-size: 0.74rem; font-weight: 500; color: var(--text-secondary); }
@@ -976,8 +985,13 @@ body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
 /* ============================================================
    19. レスポンシブ
    ============================================================ */
+@media (min-width: 901px) {
+  .nav-link[href="damage.html#result"] { display: none; } /* 結果は、入力の横にいつも出ている */
+}
 @media (max-width: 900px) {
   .site-main { padding: 28px 20px; }
+  .dmg-char { max-width: none; }
+  [data-page="result"]:not(.is-error) .dmg-inputs, [data-page]:not([data-page="result"], .is-error) .dmg-layout > .dmg-results, .is-error .dmg-inputs { display: none; }
   .dmg-layout { grid-template-columns: minmax(0, 1fr); }
   .char-hero-card__inner { grid-template-columns: 168px 1fr; gap: 24px; }
   .char-info__name-ja { font-size: 1.55rem; }
@@ -1008,6 +1022,8 @@ body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
     -webkit-tap-highlight-color: transparent;
   }
   .header-nav .nav-link:hover { background: none; }
+  .wiki-link { display: grid; place-items: center; min-height: 36px; margin-left: auto; padding: 0 14px; }
+  .is-calc .header-inner { gap: 6px; }
   .header-nav .nav-link.active { font-weight: 700; }
   .header-nav .nav-link::before {
     content: ''; width: 24px; height: 24px; background: currentColor;
@@ -1018,6 +1034,11 @@ body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
   .nav-link[href="artifacts.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c2 3 2 5 0 8-2-3-2-5 0-8zM12 11c3-3 6-3 8-1-1 3-4 4-8 1zM12 11c-3-3-6-3-8-1 1 3 4 4 8 1zM12 11v10'/%3E%3C/svg%3E"); }
   .nav-link[href="materials.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11'/%3E%3C/svg%3E"); }
   .nav-link[href="damage.html"]    { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='2'/%3E%3Cpath d='M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01'/%3E%3C/svg%3E"); }
+  .nav-link[href="damage.html#gear"]   { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4l-1 5-9.500 9.500-4-4L15 5zM4 13l7 7M7.500 16.500L4 20'/%3E%3C/svg%3E"); }
+  .nav-link[href="damage.html#team"]   { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.500 20c0-3.800 2.900-6 6.500-6s6.500 2.200 6.500 6M15.500 5a3.500 3.500 0 010 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500'/%3E%3C/svg%3E"); }
+  .nav-link[href="damage.html#enemy"]  { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Cpath d='M12 2v4M12 18v4M2 12h4M18 12h4'/%3E%3C/svg%3E"); }
+  .nav-link[href="damage.html#result"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16M7 16v-5M12 16V5M17 16V8.500'/%3E%3C/svg%3E"); }
+  .nav-link[href="my-artifacts.html"]  { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c2 3 2 5 0 8-2-3-2-5 0-8zM12 11c3-3 6-3 8-1-1 3-4 4-8 1zM12 11c-3-3-6-3-8-1 1 3 4 4 8 1zM12 11v10'/%3E%3C/svg%3E"); }
 
   /* 一覧の絞り込み: 検索欄と「絞り込み」ボタンだけを出し、中身は下から開く */
   .filter-bar:not(.day-bar) { display: block; margin-bottom: 12px; padding: 0; background: none; border: 0; }
@@ -1124,7 +1145,6 @@ body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
   .day-btn { flex: 1; min-width: 0; min-height: 48px; padding: 4px 2px; flex-direction: column; gap: 0; line-height: 1.4; border-radius: var(--radius-md); }
   .user-list { grid-template-columns: repeat(4, 1fr); }
 
-  .dmg-tabs { margin-bottom: 14px; }
   /* 画面の下のメニューの上に置く */
   .dmg-bar { bottom: calc(57px + env(safe-area-inset-bottom)); margin: 14px -14px 0; padding: 6px 10px 6px 14px; gap: 10px; border-width: 1px 0 0; border-radius: 0; }
   .dmg-bar__attack { flex: 1; }
@@ -1135,7 +1155,6 @@ body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
   .relic-panel { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding-bottom: env(safe-area-inset-bottom); }
   .relic-panel[open] { animation: sheetIn 0.2s ease-out; }
   .relic-panel__head { touch-action: none; }
-  .dmg-inputs, .dmg-results { scroll-margin-top: calc(62px + env(safe-area-inset-top)); }
   .dmg-panel { padding: 16px 14px; }
   .dmg-table { font-size: 0.86rem; }
   .dmg-table th, .dmg-table td { padding: 9px 5px; }
