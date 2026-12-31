@@ -770,12 +770,14 @@ function renderChara() {
     chips: [weaponType(char.weapon).name, cost && `元素エネルギー ${cost}`, char.region],
   });
   const types = Object.keys(TYPE_NAMES).filter(type => levelKey(type) && maxOf(type) > 1); // レベルの無い天賦は出さない
+  const raised = Object.entries(data.raises || {}).filter(([cons, type]) => cons <= input.constellation && types.includes(type));
   $('dmgLevels').innerHTML = `
     <div class="dmg-fields">
       ${isAuto() ? stageSelect('charStage', 'キャラLv.', stages.slice(0, data.base.hp.length)) : ''}
       ${rangeHTML('constellation', '命ノ星座', 0, 6)}
     </div>
-    ${types.length ? `<h3 class="dmg-effects__title">天賦レベル</h3><div class="dmg-fields">${types.map(type => rangeHTML(levelKey(type), TYPE_NAMES[type], 1, maxOf(type))).join('')}</div>` : ''}`;
+    ${types.length ? `<h3 class="dmg-effects__title">天賦レベル</h3><div class="dmg-fields">${types.map(type => rangeHTML(levelKey(type), TYPE_NAMES[type], 1, maxOf(type))).join('')}</div>` : ''}
+    ${raised.length ? `<p class="dmg-hint">${raised.map(([cons, type]) => `${TYPE_NAMES[type]}は第${cons}重`).join('、')}の+3を足した後のLv.です（もとがLv.10なら13）。</p>` : ''}`;
   $('dmgUpgrade').hidden = !data.effects.some(e => e.upgrade);
   $('dmgUpgrade').innerHTML = $('dmgUpgrade').hidden ? '' : `
     <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>`;
@@ -942,7 +944,10 @@ function onInput(e) {
     // 入力の途中で空になったときは 0 として計算する（レベルは下の limit で範囲に収める）
     const value = el.type === 'checkbox' ? el.checked : el.type === 'number' || key.endsWith('Level') ? Number(el.value) || 0 : el.value;
     if (mate) saveMate(mate, { [key]: value });
-    else current.input[key] = value;
+    else {
+      if (key === 'constellation') raiseLevels(current.input, current.data, current.input.constellation, value);
+      current.input[key] = value;
+    }
     if (STRUCTURAL.includes(key)) {
       renderInputs();
       refocus(`[data-key="${key}"]`, mate);
@@ -965,6 +970,13 @@ const valuesOf = (type, data = current.data) => data.hits.flatMap(h => h.terms.f
 const maxOf    = (type, data = current.data) => Math.max(1, ...(valuesOf(type, data).length
   ? valuesOf(type, data).map(values => values.length)
   : data.effects.flatMap(e => e.buffs.filter(b => b.lv === type).map(b => b.v.length)))); // 魈の元素爆発など、強化だけの天賦
+/** 命ノ星座の「スキルLv.+3」の分だけ、天賦レベルを動かす。入力の天賦レベルは、ゲームの画面と同じ、+3を足した後の値 */
+function raiseLevels(input, data, from, to) {
+  Object.entries(data.raises || {}).forEach(([cons, type]) => {
+    const step = (cons <= to ? 3 : 0) - (cons <= from ? 3 : 0);
+    if (step && maxOf(type, data) > 1) input[levelKey(type)] = limit(Number(input[levelKey(type)]) + step, 1, maxOf(type, data));
+  });
+}
 const levelOf  = type => (levelKey(type) ? limit(current.input[levelKey(type)], 1, maxOf(type)) : 1);
 const at       = (values, type) => values[Math.min(levelOf(type), values.length) - 1];
 
@@ -1085,7 +1097,7 @@ function calculate() {
       const resistance = resistanceOf(element, buffsFor(r.element, element).resDown);
       return {
         ...r, element,
-        damage: DamageCore.reactionDamage(r, stats, { resistance, reactionBonus: reactionBonus(r.id), flat: buffs.add[`+${r.id}`] }),
+        damage: DamageCore.reactionDamage(r, stats, { resistance, reactionBonus: reactionBonus(r.id), flat: buffs.add[`+${r.id}`], critRate: buffs.add[`cr.${r.id}`] }),
       };
     });
   const specials = current.specialRows.map(shared);
@@ -1112,6 +1124,17 @@ const resultTable = (title, rows) => `
     <thead><tr><th>${title}</th><th>会心なし</th><th>会心</th><th>期待値</th></tr></thead>
     <tbody>${rows.map(resultRow).join('')}</tbody>
   </table>`;
+
+/** 過負荷などの反応。会心が発生する効果があるものは、会心の列がある表に分ける */
+function reactionTables(reactions) {
+  const plain = reactions.filter(r => !r.damage.rate);
+  const crits = reactions.filter(r => r.damage.rate);
+  return (crits.length ? resultTable('反応', crits.map(r => ({ ...r, label: `${r.name}（会心率${Math.round(r.damage.rate * 100)}%）` }))) : '')
+    + (plain.length ? `
+        <table class="dmg-table dmg-table--reaction">
+          <tbody>${plain.map(r => `<tr><th scope="row">${elementIcon(r.element)}${r.name}</th><td>${number(r.damage.normal)}</td></tr>`).join('')}</tbody>
+        </table>` : '');
+}
 
 /** 月反応と星反応を起こす人と、1人ずつのダメージ */
 function partnersHTML(specials) {
@@ -1167,10 +1190,8 @@ function renderResults(el) {
     ${reactions.length ? `
       <section class="dmg-panel">
         <h2 class="section-title">反応だけのダメージ</h2>
-        <table class="dmg-table dmg-table--reaction">
-          <tbody>${reactions.map(r => `<tr><th scope="row">${elementIcon(r.element)}${r.name}</th><td>${number(r.damage)}</td></tr>`).join('')}</tbody>
-        </table>
-        <p class="dmg-hint">${char.name}が反応を起こしたときのダメージです。会心は発生しないものとして計算しています。</p>
+        ${reactionTables(reactions)}
+        <p class="dmg-hint">${char.name}が反応を起こしたときのダメージです。${reactions.some(r => r.damage.rate) ? '会心が発生するのは、仲間などの効果があるものだけです。' : '会心は発生しません。'}</p>
       </section>` : ''}
     <section class="dmg-panel dmg-notes">
       <h2 class="section-title">計算について</h2>
@@ -1179,7 +1200,7 @@ function renderResults(el) {
         <li>期待値は、会心率を考えた平均のダメージです。</li>
         <li>反応を選ぶと、対応する元素の攻撃すべてに反応が乗ったダメージになります。実際には、反応しないヒットもあります。</li>
         <li>武器、聖遺物、天賦、命ノ星座の効果は、「スキル」で選んだものだけが入ります。武器と聖遺物が追加で発生させる攻撃のダメージは計算しません。</li>
-        <li>命ノ星座の「スキルLv.+3」は、天賦レベルを上がった後の値に変えて計算してください。</li>
+        <li>命ノ星座の数を変えると、「スキルLv.+3」の分も天賦レベルに入ります。</li>
         ${isAuto() ? '' : '<li>「攻撃力+20%」のような割合の効果は、キャラと武器がLv.90のときの基礎値で計算しています。</li>'}
         <li>仲間のバフは、「編成」で選んだ仲間のものだけが入ります。同じ武器や聖遺物の効果は、重なるもの以外は1人分だけを計算します。</li>
         <li>月反応と星反応のダメージには、敵の防御力も、「元素ダメージ+○%」や「通常攻撃ダメージ+○%」のようなバフも関係しません。</li>

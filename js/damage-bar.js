@@ -49,7 +49,7 @@ const DamageBar = (() => {
   /** 今の current の、全部の攻撃の期待値。見る攻撃を変えても、前の変更と比べられるように、まとめて覚えておく */
   function valuesOf({ hits, specials, reactions }) {
     const values = Object.fromEntries([
-      ...hits.map(h => [h.key, h.damage.average]), ...specials.map(s => [`s${s.label}`, s.damage.average]), ...reactions.map(r => [`r${r.id}`, r.damage]),
+      ...hits.map(h => [h.key, h.damage.average]), ...specials.map(s => [`s${s.label}`, s.damage.average]), ...reactions.map(r => [`r${r.id}`, r.damage.average]),
     ]);
     if (DamageRotation.rowsFor(current.char.id).length) values[DamageOptimize.ROTATION] = DamageOptimize.scoreOf({ target: DamageOptimize.ROTATION, crit: false });
     return values;
