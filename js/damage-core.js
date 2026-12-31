@@ -78,7 +78,7 @@ const DamageCore = (() => {
 
   /**
    * 攻撃1ヒットのダメージ
-   * @param {object} hit   - { terms: [[能力値の名前, 倍率]], element, bonus: ダメージバフの合計, multiplier: 「本来の○%」の倍率 }
+   * @param {object} hit   - { terms: [[能力値の名前, 倍率]], element, bonus: ダメージバフの合計, multiplier: 「本来の○%」の倍率, final: 固定値なども足した後の、ダメージ全体の倍率 }
    * @param {object} stats - { hp, atk, def, em, critRate, critDamage, level }
    * @param {object} env   - { enemyLevel, resistance, defDown, defIgnore, flat: 固定値, reaction, reactionBonus }
    * @returns {{ normal, crit, average }}
@@ -95,7 +95,7 @@ const DamageCore = (() => {
       + (env.flat || 0);
     if (additive) base += additive * levelFactor(level) * (1 + 5 * em / (em + 1200) + reactionBonus);
 
-    const normal = base * (1 + hit.bonus)
+    const normal = base * (hit.final || 1) * (1 + hit.bonus)
       * (amplify ? amplify * (1 + 2.78 * em / (em + 1400) + reactionBonus) : 1)
       * defenseFactor({ level, ...env })
       * resistanceFactor(env.resistance);
@@ -122,10 +122,10 @@ const DamageCore = (() => {
   /**
    * 月反応と星反応のダメージ。会心は発生し、防御力とダメージバフの影響は受けない
    * @param {number} base  - 天賦なら「能力値×倍率」の合計、反応なら levelFactor
-   * @param {object} buff  - { multiplier: 「本来の○%」, baseBonus: 基礎ダメージのアップ, bonus: 反応ダメージのバフ, flat: 固定値, up: ダメージの向上 }
+   * @param {object} buff  - { multiplier: 「本来の○%」, baseBonus: 基礎ダメージのアップ, bonus: 反応ダメージのバフ, flat: 固定値, up: ダメージの向上, final: 固定値なども足した後の、ダメージ全体の倍率 }
    */
-  function specialDamage(base, factor, { em, critRate, critDamage }, { multiplier = 1, baseBonus = 0, bonus = 0, flat = 0, up = 0 }, resistance) {
-    const normal = (base * factor * multiplier * (1 + baseBonus) * (1 + 6 * em / (em + 2000) + bonus) + flat) * (1 + up) * resistanceFactor(resistance);
+  function specialDamage(base, factor, { em, critRate, critDamage }, { multiplier = 1, baseBonus = 0, bonus = 0, flat = 0, up = 0, final = 1 }, resistance) {
+    const normal = (base * factor * multiplier * (1 + baseBonus) * (1 + 6 * em / (em + 2000) + bonus) + flat) * final * (1 + up) * resistanceFactor(resistance);
     return withCrit(normal, critRate, critDamage);
   }
 

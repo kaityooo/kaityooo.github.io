@@ -103,6 +103,11 @@ const DamageOptimize = (() => {
       if (f.key) delete sums.add[f.key];
     });
     const parts = partsOf(sums);
+    // ダメージ全体の倍率は、固定値や激化の加算にも掛かる
+    const { final = 1 } = parts;
+    const FLAT = PARTS.indexOf('flat');
+    if (parts.flat) parts.flat *= final;
+    own.forEach(o => { o.parts = o.parts.map(([i, v]) => [i, i === FLAT ? v * final : v]); });
     const terms = new Float64Array(STATS.length);
     if (target.terms) termsOf(target).forEach(([stat, rate]) => { terms[FROM[stat]] += rate; });
     const extra = Float64Array.from(PARTS, name => parts[name] || 0);
@@ -118,10 +123,10 @@ const DamageOptimize = (() => {
       screen: [forWeapon, forTalents].map(bs => bs.map(b => [b, statOf(b.to, target, base)]).filter(([, s]) => s)
         .map(([b, [to, times]]) => ({ ...op(b), over: b.over || 0, to, times }))), // キャラ画面の数値には、戦闘中に増える分は無い
       minimums, combat, gains, own, factors, extra, terms,
-      times: parts.multiplier,
+      times: parts.multiplier * final,
       level: target.kind === 's' ? DamageCore.levelFactor(level) : 0,
       factor: target.react ? specialFactor(target.react) : target.kind === 'r' ? target.factor * DamageCore.levelFactor(level) : target.factor || 0,
-      additive: (reaction?.additive?.[target.element] || 0) * DamageCore.levelFactor(level), amplify: reaction?.amplify?.[target.element] || 0,
+      additive: final * (reaction?.additive?.[target.element] || 0) * DamageCore.levelFactor(level), amplify: reaction?.amplify?.[target.element] || 0,
       own100: level + 100, enemy100: limit(input.enemyLevel, 1, 200) + 100,
       resistance: resistanceOf(target.element, 0),
     };

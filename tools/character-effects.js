@@ -15,7 +15,7 @@
  * gear-effects.js に加えて使える書き方:
  *   &s攻撃力アップ … その天賦（n s b）の、名前が合う倍率を天賦レベルごとに使う。&sラベル*2 で2倍、&sラベル#2 は同じ名前の2つ目、&sラベル/2 は「7%/1.31%」の2つ目
  *   {s/名前}対象=値 … 名前（正規表現）が合う攻撃だけに効く。前の s は天賦の種類（n s b）か攻撃の種類（na ca pa sk bu）。省ける
- *     この中で使える対象 … dmg、fatk、+（最後に足す実数）、rate（攻撃の倍率に足す。rate<em=60% は、元素熟知の倍率に60%を足す。「本来の○%」や反応のバフも掛かる）、cr、cd、x（本来の○%。x=50% は1.5倍）、ign（防御力を無視）
+ *     この中で使える対象 … dmg、fatk、+（最後に足す実数）、rate（攻撃の倍率に足す。rate<em=60% は、元素熟知の倍率に60%を足す。「本来の○%」や反応のバフも掛かる）、cr、cd、fx（固定値なども足した後の、ダメージ全体の倍率のアップ）、x（本来の○%。x=50% は1.5倍）、ign（防御力を無視）
  *   from の書き方   … em>200 は200を超えた分、em/100 は100ごと。batk は基礎攻撃力、ematk は元素熟知×攻撃力、healhp はHP上限×与える治療効果
  *   max=400%*batk   … 上限が基礎攻撃力の400%
  *   対象の追加      … fhp fdef（実数）、batk（基礎攻撃力。自分だけ）、conv（変化した元素）、ign（防御力を無視）、defdown（敵の防御力ダウン）、x.○、res.own、res.converted、res.all
@@ -57,7 +57,7 @@ const TALENTS = {
   durin: ['P1!|白焔の龍: 炎元素の反応を起こした後|1|res.pyro=20%@team res.converted=20%@team', 'P1!|黒蝕の龍|1|vaporize=40% melt=40%',
     'P1U|白焔の龍: 炎元素の反応を起こした後|1|res.pyro=35%@team res.converted=35%@team', 'P1U|黒蝕の龍|1|vaporize=70% melt=70%',
     'P2|原象精錬|1|{b/龍}x<atk/100=3%,max=75%'],
-  nefer: ['P1<2|偽りの帳|3|{s/幻の戯}x=8% bu=&bダメージアップ', 'P1<2|偽りの帳が3層|1|em=100', 'P3|||base.lb<em/1=0.0175%,max=14%@team'],
+  nefer: ['P1<2|偽りの帳|3|{s/幻の戯}fx=8% bu=&bダメージアップ', 'P1<2|偽りの帳が3層|1|em=100', 'P3|||base.lb<em/1=0.0175%,max=14%@team'],
   lauma: ['S|長押しで消費した草露（1滴/2滴/3滴）|0|{s/長押し2段}x=100%/200%', 'S|元素スキルが命中|1|res.dendro=&s元素耐性ダウン$@team res.hydro=&s元素耐性ダウン$@team', 'P1|月兆・初照|1:0|cr.bloom=15%@team cr.hyperbloom=15%@team cr.burgeon=15%@team', 'P1|月兆・満照|1|cr.lb=10%@team cd.lb=20%@team', 'P2|||sk<em/1=0.04%,max=32%',
     'P3|||base.lb<em/1=0.0175%,max=14%@team',
     'B|蒼の讃歌|1|+bloom<em=&b開花、超開花@team +hyperbloom<em=&b開花、超開花@team +burgeon<em=&b開花、超開花@team +lb<em=&b月開花反応ダメージ@team'],
@@ -223,7 +223,7 @@ const CONSTELLATIONS = {
     'C6|消費した「隙に浮かぶ光」が70を超えた分|30|up.lcr=1.6%'],
   durin: ['C1|輪廻啓発（漆黒の法則）|1|+bu<atk=150%', 'C1|輪廻啓発（純白の法則）|1|+all<atk=60%@others', 'C2|炎元素の反応を起こした後|1|pyro=50%@team conv=50%@team',
     'C4|||bu=40%', 'C6|||ign.bu=30% {b/漆黒|黒蝕}ign=40%', 'C6|純白の法則・白焔の龍が命中|1|defdown=30%@team'],
-  nefer: ['C1|||{s/「虚ろな影」|第6重}rate<em=60%', 'C2|偽りの帳|5|{s/幻の戯}x=8% bu=&bダメージアップ', 'C2|偽りの帳が5層|1|em=200', 'C4|「影の舞」状態|1|res.dendro=20%@team',
+  nefer: ['C1|||{s/「虚ろな影」|第6重}rate<em=60%', 'C2|偽りの帳|5|{s/幻の戯}fx=8% bu=&bダメージアップ', 'C2|偽りの帳が5層|1|em=200', 'C4|「影の舞」状態|1|res.dendro=20%@team',
     'C6|月兆・満照|1|up.lb=15%'],
   lauma: ['C2|蒼の讃歌|1|+bloom<em=500%@team +hyperbloom<em=500%@team +burgeon<em=500%@team +lb<em=400%@team', 'C2|月兆・満照|1|lb=40%@team', 'C6|月兆・満照|1|up.lb=25%@team'],
   flins: ['C2|雷元素攻撃が命中した後（月兆・満照）|1|res.electro=25%@team', 'C4||s|em<atk=10%,max=220', 'C6|||up.lc=35%', 'C6|月兆・満照|1|up.lc=10%@team'],
