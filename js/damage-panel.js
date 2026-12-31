@@ -126,7 +126,7 @@ const DamagePanel = (() => {
     add(data.bonus.to, valueOf(data.bonus.v));
     // 基礎元素熟知（ラウマなど）は、突破とは別に最初から持っている
     if (char.stats.specialStat === '元素熟知') add('em', parseFloat(char.stats.specialValue));
-    (data.panel || []).filter(p => (p.cons || 0) <= input.constellation).forEach(p => add(p.to, p.v));
+    (data.panel || []).filter(p => isUnlocked(p, input)).forEach(p => add(p.to, p.v));
     if (weapon) {
       if (weapon.sub) add(weapon.sub.to, ofWeapon(weapon.sub.v));
       (weapon.panel || []).filter(p => !p.only || p.only.some(x => char.id.startsWith(x)))

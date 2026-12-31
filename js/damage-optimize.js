@@ -24,7 +24,7 @@ const DamageOptimize = (() => {
   /** 選んだ攻撃と、そのダメージ */
   function targetOf(id, { hits, specials, reactions } = calculate(), shares = {}) {
     const [kind, name] = [id[0], id.slice(1)];
-    if ('hxg'.includes(kind)) return hits.filter(h => h.key === id).map(h => ({ kind: h.fixed ? 'f' : 'h', ...h }))[0]; // f は、能力値で変わらないダメージ
+    if ('hxgm'.includes(kind)) return hits.filter(h => h.key === id).map(h => ({ kind: h.fixed ? 'f' : 'h', ...h }))[0]; // f は、能力値で変わらないダメージ
     if (kind === 's') return specials.filter(s => s.label === name).map(s => ({ ...s, kind, share: shares[name] ?? s.share }))[0];
     return reactions.filter(r => r.id === name).map(r => ({ ...r, kind }))[0];
   }

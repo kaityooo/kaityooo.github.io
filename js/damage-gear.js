@@ -225,7 +225,7 @@ const DamageGear = (() => {
       bonus:      sum('dmg', 'dmg', kind, ...(kind === 'phys' ? [] : ['el']), ...(isOwn ? ['own'] : []), ...(isConverted ? ['conv'] : []), ...(category ? [category] : []), ...(category === 'na' && kind !== 'phys' ? ['na.el'] : [])),
       critRate:   sum('cr', `cr.${kind}`, `cr.${category}`),
       critDamage: sum('cd', `cd.${kind}`, `cd.${category}`),
-      flat:       sum('+', '+all', `+${category}`, `+${kind}`),
+      flat:       sum('+', ...(category ? ['+all', `+${category}`] : []), `+${kind}`), // +all は、通常攻撃、重撃、落下攻撃、元素スキル、元素爆発のすべて
       atk:        sum('fatk'),
       defIgnore:  sum('ign', 'ign', `ign.${category}`),
       defDown:    sum(null, 'defdown'),

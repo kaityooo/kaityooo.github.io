@@ -402,9 +402,14 @@ function buildEffects(id, char, hits, skipped, warn) {
     return {
       src, ...effect,
       ...(tag[0] === 'C' && { cons: Number(tag[1]) }), ...(until && { until: Number(until) }),
-      ...((upgrade || tag === 'PU') && { upgrade: upgrade !== '!' }),
+      ...((upgrade || tag === 'PU') && { upgrade: upgrade !== '!' }), ...ascOf(char, tag),
     };
   });
 }
+/** 固有天賦が解放される突破段階 { asc }。説明文の「突破段階「1」で解放」から読む */
+function ascOf(char, tag) {
+  const asc = tag[0] === 'P' && char.passiveTalents[tag[1] - 1]?.description.match(/突破段階「(\d)」で解放/)?.[1];
+  return asc ? { asc: Number(asc) } : {};
+}
 
-module.exports = { buildEffects, IDS: new Set([...Object.keys(TALENTS), ...Object.keys(CONSTELLATIONS)]) };
+module.exports = { buildEffects, ascOf, IDS: new Set([...Object.keys(TALENTS), ...Object.keys(CONSTELLATIONS)]) };

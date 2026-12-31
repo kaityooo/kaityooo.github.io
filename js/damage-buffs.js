@@ -30,7 +30,7 @@ const DamageBuffs = (() => {
     ] },
     { label: '月反応・星反応の特別なバフ', items: [['lunar', '月反応'], ['stellar', '星反応']]
       .flatMap(([id, name]) => [[`base.${id}`, `${name}の基礎ダメージ`], [`up.${id}`, `${name}ダメージの向上`]]) },
-    { label: '1ヒットに足す固定値', items: [['+all', 'すべての攻撃に足す値', true], ...KINDS.map(([key, name]) => [`+${key}`, `${name}に足す値`, true])] },
+    { label: '1ヒットに足す固定値', items: [['+all', '通常攻撃や元素スキルなどすべてに足す値', true], ...KINDS.map(([key, name]) => [`+${key}`, `${name}に足す値`, true])] },
     { label: '敵へのデバフ', items: [
       ...ELEMENT_ORDER.map(e => [`res.${kindOf(e)}`, `敵の${named(e)}耐性ダウン`]), ['res.all', '敵のすべての耐性ダウン'],
       ['defdown', '敵の防御力ダウン'], ['ign', '敵の防御力を無視'],
