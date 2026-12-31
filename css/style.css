@@ -1008,7 +1008,7 @@ button.pick-face { cursor: pointer; }
 .opt-more > summary, .opt-result summary { min-height: 44px; display: flex; align-items: center; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
 .opt-more > summary::after, .opt-result summary::after { content: '＋'; margin-left: auto; color: var(--text-secondary); }
 .opt-more[open] > summary::after, .opt-result details[open] > summary::after { content: '－'; }
-.opt-fixed { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.opt-fixed, .dmg-partners { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .opt-start { width: 100%; margin-top: 14px; }
 .opt-progress { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 0.86rem; color: var(--text-secondary); }
 .opt-progress progress { flex: 1; accent-color: var(--gold); }

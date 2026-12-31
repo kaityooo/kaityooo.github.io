@@ -22,10 +22,10 @@ const DamageOptimize = (() => {
 
   /* ── 計算の手順を作る ── */
   /** 選んだ攻撃と、そのダメージ */
-  function targetOf(id, { hits, specials, reactions } = calculate()) {
+  function targetOf(id, { hits, specials, reactions } = calculate(), shares = {}) {
     const [kind, name] = [id[0], id.slice(1)];
     if (kind === 'h' || kind === 'x') return hits.filter(h => h.key === id).map(h => ({ kind: 'h', ...h }))[0];
-    if (kind === 's') return specials.filter(s => s.label === name).map(s => ({ ...s, kind }))[0];
+    if (kind === 's') return specials.filter(s => s.label === name).map(s => ({ ...s, kind, share: shares[name] ?? s.share }))[0];
     return reactions.filter(r => r.id === name).map(r => ({ ...r, kind, raw: DamageCore.TRANSFORMATIVE.find(t => t.id === name).element }))[0];
   }
   /** 期待値が一番高い攻撃 */
@@ -54,8 +54,11 @@ const DamageOptimize = (() => {
     const isHit  = target.kind === 'h' && !target.react;
     const special = target.react || (target.kind === 's' && target.id);
     const wide   = { batk: base.atk, cost };
+    // もとの元素熟知などのうち、ほかの能力値から決まった分は数えない効果がある（js/damage-gear.js の total）
+    const derived = { em: 0, er: 0, cr: 0 };
+    const uncounted = b => (DamageGear.readsPlain(b) && !b.source ? derived[b.from.replace('x', '')] : 0);
     const op = b => ({
-      from: FROM[b.from], over: b.over || 0, rate: b.value / (b.per || 1), floor: b.floor || 0,
+      from: FROM[b.from], over: (b.over || 0) + (b.inScreen ? 0 : uncounted(b)), less: b.inScreen ? uncounted(b) : 0, rate: b.value / (b.per || 1), floor: b.floor || 0,
       max: b.max === undefined ? Infinity : b.max * (b.maxOf in wide ? wide[b.maxOf] : 1),
       maxOf: b.max === undefined || !b.maxOf || b.maxOf in wide ? -1 : FROM[b.maxOf],
     });
@@ -68,14 +71,20 @@ const DamageOptimize = (() => {
         isHit ? { type: target.type, label: target.label, category: categoryOf(target) } : {});
       const reaction = id => (buffs.add.react || 0) + (buffs.add[id] || 0);
       if (isHit) return { ...hit, resDown, reaction: reaction(input.reaction) };
-      if (special) return { ...DamageGear.forSpecial(buffs, [special, DamageCore.SPECIAL[special].group], { ...(target.react && target), element: target.element }), resDown };
+      if (special) {
+        const parts = DamageGear.forSpecial(buffs, [special, DamageCore.SPECIAL[special].group], { ...(target.react && target), element: target.element });
+        return { ...parts, flat: parts.flat + (target.share === 1 ? parts.once : 0), resDown };
+      }
       return { resDown, flat: buffs.add[`+${target.id}`] || 0, reaction: reaction(target.id), multiplier: 1 };
     };
     const only = (b, value) => (b.hit ? { add: {}, targeted: [{ hit: b.hit, to: b.to, value }] } : { add: { [b.to]: value }, targeted: [] });
 
     const combat = new Float64Array(STATS.length);
     const gains = [], own = [], factors = [], sums = { add: {}, targeted: [] };
-    list.filter(b => b.to !== 'batk').forEach(b => { // 基礎攻撃力の分は、能力値の計算に入っている
+    list.filter(b => b.to in derived && b.from && b.from !== 'batk' && isFixed(b)).forEach(b => { derived[b.to] += fixed(b); });
+    // 本人の変換で増える元素熟知なども数えないので、それを足す前に、数えない効果を計算する
+    const orderOf = b => (!DamageGear.isStat(b) || !DamageGear.readsPlain(b) ? 2 : ['em', 'er'].includes(b.to) ? 1 : 0);
+    [...list].sort((a, b) => orderOf(a) - orderOf(b)).filter(b => b.to !== 'batk').forEach(b => { // 基礎攻撃力の分は、能力値の計算に入っている
       if (DamageGear.isStat(b)) {
         const [to, times] = statOf(b.to, target, base);
         if (isFixed(b)) combat[to] += fixed(b) * times;
@@ -106,7 +115,7 @@ const DamageOptimize = (() => {
       start: Float64Array.from([raw.hp, raw.atk, raw.def, raw.em, raw.er / 100, raw.critRate / 100, raw.critDamage / 100, raw.bonus / 100, raw.physicalBonus / 100, raw.convertedBonus / 100]),
       bonusAt: isHit ? bonusAt(target.element) : FROM.bonus,
       screen: [forWeapon, forTalents].map(bs => bs.map(b => [b, statOf(b.to, target, base)]).filter(([, s]) => s)
-        .map(([b, [to, times]]) => ({ ...op(b), to, times }))),
+        .map(([b, [to, times]]) => ({ ...op(b), over: b.over || 0, to, times }))), // キャラ画面の数値には、戦闘中に増える分は無い
       minimums, combat, gains, own, factors, extra, terms,
       times: parts.multiplier,
       level: target.kind === 's' ? DamageCore.levelFactor(level) : 0,
@@ -137,13 +146,13 @@ const DamageOptimize = (() => {
   /** @returns {object[]} { id, reaction, weight }。reaction が無ければ、ページで選んだ反応のまま */
   const rowsOf = id => (id === ROTATION ? DamageRotation.rowsFor(current.char.id).map(({ key, reaction, count }) => ({ id: key, reaction, weight: count })) : [{ id, weight: 1 }]);
   /** 比べる攻撃を1つずつ run(攻撃, 重み) に渡す。反応の選び方ごとに計算し直す */
-  function eachTarget(wanted, run) {
+  function eachTarget(wanted, run, shares) {
     const rows = rowsOf(wanted);
     [...new Set(rows.map(r => r.reaction))].forEach(reaction => {
       const every = () => {
         const results = calculate();
         rows.filter(r => r.reaction === reaction).forEach(({ id, weight }) => {
-          const target = targetOf(id, results);
+          const target = targetOf(id, results, shares);
           const reacts = !reaction || (target?.kind === 'h' && !target.react && reactsWith(reaction, target.element));
           if (target && reacts) run(target, wanted === ROTATION ? weight * (target.times || 1) : 1);
         });
@@ -152,6 +161,9 @@ const DamageOptimize = (() => {
       else tryPage({ ...current, input: { ...current.input, reaction } }, every);
     });
   }
+
+  /** 何人かで起こす反応で、本人の分が合計に入る割合。聖遺物を外して計算すると変わるので、今の装備のときのものを使う */
+  const sharesOf = () => Object.fromEntries(calculate().specials.map(s => [s.label, s.share]));
 
   /** 今の current での、比べるダメージ */
   function scoreOf(want) {
@@ -163,7 +175,8 @@ const DamageOptimize = (() => {
   /** 今の current での、比べるダメージを出す手順。倍率や固定値だけが違う攻撃は、1つの手順にまとめる */
   function programsOf(want, minimums) {
     const merged = new Map();
-    eachTarget(want.target, (target, times) => {
+    eachTarget(want.target, (target, count) => {
+      const times = count * (want.target === ROTATION && target.share || 1); // 何人かで起こす反応は、本人の分が合計に入る割合だけを数える
       const p     = programOf(target, want.crit, minimums);
       const flat  = PARTS.indexOf('flat');
       const key   = JSON.stringify({ ...p, terms: 0, level: 0, extra: p.extra.map((v, i) => (i === flat ? 0 : v)) });
@@ -173,7 +186,7 @@ const DamageOptimize = (() => {
       same.flat  += p.extra[flat] * times;
       same.times += times;
       merged.set(key, same);
-    });
+    }, want.shares);
     return [...merged.values()].map(({ p, terms, level, flat, times }) => {
       if (times === 1) return p;
       const at = PARTS.indexOf('flat');
@@ -195,7 +208,8 @@ const DamageOptimize = (() => {
     const minimum = MINIMUMS.filter(({ key }) => want.minimums[key] > 0).map(({ key, percent }) => [FROM[key], want.minimums[key] / (percent ? 100 : 1)]);
     const worn    = usesEquip(input) ? input.equip : {};
     const none    = { four: '', two: [] };
-    const program = trial => attempt({ artSource: 'equip', equip: {} }, trial, () => programsOf(want, minimum));
+    const shares  = sharesOf();
+    const program = trial => attempt({ artSource: 'equip', equip: {} }, trial, () => programsOf({ ...want, shares }, minimum));
     const plain = program(none);
     if (!plain.length) return null;
     const pool  = ArtifactStore.all().filter(a => {
@@ -254,7 +268,7 @@ const DamageOptimize = (() => {
     const group = (label, items) => (items.length ? `<optgroup label="${label}">${items.map(([id, name]) => option(id, name, selected)).join('')}</optgroup>` : '');
     const rotation = DamageRotation.rowsFor(current.char.id).length;
     return (rotation ? group('ローテーション', [[ROTATION, `${current.char.name}のローテーションの合計`]]) : '') + [...Object.values(TYPE_NAMES), EXTRA_NAME].map(name => group(name, hits.filter(h => groupOf(h) === name).map(h => [h.key, h.label]))).join('')
-      + group('月反応・星反応のダメージ', specials.map(s => [`s${s.label}`, s.label])) + group('反応だけのダメージ', reactions.map(r => [`r${r.id}`, r.name]));
+      + group('月反応・星反応のダメージ（起こした人の合計）', specials.map(s => [`s${s.label}`, s.label])) + group('反応だけのダメージ', reactions.map(r => [`r${r.id}`, r.name]));
   }
 
   /**
@@ -393,5 +407,5 @@ const DamageOptimize = (() => {
     box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
-  return { FROM, targetOptions, show, stop, attempt, problemOf, programOf, programsOf, targetOf, strongest, valueOf, scoreOf, vectorOf, rank, ROTATION };
+  return { FROM, targetOptions, sharesOf, show, stop, attempt, problemOf, programOf, programsOf, targetOf, strongest, valueOf, scoreOf, vectorOf, rank, ROTATION };
 })();

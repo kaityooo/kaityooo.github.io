@@ -46,7 +46,7 @@ const DamageCore = (() => {
   ];
 
   /**
-   * 月反応と星反応。direct は天賦の倍率で与えるときの係数、rows は反応そのもののダメージ（1人分）、
+   * 月反応と星反応。direct は天賦の倍率で与えるときの係数、rows は反応そのもののダメージ（1人分。何人かで起こしたときの合計は sharedDamage）、
    * by は反応を起こせる元素、element は天賦で与えるダメージの元素（無ければキャラの元素）、replaces はこの反応に置き換わる反応
    */
   const SPECIAL = {
@@ -123,7 +123,24 @@ const DamageCore = (() => {
     return withCrit(normal, critRate, critDamage);
   }
 
-  return { REACTIONS, TRANSFORMATIVE, SPECIAL, polestar, hitDamage, reactionDamage, specialDamage, defenseFactor, resistanceFactor, levelFactor };
+  /** 何人かで起こした月反応と星反応で、ダメージの大きい順に足す割合 */
+  const SHARES = [1, 1 / 2, 1 / 12, 1 / 12];
+  /**
+   * 何人かで起こした月反応と星反応のダメージ。1人分ずつを、大きい順に SHARES の割合で足す。会心は、1人ずつ別に発生する
+   * @param {object[]} parts - 1人分のダメージ { normal, crit, rate: 会心率 }
+   */
+  function sharedDamage(parts) {
+    const sum = values => values.sort((a, b) => b - a).reduce((all, v, i) => all + v * SHARES[i], 0);
+    let average = 0;
+    for (let bits = 0; bits < 2 ** parts.length; bits++) { // だれが会心になるかの、すべての場合
+      const isCrit = i => Boolean(bits & (1 << i));
+      const chance = parts.reduce((all, { rate }, i) => all * (isCrit(i) ? rate : 1 - rate), 1);
+      if (chance) average += chance * sum(parts.map((p, i) => (isCrit(i) ? p.crit : p.normal)));
+    }
+    return { normal: sum(parts.map(p => p.normal)), crit: sum(parts.map(p => p.crit)), average };
+  }
+
+  return { REACTIONS, TRANSFORMATIVE, SPECIAL, SHARES, polestar, hitDamage, reactionDamage, specialDamage, sharedDamage, defenseFactor, resistanceFactor, levelFactor };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamageCore; // Node.js で計算を確かめるとき用

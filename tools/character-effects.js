@@ -19,8 +19,11 @@
  *   from の書き方   … em>200 は200を超えた分、em/100 は100ごと。batk は基礎攻撃力、ematk は元素熟知×攻撃力
  *   max=400%*batk   … 上限が基礎攻撃力の400%
  *   対象の追加      … fhp fdef（実数）、batk（基礎攻撃力。自分だけ）、conv（変化した元素）、ign（防御力を無視）、defdown（敵の防御力ダウン）、x.○、res.own、res.converted、res.all
- *     月反応と星反応 … base.○（基礎ダメージのアップ）、up.○（向上する）、+○、cr.○、cd.○（○は lunar lc lb lcr stellar sc ss）
- *   @team:cryo,-sword … チームのうち、その元素や武器種のキャラだけ（- はそれ以外）。moonsign は月兆キャラだけ
+ *     月反応と星反応 … base.○（基礎ダメージのアップ）、up.○（向上する）、fac.○（反応そのものの係数のアップ）、+○、+ss.once（風元素の星拡散反応1回に足す実数）、cr.○、cd.○（○は lunar lc lb lcr stellar sc ss）
+ *   @team:cryo,-sword … チームのうち、その元素や武器種のキャラだけ（- はそれ以外）。moonsign は月兆キャラだけ、
+ *     spread は、その効果を出すキャラが拡散した元素のキャラだけ
+ *
+ * 説明文の「春の華」のような言葉の意味は、データ（data/notes.json）にある。効果の数値がそちらだけに書かれていることがあるので、必ず読む。
  *
  * キャラ画面の数値に出る常時効果、追加攻撃、回復、元素エネルギー、攻撃速度、天賦レベルのアップは書かない。
  * ============================================================
@@ -32,13 +35,15 @@ const TALENTS = {
   danica: ['P1|雷の錨の近くにいる敵|1|res.electro=15%@team', 'P1|~輝映・星電導のとき、雷の錨の近くにいる敵|1|res.electro=15%@team res.cryo=30%@team',
     'P2|「護衛の侍女」状態|1|atk=20%', 'B<1|「護衛の侍女」状態|1|fatk<atk=&b攻撃力上昇率@team', 'B|「掃討の侍女」状態|1|{s/掃討の意思}dmg=&bダメージアップ',
     'P3|||base.sc<atk/100=0.7%,max=14%@team'],
-  anastasya: ['P1<4|勲功|1|cd=12%@team', 'B|元素爆発の間|1|stellar=&b星反応ダメージアップ@team', 'P3|||base.stellar<atk/100=0.7%,max=14%@team'],
+  anastasya: ['P1<1|勲功（通常/「栄光」で仲間を封印した後）|0|cd=12%/48%', 'P1<1|勲功（通常/「慈愛」で自身を封印した後）|0|cd=12%/16%@others',
+    'P2|||fac.ss=10%@team', 'B|元素爆発の間|1|stellar=&b星反応ダメージアップ@team', 'P3|||base.stellar<atk/100=0.7%,max=14%@team'],
   mitya: ['P1<1|変形ビーコンの獲得（安定状態）|3|em=30@team', 'P2|変形ビーコンを生成した後|4|cr=5%', 'P3|||base.sc<em/1=0.028%,max=14%@team'],
   vodyanitsa: ['S|元素スキルが命中|1|res.hydro=&s耐性ダウン$@team res.cryo=&s耐性ダウン$@team', 'P1|流星の嵐を生成・起爆した後|1|res.anemo=35%@team',
+    'P2|メロディ・コーラス（流星の嵐が無い/ある）|0|+hydro<hp40/1000=140/0,max=3500@team +cryo<hp40/1000=140/0,max=3500@team +ss<hp40/1000=0/260,max=6500@team',
     'B|「悠久の歌」効果|1|{b/スキル}+<hp=&b悠久の歌のダメージアップ'],
   vesna: ['P1|粛正|6|{/霊剣}x=10%', 'P2<4|輝映・星拡散のとき、氷・風元素のキャラの数|4:2|atk=6%', 'P2<4|輝映・星拡散のとき、ほかの元素のキャラの数|3:0|em=25',
     'P3|||base.ss<atk/100=0.7%,max=14%@team'],
-  odette: ['P2|||x.stellar<atk>1000/100=1.5%,max=30%', 'B|雪鳥の夢|1|stellar=&b星反応ダメージアップ', 'P3|||base.stellar<atk/100=0.7%,max=14%@team'],
+  odette: ['P1<1|春の華|4|stellar=15%@team', 'P2|||x.stellar<atk>1000/100=1.5%,max=30%', 'B|雪鳥の夢|1|stellar=&b星反応ダメージアップ', 'P3|||base.stellar<atk/100=0.7%,max=14%@team'],
   sandrone: ['P1|改良戦術|10|{b/エネルギー光線.*星}x=10%', 'P2||s|em<atk/100=8,max=160',
     'P3|||base.stellar<atk/100=0.7%,max=14%@team'],
   lohen: ['S<1|消費した闘争心|10*10|{s/魂を穿つ痛み}dmg=4% {b/スキル}dmg=4%', 'P2|仲間が氷元素関連反応を起こした後|1|atk=15%@team', 'PU|闘争心が上限の50%以上|1|na=40% ca=40%'],
@@ -140,7 +145,7 @@ const TALENTS = {
   jahoda: ['P1|~炎元素の仲間が最も多い|1|{b/家庭用}x=30%', 'P2|HPが70%を超えているキャラを治療した後|1|em=100@team'],
   aino: ['P2|||{b/.}+<em=50%'],
   dahlia: [],
-  ifa: ['P2|仲間が夜魂バーストを起こした後|1|em=80'],
+  ifa: ['P1<2|救命の理念|15:8*10|swirl=15%@team electrocharged=15%@team lc=2%@team ss=2.4%@team', 'P2|仲間が夜魂バーストを起こした後|1|em=80'],
   iansan: ['B|運動量メーター（夜魂値42以上）|1|fatk<atk=&b夜魂値が高い時,max=&b最大攻撃力アップ@team', 'P1|プロパーフォーム|1|atk=20%'],
   lanyan: ['P2|||{s/.}+<em=309% {b/.}+<em=774%'],
   ororon: [],
@@ -182,7 +187,7 @@ const TALENTS = {
   bennett: ['B|素晴らしい旅のエリア内|1|fatk<batk=&b攻撃力上昇率@team'],
   noelle: ['B|大掃除|1|fatk<def=&b攻撃力アップ'],
   chongyun: ['P2|霊刃·重華積霜が消えた時の霊刃が命中|1|res.cryo=10%@team'],
-  sucrose: ['P1|拡散・星拡散反応の後|1|em=50@others', 'P2|元素スキル・元素爆発が命中した後|1|em<em=20%@others', 'PU|小型風霊の後|1|dmg=5.71428%@team', 'PU|大型風霊の後（魔導キャラクター）|1|dmg=7.14285%@team'],
+  sucrose: ['P1|拡散・星拡散反応の後（拡散した元素のキャラ）|1|em=50@others:spread', 'P2|元素スキル・元素爆発が命中した後|1|em<em=20%@others', 'PU|小型風霊の後|1|dmg=5.71428%@team', 'PU|大型風霊の後（魔導キャラクター）|1|dmg=7.14285%@team'],
 };
 
 /* ── 命ノ星座 ── */
@@ -191,16 +196,17 @@ const CONSTELLATIONS = {
     'C2|祝歌（通常/「掃討の侍女」）|0|+sc<atk=80%/500%', 'C2|祝歌|1|+sc<atk=80%@others',
     'C6|雷の錨が存在|1|up.sc=15%@team', 'C6|「護衛の侍女」状態|1|sc<atk/1000=10%,max=40%@team',
     'C6|「掃討の侍女」状態|1|{s/掃討の意思}cr<atk/500=2.5%,max=10% {s/掃討の意思}cd<atk/500=25%,max=100%'],
-  anastasya: ['C1<4|勲功|1|atk=15%@team:cryo em=60@team:-cryo', 'C4|勲功|1|cd=15.6%@team atk=19.5%@team:cryo em=78@team:-cryo',
+  anastasya: ['C1<4|勲功（通常/「栄光」で仲間を封印した後）|0|cd=12%/48% atk=15%/60%', 'C1<4|勲功（通常/「慈愛」で自身を封印した後）|0|cd=12%/24%@others atk=15%/30%@others:cryo em=60/120@others:-cryo',
+    'C4|勲功（通常/「栄光」で仲間を封印した後）|0|cd=15.6%/62.4% atk=19.5%/78%', 'C4|勲功（通常/「慈愛」で自身を封印した後）|0|cd=15.6%/31.2%@others atk=19.5%/39%@others:cryo em=78/156@others:-cryo',
     'C2|「慈愛」|1|cd.stellar=50%@team', 'C2|「栄光」|1|{na}x=30% {s/^\\d段}x=30% {b/明けゆく極夜|殲滅}x=30%', 'C2|元素スキルの後|1|up.stellar=5%@team',
     'C6|「慈愛」（元素スキルの後）|1|up.stellar=10%@team', 'C6|「栄光」（元素スキルの後）|1|up.stellar=20%'],
   mitya: ['C1|変形ビーコンの獲得（安定状態）|5|em=30@team', 'C1|検知コアが存在|1|cd=40%@team', 'C2|検知コアが存在|1|res.cryo=20%@team res.electro=20%@team',
     'C2|検知コア（安定状態/オーバーロード）|0|em=123/234@team', 'C6|検知コアが安定状態|1|{s/安定状態コア}x=15%', 'C6|||up.sc=20%@team'],
-  vodyanitsa: ['C1|「悠久の歌」で治療した後|1|fatk<hp=0.8%@team', 'C2|黒と白のデュエット|1|cd.hydro=50%@team cd.cryo=50%@team',
-    'C2|黒と白のデュエット（流星の嵐）|1|cd.ss=60%@team', 'C4|「悠久の歌」で治療した後|3|hp=20%', 'C6|「悠久の歌」効果|1|up.ss=25%@team hydro=60%@team cryo=60%@team'],
+  vodyanitsa: ['C1|「悠久の歌」で治療した後|1|fatk<hp=0.8%@team',
+    'C2|黒と白のデュエット（流星の嵐が無い/ある）|0|cd.hydro=50%/0%@team cd.cryo=50%/0%@team cd.ss=0%/60%@team', 'C4|「悠久の歌」で治療した後|3|hp=20%', 'C6|「悠久の歌」効果|1|up.ss=25%@team hydro=60%@team cryo=60%@team'],
   vesna: ['C1|風巡りの臨戦モード|1|ss=20%', 'C2|「粛正」が最大|1|atk=40%', 'C4|輝映・星拡散のとき、氷・風元素のキャラの数|4:2|atk=18%',
     'C4|輝映・星拡散のとき、ほかの元素のキャラの数|3:0|em=75', 'C6|||up.ss=20%'],
-  odette: ['C2|春の華|10:4|atk=7%@team', 'C2|~輝映・星電導のとき、独舞者のシルエットの近くにいる敵|1|res.cryo=20%@team res.electro=20%@team',
+  odette: ['C1|春の華|6|stellar=15%@team', 'C2|春の華|6|atk=7%@team', 'C2|~輝映・星電導のとき、独舞者のシルエットの近くにいる敵|1|res.cryo=20%@team res.electro=20%@team',
     'C2|~輝映・星拡散のとき、独舞者のシルエットの近くにいる敵|1|res.cryo=20%@team res.anemo=20%@team', 'C4|雪鳥の夢|1|stellar=&b星反応ダメージアップ*0.5@others',
     'C6|春の華がある|1|up.stellar=25%@team up.stellar=20%'],
   sandrone: ['C1|演算モード中|1|stellar=30%@team', 'C2|冷却ビームを発射した回数|0|{n/冷却ビーム.*星}cd=60%/80%/100%', 'C6|||up.stellar=20%'],
@@ -226,7 +232,7 @@ const CONSTELLATIONS = {
   escoffier: ['C1|4人とも水・氷元素（元素スキル・元素爆発の後）|1|cd.cryo=60%@team', 'C2|冷製料理|1|+cryo<atk=240%@others'],
   varesa: ['C1|レインボークラッシュ|1|{/[低高]空落下攻撃}+<atk=180%', 'C4|勇往邁進|1|{/[低高]空落下攻撃}+<atk=500%,max=20000', 'C4|||{b/猛烈パッション状態の飛び蹴り|マキシマムドライブ}dmg=100%',
     'C6|||cr.pa=10% cd.pa=100% {b/飛び蹴り}cr=10% {b/飛び蹴り}cd=100%'],
-  yumemizukimizuki: ['C1|二十三夜待ち|1|+swirl<em=1100%@team +ss<em=550%@team', 'C2|夢浮かみ状態|1|pyro<em/1=0.04%@others hydro<em/1=0.04%@others cryo<em/1=0.04%@others electro<em/1=0.04%@others',
+  yumemizukimizuki: ['C1|二十三夜待ち|1|+swirl<em=1100%@team +ss.once<em=550%@team', 'C2|夢浮かみ状態|1|pyro<em/1=0.04%@others hydro<em/1=0.04%@others cryo<em/1=0.04%@others electro<em/1=0.04%@others',
     'C2U|夢浮かみ状態|1|res.pyro=20%@team res.hydro=20%@team res.cryo=20%@team res.electro=20%@team res.anemo=20%@team', 'C6|夢浮かみ状態|1|cr.ss=10%@team cd.ss=20%@team',
     'C6U|||cr<em>500/1=0.04%,max=20% cd<em>500/1=0.16%,max=80%'],
   mavuika: ['C1|戦意を獲得した後|1|atk=40%', 'C2|夜魂の加護状態|1|batk=200', 'C2<6|焚曜の輪|1|defdown=20%@team', 'C6|焚曜の輪（灼影を含む）|1|defdown=20%@team',
@@ -298,7 +304,7 @@ const CONSTELLATIONS = {
   jahoda: ['C6|お宝ボトルが満タンになった後（月兆・満照）|1|cr=5%@team cd=40%@team'],
   aino: ['C1|元素スキル・元素爆発の後|1|em=80@team', 'C6|元素爆発の後（月兆・初照/月兆・満照）|0|electrocharged=15%/35%@team bloom=15%/35%@team lc=15%/35%@team lb=15%/35%@team lcr=15%/35%@team'],
   dahlia: [],
-  ifa: ['C4|元素爆発の後|1|em=100'],
+  ifa: ['C2|救命の理念|20:16*10|swirl=15%@team electrocharged=15%@team lc=2%@team ss=2.4%@team', 'C4|元素爆発の後|1|em=100'],
   iansan: ['C2|プロパーフォーム（イアンサが待機中）|1|atk=30%@others', 'C6|~火事場の馬鹿力|1|dmg=25%@team'],
   lanyan: ['C4|元素爆発の後|1|em=60@team'],
   ororon: ['C1|「夜冥」が付いている敵|1|{/顕象超感覚}dmg=50%', 'C2|霊式超感覚（命中した数）|0|electro=8%/16%/24%/32%', 'C6|顕象超感覚の後|3|atk=10%@team'],

@@ -508,6 +508,7 @@ function updateGear() {
   const hits  = activeHits(current).map(hit => ({ ...hit, category: categoryOf(hit) }));
   const mates = mateGears(current.mates, current, own);
   findSpecials([...own, ...mates]);
+  fillPartners(current);
   const star = polestarOf();
   const all  = [...own, ...mates, teamGear(current, star !== null && star >= 0 && DamageCore.polestar(star))];
   current.isUseful = usefulCheck(own, hits);
@@ -525,7 +526,7 @@ function findSpecials(gears) {
   // 4人そろっていれば、反応に要る元素がチームにあるかも見る
   const enabled  = Object.entries(DamageCore.SPECIAL).filter(([id, { group, by }]) => (bases.has(id) || bases.has(group))
     && by.includes(char.element) && (elements.length < FULL_TEAM || by.every(e => elements.includes(e)))).map(([id]) => id);
-  const rows     = enabled.flatMap(id => DamageCore.SPECIAL[id].rows.filter(r => !r.by || r.by === char.element).map(r => ({ id, ...r })));
+  const rows     = enabled.flatMap(id => DamageCore.SPECIAL[id].rows.filter(r => !r.by || elements.includes(r.by)).map(r => ({ id, ...r })));
   const kinds    = [...activeHits(current).map(h => h.react).filter(Boolean), ...rows.map(r => r.id)];
   Object.assign(current, { enabled, specialRows: rows, specialKinds: new Set(kinds.flatMap(id => [id, DamageCore.SPECIAL[id].group])) });
 }
@@ -920,6 +921,13 @@ function onInput(e) {
     renderResults(el);
     return;
   }
+  if (el.dataset.partner) { // 月反応と星反応に、この仲間も加わるか
+    saveMate(current.mates.find(m => m.index === Number(el.dataset.partner)), { apart: !el.checked });
+    renderInputs();
+    renderResults(el);
+    $('dmgResult').querySelector(`[data-partner="${el.dataset.partner}"]`)?.focus();
+    return;
+  }
   const mate = mateOf(el);
   if (el.dataset.typed) { // 仲間の戦闘中の能力値。空なら自動の計算に戻す
     saveMate(mate, { typed: { ...mate.input.typed, [el.dataset.typed]: el.value === '' ? null : Math.max(0, Number(el.value) || 0) } });
@@ -1019,12 +1027,27 @@ function calculate() {
   const reactionBonus = id => (buffs.add.react || 0) + (buffs.add[id] || 0);
 
   const star = polestarOf();
-  /** 月反応と星反応のダメージ。base は「能力値×倍率」の合計か、反応のレベルごとの係数 */
-  const special = (id, element, baseOf, factor, hit = {}) => {
-    const buff = DamageGear.forSpecial(buffs, [id, DamageCore.SPECIAL[id].group], { ...hit, element });
-    return DamageCore.specialDamage(baseOf({ ...stats, atk: stats.atk + buff.atk }), factor, {
-      em: stats.em, critRate: stats.critRate + buff.critRate, critDamage: stats.critDamage + buff.critDamage,
-    }, buff, resistanceOf(element, buffsFor(undefined, element).resDown));
+  /** 月反応と星反応のダメージ。base は「能力値×倍率」の合計か、反応のレベルごとの係数。who は、反応を起こした人の能力値とバフ */
+  const special = (id, element, baseOf, factor, hit = {}, who = { stats, buffs }) => {
+    const buff = DamageGear.forSpecial(who.buffs, [id, DamageCore.SPECIAL[id].group], { ...hit, element });
+    const rate = who.stats.critRate + buff.critRate;
+    return {
+      ...DamageCore.specialDamage(baseOf({ ...who.stats, atk: who.stats.atk + buff.atk }), factor, {
+        em: who.stats.em, critRate: rate, critDamage: who.stats.critDamage + buff.critDamage,
+      }, hit.once ? { ...buff, flat: buff.flat + buff.once } : buff, resistanceOf(element, buffsFor(undefined, element).resDown)),
+      rate: limit(rate, 0, 1),
+    };
+  };
+  /** 反応そのもののダメージ。いっしょに起こす仲間の分も合わせる */
+  const shared = ({ id, name, factor, element }) => {
+    const people = [{ char, stats, buffs, level: typed.level }, ...current.partners.filter(p => canJoin(p.mate, id)).map(p => ({ ...p, char: p.mate.char }))];
+    const partOf = (who, hit) => ({ who, char: who.char, ...special(id, element, () => DamageCore.levelFactor(who.level), factor, hit, who) });
+    const parts  = people.map(who => partOf(who)).sort((a, b) => b.normal - a.normal);
+    parts[0]     = partOf(parts[0].who, { once: true }); // 1回の反応に1度だけ足す値は、いちばん大きい人の分に入れる
+    return {
+      id, factor, label: name, element, damage: DamageCore.sharedDamage(parts),
+      parts: parts.map(({ who, ...part }) => part), share: DamageCore.SHARES[parts.findIndex(p => p.char === char)],
+    };
   };
 
   const hits = activeHits(current).map(hit => {
@@ -1065,9 +1088,7 @@ function calculate() {
         damage: DamageCore.reactionDamage(r, stats, { resistance, reactionBonus: reactionBonus(r.id), flat: buffs.add[`+${r.id}`] }),
       };
     });
-  const specials = current.specialRows.map(({ id, name, factor, element }) => ({
-    id, factor, label: name, element, damage: special(id, element, () => DamageCore.levelFactor(typed.level), factor),
-  }));
+  const specials = current.specialRows.map(shared);
   return { hits, reactions, specials, typed, stats };
 }
 
@@ -1091,6 +1112,24 @@ const resultTable = (title, rows) => `
     <thead><tr><th>${title}</th><th>会心なし</th><th>会心</th><th>期待値</th></tr></thead>
     <tbody>${rows.map(resultRow).join('')}</tbody>
   </table>`;
+
+/** 月反応と星反応を起こす人と、1人ずつのダメージ */
+function partnersHTML(specials) {
+  const { char, joinable } = current;
+  if (!joinable.length) return `<p class="dmg-hint">${char.name}が1人で反応を起こしたときのダメージです。「編成」で仲間を選ぶと、いっしょに起こしたときの合計になります。</p>`;
+  return `
+    <p class="dmg-hint">選んだ人がいっしょに反応を起こしたときの、画面に出る合計のダメージです。</p>
+    <div class="dmg-partners">${joinable.map(({ index, char: { name }, input }) => `
+      <label class="dmg-check"><input type="checkbox" data-partner="${index}"${input.apart ? '' : ' checked'}> ${name}も反応を起こす</label>`).join('')}</div>
+    <details class="team-received" ${foldAttr('partners')}>
+      <summary>1人ずつのダメージを見る</summary>
+      ${specials.map(({ label, parts }) => `
+        <h3 class="dmg-effects__title">${label}</h3>
+        <ul>${parts.map(({ char: { name }, normal, crit, average }) => `
+          <li>${name}<span>期待値 ${number(average)}（会心なし ${number(normal)}、会心 ${number(crit)}）</span></li>`).join('')}</ul>`).join('')}
+      <p class="dmg-hint">いちばん大きい人の全部に、2番目の2分の1、3番目と4番目の12分の1ずつを足します。会心は1人ずつ別に発生します。</p>
+    </details>`;
+}
 
 /** el は、操作した欄 */
 function renderResults(el) {
@@ -1123,7 +1162,7 @@ function renderResults(el) {
       <section class="dmg-panel">
         <h2 class="section-title">月反応・星反応のダメージ</h2>
         ${resultTable('反応', specials)}
-        <p class="dmg-hint">${char.name}1人分のダメージです。何人かで反応を起こすと、いちばん大きい人の全部、2番目の2分の1、3番目と4番目の12分の1ずつを合わせたダメージになります。</p>
+        ${partnersHTML(specials)}
       </section>` : ''}
     ${reactions.length ? `
       <section class="dmg-panel">

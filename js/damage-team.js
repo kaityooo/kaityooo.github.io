@@ -4,7 +4,7 @@
  * 仲間3人の装備や天賦のうち、チームやほかのキャラに効くもの（who が team か others の効果）と、
  * 元素共鳴、月兆・満照、極星フィールドの効果を集める。計算は js/damage-gear.js。
  * 仲間のレベルや装備は、そのキャラ自身のページの入力（gw_damage_{id}）と同じもの。変えるときは、そのキャラに切り替える（viewMember）。
- * 仲間としての設定（gw_damage_mate_{id}）には、効果のオンオフ、拡散の元素、自分で入力した能力値だけを保存する。
+ * 仲間としての設定（gw_damage_mate_{id}）には、効果のオンオフ、拡散の元素、自分で入力した能力値、反応に加わるかだけを保存する。
  * 仲間の能力値は、本人の効果と、チームのほかの人からもらう効果を足した、戦闘中の数値を計算する（fillSources）。
  * ============================================================
  */
@@ -13,6 +13,7 @@ const FULL_TEAM  = 4;
 const MATE_STATS = [
   { key: 'hp', label: 'HP上限' }, { key: 'atk', label: '攻撃力' }, { key: 'def', label: '防御力' }, { key: 'em', label: '元素熟知' },
   { key: 'critRate', label: '会心率', percent: true }, { key: 'er', label: '元素チャージ効率', percent: true },
+  { key: 'critDamage', label: '会心ダメージ', percent: true },
 ];
 /** 月兆・満照のとき、月兆キャラ以外が元素スキルか元素爆発を使うと、チームの月反応ダメージが上がる量 */
 const MOONLIGHT = {
@@ -67,7 +68,7 @@ async function loadMates(ids, mainId, read) {
 }
 
 /** 仲間としての設定の名前。ほかは、本人のページの入力 */
-const MATE_KEYS = ['effects', 'spread', 'typed'];
+const MATE_KEYS = ['effects', 'spread', 'typed', 'apart']; // apart は、月反応と星反応に加わらない印
 /** 仲間としての設定を変える */
 function saveMate(mate, values) {
   Object.assign(mate.input, values);
@@ -133,7 +134,7 @@ function mateGears(mates, page, ownGears) {
 }
 
 /* ── 仲間の戦闘中の能力値 ── */
-const STAT_KEYS = { hp: ['hp', 'fhp'], atk: ['atk', 'fatk', 'batk'], def: ['def', 'fdef'], em: ['em'], critRate: ['cr'], er: ['er'] };
+const STAT_KEYS = { hp: ['hp', 'fhp'], atk: ['atk', 'fatk', 'batk'], def: ['def', 'fdef'], em: ['em'], critRate: ['cr'], critDamage: ['cd'], er: ['er'] };
 /** 能力値の表の数値を、計算に使う単位（割合は 0.466 のような数）にする */
 const plainStats = sheet => ({
   hp: sheet.hp, atk: sheet.atk, def: sheet.def, em: Math.max(0, sheet.em), er: sheet.er / 100, critRate: sheet.critRate / 100, critDamage: sheet.critDamage / 100,
@@ -152,6 +153,25 @@ function sheetAfter({ char, input, sheet }, stats, add) {
 }
 
 /**
+ * チームの1人（m）が、本人とほかの人と元素共鳴などから受ける効果。all は表示中のキャラと仲間、shared はチーム全体の効果を作る関数（受ける人が自動の計算かで、最初の段階が変わる）
+ * @returns {object[]} DamageGear.resolve に渡せる効果。ほかの人の効果には giver（その人）が付く
+ */
+function gather(m, all, page, isUseful, shared) {
+  const others = all.filter(x => x !== m);
+  const seen   = { char: m.char, data: m.data, input: m.input, mates: others, buffs: [], teamInput: page.input };
+  others.forEach(x => { x.converted = spreadOf(x, m.char); });
+  return withPage(seen, () => {
+    const gears = [...m.gears, ...others.flatMap(x => x.gears.map(gear => ({ ...gear, mate: x }))), shared()];
+    return DamageGear.effectsOf(gears, m.char, [], isUseful, e => !e.label || countOf(withTeamCount(e, seen)) > 0)
+      .map(e => withTeamCount(e, seen)).map(e => ({ ...e, rank: rankOf(e), count: e.label && countOf(e), levels: (e.mate || m).levels, giver: e.mate }));
+  });
+}
+/** 自分で足したバフのうち、この人に効くもの */
+const manualRows = (m, page) => DamageBuffs.activeOf({
+  buffs: [...(page.buffs || []).filter(r => r.team || m.index < 0), ...(m.index < 0 ? [] : m.input.buffs || [])],
+});
+
+/**
  * 仲間それぞれの source（戦闘中の能力値）と、4人全員の after（表に出す、バフを受け取った後のステータス）を計算する。
  * 本人の装備や天賦、ほかの仲間や表示中のキャラ、元素共鳴、自分で足したバフのうち、能力値を上げるものを足す。
  * ゲームと同じように、ほかの能力値から決まる元素熟知、元素チャージ効率、会心率は、能力値や元素ダメージを上げる別の効果のもとには数えない。
@@ -163,19 +183,11 @@ function fillSources(page, mates, ownGears) {
     levels: { normal: levelOf('normal'), skill: levelOf('skill'), burst: levelOf('burst') },
   };
   const all      = [main, ...mates];
-  const teamRows = DamageBuffs.activeOf({ buffs: (page.buffs || []).filter(r => r.team) });
-  const ownRows  = DamageBuffs.activeOf({ buffs: (page.buffs || []).filter(r => !r.team) });
+  page.members   = all;
   all.forEach(m => { m.source = { batk: baseOf(m).atk }; });
   all.forEach(m => {
-    const others = all.filter(x => x !== m);
-    const seen   = { char: m.char, data: m.data, input: m.input, mates: others, buffs: [], teamInput: page.input };
-    others.forEach(x => { x.converted = spreadOf(x, m.char); });
-    withPage(seen, () => {
-      const gears = [...m.gears, ...others.flatMap(x => x.gears.map(gear => ({ ...gear, mate: x }))), { id: 'team', effects: resonances(all) }];
-      m.boosts = DamageGear.effectsOf(gears, m.char, [], isSheetBuff, e => !e.label || countOf(withTeamCount(e, seen)) > 0)
-        .map(e => withTeamCount(e, seen)).map(e => ({ ...e, rank: rankOf(e), count: e.label && countOf(e), levels: (e.mate || m).levels, giver: e.mate }));
-    });
-    m.rows = [...teamRows, ...(m === main ? ownRows : DamageBuffs.activeOf({ buffs: m.input.buffs || [] }))].filter(isSheetBuff);
+    m.boosts = gather(m, all, page, isSheetBuff, () => ({ id: 'team', effects: resonances(all) }));
+    m.rows   = manualRows(m, page).filter(isSheetBuff);
   });
   mates.forEach(mate => { mate.converted = spreadOf(mate, page.char); });
   const typed = m => Object.fromEntries(MATE_STATS.filter(({ key }) => Number.isFinite(m.input.typed?.[key])).map(({ key, percent }) => [key, m.input.typed[key] / (percent ? 100 : 1)]));
@@ -202,6 +214,29 @@ function fillSources(page, mates, ownGears) {
   });
   page.after = main.after;
   page.team  = all;
+}
+
+/** 月反応と星反応（反応そのもの）を、表示中のキャラといっしょに起こせる仲間か。風元素のキャラも、拡散で元素を付ければ加わる */
+const canJoin = ({ char }, id) => DamageCore.SPECIAL[id].by.includes(char.element) || char.element === 'anemo';
+/**
+ * 月反応と星反応をいっしょに起こす仲間（partners）と、その仲間の1人分のダメージに効くバフを集める。updateGear から使う
+ * joinable は、画面で「反応に加わる」を選べる仲間
+ */
+function fillPartners(page) {
+  const { mates, members } = page;
+  const ids = [...new Set(page.specialRows.map(r => r.id))];
+  page.joinable = ids.length ? mates.filter(m => ids.some(id => canJoin(m, id))) : [];
+  const keys     = new Set(['react', ...ids.flatMap(id => [id, DamageCore.SPECIAL[id].group])]);
+  const isUseful = b => isSheetBuff(b) || (!b.hit && (/^c[rd]\./.test(b.to) || keys.has(DamageGear.partsOf(b.to).at(-1))));
+  page.partners = page.joinable.filter(m => !m.input.apart).map(mate => {
+    const others  = members.filter(x => x !== mate);
+    const effects = gather(mate, members, page, isUseful, () => teamGear({ char: mate.char, data: mate.data, sheet: mate.source, mates: others }));
+    mate.reacts   = effects;
+    const list    = DamageGear.resolve(effects.map(e => ({ ...e, source: (e.giver || mate).source })), mate.levels, 0);
+    const { add } = DamageGear.total([...list, ...manualRows(mate, page).filter(isUseful)], mate.source, baseOf(mate));
+    return { mate, buffs: { add, targeted: [] }, stats: mate.source, level: limit(mate.sheet.level, 1, 100) };
+  });
+  mates.forEach(mate => { mate.converted = spreadOf(mate, page.char); });
 }
 
 const teamEffect = ({ buffs, ...effect }) => ({ max: 1, first: effect.shown && !isAuto() ? 0 : 1, ...effect, buffs: buffs.map(([to, v]) => ({ to, v: [v] })) });
@@ -262,6 +297,10 @@ function withTeamCount(effect, { char, data, mates }) {
   const { label = '', max, mate } = effect;
   const shown = effect.shown && (mate || !isAuto());
   if (shown || effect.gear === 'team') return effect;
+  if (label.includes('流星の嵐が無い/ある')) { // 流星の嵐は、星拡散を起こせるチームだけで発生する
+    const elements = [char, ...mates.map(m => m.char)].map(c => c.element);
+    return { ...effect, first: elements.includes('anemo') && elements.includes('cryo') ? 2 : 1 };
+  }
   if (effect.shown) {
     const level = shownCount(label, max, char, mates.map(m => m.char));
     return level === null ? { ...effect, first: max } : { ...effect, byTeam: true, first: Math.min(max, level) };
@@ -294,6 +333,7 @@ const optionHTML = (value, name, selected) => `<option value="${value}"${selecte
 function mateStats(mate) {
   const used = new Set(current.effects.filter(e => e.mate === mate).flatMap(e => e.buffs.map(DamageGear.sourceStat)));
   if (used.has('cr')) used.add('critRate');
+  if (current.partners.some(p => p.mate === mate)) ['em', 'critRate', 'critDamage'].forEach(key => used.add(key));
   if (current.effects.some(e => e.src === '月兆・満照') && !mate.data.moonsign) used.add(MOONLIGHT[mate.char.element][0]);
   return MATE_STATS.filter(({ key }) => used.has(key));
 }
@@ -308,8 +348,11 @@ function boostsOf(mate) {
   return mate.boosts.filter(e => e.buffs.some(b => targets.has(b.to)));
 }
 /** 本人だけに効く、オンとオフを選ぶ効果。仲間に効く効果と同じ条件のものは、そちらの欄で選ぶ */
-const selfRows = mate => boostsOf(mate).filter(e => !e.giver && e.gear !== 'team' && e.label && !current.effects.some(x => x.mate === mate && x.key === e.key))
-  .map(e => ({ ...e, mate }));
+function selfRows(mate) {
+  const reacts = current.partners.some(p => p.mate === mate) ? mate.reacts.filter(e => e.buffs.some(b => !isSheetBuff(b))) : []; // 月反応と星反応のダメージを上げるもの
+  return [...reacts, ...boostsOf(mate).filter(e => !reacts.some(x => x.key === e.key))]
+    .filter(e => !e.giver && e.gear !== 'team' && e.label && !current.effects.some(x => x.mate === mate && x.key === e.key)).map(e => ({ ...e, mate }));
+}
 
 const statText = (value, percent) => (percent ? `${(value * 100).toFixed(1)}` : number(value));
 /** チームのほかの人や元素共鳴から受け取っているバフ。[どこから, 何が上がるか] の一覧 */
@@ -398,7 +441,7 @@ function mateHTML(mate) {
       ${hintsHTML([!effects.length && `${current.char.name}のダメージに足す効果はありません。`])}
       ${spreads ? `<div class="dmg-fields">${mateSelect(mate, 'spread', '元素変化・拡散の元素', CONVERTIBLE.map(e => optionHTML(e, ELEMENT_NAMES[e], e === mate.converted)).join(''))}</div>` : ''}
       ${own.length ? `
-        <h3 class="dmg-effects__title">${char.name}の能力値を上げる効果</h3>
+        <h3 class="dmg-effects__title">${char.name}の能力値${current.partners.some(p => p.mate === mate) ? 'や反応のダメージ' : ''}を上げる効果</h3>
         <ul class="dmg-effects">${own.map(effectRow).join('')}</ul>` : ''}
       ${stats.length ? `
         <details class="dmg-mate__typed" data-typing="${index}" ${foldAttr(`typed:${char.id}`, current.folds.has(`typed:${char.id}`) || stats.some(({ key }) => Number.isFinite(mate.input.typed[key])))}>
