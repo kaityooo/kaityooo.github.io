@@ -15,6 +15,8 @@ const MATE_STATS = [
   { key: 'critRate', label: '会心率', percent: true }, { key: 'er', label: '元素チャージ効率', percent: true },
   { key: 'critDamage', label: '会心ダメージ', percent: true },
 ];
+/** 仲間の能力値を、自分で入力しているか。前の版では空にした欄を 0 で保存していたので、0 は自動の計算にする */
+const isTyped = (mate, key) => mate.input.typed?.[key] > 0;
 /** 月兆・満照のとき、月兆キャラ以外が元素スキルか元素爆発を使うと、チームの月反応ダメージが上がる量 */
 const MOONLIGHT = {
   pyro: ['atk', 100, 0.009], electro: ['atk', 100, 0.009], cryo: ['atk', 100, 0.009], hydro: ['hp', 1000, 0.006],
@@ -210,7 +212,7 @@ function fillSources(page, mates, ownGears) {
     m.rows   = manualRows(m, page).filter(isSheetBuff);
   });
   mates.forEach(mate => { mate.converted = spreadOf(mate, page.char); });
-  const typed = m => Object.fromEntries(MATE_STATS.filter(({ key }) => Number.isFinite(m.input.typed?.[key])).map(({ key, percent }) => [key, m.input.typed[key] / (percent ? 100 : 1)]));
+  const typed = m => Object.fromEntries(MATE_STATS.filter(({ key }) => isTyped(m, key)).map(({ key, percent }) => [key, m.input.typed[key] / (percent ? 100 : 1)]));
   const totalOf = (m, keep = () => true) => DamageGear.total(
     [...DamageGear.resolve(m.boosts.map(e => ({ ...e, source: e.giver?.source })), m.levels, 0).filter(keep), ...m.rows], plainStats(m.sheet), baseOf(m));
   const sumOf    = (m, keep) => totalOf(m, keep).stats;
@@ -427,12 +429,14 @@ function teamTableHTML() {
 }
 
 /** 仲間のレベルと装備を1行にしたもの */
-function mateSummary({ input, sheet, gears }) {
+function mateSummary(mate) {
+  const { input, sheet, gears } = mate;
+  const typed = MATE_STATS.filter(({ key }) => isTyped(mate, key)).map(({ key, label, percent }) => `${label}は自分で入力した${number(input.typed[key])}${percent ? '%' : ''}`);
   const names = gears.filter(g => g.id !== 'char').map(g => {
     const weapon = weapons.find(w => w.id === g.id);
     return weapon ? `${weapon.name}${weapon.single ? '' : `（精錬${input.rank}）`}` : `${sets.find(s => s.id === g.id).name}${input.set2 || (usesEquip(input) && !equippedSets(input).four) ? '2' : '4'}セット`;
   });
-  return [`Lv.${Math.round(sheet.level)}`, Number(input.constellation) ? `第${input.constellation}重` : '無凸', ...names].join('、');
+  return [`Lv.${Math.round(sheet.level)}`, Number(input.constellation) ? `第${input.constellation}重` : '無凸', ...names, ...typed].join('、');
 }
 
 /** 仲間の効果のうち、いくつがオンか */
@@ -464,14 +468,14 @@ function mateHTML(mate) {
         <h3 class="dmg-effects__title">${char.name}の能力値${current.partners.some(p => p.mate === mate) ? 'や反応のダメージ' : ''}を上げる効果</h3>
         <ul class="dmg-effects">${own.map(effectRow).join('')}</ul>` : ''}
       ${stats.length ? `
-        <details class="dmg-mate__typed" data-typing="${index}" ${foldAttr(`typed:${char.id}`, current.folds.has(`typed:${char.id}`) || stats.some(({ key }) => Number.isFinite(mate.input.typed[key])))}>
+        <details class="dmg-mate__typed" data-typing="${index}" ${foldAttr(`typed:${char.id}`, current.folds.has(`typed:${char.id}`) || stats.some(({ key }) => isTyped(mate, key)))}>
         <summary>バフ込みの能力値を自分で入力する</summary>
-        <p class="dmg-hint">自動の計算が実際と違うときに使います。空にすると、自動の計算に戻ります。</p>
+        <p class="dmg-hint">自動の計算が実際と違うときに使います。空か0にすると、自動の計算に戻ります。</p>
         <div class="dmg-fields">${stats.map(({ key, label, percent }) => `
           <label class="dmg-field">
             <span class="dmg-field__label">${label}</span>
             <span class="dmg-field__box">
-              <input type="number" inputmode="decimal" step="any" min="0" data-mate="${index}" data-typed="${key}" class="dmg-input" value="${mate.input.typed[key] ?? ''}" placeholder="自動 ${statText(mate.source[key], percent)}">
+              <input type="number" inputmode="decimal" step="any" min="0" data-mate="${index}" data-typed="${key}" class="dmg-input" value="${isTyped(mate, key) ? mate.input.typed[key] : ''}" placeholder="自動 ${statText(mate.source[key], percent)}">
               ${percent ? '<span class="dmg-field__unit">%</span>' : ''}
             </span>
           </label>`).join('')}</div>
