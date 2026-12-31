@@ -888,6 +888,7 @@ button.pick-face { cursor: pointer; }
 .buff-row__note { grid-column: 2 / 5; font-size: 0.76rem; line-height: 1.5; color: var(--text-secondary); }
 /* 登録した聖遺物（js/artifact-ui.js） */
 .relic-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--border-medium); border-radius: var(--radius-md); background: transparent; color: var(--text-primary); font: inherit; font-size: 0.86rem; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.relic-btn[hidden] { display: none; }
 .relic-btn:hover { background: var(--bg-hover); }
 .relic-btn:focus-visible, .relic:focus-visible, .relic-slot:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
 .relic-btn:disabled { opacity: 0.5; }

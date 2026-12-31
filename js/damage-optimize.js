@@ -4,6 +4,7 @@
  * 登録した聖遺物から、選んだ攻撃か、ローテーション（js/damage-rotation.js）の合計のダメージが一番高くなる5つを探す。武器、天賦、仲間、敵などは、ページで入力した内容を使う。
  * 組み合わせを探すのは js/damage-search.js（Web Worker）。ここでは、セットごとの計算の手順（program）を作って渡し、結果を並べる。
  * 結果のダメージは、ページと同じ calculate() で計算し直した値を出す。
+ * 「チーム全体の合計」を比べるときの、仲間のダメージの計算は js/damage-optimize-team.js。
  * ============================================================
  */
 const DamageOptimize = (() => {
@@ -16,9 +17,10 @@ const DamageOptimize = (() => {
     { key: 'hp', label: 'HP上限' }, { key: 'atk', label: '攻撃力' }, { key: 'def', label: '防御力' },
   ];
   const KEEP = 5, SECONDS = 40;
+  const TEAM_KEEP = 20, ROUNDS = 3; // チーム全体の合計は、手順で出す値が少しだけずれるので、多めに残して計算し直す
 
-  /** 聖遺物とセットだけを変えて試す */
-  const attempt = (input, trial, run) => tryPage({ ...current, trial, fixedSource: current.fixedSource || current.mainSource, input: { ...current.input, statMode: 'auto', ...input } }, run);
+  /** 聖遺物とセットだけを変えて試す。source は、仲間への効果のもとになる、本人の戦闘中の能力値 */
+  const attempt = (input, trial, run, source = current.fixedSource || current.mainSource) => tryPage({ ...current, trial, fixedSource: source, input: { ...current.input, statMode: 'auto', ...input } }, run);
 
   /* ── 計算の手順を作る ── */
   /** 選んだ攻撃と、そのダメージ */
@@ -46,22 +48,37 @@ const DamageOptimize = (() => {
     return to === kind || (to === 'el' && kind !== 'phys') ? [bonusAt(target.element), 1] : null;
   }
 
+  /** 能力値をもとにした量を、DamageSearch の amount の形にする。wide は、聖遺物で変わらない数値 */
+  const amountOp = (b, wide) => ({
+    from: FROM[b.from], over: b.over || 0, rate: b.value / (b.per || 1), floor: b.floor || 0,
+    max: b.max === undefined ? Infinity : b.max * (b.maxOf in wide ? wide[b.maxOf] : 1),
+    maxOf: b.max === undefined || !b.maxOf || b.maxOf in wide ? -1 : FROM[b.maxOf],
+  });
+  /** 手順のうち、キャラ画面の能力値を出すところ。聖遺物を足す前の数値と、画面の数値に入る変換 */
+  function frameOf(target, minimums) {
+    const { input, sheet } = current;
+    const { raw } = sheet;
+    const [base, cost] = [baseOf(current), burstCost(current.char)];
+    const [forWeapon, forTalents] = DamagePanel.conversions(weaponOf(), Number(input.rank), activeTalents(current));
+    return {
+      start: Float64Array.from([raw.hp, raw.atk, raw.def, raw.em, raw.er / 100, raw.critRate / 100, raw.critDamage / 100, raw.bonus / 100, raw.physicalBonus / 100, raw.convertedBonus / 100, raw.heal / 100]),
+      screen: [forWeapon, forTalents].map(bs => bs.map(b => [b, statOf(b.to, target, base)]).filter(([, s]) => s)
+        .map(([b, [to, times]]) => ({ ...amountOp(b, { batk: base.atk, cost }), less: 0, to, times }))), // 戦闘中に増える分は無い
+      minimums,
+    };
+  }
+
   /** 今の current（セットを試しているところ）で、target のダメージを出す手順を作る */
   function programOf(target, crit, minimums) {
     const { char, sheet, input } = current;
     const { list, base, cost } = activeBuffs();
-    const { raw } = sheet;
     const isHit  = target.kind === 'h' && !target.react;
     const special = target.react || (target.kind === 's' && target.id);
     const wide   = { batk: base.atk, cost };
     // もとの元素熟知などのうち、ほかの能力値から決まった分は数えない効果がある（js/damage-gear.js の total）
     const derived = { em: 0, er: 0, cr: 0 };
     const uncounted = b => (DamageGear.readsPlain(b) && !b.source ? derived[b.from.replace('x', '')] : 0);
-    const op = b => ({
-      from: FROM[b.from], over: (b.over || 0) + (b.inScreen ? 0 : uncounted(b)), less: b.inScreen ? uncounted(b) : 0, rate: b.value / (b.per || 1), floor: b.floor || 0,
-      max: b.max === undefined ? Infinity : b.max * (b.maxOf in wide ? wide[b.maxOf] : 1),
-      maxOf: b.max === undefined || !b.maxOf || b.maxOf in wide ? -1 : FROM[b.maxOf],
-    });
+    const op = b => ({ ...amountOp(b, wide), over: (b.over || 0) + (b.inScreen ? 0 : uncounted(b)), less: b.inScreen ? uncounted(b) : 0 });
     const isFixed = b => !b.from || Boolean(b.source) || b.from in wide;
     const fixed   = b => (b.inScreen && !b.source ? 0 : DamageGear.amountOf(b, b.source || wide));
 
@@ -115,14 +132,11 @@ const DamageOptimize = (() => {
 
     const level    = limit(sheet.level, 1, 100);
     const reaction = isHit && DamageCore.REACTIONS[input.reaction];
-    const [forWeapon, forTalents] = DamagePanel.conversions(weaponOf(), Number(input.rank), activeTalents(current));
     return {
+      ...frameOf(target, minimums),
       kind: isHit ? 'hit' : special ? 'special' : 'reaction', crit: crit || Boolean(target.crit),
-      start: Float64Array.from([raw.hp, raw.atk, raw.def, raw.em, raw.er / 100, raw.critRate / 100, raw.critDamage / 100, raw.bonus / 100, raw.physicalBonus / 100, raw.convertedBonus / 100, raw.heal / 100]),
       bonusAt: isHit ? bonusAt(target.element) : FROM.bonus,
-      screen: [forWeapon, forTalents].map(bs => bs.map(b => [b, statOf(b.to, target, base)]).filter(([, s]) => s)
-        .map(([b, [to, times]]) => ({ ...op(b), over: b.over || 0, to, times }))), // キャラ画面の数値には、戦闘中に増える分は無い
-      minimums, combat, gains, own, factors, extra, terms,
+      combat, gains, own, factors, extra, terms,
       times: parts.multiplier * final,
       level: target.kind === 's' ? DamageCore.levelFactor(level) : 0,
       factor: target.react ? specialFactor(target.react) : target.kind === 'r' ? target.factor * DamageCore.levelFactor(level) : target.factor || 0,
@@ -149,18 +163,23 @@ const DamageOptimize = (() => {
 
   /* ── 比べるダメージ。攻撃1つか、ローテーションの合計 ── */
   const ROTATION = 'rotation';
-  /** @returns {object[]} { id, reaction, weight }。reaction が無ければ、ページで選んだ反応のまま */
-  const rowsOf = id => (id === ROTATION ? DamageRotation.rowsFor(current.char.id).map(({ key, reaction, count }) => ({ id: key, reaction, weight: count })) : [{ id, weight: 1 }]);
+  const { TEAM } = TeamOptimize;
+  /**
+   * @param {object} want - { target, rows: チーム全体の合計のときの、本人が与える分 }
+   * @returns {object[]} { id, reaction, weight, share }。reaction が無ければ、ページで選んだ反応のまま
+   */
+  const rowsOf = ({ target: id, rows }) => (id === TEAM ? rows : id === ROTATION ? DamageRotation.rowsFor(current.char.id).map(({ key, reaction, count }) => ({ id: key, reaction, weight: count })) : [{ id, weight: 1 }]);
+  const isSum  = id => id === ROTATION || id === TEAM;
   /** 比べる攻撃を1つずつ run(攻撃, 重み) に渡す。反応の選び方ごとに計算し直す */
-  function eachTarget(wanted, run, shares) {
-    const rows = rowsOf(wanted);
+  function eachTarget(want, run) {
+    const rows = rowsOf(want);
     [...new Set(rows.map(r => r.reaction))].forEach(reaction => {
       const every = () => {
         const results = calculate();
-        rows.filter(r => r.reaction === reaction).forEach(({ id, weight }) => {
-          const target = targetOf(id, results, shares);
+        rows.filter(r => r.reaction === reaction).forEach(({ id, weight, share }) => {
+          const target = targetOf(id, results, share ? { [id.slice(1)]: share } : want.shares);
           const reacts = !reaction || (target?.kind === 'h' && !target.react && reactsWith(reaction, target.element));
-          if (target && reacts) run(target, wanted === ROTATION ? weight * (target.times || 1) : 1);
+          if (target && reacts) run(target, isSum(want.target) ? weight * (target.times || 1) : 1);
         });
       };
       if (reaction === undefined || reaction === current.input.reaction) every();
@@ -174,16 +193,16 @@ const DamageOptimize = (() => {
   /** 今の current での、比べるダメージ */
   function scoreOf(want) {
     let sum = 0;
-    eachTarget(want.target, (target, times) => { sum += valueOf(target, want.crit) * times; });
+    eachTarget(want, (target, times) => { sum += valueOf(target, want.crit) * times; });
     return sum;
   }
 
   /** 今の current での、比べるダメージを出す手順。倍率や固定値だけが違う攻撃は、1つの手順にまとめる */
   function programsOf(want, minimums) {
     const merged = new Map();
-    eachTarget(want.target, (target, count) => {
+    eachTarget(want, (target, count) => {
       // 何人かで起こす反応は、本人の分が合計に入る割合だけを数える。過負荷などの会心は、能力値で変わらないので、ここで掛ける
-      const times = count * (target.kind === 'r' ? valueOf(target, want.crit) / target.damage.normal : want.target === ROTATION && target.share || 1);
+      const times = count * (target.kind === 'r' ? valueOf(target, want.crit) / target.damage.normal : isSum(want.target) && target.share || 1);
       const p     = programOf(target, want.crit, minimums);
       const flat  = PARTS.indexOf('flat');
       const key   = JSON.stringify({ ...p, terms: 0, level: 0, extra: p.extra.map((v, i) => (i === flat ? 0 : v)) });
@@ -193,7 +212,7 @@ const DamageOptimize = (() => {
       same.flat  += p.extra[flat] * times;
       same.times += times;
       merged.set(key, same);
-    }, want.shares);
+    });
     return [...merged.values()].map(({ p, terms, level, flat, times }) => {
       if (times === 1) return p;
       const at = PARTS.indexOf('flat');
@@ -208,17 +227,24 @@ const DamageOptimize = (() => {
   /**
    * 探す内容を作る
    * @param {object} want - { target, crit, set1, set2, mains: { sands … }, minimums: { er … }, fixed: [部位], others: ほかのキャラの装備も使うか, grow: 最大まで強化した見込みで比べるか }
+   * @param {object} [team] - チーム全体の合計を比べるとき { ...TeamOptimize.open の結果, center }
+   * @returns {object|null} 聖遺物で変わらないダメージなら null
    */
-  function problemOf(want) {
-    const { char, input } = current;
-    const taken   = want.others ? new Set() : usedByOthers(char.id);
+  function problemOf(want, team) {
+    const { char, input, mates } = current;
+    // いっしょに戦う仲間の聖遺物を取ると、仲間のダメージが下がるので使わない
+    const wornBy  = mates.filter(m => team && usesEquip(m.input)).flatMap(m => Object.values(m.input.equip));
+    const taken   = want.others ? new Set(wornBy) : new Set([...usedByOthers(char.id), ...wornBy]);
     const minimum = MINIMUMS.filter(({ key }) => want.minimums[key] > 0).map(({ key, percent }) => [FROM[key], want.minimums[key] / (percent ? 100 : 1)]);
     const worn    = usesEquip(input) ? input.equip : {};
     const none    = { four: '', two: [] };
     const shares  = sharesOf();
-    const program = trial => attempt({ artSource: 'equip', equip: {} }, trial, () => programsOf({ ...want, shares }, minimum));
-    const plain = program(none);
-    if (!plain.length) return null;
+    let teamOf;
+    const program = trial => attempt({ artSource: 'equip', equip: {} }, trial, () => {
+      const own = programsOf({ ...want, shares, rows: team?.center.own }, minimum);
+      const { scale, curves } = teamOf?.(trial) || { scale: 0 };
+      return scale > 0 ? [...own, { kind: 'team', ...frameOf({ kind: 'team' }, minimum), scale, curves }] : own;
+    }, team?.center.source);
     const pool  = ArtifactStore.all().filter(a => {
       if (want.fixed.includes(a.slot)) return a.id === worn[a.slot];
       return !taken.has(a.id) && (!want.mains[a.slot] || a.main === want.mains[a.slot]);
@@ -228,10 +254,29 @@ const DamageOptimize = (() => {
       return ArtifactStore.SLOTS.map(slot => pool.filter(a => a.slot === slot).map(a => ({ id: a.id, set: a.set, v: vectorOf(want.grow ? DamagePanel.grown(a) : a, base) })));
     });
 
+    if (team) {
+      // 能力値の表の、聖遺物が無いときと、一番高いものを集めたとき（セットの分は、2つまで重なる）の数値
+      const frame = two => attempt({ artSource: 'equip', equip: {} }, { four: '', two }, () => frameOf({ kind: 'team' }, minimum));
+      const start = frame([]);
+      const top   = start.start.slice();
+      const ups   = [...new Set(pool.map(a => a.set))].filter(id => sets.some(s => s.id === id)).map(id => frame([id]).start);
+      top.forEach((v, i) => {
+        const [a = 0, b = 0] = ups.map(up => up[i] - v).sort((x, y) => y - x);
+        top[i] += a + b + slots.reduce((sum, list) => sum + list.reduce((max, art) => Math.max(max, art.v[i]), 0), 0);
+      });
+      const [low, high] = [start.start, top].map(total => {
+        const sheet = DamageSearch.screenOf(start, total);
+        return Object.fromEntries(TeamOptimize.SOURCES.map(([key, stat, scale]) => [key, sheet[stat] * scale]));
+      });
+      teamOf = TeamOptimize.curvesFor(team, team.center, low, high);
+    }
+    const plain = program(none);
+    if (!plain.length && !team) return null;
+
     const count = id => slots.filter(list => list.some(a => a.set === id)).length;
     const two   = id => ({ four: '', two: [id] });
     const plans = [];
-    const put   = (programs, ...needs) => plans.push({ programs, start: programs[0].start, needs });
+    const put   = (programs, ...needs) => programs.length && plans.push({ programs, start: programs[0].start, needs });
     if (want.set1) {
       if (!want.set2 || want.set2 === want.set1) put(program({ four: want.set1, two: [want.set1] }), [want.set1, 4]);
       else put(program({ four: '', two: [want.set1, want.set2] }), [want.set1, 2], [want.set2, 2]);
@@ -249,6 +294,8 @@ const DamageOptimize = (() => {
         if (!same(four, p)) put(four, [id, 4]);
       });
     }
+    const fixed = plans.every(({ programs }) => programs.every(p => p.kind === 'team' && !p.curves.length && p.scale === programs[0].scale));
+    if (!plans.length || (fixed && new Set(plans.map(p => p.programs[0].scale)).size < 2)) return null;
     return { slots, plans };
   }
 
@@ -265,18 +312,21 @@ const DamageOptimize = (() => {
   const isGrowing = a => a.level < DamagePanel.MAX_LEVEL[a.rarity];
 
   /* ── 画面 ── */
-  let worker = null;
-  const stop = () => { worker?.terminate(); worker = null; };
+  let worker = null, task = null; // task は、探している間だけある印
+  const stop = () => { worker?.terminate(); worker = task = null; };
 
   const option = (value, label, selected) => `<option value="${value}"${value === selected ? ' selected' : ''}>${label}</option>`;
   const field  = (label, inner, wide = false) => `<label class="dmg-field${wide ? ' dmg-field--wide' : ''}"><span class="dmg-field__label">${label}</span>${inner}</label>`;
   const select = (name, inner) => `<select class="dmg-input dmg-select" name="${name}">${inner}</select>`;
 
-  function targetOptions(selected) {
+  function targetOptions(selected, team = false) {
     const { hits, specials, reactions } = calculate();
     const group = (label, items) => (items.length ? `<optgroup label="${label}">${items.map(([id, name]) => option(id, name, selected)).join('')}</optgroup>` : '');
-    const rotation = DamageRotation.rowsFor(current.char.id).length;
-    return (rotation ? group('ローテーション', [[ROTATION, `${current.char.name}のローテーションの合計`]]) : '') + GROUP_NAMES.map(name => group(name, hits.filter(h => groupOf(h) === name).map(h => [h.key, h.label]))).join('')
+    const rotation = [
+      ...(DamageRotation.rowsFor(current.char.id).length ? [[ROTATION, `${current.char.name}のローテーションの合計`]] : []),
+      ...(team && DamageRotation.rows().length ? [[TEAM, 'チーム全体のローテーションの合計']] : []),
+    ];
+    return group('ローテーション', rotation) + GROUP_NAMES.map(name => group(name, hits.filter(h => groupOf(h) === name).map(h => [h.key, h.label]))).join('')
       + group('月反応・星反応のダメージ（起こした人の合計）', specials.map(s => [`s${s.label}`, s.label])) + group('反応だけのダメージ', reactions.map(r => [`r${r.id}`, r.name]));
   }
 
@@ -291,21 +341,22 @@ const DamageOptimize = (() => {
     const best = strongest();
     const old  = { target: best, crit: false, set1: '', set2: '', mains: {}, minimums: {}, fixed: [], others: true, grow: false, ...load(key) };
     if (wanted) old.target = wanted;
-    if (old.target === ROTATION ? !rowsOf(ROTATION).length : !targetOf(old.target)) old.target = best;
+    if (old.target === TEAM ? !DamageRotation.rows().length : old.target === ROTATION ? !rowsOf(old).length : !targetOf(old.target)) old.target = best;
     const all  = ArtifactStore.all();
     const worn = usesEquip(input) ? equippedOf(input) : [];
     body.innerHTML = !all.length ? `
       <p class="dmg-hint">登録した聖遺物の中から、ダメージが一番高くなる組み合わせを探します。先に、手持ちの聖遺物を登録してください。</p>
       <button type="button" class="relic-btn relic-btn--main opt-start" data-action="import">UIDや画像から読み込む</button>` : `
       <form class="opt-form" autocomplete="off">
-        <p class="dmg-hint">登録した${all.length}個の聖遺物から、${char.name}のダメージが一番高くなる組み合わせを探します。武器や仲間、敵などは、ほかの画面で選んだ内容を使います。</p>
+        <p class="dmg-hint">登録した${all.length}個の聖遺物から、ダメージが一番高くなる${char.name}の組み合わせを探します。武器や仲間、敵などは、ほかの画面で選んだ内容を使います。</p>
         <div class="dmg-fields">
-          ${field('ダメージを上げたいもの', select('target', targetOptions(old.target)), true)}
+          ${field('ダメージを上げたいもの', select('target', targetOptions(old.target, true)), true)}
           ${field('比べる数値', select('crit', option('', '期待値（会心率を考えた平均）', '') + option('1', '会心が出たとき', old.crit ? '1' : '')), true)}
           ${field('聖遺物のセット', select('set1', option('', '指定なし（全部から探す）', old.set1) + ArtifactUI.setOptions(old.set1, s => all.some(a => a.set === s.id))), true)}
           ${field('そろえ方', select('set2', option('', '4つそろえる', old.set2) + `<optgroup label="2つずつそろえる">${
             sets.filter(s => all.some(a => a.set === s.id)).map(s => option(s.id, `＋${s.name}`, old.set2)).join('')}</optgroup>`), true)}
         </div>
+        <p class="dmg-hint" data-team hidden>「ローテーション」で並べた、チーム全員の攻撃の合計が一番高くなる、${char.name}の聖遺物を探します。${char.name}の元素熟知などで仲間が強くなる分や、仲間にも効くセット効果も数えます。仲間が装備している聖遺物は使いません。</p>
         <details class="opt-more"${Object.values(old.mains).some(Boolean) || Object.values(old.minimums).some(Boolean) || old.fixed.length || !old.others ? ' open' : ''}>
           <summary>条件を付ける</summary>
           <h3 class="dmg-effects__title">メインステータス</h3>
@@ -327,12 +378,16 @@ const DamageOptimize = (() => {
     const form = body.querySelector('form');
     if (!form) return;
     const { elements } = form;
-    const update = () => { elements.set2.closest('label').hidden = !elements.set1.value; };
+    const update = () => {
+      elements.set2.closest('label').hidden = !elements.set1.value;
+      form.querySelector('[data-team]').hidden = elements.target.value !== TEAM;
+    };
     elements.set1.addEventListener('change', update);
+    elements.target.addEventListener('change', update);
     update();
     form.addEventListener('submit', e => {
       e.preventDefault();
-      if (worker) { // 探している間は「やめる」ボタンになっている
+      if (task) { // 探している間は「やめる」ボタンになっている
         stop();
         finish(form, '');
         return;
@@ -356,60 +411,110 @@ const DamageOptimize = (() => {
     form.querySelector('.opt-progress')?.remove();
   }
 
-  function start(form, want) {
+  /** 別の Web Worker で探す */
+  const searchIn = (problem, keep, seconds, onRate) => new Promise((resolve, reject) => {
+    worker = new Worker('js/damage-search.js');
+    worker.onmessage = ({ data: { rate, done } }) => {
+      if (!done) { onRate(rate); return; }
+      worker.terminate();
+      resolve(done);
+    };
+    worker.onerror = e => reject(new Error(e.message));
+    worker.postMessage({ ...problem, keep, seconds });
+  });
+
+  async function start(form, want) {
     const box = form.querySelector('.opt-results');
     finish(form, '');
     box.innerHTML = '<div class="opt-progress"><progress max="1"></progress><span>探しています…</span></div>';
     box.scrollIntoView({ block: 'nearest' });
     form.querySelector('.opt-start').textContent = 'やめる';
-    const mine = worker = new Worker('js/damage-search.js');
-    worker.onmessage = ({ data: { rate, done } }) => {
-      if (!done) { form.querySelector('.opt-progress progress').value = rate; return; }
+    const mine   = task = {};
+    const isOver = () => task !== mine;
+    const onRate = rate => { const bar = form.querySelector('.opt-progress progress'); if (bar) bar.value = rate; };
+    // 計算の手順を作るのに少しかかるので、「探しています」を先に表示させる
+    const show = () => new Promise(resolve => { setTimeout(resolve, 50); });
+    try {
+      await show();
+      const found = isOver() ? null : await (want.target === TEAM ? searchTeam(want, isOver, onRate, show) : searchOwn(want, onRate));
+      if (isOver()) return;
       stop();
-      finish(form, done.results.length ? '' : '条件に合う組み合わせがありませんでした。最低限ほしい能力値やセットの指定をゆるめてください。');
-      showResults(box, want, done);
-    };
-    worker.onerror = e => {
-      console.error('[damage-optimize.js]', e.message);
+      finish(form, !found ? (want.target === TEAM ? 'チーム全体のダメージは、このキャラの聖遺物では変わりません。' : 'この攻撃は、今の設定では計算できません。')
+        : found.rows.length ? '' : '条件に合う組み合わせがありませんでした。最低限ほしい能力値やセットの指定をゆるめてください。');
+      if (found) showResults(box, want, found);
+    } catch (e) {
+      if (isOver()) return;
+      console.error('[damage-optimize.js]', e);
       stop();
       finish(form, '探せませんでした。ページを読み込み直してください。');
-    };
-    // 計算の手順を作るのに少しかかるので、「探しています」を先に表示させる
-    setTimeout(() => {
-      if (worker !== mine) return;
-      const problem = problemOf(want);
-      if (problem) worker.postMessage({ ...problem, keep: KEEP, seconds: SECONDS });
-      else { stop(); finish(form, 'この攻撃は、今の設定では計算できません。'); }
-    }, 50);
+    }
+  }
+
+  /** 今の装備。見込みで比べるときは、今の装備も最大まで強化した見込みにする */
+  const isGrown = want => want.grow && usesEquip(current.input) && equippedOf(current.input).some(isGrowing);
+
+  /** @returns {object|null} { now: 今の装備でのダメージ, rows: 見つかった組み合わせ, complete: 最後まで探せたか } */
+  async function searchOwn(want, onRate) {
+    const problem = problemOf(want);
+    if (!problem) return null;
+    const { results, complete } = await searchIn(problem, KEEP, SECONDS, onRate);
+    return { now: { damage: isGrown(want) ? attempt({ grown: true }, null, () => scoreOf(want)) : scoreOf(want) }, rows: rank(results, want), complete };
+  }
+
+  /** チーム全体の合計。見つかった一番良い装備を基準にして探し直し、一番良いものが変わらなくなったら終わる */
+  async function searchTeam(want, isOver, onRate, show) {
+    const team  = await TeamOptimize.open(want.crit);
+    const until = Date.now() + SECONDS * 1000;
+    const worn  = isGrown(want) ? { equip: current.input.equip, grown: true } : null;
+    const all   = new Map();
+    let center = worn, complete = true, rows = [];
+    for (let round = 0; round < ROUNDS; round++) {
+      if (isOver()) return null;
+      const problem = problemOf(want, { ...team, center: TeamOptimize.centerOf(team, center) });
+      if (!problem) return null;
+      const found = await searchIn(problem, TEAM_KEEP, Math.max(5, (until - Date.now()) / 1000), rate => onRate((round + rate) / ROUNDS));
+      complete = found.complete;
+      await show();
+      if (isOver()) return null;
+      const fresh = found.results.filter(({ ids }) => !all.has(ids.join('|')));
+      rank(fresh, want, equip => TeamOptimize.score(team, { equip, grown: want.grow })).forEach(row => all.set(row.key, row));
+      const best = rows[0];
+      rows = [...all.values()].sort((a, b) => b.damage - a.damage);
+      // 手順の値が計算し直した値と同じなら、基準を変えても結果は変わらない
+      const exact = found.results.every(({ ids, damage }) => Math.abs(all.get(ids.join('|')).damage / damage - 1) < 1e-4);
+      if (!rows.length || exact || !complete || rows[0] === best) break;
+      center = { equip: rows[0].equip, grown: want.grow };
+    }
+    return { now: TeamOptimize.score(team, worn), rows: rows.slice(0, KEEP), complete };
   }
 
   /** 見つかった組み合わせを、ページと同じ計算で確かめて、ダメージの高い順に並べる */
-  function rank(results, want) {
+  function rank(results, want, score = () => ({ damage: scoreOf(want) })) {
     return results.map(({ ids }) => {
       const equip = Object.fromEntries(ArtifactStore.SLOTS.map((slot, i) => [slot, ids[i]]).filter(([, id]) => id));
       return attempt({ artSource: 'equip', equip, grown: want.grow }, null, () => ({
-        equip, damage: scoreOf(want), sheet: current.sheet, worn: equippedOf({ ...current.input, grown: false }), sets: equippedSets(current.input),
+        key: ids.join('|'), equip, sheet: current.sheet, worn: equippedOf({ ...current.input, grown: false }), sets: equippedSets(current.input), ...score(equip),
       }));
     }).sort((a, b) => b.damage - a.damage);
   }
 
-  function showResults(box, want, { results, complete }) {
-    // 見込みで比べるときは、今の装備も最大まで強化した見込みにする
-    const grown = want.grow && usesEquip(current.input) && equippedOf(current.input).some(isGrowing);
-    const now  = grown ? attempt({ grown }, null, () => scoreOf(want)) : scoreOf(want);
-    const rows = rank(results, want);
+  function showResults(box, want, { now: { damage: now, chars: shares }, rows, complete }) {
+    const grown  = isGrown(want);
+    const gainOf = (value, old) => `${value < old ? '−' : '+'}${Math.abs((value / old - 1) * 100).toFixed(1)}%`;
+    const nameOf = id => characters.find(c => c.id === id).name;
     const setName = id => sets.find(s => s.id === id)?.name;
     const same = equip => usesEquip(current.input) && ArtifactStore.SLOTS.every(slot => (current.input.equip[slot] || null) === (equip[slot] || null));
     box.innerHTML = `
       ${rows.length ? `<p class="dmg-hint">今の${usesEquip(current.input) ? '装備' : '入力'}${grown ? 'を最大まで強化した見込み' : ''}では <strong>${number(now)}</strong> です。${want.grow ? '聖遺物は、サブステータスが平均どおりに伸びたものとして計算しています。装備した後の画面では、今のレベルのダメージに戻ります。' : ''}${current.input.effectStart ? 'セットの効果は、条件をほぼすべて満たしたものとして計算しています。' : '条件付きのセットの効果は、オンにしたものだけを計算に入れています。'}</p>` : ''}
       ${complete ? '' : '<p class="dmg-hint">組み合わせがとても多いため、途中で打ち切りました。もっと高い組み合わせが残っているかもしれません。セットやメインステータスを指定すると、最後まで探せます。</p>'}
-      ${rows.map(({ equip, damage, sheet, worn, sets: { four, two } }, i) => `
+      ${rows.map(({ equip, damage, chars, sheet, worn, sets: { four, two } }, i) => `
         <section class="opt-result">
           <div class="opt-result__head"><span class="opt-result__rank">${i + 1}</span><b>${number(damage)}</b>
-            ${now > 0 ? `<span class="opt-result__gain${damage < now - 0.5 ? ' is-down' : ''}">${same(equip) ? '今の装備' : `${damage < now ? '−' : '+'}${Math.abs((damage / now - 1) * 100).toFixed(1)}%`}</span>` : ''}</div>
+            ${now > 0 ? `<span class="opt-result__gain${damage < now - 0.5 ? ' is-down' : ''}">${same(equip) ? '今の装備' : gainOf(damage, now)}</span>` : ''}</div>
           <p class="opt-result__sets">${four ? `${setName(four)}（4つ）` : two.length ? two.map(id => `${setName(id)}（2つ）`).join('、') : 'セット効果なし'}</p>
           <p class="opt-result__stats">${[['HP', 'hp'], ['攻撃力', 'atk'], ['防御力', 'def'], ['元素熟知', 'em']].filter(([, k]) => k === 'atk' || k === 'em' || current.usesStat(k)).map(([n, k]) => `<span>${n} ${number(sheet[k])}</span>`).join('')}${
             [['会心率', 'critRate'], ['会心ダメージ', 'critDamage'], ['元素チャージ', 'er']].map(([n, k]) => `<span>${n} ${sheet[k].toFixed(1)}%</span>`).join('')}</p>
+          ${chars ? `<p class="opt-result__stats">${Object.entries(chars).map(([id, value]) => `<span>${nameOf(id)} ${number(value)}${shares[id] > 0 && Math.abs(value / shares[id] - 1) >= 5e-4 ? `（${gainOf(value, shares[id])}）` : ''}</span>`).join('')}</p>` : ''}
           <details${i ? '' : ' open'}><summary>聖遺物を見る</summary><div class="relic-list">${worn.map(a => `<div class="relic">${ArtifactUI.cardHTML(a)}</div>`).join('')}</div></details>
           ${want.grow && worn.some(isGrowing) ? `<p class="dmg-hint">強化が必要: ${worn.filter(isGrowing).map(a => `${PIECE_SLOTS[a.slot].name}（今は+${a.level}）`).join('、')}</p>` : ''}
           ${same(equip) ? '' : `<button type="button" class="relic-btn${i ? '' : ' relic-btn--main'}" data-wear="${i}">これを装備する</button>`}
@@ -421,5 +526,5 @@ const DamageOptimize = (() => {
     box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
-  return { FROM, targetOptions, sharesOf, show, stop, attempt, problemOf, programOf, programsOf, targetOf, strongest, valueOf, scoreOf, vectorOf, rank, ROTATION };
+  return { FROM, targetOptions, sharesOf, show, stop, attempt, problemOf, programOf, programsOf, targetOf, strongest, valueOf, scoreOf, vectorOf, rank, searchTeam, ROTATION, TEAM };
 })();
