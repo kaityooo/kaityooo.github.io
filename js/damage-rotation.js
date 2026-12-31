@@ -82,10 +82,11 @@ const DamageRotation = (() => {
   }
 
   /* ── 画面 ── */
-  async function open() {
-    const { body, close } = ArtifactUI.openPanel('ローテーションの合計', '<div class="loading-state"><div class="spinner"></div><p>計算しています...</p></div>');
+  /** 「最適化」の画面に出す */
+  async function show(body) {
+    body.innerHTML = '<div class="loading-state"><div class="spinner"></div><p>計算しています...</p></div>';
     const team = { ...SavedTeams.snapshot() };
-    const ids  = team.members;
+    const ids  = slots.filter(id => team.members.includes(id)); // 画面の並び順
     let table;
     try {
       table = await attacksOf(team);
@@ -95,7 +96,7 @@ const DamageRotation = (() => {
       return;
     }
     const rotation = rotationOf(ids);
-    let focus = ids[0];
+    let focus = current.char.id;
     const fresh = ids.filter(id => !team.builds[id]);
     const find  = (key, reaction) => rotation.rows.find(r => r.char === focus && r.key === key && r.reaction === reaction);
     const count = (key, reaction) => find(key, reaction)?.count || 0;
@@ -143,13 +144,13 @@ const DamageRotation = (() => {
         b.setAttribute('aria-pressed', String(b.dataset.member === focus));
       });
       body.querySelector('.rot-attacks').innerHTML = `
-        ${fresh.includes(focus) ? `<p class="dmg-hint">${nameOf(focus)}は、まだ武器を選んでいないため、武器なしのダメージです。そのキャラのページで入力すると、ここにも反映されます。</p>` : ''}
-        ${table[focus].physical ? '<p class="dmg-hint">元素付与がオフなので、通常攻撃などは物理ダメージです。元素付与は、そのキャラのページの「元素反応」で選べます。</p>' : ''}
+        ${fresh.includes(focus) ? `<p class="dmg-hint">${nameOf(focus)}は、まだ武器を選んでいないため、武器なしのダメージです。上の顔を押してそのキャラに切り替え、「武器」で選んでください。</p>` : ''}
+        ${table[focus].physical ? '<p class="dmg-hint">元素付与がオフなので、通常攻撃などは物理ダメージです。元素付与は、「ダメージ」の「元素反応」で選べます。</p>' : ''}
         ${groups.map(group => `
           <h3 class="dmg-effects__title">${group}</h3>
           <ul class="rot-list">${list.filter(a => a.group === group).map(attackHTML).join('')}</ul>`).join('')}`;
       body.querySelector('[data-do="optimize"]').textContent = focus === current.char.id ? `この合計で${nameOf(focus)}の聖遺物を最適化`
-        : `${nameOf(focus)}のページを${ids.length > 1 ? 'このチームで' : ''}開いて、聖遺物を最適化`;
+        : `${nameOf(focus)}に切り替えて、聖遺物を最適化`;
       updateTotal();
     }
 
@@ -165,12 +166,10 @@ const DamageRotation = (() => {
           <span class="team-icon">${itemImageHTML(image?.replace('images/', 'images/small/'), '', '👤')}</span>
           <span>${nameOf(id)}<span class="rot-member__share"></span></span></button>`;
       }).join('')}</div>
-      <p class="dmg-hint">1周の間に使う攻撃の回数を入れてください。武器や仲間の効果は、ページで選んだものが、ずっと効いているものとして計算します。蒸発などの反応は、乗る回数を分けて入れてください。</p>
+      <p class="dmg-hint">1周の間に使う攻撃の回数を入れてください。武器や仲間の効果は、「スキル」で選んだものが、ずっと効いているものとして計算します。蒸発などの反応は、乗る回数を分けて入れてください。</p>
       <div class="rot-attacks"></div>
       <button type="button" class="relic-btn team-wide" data-do="clear">このキャラの回数を0に戻す</button>
-      <div class="relic-panel__foot">
-        <button type="button" class="relic-btn relic-btn--main" data-do="optimize"></button>
-      </div>`;
+      <button type="button" class="relic-btn relic-btn--main team-wide" data-do="optimize"></button>`;
     renderAttacks();
 
     /** 回数を変える */
@@ -211,13 +210,11 @@ const DamageRotation = (() => {
         renderAttacks();
       }
       if (act === 'optimize') {
-        close();
         if (focus !== current.char.id) {
-          save(`gw_damage_${focus}`, SavedTeams.inputOf(team, focus));
-          await selectCharacter(focus);
-          if (current?.char.id !== focus) return;
+          await applyTeam(focus);
+          if (current.char.id !== focus) return;
         }
-        DamageOptimize.open(DamageOptimize.ROTATION);
+        showOptimize('simple', DamageOptimize.ROTATION);
       }
     });
     body.addEventListener('change', e => {
@@ -235,5 +232,5 @@ const DamageRotation = (() => {
     });
   }
 
-  return { open, rowsFor, saved, keyOf, attacks, attacksOf, sum, totalOf };
+  return { show, rowsFor, saved, keyOf, attacks, attacksOf, sum, totalOf };
 })();
