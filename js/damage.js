@@ -453,7 +453,8 @@ const usesEquip = input => input.statMode === 'auto' && input.artSource === 'equ
 /** 装備している聖遺物。消した聖遺物は、装備していないことになる */
 function equippedOf(input) {
   const list = ArtifactStore.all();
-  return ArtifactStore.SLOTS.map(slot => list.find(a => a.id === input.equip[slot] && a.slot === slot)).filter(Boolean);
+  const worn = ArtifactStore.SLOTS.map(slot => list.find(a => a.id === input.equip[slot] && a.slot === slot)).filter(Boolean);
+  return input.grown ? worn.map(DamagePanel.grown) : worn; // grown は、聖遺物の最適化で、最大まで強化した見込みを使うとき
 }
 /** 装備している聖遺物でそろっているセット。4つそろったら1つ、2つずつなら2つ */
 function equippedSets(input) {

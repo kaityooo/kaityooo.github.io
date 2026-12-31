@@ -2,11 +2,13 @@
  * artifact-store.js — 登録した聖遺物の保存と、ほかの形式の読み書き（画面には触らない）
  * ============================================================
  * 1個の形: { id, set, slot, rarity, level, main, subs: [[ステータス, 値], …], owner }
+ *   next … Lv.4で付く、4つ目のサブステータス [ステータス, 値]。ファイルに入っていたときだけ
  *   main と subs のステータスの名前は js/damage-panel.js と同じ（fhp は HP の実数、hp は HP%）
  *   値は画面に出ている数（会心率 3.9% なら 3.9）。owner は読み込んだときに装備していたキャラ
  *
  * 読み込める形:
- *   GOOD       … Inventory Kamera や Genshin Optimizer の形。バックアップもこの形で書き出す
+ *   GOOD       … Inventory Kamera や Genshin Optimizer の形。キャラと武器も入っていれば、それも読む。バックアップもこの形で書き出す
+ *   原神シミュII … ii.gensim.work の「バックアップを作成」のファイル。聖遺物だけが入っている
  *   enka.network … UID で取得したデータ。キャラのレベル、武器、天賦、命ノ星座も入っている
  * ============================================================
  */
@@ -30,6 +32,13 @@ const ArtifactStore = (() => {
   const SLOT_OF_GAME = { EQUIP_BRACER: 'flower', EQUIP_NECKLACE: 'plume', EQUIP_SHOES: 'sands', EQUIP_RING: 'goblet', EQUIP_DRESS: 'circlet' };
   const SITE_IDS  = { raidenshogun: 'raiden', kaedeharakazuha: 'kazuha' };
   const GOOD_NAMES = { raiden: 'RaidenShogun', kazuha: 'KaedeharaKazuha' };
+
+  /** 原神シミュIIのステータスの名前。[サイト, 原神シミュII] */
+  const FROM_GENSIM = Object.fromEntries([
+    ['fhp', 'HP'], ['hp', 'HP%'], ['fatk', 'ATK'], ['atk', 'ATK%'], ['fdef', 'DEF'], ['def', 'DEF%'], ['em', 'Elemental Mastery'], ['er', 'Energy Recharge%'],
+    ['cr', 'CRIT Rate%'], ['cd', 'CRIT DMG%'], ['heal', 'Healing%'],
+    ...['Physical', 'Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo'].map(name => [name === 'Physical' ? 'phys' : name.toLowerCase(), `${name} DMG%`]),
+  ].map(([own, name]) => [name, own]));
 
   const roundValue = (stat, value) => (FLAT.has(stat) ? Math.round(value) : Math.round(value * 10) / 10);
 
@@ -101,14 +110,54 @@ const ArtifactStore = (() => {
     && a.level >= 0 && a.level <= MAX_LEVEL[a.rarity];
 
   /** GOOD の1個。名前は「GladiatorsFinale」のような書き方で、小文字にするとサイトのIDになる */
-  function fromGood({ setKey, slotKey, level, rarity, mainStatKey, substats, location }) {
-    const owner = String(location || '').toLowerCase();
+  const goodId = key => { const id = String(key || '').toLowerCase(); return SITE_IDS[id] || id; };
+  function fromGood({ setKey, slotKey, level, rarity, mainStatKey, substats, unactivatedSubstats, location }) {
+    const owner  = goodId(location);
+    const [next] = (unactivatedSubstats || []).filter(s => FROM_GOOD[s.key] && s.value > 0);
     return {
       set: String(setKey || '').toLowerCase(), slot: slotKey, rarity: Number(rarity), level: Number(level), main: FROM_GOOD[mainStatKey],
       subs: (substats || []).filter(s => FROM_GOOD[s.key] && s.value > 0).slice(0, 4).map(({ key, value }) => [FROM_GOOD[key], roundValue(FROM_GOOD[key], value)]),
-      ...(owner && owner !== 'traveler' && { owner: SITE_IDS[owner] || owner }),
+      ...(next && { next: [FROM_GOOD[next.key], roundValue(FROM_GOOD[next.key], next.value)] }),
+      ...(owner && !owner.startsWith('traveler') && { owner }),
     };
   }
+
+  /** GOOD のキャラと武器。旅人は、元素が分からないので入れない。天賦レベルは、命ノ星座の+3を足した後の値に直す */
+  function buildsOfGood({ characters = [], weapons = [] }, { raises, weapons: weaponTable, characters: people }) {
+    const known = new Set(Object.values(people).map(([id]) => id));
+    const names = new Set(Object.values(weaponTable));
+    return characters.map(c => {
+      const id     = goodId(c.key);
+      const held   = weapons.find(w => w.location && goodId(w.location) === id);
+      const weapon = held && String(held.key).toLowerCase();
+      const cons   = Number(c.constellation) || 0;
+      const talent = ([key, type]) => {
+        const level = Number(c.talent?.[key]);
+        return level > 0 ? [[`${type}Level`, level + (Object.entries(raises[id] || {}).some(([need, raised]) => raised === type && need <= cons) ? 3 : 0)]] : [];
+      };
+      return known.has(id) && {
+        id,
+        build: {
+          charStage: stageOf(Number(c.level) || 1, Number(c.ascension) || 0), constellation: cons,
+          ...Object.fromEntries([['auto', 'normal'], ['skill', 'skill'], ['burst', 'burst']].flatMap(talent)),
+          ...(names.has(weapon) && { weapon, weaponStage: stageOf(Number(held.level) || 1, Number(held.ascension) || 0), rank: Number(held.refinement) || 1 }),
+        },
+      };
+    });
+  }
+
+  /** 原神シミュIIの1個 */
+  function fromGensim({ setId, piece, star, lv, main, sub, owner }, { sets, characters }) {
+    return {
+      set: sets[setId], slot: SLOTS[piece], rarity: star, level: lv, main: FROM_GENSIM[main],
+      subs: (sub || []).filter(s => FROM_GENSIM[s.key] && s.value > 0).slice(0, 4).map(({ key, value }) => [FROM_GENSIM[key], roundValue(FROM_GENSIM[key], value)]),
+      ...(characters[owner] && { owner: characters[owner] }),
+    };
+  }
+
+  const PHASES = [20, 40, 50, 60, 70, 80, 90];
+  /** レベルと突破段階を、入力の形に直す。「80+」は、Lv.80 のまま突破した後 */
+  const stageOf = (level, phase) => `${level}${phase > 0 && PHASES[phase - 1] === level ? '+' : ''}`;
 
   /** enka.network の1人分。聖遺物と、ダメージ計算に入れる設定を返す */
   function fromEnka(avatar, table) {
@@ -122,9 +171,6 @@ const ArtifactStore = (() => {
         .map(s => [FROM_GAME[s.appendPropId], roundValue(FROM_GAME[s.appendPropId], s.statValue)]),
       owner: id,
     }));
-    const PHASES = [20, 40, 50, 60, 70, 80, 90];
-    /** 「80+」は、Lv.80 のまま突破した後 */
-    const stageOf = (level, phase) => `${level}${phase > 0 && PHASES[phase - 1] === level ? '+' : ''}`;
     const prop   = key => Number(avatar.propMap?.[key]?.val || 0);
     const levels = avatar.skillLevelMap || {};
     // 旅人の天賦は、通常攻撃だけ6けたで、ほかは元素スキル、元素爆発の順
@@ -151,7 +197,7 @@ const ArtifactStore = (() => {
    * 貼り付けた文章やファイルの中身を読み取る
    * @param {string} text
    * @param {object[]} sets - data/gear.json の sets
-   * @param {function} loadTable - data/uid.json を読み込む関数（UID のデータのときだけ使う）
+   * @param {function} loadTable - data/uid.json を読み込む関数（番号や名前を、サイトのIDに直すときだけ使う）
    * @returns {Promise<{ artifacts, characters: [{ id, build, count }], skipped, player }>}
    */
   async function parse(text, sets, loadTable) {
@@ -159,7 +205,14 @@ const ArtifactStore = (() => {
     try { data = JSON.parse(text); } catch { throw new Error('データの形が違います。全部をコピーできているか確かめてください'); }
     const known = new Set(sets.map(s => s.id));
     const pick  = list => ({ artifacts: list.filter(a => isValid(a, known)), skipped: list.filter(a => !isValid(a, known)).length });
-    if (Array.isArray(data?.artifacts)) return { ...pick(data.artifacts.map(fromGood)), characters: [] };
+    if (Array.isArray(data?.artifacts) || (data?.format === 'GOOD' && Array.isArray(data.characters))) {
+      const people = data.characters?.length ? buildsOfGood(data, await loadTable()) : [];
+      return { ...pick((data.artifacts || []).map(fromGood)), characters: people.filter(Boolean), missing: people.filter(p => !p).length };
+    }
+    if (/^gensim/.test(data?.app) && Array.isArray(data.artifact)) {
+      const { gensim } = await loadTable();
+      return { ...pick(data.artifact.map(a => fromGensim(a, gensim))), characters: [] };
+    }
     if (data?.playerInfo) {
       if (!data.avatarInfoList?.length) {
         throw new Error('公開されているキャラがいません。ゲームの「プロフィール編集」でキャラを並べ、「キャラクター詳細を公開」をオンにしてください');
@@ -172,7 +225,8 @@ const ArtifactStore = (() => {
         missing: people.filter(p => !p).length, player: data.playerInfo.nickname,
       };
     }
-    throw new Error('読み込めるデータではありません。UID のデータか、Inventory Kamera などの GOOD 形式のファイルを選んでください');
+    if (data?.app === 'genshin-wiki-backup') throw new Error('全部をまとめて保存したファイルです。設定の「ファイルから戻す」で選んでください');
+    throw new Error('読み込めるデータではありません。UID のデータ、Inventory Kamera などの GOOD 形式のファイル、原神シミュIIのバックアップのどれかを選んでください');
   }
 
   /** バックアップ。ほかのツールでも読み込める GOOD 形式 */

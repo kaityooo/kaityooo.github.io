@@ -918,6 +918,7 @@ button.pick-face { cursor: pointer; }
 .relic__subs { font-size: 0.76rem; }
 .relic__subs > span { display: inline-block; margin-right: 10px; white-space: nowrap; }
 .relic__subs .is-crit { color: var(--text-gold-light); }
+.relic__subs .is-next { color: var(--text-secondary); }
 .relic__meta { font-size: 0.72rem; color: var(--text-secondary); }
 .is-relic-open { overflow: hidden; }
 .relic-panel { width: min(560px, calc(100vw - 32px)); max-height: min(86vh, 860px); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--border-medium); border-radius: var(--radius-lg); background: var(--bg-card); color: var(--text-primary); }
@@ -1010,6 +1011,9 @@ button.pick-face { cursor: pointer; }
 .opt-more[open] > summary::after, .opt-result details[open] > summary::after { content: '－'; }
 .opt-fixed, .dmg-partners { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .opt-start { width: 100%; margin-top: 14px; }
+.opt-grow { margin-top: 14px; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.backup-actions > * { flex: 1 1 200px; }
 .opt-progress { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 0.86rem; color: var(--text-secondary); }
 .opt-progress progress { flex: 1; accent-color: var(--gold); }
 .opt-results > .dmg-hint:first-child { margin-top: 16px; }
