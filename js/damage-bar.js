@@ -61,7 +61,7 @@ const DamageBar = (() => {
     if (DamageRotation.rowsFor(current.char.id).length) values[DamageOptimize.ROTATION] = DamageOptimize.scoreOf({ target: DamageOptimize.ROTATION, crit: false });
     return values;
   }
-  const read = results => ({ shown: valuesOf(results), best: DamageOptimize.strongest(), options: DamageOptimize.targetOptions() });
+  const read = results => ({ shown: valuesOf(results), best: DamageOptimize.strongest(results), options: DamageOptimize.targetOptions({ results }) });
 
   /** 見ているキャラのダメージを出し直す。isSame は、前の内容と比べないか */
   async function refresh(isSame, results) {
@@ -99,7 +99,6 @@ const DamageBar = (() => {
       const saved = load(KEY)?.[id];
       seen.watch = saved in shown ? saved : seen.best;
     }
-    const nameOf = member => characters.find(c => c.id === member).name;
     const others = [current.char.id, ...current.mates.map(m => m.char.id)].filter(member => member !== id);
     $('dmgWatchName').textContent = `${nameOf(id)}のダメージ（期待値）`;
     $('dmgWatch').innerHTML = seen.options + (others.length ? `<optgroup label="ほかのキャラのダメージ">${others.map(member => `<option value="${MEMBER}${member}">${nameOf(member)}のダメージを見る</option>`).join('')}</optgroup>` : '');

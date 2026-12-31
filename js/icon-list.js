@@ -27,7 +27,7 @@ const IconList = (() => {
             <button type="button" class="filter-btn pick-filter" data-pick-filter="${type}" data-value="${o.value}"${type === 'element' ? ` data-element="${o.value}"` : ''} aria-pressed="false"${o.icon ? ` aria-label="${o.name}"` : ''}>${o.icon || o.name}</button>`).join('')}</div>`).join('')}
       </details>
       <div class="pick-grid">${items.map(item => `
-        <button type="button" class="pick-item" data-pick="${item.id}" ${item.attrs}>
+        <button type="button" class="pick-item" data-pick="${item.id}" ${item.attrs} aria-pressed="false">
           <span class="pick-face">${itemImageHTML(item.image, '', icon)}</span><span class="pick-name">${item.name}</span>
         </button>`).join('')}</div>
       <p class="dmg-hint" data-empty hidden>条件に合うものがありません。</p>`;
@@ -56,9 +56,12 @@ const IconList = (() => {
       if (pick) onPick(pick);
       if (pickFilter) { chosen[pickFilter] = chosen[pickFilter] === value ? '' : value; narrow(); }
     });
+    const marked = new Set();
     return {
       mark: ids => buttons.forEach(el => {
         const isOn = ids.includes(el.dataset.pick);
+        if (isOn === marked.has(el)) return;
+        marked[isOn ? 'add' : 'delete'](el);
         el.classList.toggle('is-picked', isOn);
         el.setAttribute('aria-pressed', String(isOn));
       }),

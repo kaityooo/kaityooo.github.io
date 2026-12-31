@@ -11,7 +11,6 @@ const DamageRotation = (() => {
   const LAST = 'gw_rotation_last'; // 最後に変えたローテーションの保存場所
   const MAX_COUNT = 999;
   const keyOf   = members => `gw_rotation_${[...members].sort().join('_')}`;
-  const nameOf  = id => characters.find(c => c.id === id)?.name || id;
   const members = () => [current.char.id, ...current.mates.map(m => m.char.id)];
 
   /** このチームで保存したもの。無ければ null */
@@ -54,7 +53,7 @@ const DamageRotation = (() => {
     return { lists: Object.fromEntries([['', none], ...able.map(id => [id, list(id)])]), physical: page.hasInfusable && !page.input.infused };
   }
   async function attacksOf(team) {
-    const ids = team.members.filter(id => characters.some(c => c.id === id));
+    const ids = team.members.filter(id => characterOf(id));
     return Object.fromEntries(await Promise.all(ids.map(async id => [id, attacksByReaction(await openCharacter(id, SavedTeams.readerOf(team, id)))])));
   }
   /** 行1つの攻撃。反応が乗らない攻撃や、今の設定では出ない攻撃なら undefined */
@@ -164,12 +163,10 @@ const DamageRotation = (() => {
         <label class="dmg-field"><span class="dmg-field__label">1周の長さ</span><span class="dmg-field__box">
           <input type="number" inputmode="decimal" step="any" min="0" class="dmg-input" name="seconds" value="${rotation.seconds || ''}"><span class="dmg-field__unit">秒</span></span></label>
       </div>
-      <div class="rot-members" role="group" aria-label="攻撃を並べるキャラ">${ids.map(id => {
-        const { image } = characters.find(c => c.id === id) || {};
-        return `<button type="button" class="rot-member" data-member="${id}">
-          <span class="team-icon">${itemImageHTML(image?.replace('images/', 'images/small/'), '', '👤')}</span>
-          <span>${nameOf(id)}<span class="rot-member__share"></span></span></button>`;
-      }).join('')}</div>
+      <div class="rot-members" role="group" aria-label="攻撃を並べるキャラ">${ids.map(id => `
+        <button type="button" class="rot-member" data-member="${id}">
+          ${faceHTML(characterOf(id))}
+          <span>${nameOf(id)}<span class="rot-member__share"></span></span></button>`).join('')}</div>
       <p class="dmg-hint">1周の間に使う攻撃の回数を入れてください。武器や仲間の効果は、「スキル」で選んだものが、ずっと効いているものとして計算します。蒸発などの反応は、乗る回数を分けて入れてください。</p>
       <div class="rot-attacks"></div>
       <button type="button" class="relic-btn team-wide" data-do="clear">このキャラの回数を0に戻す</button>

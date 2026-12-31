@@ -11,6 +11,7 @@ const TeamOptimize = (() => {
   const TEAM = 'team';
   /** 仲間への効果のもとになる能力値。[能力値の表の名前, DamageSearch の番号, 表の数値の倍率] */
   const SOURCES = [['hp', 0, 1], ['atk', 1, 1], ['def', 2, 1], ['em', 3, 1], ['er', 4, 100], ['critRate', 5, 100], ['critDamage', 6, 100], ['heal', 10, 100]];
+  const SAME = 1e-9; // この割合より小さい差は、計算の誤差
   const FINE = 2e-4, DEPTH = 6; // 折れ線と実際の値の差がこの割合より大きければ、間の点を増やす
 
   /** 今のチームのローテーションと、攻撃を並べたキャラのページを読み込む。ローテーションが無ければ null */
@@ -116,7 +117,7 @@ const TeamOptimize = (() => {
     function curveOf(value, base, [key, stat, scale]) {
       const [from, to] = [low[key], high[key]];
       const points = [[from, value(from)], [to, value(to)]];
-      if (Math.abs(points[1][1] - points[0][1]) < 1e-9 * base) return null;
+      if (Math.abs(points[1][1] - points[0][1]) < SAME * base) return null;
       const refine = ([a, A], [b, B], depth) => {
         const m = [(a + b) / 2, value((a + b) / 2)];
         const flat = Math.abs(m[1] - (A + B) / 2) < FINE * base;
@@ -128,12 +129,23 @@ const TeamOptimize = (() => {
       let top = 0;
       return { stat, xs: all.map(p => p[0] / scale), ys: all.map(p => { top = Math.max(top, p[1]); return top / base; }) };
     }
+    /** 仲間の分を変える能力値の折れ線。前のセットで関係が無かった能力値は、まとめて動かして、今度も変わらないことだけを確かめる */
+    let used = SOURCES;
+    function curvesOf(value, base) {
+      const rest  = SOURCES.filter(source => !used.includes(source));
+      const moved = side => value({ ...at, ...Object.fromEntries(rest.map(([key]) => [key, side[key]])) });
+      const tried = rest.length && Math.abs(moved(high) - moved(low)) < SAME * base ? used : SOURCES;
+      const found = tried.map(source => [source, curveOf(x => value({ ...at, [source[0]]: x }), base, source)]).filter(([, curve]) => curve);
+      used = found.map(([source]) => source);
+      return found.map(([, curve]) => curve);
+    }
+
     // 仲間に効くのは、チームに効く効果と、表示中のキャラの能力値を上げる効果。ほかの効果だけが違うセットは、同じ値になる
     const alone = center.rest.some(({ ranks, joins }) => ranks && team.id in ranks && !joins);
     const signs = new Map();
     const signOf = trial => {
       const { mates, ...owner } = team.pages[team.id];
-      return JSON.stringify(gearsOf({ ...owner, trial, input: { ...owner.input } }).filter(g => sets.some(s => s.id === g.id))
+      return JSON.stringify(gearsOf({ ...owner, trial, input: { ...owner.input } }).filter(g => setOf(g.id))
         .flatMap(g => g.effects.filter(e => alone || e.buffs.some(b => b.who || b.to === 'mul' || isSheetBuff(b))).map(e => [g.id, e.label])));
     };
     return trial => {
@@ -148,7 +160,7 @@ const TeamOptimize = (() => {
       const key   = ends.map(v => v.toPrecision(10)).join('|');
       if (!known.has(key)) {
         const base = value(at);
-        known.set(key, { scale: base, curves: base > 0 ? SOURCES.map(source => curveOf(x => value({ ...at, [source[0]]: x }), base, source)).filter(Boolean) : [] });
+        known.set(key, { scale: base, curves: base > 0 ? curvesOf(value, base) : [] });
       }
       return known.get(key);
     }

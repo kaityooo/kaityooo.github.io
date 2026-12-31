@@ -1,5 +1,5 @@
 /**
- * damage-panel.js — キャラ画面の能力値を、レベルと装備から自動で計算する（js/damage.js より先に読み込む）
+ * damage-panel.js — キャラ画面の能力値を、レベルと装備から自動で計算する（js/damage-calc.js より先に読み込む）
  * ============================================================
  * 基礎値と常時効果のデータは data/gear.json と data/damage/{id}.json（tools/panel-stats.js で生成）。
  * 聖遺物は、登録したもの（js/artifact-store.js）を装備するか、仮の聖遺物（下の standard）を使うか、

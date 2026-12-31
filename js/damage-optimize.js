@@ -31,7 +31,7 @@ const DamageOptimize = (() => {
     return reactions.filter(r => r.id === name).map(r => ({ ...r, kind }))[0];
   }
   /** 期待値が一番高い攻撃 */
-  const strongest = () => calculate().hits.filter(h => h.type !== 'gear').reduce((top, h) => (h.damage.average > top.damage.average ? h : top)).key;
+  const strongest = ({ hits } = calculate()) => hits.filter(h => h.type !== 'gear').reduce((top, h) => (h.damage.average > top.damage.average ? h : top)).key;
   const valueOf = (target, crit) => (!target ? 0 : crit ? target.damage.crit : target.damage.average);
 
   /** 攻撃の元素に合うダメージバフの番号 */
@@ -70,7 +70,7 @@ const DamageOptimize = (() => {
 
   /** 今の current（セットを試しているところ）で、target のダメージを出す手順を作る */
   function programOf(target, crit, minimums) {
-    const { char, sheet, input } = current;
+    const { sheet, input } = current;
     const { list, base, cost } = activeBuffs();
     const isHit  = target.kind === 'h' && !target.react;
     const special = target.react || (target.kind === 's' && target.id);
@@ -259,7 +259,7 @@ const DamageOptimize = (() => {
       const frame = two => attempt({ artSource: 'equip', equip: {} }, { four: '', two }, () => frameOf({ kind: 'team' }, minimum));
       const start = frame([]);
       const top   = start.start.slice();
-      const ups   = [...new Set(pool.map(a => a.set))].filter(id => sets.some(s => s.id === id)).map(id => frame([id]).start);
+      const ups   = [...new Set(pool.map(a => a.set))].filter(setOf).map(id => frame([id]).start);
       top.forEach((v, i) => {
         const [a = 0, b = 0] = ups.map(up => up[i] - v).sort((x, y) => y - x);
         top[i] += a + b + slots.reduce((sum, list) => sum + list.reduce((max, art) => Math.max(max, art.v[i]), 0), 0);
@@ -284,11 +284,19 @@ const DamageOptimize = (() => {
       put(plain);
       // 効果がこの攻撃に関係するセットだけを試す
       const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-      const ids  = [...new Set(pool.map(a => a.set))].filter(id => sets.some(s => s.id === id));
+      const ids  = [...new Set(pool.map(a => a.set))].filter(setOf);
       const pair = ids.filter(id => count(id) > 1).map(id => [id, program(two(id))]);
       const good = pair.filter(([, p]) => !same(p, plain));
       good.forEach(([id, p]) => put(p, [id, 2]));
-      good.forEach(([a], i) => good.slice(i + 1).forEach(([b]) => put(program({ four: '', two: [a, b] }), [a, 2], [b, 2])));
+      // 2つの効果がキャラ画面の能力値だけのセットは、手順は同じで、もとの能力値（start）だけが増える
+      const onlyStart = new Set(good.map(([id]) => id).filter(id => !setOf(id).two.length));
+      const programOfPair = ([a, p], [b, q]) => {
+        if (!onlyStart.has(a) && !onlyStart.has(b)) return program({ four: '', two: [a, b] });
+        const [other, up] = onlyStart.has(b) ? [p, q] : [q, p];
+        const start = other[0].start.map((v, i) => v + up[0].start[i] - plain[0].start[i]);
+        return other.map(x => ({ ...x, start }));
+      };
+      good.forEach((a, i) => good.slice(i + 1).forEach(b => put(programOfPair(a, b), [a[0], 2], [b[0], 2])));
       pair.filter(([id]) => count(id) > 3).forEach(([id, p]) => {
         const four = program({ four: id, two: [id] });
         if (!same(four, p)) put(four, [id, 4]);
@@ -319,8 +327,8 @@ const DamageOptimize = (() => {
   const field  = (label, inner, wide = false) => `<label class="dmg-field${wide ? ' dmg-field--wide' : ''}"><span class="dmg-field__label">${label}</span>${inner}</label>`;
   const select = (name, inner) => `<select class="dmg-input dmg-select" name="${name}">${inner}</select>`;
 
-  function targetOptions(selected, team = false) {
-    const { hits, specials, reactions } = calculate();
+  function targetOptions({ selected, team = false, results = calculate() } = {}) {
+    const { hits, specials, reactions } = results;
     const group = (label, items) => (items.length ? `<optgroup label="${label}">${items.map(([id, name]) => option(id, name, selected)).join('')}</optgroup>` : '');
     const rotation = [
       ...(DamageRotation.rowsFor(current.char.id).length ? [[ROTATION, `${current.char.name}のローテーションの合計`]] : []),
@@ -350,7 +358,7 @@ const DamageOptimize = (() => {
       <form class="opt-form" autocomplete="off">
         <p class="dmg-hint">登録した${all.length}個の聖遺物から、ダメージが一番高くなる${char.name}の組み合わせを探します。武器や仲間、敵などは、ほかの画面で選んだ内容を使います。</p>
         <div class="dmg-fields">
-          ${field('ダメージを上げたいもの', select('target', targetOptions(old.target, true)), true)}
+          ${field('ダメージを上げたいもの', select('target', targetOptions({ selected: old.target, team: true })), true)}
           ${field('比べる数値', select('crit', option('', '期待値（会心率を考えた平均）', '') + option('1', '会心が出たとき', old.crit ? '1' : '')), true)}
           ${field('聖遺物のセット', select('set1', option('', '指定なし（全部から探す）', old.set1) + ArtifactUI.setOptions(old.set1, s => all.some(a => a.set === s.id))), true)}
           ${field('そろえ方', select('set2', option('', '4つそろえる', old.set2) + `<optgroup label="2つずつそろえる">${
@@ -501,8 +509,7 @@ const DamageOptimize = (() => {
   function showResults(box, want, { now: { damage: now, chars: shares }, rows, complete }) {
     const grown  = isGrown(want);
     const gainOf = (value, old) => `${value < old ? '−' : '+'}${Math.abs((value / old - 1) * 100).toFixed(1)}%`;
-    const nameOf = id => characters.find(c => c.id === id).name;
-    const setName = id => sets.find(s => s.id === id)?.name;
+    const setName = id => setOf(id)?.name;
     const same = equip => usesEquip(current.input) && ArtifactStore.SLOTS.every(slot => (current.input.equip[slot] || null) === (equip[slot] || null));
     box.innerHTML = `
       ${rows.length ? `<p class="dmg-hint">今の${usesEquip(current.input) ? '装備' : '入力'}${grown ? 'を最大まで強化した見込み' : ''}では <strong>${number(now)}</strong> です。${want.grow ? '聖遺物は、サブステータスが平均どおりに伸びたものとして計算しています。装備した後の画面では、今のレベルのダメージに戻ります。' : ''}${current.input.effectStart ? 'セットの効果は、条件をほぼすべて満たしたものとして計算しています。' : '条件付きのセットの効果は、オンにしたものだけを計算に入れています。'}</p>` : ''}
