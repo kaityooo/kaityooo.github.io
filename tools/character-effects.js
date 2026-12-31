@@ -16,7 +16,7 @@
  *   &s攻撃力アップ … その天賦（n s b）の、名前が合う倍率を天賦レベルごとに使う。&sラベル*2 で2倍、&sラベル#2 は同じ名前の2つ目、&sラベル/2 は「7%/1.31%」の2つ目
  *   {s/名前}対象=値 … 名前（正規表現）が合う攻撃だけに効く。前の s は天賦の種類（n s b）か攻撃の種類（na ca pa sk bu）。省ける
  *     この中で使える対象 … dmg、fatk、+（足す実数）、cr、cd、x（本来の○%。x=50% は1.5倍）、ign（防御力を無視）
- *   from の書き方   … em>200 は200を超えた分、em/100 は100ごと。batk は基礎攻撃力、ematk は元素熟知×攻撃力
+ *   from の書き方   … em>200 は200を超えた分、em/100 は100ごと。batk は基礎攻撃力、ematk は元素熟知×攻撃力、healhp はHP上限×与える治療効果
  *   max=400%*batk   … 上限が基礎攻撃力の400%
  *   対象の追加      … fhp fdef（実数）、batk（基礎攻撃力。自分だけ）、conv（変化した元素）、ign（防御力を無視）、defdown（敵の防御力ダウン）、x.○、res.own、res.converted、res.all
  *     月反応と星反応 … base.○（基礎ダメージのアップ）、up.○（向上する）、fac.○（反応そのものの係数のアップ）、+○、+ss.once（風元素の星拡散反応1回に足す実数）、cr.○、cd.○（○は lunar lc lb lcr stellar sc ss）
@@ -108,7 +108,7 @@ const TALENTS = {
   aratakiitto: ['B|「憤怒の鬼王」状態|1|fatk<def=&b攻撃力アップ', 'P2|||{n/荒瀧逆袈裟}+<def=35%'],
   raiden: ['S|雷罰悪曜の眼|1|bu=&s元素爆発ダメージアップ*90 bu<cost/1=&s元素爆発ダメージアップ@others',
     'B|消費した願力|6*10|{b/夢想の一太刀}+<atk=&b願力アップ効果/1*10 {b/^(\\d段|重撃|落下|[低高]空)}+<atk=&b願力アップ効果/2*10', 'P2||s|electro<er>100%=40%'],
-  sangonomiyakokomi: ['B|儀来羽衣|1|+na<hp=&b通常攻撃ダメージアップ +ca<hp=&b重撃ダメージアップ {s/波紋}+<hp=&b化海月ダメージアップ', 'P2|儀来羽衣（治療効果+25%として計算）|1|+na<hp=3.75% +ca<hp=3.75%'],
+  sangonomiyakokomi: ['B|儀来羽衣|1|+na<hp=&b通常攻撃ダメージアップ +ca<hp=&b重撃ダメージアップ {s/波紋}+<hp=&b化海月ダメージアップ', 'P2|儀来羽衣|1|+na<healhp=15% +ca<healhp=15%'],
   aloy: ['S|~コイル（アイスラッシュ状態ではない）|0|na=&sコイル通常攻撃', 'S|アイスラッシュ状態|1|na=&sアイスラッシュ通常攻撃', 'P1|コイルを獲得した後|1|atk=16% atk=8%@others', 'P2|アイスラッシュ状態の秒数|10|cryo=3.5%'],
   kamisatoayaka: ['P1|元素スキルの後|1|na=30% ca=30%', 'P2|霰歩の氷が命中|1|cryo=18%'],
   yoimiya: ['P1|袖火百景図|10|pyro=2%', 'P2|元素爆発の後|1|atk=20%@others'],
@@ -136,7 +136,7 @@ const TALENTS = {
   qiqi: ['PU|~輝映・星電導（寒病鬼差の間）|1|superconduct=50%@team sc=50%@team', 'PU|~輝映・星拡散（寒病鬼差の間）|1|ss=50%@team'],
   mona: ['B|星異状態の敵|1|dmg=&bダメージアップ@team', 'P2||s|hydro<er=20%', 'PU|水星天の輝き|3|vaporize=5%@others'],
   keqing: ['P2|元素爆発の後|1|cr=15% er=15%'],
-  valeriy: ['N|進撃指令|1|+electro<atk=&n雷元素ダメージ増加@others +sc<atk=&n星電導反応ダメージアップ@others', 'P2|進撃指令（衝撃エネルギーを100消費）|1|+electro<atk=30%@others +sc<atk=90%@others'],
+  valeriy: ['N|進撃指令|1|+electro<atk=&n雷元素ダメージ増加@team +sc<atk=&n星電導反応ダメージアップ@team', 'P2|進撃指令（衝撃エネルギーを100消費）|1|+electro<atk=30%@team +sc<atk=90%@team'],
   alyosha: ['S<6|狩人の照準|1|atk=&s狩人の照準の攻撃力@team', 'P2|||sk<er=35%,max=70% bu<er=35%,max=70%', 'P3|狩人の照準|1|sc=20%@team'],
   prune: ['P2|鈴の鼓舞|1|dmg<atk>2000/1=0.025%,max=50%@others', 'PU|鈴の鼓舞を受けた魔導キャラクターが元素反応を起こした後|1|atk=60%'],
   illuga: ['B|夜鳴鶯の歌|1|+geo<em=&b岩元素ダメージアップ@team +lcr<em=&b月結晶反応ダメージアップ@team',

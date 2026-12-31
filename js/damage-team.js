@@ -144,7 +144,7 @@ function mateGears(mates, page, ownGears) {
 const STAT_KEYS = { hp: ['hp', 'fhp'], atk: ['atk', 'fatk', 'batk'], def: ['def', 'fdef'], em: ['em'], critRate: ['cr'], critDamage: ['cd'], er: ['er'] };
 /** 能力値の表の数値を、計算に使う単位（割合は 0.466 のような数）にする */
 const plainStats = sheet => ({
-  hp: sheet.hp, atk: sheet.atk, def: sheet.def, em: Math.max(0, sheet.em), er: sheet.er / 100, critRate: sheet.critRate / 100, critDamage: sheet.critDamage / 100,
+  hp: sheet.hp, atk: sheet.atk, def: sheet.def, em: Math.max(0, sheet.em), er: sheet.er / 100, critRate: sheet.critRate / 100, critDamage: sheet.critDamage / 100, heal: (sheet.heal || 0) / 100,
 });
 
 /** ステータスの表に出すバフか。能力値と、元素や物理のダメージバフと、「与えるダメージ」 */

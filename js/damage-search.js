@@ -16,10 +16,11 @@
  * ============================================================
  */
 const DamageSearch = (() => {
-  const SIZE = 10;
+  const SIZE = 11;
   const [HP, ATK, DEF, EM, ER, CR, CD] = [0, 1, 2, 3, 4, 5, 6]; // 7〜9 はダメージバフ。攻撃の元素で、どれを使うかが決まる（program の bonusAt）
-  /** 能力値をもとにした量。0〜9 は能力値そのもの */
-  const HP40 = 10, ERX = 11, EM_ATK = 12;
+  const HEAL = 10; // 与える治療効果
+  /** 能力値をもとにした量。0〜10 は能力値そのもの */
+  const HP40 = 11, ERX = 12, EM_ATK = 13, HEAL_HP = 14;
 
   const now    = new Float64Array(SIZE); // 計算中の能力値
   const sheet  = new Float64Array(SIZE); // キャラ画面の能力値
@@ -30,7 +31,7 @@ const DamageSearch = (() => {
     if (from < SIZE) return stats[from];
     if (from === HP40) return Math.max(0, stats[HP] - 40000);
     if (from === ERX) return Math.max(0, stats[ER] - 1);
-    return stats[EM] * stats[ATK];
+    return from === EM_ATK ? stats[EM] * stats[ATK] : stats[HEAL] * stats[HP];
   }
   let record = null; // 変換のもとの量を書き留める先（survey で使う）
   /** less は、もとの量のうち数えない分 */
@@ -116,7 +117,7 @@ const DamageSearch = (() => {
   /** 変換で増える量。上に凸でなくなるところ（「○を超えた分」の境目など）は、上限の値で押さえる */
   function relaxedAmount(op, stats) {
     const { from, over, rate, floor, max, maxOf, n } = op;
-    const fold = from === EM_ATK || ((over > 0 || from >= SIZE) && low.source[n] <= over) || (floor > 0 && (low.source[n] - over) * rate < floor);
+    const fold = from === EM_ATK || from === HEAL_HP || ((over > 0 || from >= SIZE) && low.source[n] <= over) || (floor > 0 && (low.source[n] - over) * rate < floor);
     const value = fold ? Math.max(floor, Math.max(0, high.source[n] - over) * rate)
       : ((from === HP40 ? stats[HP] - 40000 : from === ERX ? stats[ER] - 1 : stats[from]) - over) * rate;
     return Math.min(value, maxOf < 0 ? Math.max(floor, max) : max * stats[maxOf]);
@@ -175,7 +176,7 @@ const DamageSearch = (() => {
   function usedStats(programs) {
     const used = new Set();
     const mark = op => {
-      const from = { [HP40]: [HP], [ERX]: [ER], [EM_ATK]: [EM, ATK] }[op.from] || [op.from];
+      const from = { [HP40]: [HP], [ERX]: [ER], [EM_ATK]: [EM, ATK], [HEAL_HP]: [HEAL, HP] }[op.from] || [op.from];
       [...from, ...(op.maxOf < 0 ? [] : [op.maxOf])].forEach(s => used.add(s));
     };
     programs.forEach(p => {
@@ -437,7 +438,7 @@ const DamageSearch = (() => {
     return { results: found.map(({ ids, plan, damage }) => ({ ids, plan, damage })), complete: !stopped };
   }
 
-  return { evaluate, evaluateAll, search, usedStats, HP40, ERX, EM_ATK };
+  return { evaluate, evaluateAll, search, usedStats, HP40, ERX, EM_ATK, HEAL_HP };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamageSearch; // Node.js で計算を確かめるとき用
