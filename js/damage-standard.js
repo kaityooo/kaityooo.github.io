@@ -36,8 +36,9 @@ const StandardArtifacts = (() => {
     const { input } = current;
     const two   = [...new Set([input.set1, input.set2])].filter(Boolean);
     const trial = { four: two.length === 1 ? two[0] : '', two };
+    const shares = DamageOptimize.sharesOf();
     const { programs, base } = DamageOptimize.attempt({ artSource: 'equip', equip: {} }, trial, () => ({
-      programs: DamageOptimize.programsOf({ target, crit: false }, er > 0 ? [[DamageOptimize.FROM.er, er / 100]] : []), base: current.sheet.base,
+      programs: DamageOptimize.programsOf({ target, crit: false, shares }, er > 0 ? [[DamageOptimize.FROM.er, er / 100]] : []), base: current.sheet.base,
     }));
     if (!programs.length) return null;
     const four    = fourStars(input);

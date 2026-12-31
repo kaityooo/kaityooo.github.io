@@ -27,11 +27,11 @@ const DamageGear = (() => {
   const SPECIAL    = { lunar: '月反応', lc: '月感電反応', lb: '月開花反応', lcr: '月結晶反応', stellar: '星反応', sc: '星電導反応', ss: '星拡散反応' };
   const MILLENNIAL = new Set(['freedomsworn', 'elegyfortheend', 'songofbrokenpines']); // 「千年の大楽章」の攻撃力アップは重ならない
 
-  const partsOf    = to => to.replace('+', '').split('.');
+  const partsOf    = to => to.replace('+', '').replace('.once', '').split('.');
   const sourceStat = buff => (buff.from in SOURCES ? SOURCES[buff.from] : buff.from || null);
   const isForTeam  = effect => effect.buffs.some(b => b.who);
-  /** 「炎元素のキャラだけ」（-pyro なら炎元素以外）のような条件に、このキャラが合うか */
-  const suits = (list, char) => list[0].startsWith('-') !== list.some(x => [char.weapon, char.element, char.moonsign && 'moonsign'].includes(x.replace('-', '')));
+  /** 「炎元素のキャラだけ」（-pyro なら炎元素以外）のような条件に、このキャラが合うか。spread は、mate が拡散した元素のキャラだけ */
+  const suits = (list, char, mate) => list[0].startsWith('-') !== list.some(x => [char.weapon, char.element, char.moonsign && 'moonsign', mate?.converted === char.element && 'spread'].includes(x.replace('-', '')));
 
   /** 効果の対象の攻撃。{s/名前} の書き方は tools/character-effects.js */
   function matches(target, { type, category, label }) {
@@ -86,7 +86,7 @@ const DamageGear = (() => {
       list.filter(fits).forEach(effect => {
         const doubled = id !== 'char' && !stacks && known.some(k => k.id === id && k.label === effect.label);
         const buffs = effect.buffs
-          .filter(b => (mate ? b.who || b.to === 'mul' : b.who !== 'others') && (!b.whose || suits(b.whose, char)))
+          .filter(b => (mate ? b.who || b.to === 'mul' : b.who !== 'others') && (!b.whose || suits(b.whose, char, mate)))
           .filter(b => !(doubled && b.who === 'team') && !(mate && b.to === 'atk' && MILLENNIAL.has(id) && known.some(k => k.millennial)))
           .map(b => (mate ? fromMate(b, mate, char) : fromSelf(b)))
           .filter(b => b && (!b.hit || hits.some(h => matches(b.hit, h))) && (b.to === 'mul' || isUseful(b, mate)))
@@ -157,6 +157,9 @@ const DamageGear = (() => {
     });
   }
 
+  /** 元素熟知などをもとに、能力値か元素ダメージを上げるバフか。もとには、ほかの能力値から決まった分を数えない */
+  const readsPlain = b => isAttribute(b) && ['em', 'er', 'erx', 'cr'].includes(b.from);
+
   /** 能力値そのものを上げるバフか */
   const isStat = b => Boolean(STATS[b.to] && !b.hit);
 
@@ -171,6 +174,8 @@ const DamageGear = (() => {
     const out = { ...stats, batk: base.atk };
     const add = {};
     const targeted = [];
+    // ほかの能力値から決まった元素熟知、元素チャージ効率、会心率は、能力値か元素ダメージを上げる変換のもとには数えない。数えない分を覚えておく
+    const derived = { em: 0, er: 0, critRate: 0 };
     const raise = (to, amount) => {
       if (to === 'batk' && base.batkUp) return; // 自動の計算では、もう基礎値に入っている（js/damage-panel.js）
       if (to === 'batk') { out.batk += amount; out.atk += amount; return; } // 手入力では攻撃力%が分からないので、足すだけ
@@ -185,10 +190,18 @@ const DamageGear = (() => {
       else add[buff.to] = (add[buff.to] || 0) + amount;
     };
     // 本人の画面の数値に入っている変換は、参照する能力値が増えた分だけを足す（仲間からもらう分は入っていないので、全部足す）
-    const gain   = b => amountOf(b, b.source || out) - (b.inScreen && !b.source ? amountOf(b, { ...stats, batk: base.atk }) : 0);
+    const own    = b => (readsPlain(b) ? { ...out, em: out.em - derived.em, er: out.er - derived.er, critRate: out.critRate - derived.critRate } : out);
+    const gain   = b => amountOf(b, b.source || own(b)) - (b.inScreen && !b.source ? amountOf(b, { ...stats, batk: base.atk }) : 0);
     // 能力値を上げる効果のあとで、その能力値を参照する効果を計算する
-    buffs.filter(b => isStat(b) && (!b.from || b.source)).forEach(b => raise(b.to, gain(b)));
-    buffs.filter(b => isStat(b) && b.from && !b.source).forEach(b => raise(b.to, gain(b)));
+    const apply  = b => {
+      const amount = gain(b);
+      raise(b.to, amount);
+      const key = b.to === 'cr' ? 'critRate' : b.to;
+      if (b.from && b.from !== 'batk' && key in derived) derived[key] += amount;
+    };
+    buffs.filter(b => isStat(b) && (!b.from || b.source)).forEach(apply);
+    const mine = buffs.filter(b => isStat(b) && b.from && !b.source);
+    [...mine.filter(readsPlain), ...mine.filter(b => !readsPlain(b))].forEach(apply);
     buffs.filter(b => !isStat(b)).forEach(b => put(b, gain(b)));
     return { stats: out, add, targeted };
   }
@@ -227,10 +240,11 @@ const DamageGear = (() => {
     const each = name => kinds.map(kind => `${name}${kind}`);
     return {
       multiplier: mine.filter(b => b.to === 'x').reduce((all, b) => all * (1 + b.value), 1)
-        * kinds.reduce((all, kind) => all * (1 + (add[`x.${kind}`] || 0)), 1),
+        * kinds.reduce((all, kind) => all * (1 + (add[`x.${kind}`] || 0)) * (type ? 1 : 1 + (add[`fac.${kind}`] || 0)), 1), // fac は、反応そのものの係数のアップ
       baseBonus:  sum(null, ...each('base.')),
       bonus:      sum('dmg', ...kinds, 'react'),
-      flat:       sum('+', ...(type ? each('+').filter(key => key !== '+ss') : each('+'))), // 星拡散の固定値（夢見月瑞希）は、反応そのもののダメージだけに足す
+      flat:       sum('+', ...each('+')),
+      once:       !type && element === 'anemo' ? sum(null, ...kinds.map(kind => `+${kind}.once`)) : 0, // 1回の反応に1度だけ足す（夢見月瑞希）
       up:         sum(null, ...each('up.')),
       atk:        sum('fatk'),
       critRate:   sum('cr', `cr.${element}`, ...each('cr.')),
@@ -269,19 +283,20 @@ const DamageGear = (() => {
     if (head === 'ign') return `${target || (tail ? CATEGORIES[tail] : '')}${target || tail ? 'は' : ''}敵の防御力を${plain}無視`;
     if (head === 'defdown') return `敵の防御力-${plain}`;
     if (head === 'base') return `${SPECIAL[tail]}の基礎ダメージ${from ? `が${sourceText()}` : `+${plain}`}`;
+    if (head === 'fac') return `${SPECIAL[tail]}そのもののダメージの係数+${plain}`;
     if (head === 'up') return `${SPECIAL[tail]}ダメージが${plain}向上`;
     if (head === 'x' && tail) return `${SPECIAL[tail]}ダメージに、本来のダメージの追加（${sourceText()}）`;
     if (head === 'x' && !from) return `${target}のダメージが本来の${plain}`;
 
     const resName = { converted: '敵の変化した元素の', own: '自分の元素への敵の', all: '敵の全元素・物理' }[tail] || `敵の${ELEMENTS[tail]}`;
-    const name = target ? `${target}の${STATS[head] || 'ダメージ'}`
+    const name = to.endsWith('.once') ? `風元素の${SPECIAL[head]}1回のダメージ` : target ? `${target}の${STATS[head] || 'ダメージ'}`
       : tail ? (head === 'res' ? `${resName}耐性` : `${damage(tail)}${CATEGORIES[tail] ? '' : 'ダメージ'}の${STATS[head]}`)
         : STATS[head] || `${damage(head)}ダメージ`;
     if (from) return `${name}が${sourceText()}`;
     return head === 'res' ? `${name}-${plain}` : name + signed(amount(value));
   }
 
-  return { effectsOf, sourceStat, partsOf, matches, amountOf, resolve, isStat, isAttribute, total, forHit, forSpecial, describe };
+  return { effectsOf, sourceStat, partsOf, matches, amountOf, resolve, isStat, isAttribute, readsPlain, total, forHit, forSpecial, describe };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamageGear; // Node.js で計算を確かめるとき用

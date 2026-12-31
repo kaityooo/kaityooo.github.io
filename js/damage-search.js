@@ -33,9 +33,10 @@ const DamageSearch = (() => {
     return stats[EM] * stats[ATK];
   }
   let record = null; // 変換のもとの量を書き留める先（survey で使う）
-  function amount(op, stats) {
+  /** less は、もとの量のうち数えない分 */
+  function amount(op, stats, less = 0) {
     if (record) record[op.n] = read(stats, op.from);
-    const value = Math.max(0, read(stats, op.from) - op.over) * op.rate;
+    const value = Math.max(0, read(stats, op.from) - less - op.over) * op.rate;
     return Math.max(op.floor, Math.min(value, op.maxOf < 0 ? op.max : op.max * stats[op.maxOf]));
   }
 
@@ -56,11 +57,11 @@ const DamageSearch = (() => {
     if (!record) for (const [stat, value] of p.minimums) if (now[stat] < value - 1e-9) return -1;
     sheet.set(now);
     for (let i = 0; i < SIZE; i++) now[i] += p.combat[i];
-    for (const op of p.gains) now[op.to] += (amount(op, now) - (op.minus ? amount(op, sheet) : 0)) * op.times;
+    for (const op of p.gains) now[op.to] += (amount(op, now, op.less) - (op.minus ? amount(op, sheet) : 0)) * op.times;
 
     extra.set(p.extra);
     for (const op of p.own) {
-      const value = amount(op, op.onSheet ? sheet : now) - (op.minus ? amount(op, sheet) : 0);
+      const value = amount(op, op.onSheet ? sheet : now, op.less) - (op.minus ? amount(op, sheet) : 0);
       for (const [part, times] of op.parts) extra[part] += value * times;
     }
     const [bonus, critRate, critDamage, flat, atk, defIgnore, defDown, resDown, reaction, base, up] = extra;
@@ -121,7 +122,7 @@ const DamageSearch = (() => {
     return Math.min(value, maxOf < 0 ? Math.max(floor, max) : max * stats[maxOf]);
   }
   /** 画面の数値に入っている変換が、戦闘中に増える量 */
-  const relaxedGain = (op, stats) => (op.minus ? op.rate * (stats[plainStat(op.from)] - sheet[plainStat(op.from)]) : relaxedAmount(op, stats));
+  const relaxedGain = (op, stats) => (op.minus ? op.rate * (stats[plainStat(op.from)] - (op.less || 0) - sheet[plainStat(op.from)]) : relaxedAmount(op, stats));
 
   /** ln(e^g + flat) を、g の1次式で上から押さえる */
   function chord(g, flat, from, to) {

@@ -40,7 +40,7 @@ const DamageRotation = (() => {
     });
     return [
       ...hits.map(h => row(h.key, groupOf(h), h.label, h.element, h.damage, { times: h.times || 1, plain: !h.react })),
-      ...specials.map(s => row(`s${s.label}`, '月反応・星反応のダメージ', s.label, s.element, s.damage)),
+      ...specials.map(s => row(`s${s.label}`, '月反応・星反応のダメージ（起こした人の合計）', s.label, s.element, s.damage)),
       ...reactions.map(r => row(`r${r.id}`, '反応だけのダメージ', r.name, r.element, r.damage)),
     ];
   }
