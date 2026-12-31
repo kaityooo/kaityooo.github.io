@@ -28,7 +28,7 @@ const DamageExplain = (() => {
     const found = {};
     log.filter(row => !row.stat && row.value).forEach(row => {
       Object.entries(read(only(row))).forEach(([part, value]) => {
-        const amount = part === 'multiplier' ? value - 1 : value;
+        const amount = part === 'multiplier' || part === 'final' ? value - 1 : value;
         if (amount) (found[part] ||= []).push([nameOf(row.buff), amount]);
       });
     });
@@ -63,7 +63,7 @@ const DamageExplain = (() => {
 
   /** 通常攻撃、元素スキルなど */
   function hitHTML(hit, { typed, stats, buffs: { log } }) {
-    const [{ bonus, multiplier }, used, env] = hit.calc;
+    const [{ bonus, multiplier, final }, used, env] = hit.calc;
     const from = sourcesOf(log, buffs => hitBuffs(buffs, hit.raw, hit.element, { type: hit.type, label: hit.label, category: categoryOf(hit) }));
     const sheetBonus = current.sheet[hit.element === current.char.element ? 'bonus' : hit.element === 'physical' ? 'physicalBonus' : 'convertedBonus'] / 100;
     const reaction = DamageCore.REACTIONS[env.reaction];
@@ -82,6 +82,7 @@ const DamageExplain = (() => {
       env.flat && ['固定値の加算', `+${number(env.flat)}`, fromHTML(from.flat, number)],
       additive && [`${reaction.name}の加算`, `+${number(additive * DamageCore.levelFactor(used.level) * (1 + mastery + env.reactionBonus))}`,
         fromHTML([[`${additive} × Lv.${used.level}の係数`, number(additive * DamageCore.levelFactor(used.level))], ...mine])],
+      final !== 1 && ['最終ダメージの倍率', times(final), fromHTML(from.final)],
       ['ダメージバフ', times(1 + bonus), fromHTML([['キャラ画面の数値', percent(sheetBonus)], ...(from.bonus || [])])],
       amplify && [`${reaction.name}（${amplify}倍）`, times(amplify * (1 + mastery + env.reactionBonus)), fromHTML(mine)],
       [`敵の防御力<small>${defense[0]}</small>`, defense[1], defense[2]],
@@ -115,6 +116,7 @@ const DamageExplain = (() => {
       buff.baseBonus && ['基礎ダメージのアップ', times(1 + buff.baseBonus), fromHTML(from.baseBonus)],
       ['元素熟知と反応のバフ', times(1 + 6 * em / (em + 2000) + buff.bonus), fromHTML([[`元素熟知 ${number(em)}`, 6 * em / (em + 2000)], ...(from.bonus || [])])],
       buff.flat && ['固定値の加算', `+${number(buff.flat)}`, fromHTML([...(from.flat || []), ...(buff.flat > (from.flat || []).reduce((sum, [, v]) => sum + v, 0) + 1e-6 ? from.once || [] : [])], number)],
+      buff.final !== 1 && ['最終ダメージの倍率', times(buff.final), fromHTML(from.final)],
       buff.up && ['ダメージの向上', times(1 + buff.up), fromHTML(from.up)],
       resistanceStep(resistance, from),
       ...critSteps(log, start, { critRate, critDamage }, from, who.startName),

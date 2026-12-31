@@ -1127,7 +1127,7 @@ function calculate() {
       return { ...own, damage: { normal: damage, crit: damage, average: damage } };
     }
     const calc = [{
-      element, terms: termsOf(hit), bonus: bonusOf(element) + buff.bonus, multiplier: buff.multiplier,
+      element, terms: termsOf(hit), bonus: bonusOf(element) + buff.bonus, multiplier: buff.multiplier, final: buff.final,
     }, {
       ...stats, atk: stats.atk + buff.atk, critRate: hit.crit ? 1 : stats.critRate + buff.critRate, critDamage: stats.critDamage + buff.critDamage,
     }, {

@@ -212,6 +212,9 @@ const DamageGear = (() => {
     return { stats: out, add, targeted, log };
   }
 
+  /** 固定値なども足した後の、ダメージ全体の倍率（ネフェルの「偽りの帳」） */
+  const finalOf = mine => mine.filter(b => b.to === 'fx').reduce((all, b) => all * (1 + b.value), 1);
+
   /**
    * 1ヒットに効くバフを取り出す
    * @param {object} hit - category は通常攻撃や元素スキルなどの種類、isConverted は元素変化した攻撃か
@@ -230,6 +233,7 @@ const DamageGear = (() => {
       defIgnore:  sum('ign', 'ign', `ign.${category}`),
       defDown:    sum(null, 'defdown'),
       resDown:    sum(null, `res.${kind}`, 'res.all', ...(isOwn ? ['res.own'] : []), ...(isConverted ? ['res.converted'] : [])),
+      final:      finalOf(mine),
       multiplier: mine.filter(b => b.to === 'x').reduce((all, b) => all * (1 + b.value), 1),
     };
   }
@@ -245,6 +249,7 @@ const DamageGear = (() => {
       keys.reduce((all, key) => all + (add[key] || 0), 0));
     const each = name => kinds.map(kind => `${name}${kind}`);
     return {
+      final:      finalOf(mine),
       multiplier: mine.filter(b => b.to === 'x').reduce((all, b) => all * (1 + b.value), 1)
         * kinds.reduce((all, kind) => all * (1 + (add[`x.${kind}`] || 0)) * (type ? 1 : 1 + (add[`fac.${kind}`] || 0)), 1), // fac は、反応そのものの係数のアップ
       baseBonus:  sum(null, ...each('base.')),
@@ -286,6 +291,7 @@ const DamageGear = (() => {
       const limit  = max ? `（最大${buff.maxOf ? `${SOURCE_NAMES[buff.maxOf]}の${percent(max)}` : amount(max)}）` : '';
       return per ? `${source}${per}ごとに${signed(amount(value))}${limit}` : `${source}の${percent(value)}分アップ${limit}`;
     };
+    if (head === 'fx') return `${target}の最終ダメージが${percent(1 + value)}になる`;
     if (head === 'rate') return `${target}の倍率に、${SOURCE_NAMES[from]}の${percent(value)}を足す`;
     if (head === 'ign') return `${target || (tail ? CATEGORIES[tail] : '')}${target || tail ? 'は' : ''}敵の防御力を${plain}無視`;
     if (head === 'defdown') return `敵の防御力-${plain}`;
