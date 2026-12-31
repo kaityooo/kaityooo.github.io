@@ -43,23 +43,35 @@ const ArtifactStore = (() => {
   const roundValue = (stat, value) => (FLAT.has(stat) ? Math.round(value) : Math.round(value * 10) / 10);
 
   /* ── 保存 ── */
-  function all() {
+  function read() {
     try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
   }
+  // ダメージ計算では何度も使うので、読み込んだものを覚えておく。保存したときと、ほかのタブや前のページで変えたときに読み直す
+  let list = null, byId = null;
+  const forget = () => { list = byId = null; };
+  if (typeof window !== 'undefined') {
+    addEventListener('storage', forget);
+    addEventListener('pageshow', forget);
+  }
+  /** 登録した聖遺物の一覧。共用しているので、書き換えないこと */
+  const all = () => { list ||= read(); return list; };
+  /** id の聖遺物。無ければ undefined */
+  const find = id => { byId ||= new Map(all().map(a => [a.id, a])); return byId.get(id); };
   /** @returns {boolean} 保存できたか（端末の空きが足りないときなどは false） */
-  function save(list) {
-    try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch { return false; }
+  function save(items) {
+    forget();
+    try { localStorage.setItem(KEY, JSON.stringify(items)); return true; } catch { return false; }
   }
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   /** 追加か、同じ id のものの変更 */
   function put(artifact) {
-    const list  = all();
-    const index = list.findIndex(a => a.id === artifact.id);
+    const items = read();
+    const index = items.findIndex(a => a.id === artifact.id);
     const item  = { ...artifact, id: artifact.id || newId() };
-    if (index < 0) list.push(item);
-    else list[index] = item;
-    return save(list) && item;
+    if (index < 0) items.push(item);
+    else items[index] = item;
+    return save(items) && item;
   }
   const remove = id => save(all().filter(a => a.id !== id));
 
@@ -76,8 +88,8 @@ const ArtifactStore = (() => {
    * @returns {{ list, added, updated, same, ids }} ids は、読み込んだ順の、登録後の id
    */
   function merge(incoming, { replace = false } = {}) {
-    const list  = replace ? [] : all();
-    const known = all();
+    const list  = replace ? [] : read();
+    const known = read();
     const used  = new Set();
     const count = { added: 0, updated: 0, same: 0 };
     const place = item => {
@@ -246,7 +258,7 @@ const ArtifactStore = (() => {
   /** 会心スコア。会心率×2＋会心ダメージ（サブステータスの分だけ） */
   const score = a => a.subs.reduce((sum, [stat, value]) => sum + (stat === 'cr' ? value * 2 : stat === 'cd' ? value : 0), 0);
 
-  return { SLOTS, MAX_LEVEL, FLAT, all, save, put, remove, merge, parse, toGood, score };
+  return { SLOTS, MAX_LEVEL, FLAT, all, find, save, put, remove, merge, parse, toGood, score };
 })();
 
 if (typeof module !== 'undefined') module.exports = ArtifactStore; // Node.js で確かめるとき用

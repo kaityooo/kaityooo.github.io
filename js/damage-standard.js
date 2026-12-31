@@ -12,7 +12,7 @@ const StandardArtifacts = (() => {
   const isUsed = input => input.statMode === 'auto' && input.artSource === 'standard';
   /** ★4のセットを選んでいるときの、★4の部位の数 */
   const fourStars = ({ set1, set2 }) => {
-    const isFour = id => sets.find(s => s.id === id)?.rarity === 4;
+    const isFour = id => setOf(id)?.rarity === 4;
     if (set2 && set2 !== set1) return [set1, set2].filter(isFour).length * 2;
     return isFour(set1) ? 4 : 0;
   };
@@ -148,7 +148,7 @@ const StandardArtifacts = (() => {
         <summary><span><b>おまかせの条件</b><span class="dmg-mate__now" id="dmgFitNow">${fitText(input)}</span></span></summary>
         <div class="dmg-fields">
           <label class="dmg-field dmg-field--wide"><span class="dmg-field__label">上げたいダメージ</span>
-            <select class="dmg-input dmg-select" data-fit="target"><option value="">一番強い攻撃</option>${DamageOptimize.targetOptions(fit.target)}</select></label>
+            <select class="dmg-input dmg-select" data-fit="target"><option value="">一番強い攻撃</option>${DamageOptimize.targetOptions({ selected: fit.target })}</select></label>
           <label class="dmg-field dmg-field--wide"><span class="dmg-field__label">最低限ほしい元素チャージ効率</span><span class="dmg-field__box">
             <input type="number" inputmode="decimal" step="any" min="0" class="dmg-input" data-fit="er" placeholder="指定なし" value="${fit.er || ''}"><span class="dmg-field__unit">%</span></span></label>
           <label class="dmg-check"><input type="checkbox" data-fit="mains"${fit.mains ? ' checked' : ''}> メインステータスも選んでもらう</label>

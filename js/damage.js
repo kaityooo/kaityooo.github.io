@@ -1,19 +1,14 @@
 /**
  * damage.js — ダメージ計算ページ
  * ============================================================
- * 能力値は、レベルと装備から自動で計算するか（js/damage-panel.js）、ゲームのキャラ画面の数値を入力してもらい、
- * 攻撃1ヒットごとのダメージを出す。
- * 仲間のバフは js/damage-team.js、自分で足すバフとデバフは js/damage-buffs.js。
+ * 画面の枠、入力欄、保存、キャラの切り替え。能力値は、レベルと装備から自動で計算するか、ゲームのキャラ画面の数値を入力してもらう。
+ * 計算は js/damage-calc.js（画面には触らない）、編成と仲間の画面は js/damage-team.js、自分で足すバフとデバフは js/damage-buffs.js。
+ * ダメージの表は js/damage-result.js、画面の下にいつも出すダメージは js/damage-bar.js。
  * 倍率と、固有天賦・命ノ星座の効果は data/damage/{id}.json、敵の耐性は data/enemies.json、武器と聖遺物の効果は data/gear.json
  * （すべて tools/update-damage.js で生成）。
  * 入力した内容は、キャラごとにブラウザへ保存する。
  * ============================================================
  */
-const ELEMENT_NAMES = { pyro: '炎', hydro: '水', anemo: '風', electro: '雷', dendro: '草', cryo: '氷', geo: '岩', physical: '物理' };
-const ELEMENT_ORDER = Object.keys(ELEMENT_NAMES);
-const CONVERTIBLE   = ['pyro', 'hydro', 'electro', 'cryo'];
-const TYPE_NAMES    = { normal: '通常攻撃', skill: '元素スキル', sprint: '特殊ダッシュ', jump: '特殊ジャンプ', burst: '元素爆発' };
-
 const STAT_FIELDS = [
   { key: 'level',      label: 'キャラLv.', max: 100, min: 1 },
   { key: 'hp',         label: 'HP上限' },
@@ -27,42 +22,35 @@ const STAT_FIELDS = [
   { key: 'convertedBonus', percent: true },
   { key: 'physicalBonus',  label: '物理ダメージ', percent: true },
 ];
-const EXTRA_NAME    = '固有天賦と命ノ星座の攻撃'; // 固有天賦や命ノ星座で増える攻撃（src がある）をまとめる欄
-const GEAR_NAME     = '武器と聖遺物の攻撃'; // 武器や聖遺物が自分で出す攻撃（type が gear）
-const GIFT_NAME     = '仲間の効果で出る攻撃'; // giver がある
-const groupOf       = hit => (hit.type === 'gear' ? GEAR_NAME : hit.giver ? GIFT_NAME : hit.src === TYPE_NAMES.burst ? hit.src : hit.src ? EXTRA_NAME : TYPE_NAMES[hit.type]);
-const GROUP_NAMES   = [...Object.values(TYPE_NAMES), EXTRA_NAME, GIFT_NAME, GEAR_NAME];
-const CATEGORY_OF   = { normal: 'na', skill: 'sk', burst: 'bu' }; // ダメージバフの種類。違う攻撃は、データの cat で決まる
 const UPGRADE_NAMES = { hexerei: '魔導', oracle: '魔女の諭示', traveler: '旅人の強化' }; // 任務で解放される効果（キャラ詳細ページと同じ）
 
 const $ = id => document.getElementById(id);
 const elementIcon = element => (element === 'physical' ? ''
   : `<img src="images/elements/${element}.webp" alt="${ELEMENT_NAMES[element]}" class="dmg-element">`);
 
-let characters, enemies, weapons, sets, stages;
-let current; // { char, data, input, effects … } 表示中のキャラと入力内容、選んだ装備の効果
-
 document.addEventListener('DOMContentLoaded', async () => {
+  const wanted = new URLSearchParams(location.search).get('id') || load('gw_damage_last');
+  preloadTeam(wanted);
   try {
-    const [list, foes, gear] = await Promise.all(['characters', 'enemies', 'gear'].map(name => fetchJSON(`data/${name}.json`)));
+    const [list, foes, gear, { characters: ids }] = await Promise.all(['characters', 'enemies', 'gear', 'index'].map(name => fetchJSON(`data/${name}.json`)));
     const known = new Set(list.characters.map(c => c.id));
     // 手書きのキャラ（夜蘭など）は一覧用の要約に無いので、1人ずつ取得する
-    const ids  = (await fetchJSON('data/index.json')).characters;
     const rest = await Promise.all(ids.filter(id => !known.has(id)).map(id => fetchJSON(`data/${id}.json`)));
     characters = [...list.characters, ...rest];
     enemies    = foes.enemies;
     ({ weapons, sets, stages } = gear);
+    const finder = list => { const byId = new Map(list.map(x => [x.id, x])); return id => byId.get(id); };
+    [characterOf, setOf, weaponById] = [characters, sets, weapons].map(finder);
     ArtifactUI.init({ sets, names: Object.fromEntries(characters.map(c => [c.id, c.name])) });
   } catch (e) {
     console.error('[damage.js]', e);
     showItemError($('dmgContent'), 'データを読み込めませんでした');
     return;
   }
-  const wanted = new URLSearchParams(location.search).get('id') || load('gw_damage_last');
   DamageBuffs.migrate();
   migrateMates();
   buildPage();
-  await selectCharacter(characters.some(c => c.id === wanted) ? wanted : characters[0].id);
+  await selectCharacter(characterOf(wanted) ? wanted : characters[0].id);
   restoreScroll();
 });
 
@@ -117,12 +105,13 @@ const OLD_PAGES = { gear: 'chara', team: 'party', result: 'damage' }; // 前に�
 
 const START_HINT = '<span data-start></span>'; // 効果が最初にオンかオフか。renderEffects で入れる
 
-function buildPage() {
+/** 画面の枠。中身は renderInputs と renderResults で入れる */
+function pageHTML() {
   const byGroup = ['ボス', '精鋭', '普通の敵'].map(group => ({
     label: group, items: enemies.filter(e => e.group === group).map(e => [e.name, e.name]),
   }));
 
-  $('dmgContent').innerHTML = `
+  return `
     <h2 class="calc-title" id="dmgTitle"></h2>
     <div class="face-bar" id="dmgFaces" role="group" aria-label="キャラを切り替える"></div>
     <p class="relic-form__error" id="dmgError" role="alert"></p>
@@ -222,37 +211,43 @@ function buildPage() {
     </div>
     <nav class="calc-next" id="dmgNext" aria-label="前と次の画面"></nav>
     ${DamageBar.html()}`;
+}
 
+/** 画面の中のボタン。入力欄を変えたときは onInput */
+function onClick(e) {
+  const button = e.target.closest('button');
+  if (!current || !button) return;
+  const { mode, source, equip, action, buffDelete, face, page, optimize } = button.dataset;
+  if (face) viewMember(face);
+  if (page) openPage(page, true);
+  if (optimize) showOptimize(optimize);
+  if (mode) change({ statMode: mode });
+  if (source) change({ artSource: source });
+  if (equip) {
+    const { equip: worn } = current.input;
+    ArtifactUI.openPicker({ slot: equip, current: worn[equip], pick: a => change({ equip: { ...worn, [equip]: a?.id } }) });
+  }
+  if (action === 'noWeapon') change({ weapon: '' });
+  if (action === 'import') ArtifactUI.openImport({ onDone: () => selectCharacter(current.char.id) });
+  if (action === 'fit') StandardArtifacts.runFit();
+  if (action === 'buff' || action === 'debuff') DamageBuffs.add(action);
+  if (buffDelete) DamageBuffs.remove(Number(buffDelete));
+  if (buffDelete || action === 'buff' || action === 'debuff') {
+    saveInput();
+    updateGear(); // 仲間の能力値も変わる
+    renderResults();
+  }
+}
+
+function buildPage() {
+  $('dmgContent').innerHTML = pageHTML();
   $('dmgInput').addEventListener('input', onInput);
   // つまみの中には、動かし終わってから計算するものがある（onInput）
   $('dmgInput').addEventListener('change', e => { if (e.target.type === 'range' && STRUCTURAL.includes(e.target.dataset.key)) onInput(e); });
   $('dmgContent').addEventListener('toggle', e => {
     if (current && e.target.dataset.fold) current.folds[e.target.open ? 'add' : 'delete'](e.target.dataset.fold);
   }, true);
-  $('dmgContent').addEventListener('click', e => {
-    const button = e.target.closest('button');
-    if (!current || !button) return;
-    const { mode, source, equip, action, buffDelete, face, page, optimize } = button.dataset;
-    if (face) viewMember(face);
-    if (page) openPage(page, true);
-    if (optimize) showOptimize(optimize);
-    if (mode) change({ statMode: mode });
-    if (source) change({ artSource: source });
-    if (equip) {
-      const { equip: worn } = current.input;
-      ArtifactUI.openPicker({ slot: equip, current: worn[equip], pick: a => change({ equip: { ...worn, [equip]: a?.id } }) });
-    }
-    if (action === 'noWeapon') change({ weapon: '' });
-    if (action === 'import') ArtifactUI.openImport({ onDone: () => selectCharacter(current.char.id) });
-    if (action === 'fit') StandardArtifacts.runFit();
-    if (action === 'buff' || action === 'debuff') DamageBuffs.add(action);
-    if (buffDelete) DamageBuffs.remove(Number(buffDelete));
-    if (buffDelete || action === 'buff' || action === 'debuff') {
-      saveInput();
-      updateGear(); // 仲間の能力値も変わる
-      renderResults();
-    }
-  });
+  $('dmgContent').addEventListener('click', onClick);
   $('dmgReset').addEventListener('click', () => {
     save(`gw_damage_${current.char.id}`, null);
     selectCharacter(current.char.id);
@@ -374,6 +369,12 @@ function characterData(id) {
   return loadedData.get(id);
 }
 
+/** 最初に出すキャラと仲間のデータを、一覧と同時に読み込み始める。無いキャラのことは、selectCharacter が決める */
+function preloadTeam(id) {
+  if (!/^\w+$/.test(id || '')) return;
+  [id, ...(load(`gw_damage_${id}`)?.team || [])].filter(Boolean).forEach(member => characterData(member).catch(() => {}));
+}
+
 /** キャラと入力内容を読み込んで、計算できる形にする。read は loadMate と同じ */
 async function openCharacter(id, read = load) {
   const saved = read(`gw_damage_${id}`);
@@ -406,7 +407,7 @@ async function selectCharacter(id) {
     if (current) { // 前のキャラのまま使えるようにする
       viewing = current.char.id;
       syncSlots();
-      $('dmgError').textContent = `${characters.find(c => c.id === id).name}のデータを読み込めませんでした。電波の状態を確かめて、もう一度選んでください。`;
+      $('dmgError').textContent = `${characterOf(id).name}のデータを読み込めませんでした。電波の状態を確かめて、もう一度選んでください。`;
       renderParty();
       return;
     }
@@ -451,169 +452,6 @@ function defaults({ stats, element }) {
   if (stats.specialStat) add(stats.specialStat, stats.specialValue);
   return input;
 }
-
-/* ── 武器と聖遺物 ── */
-const weaponOf = ({ char, input } = current) => weapons.find(w => w.id === input.weapon && w.type === char.weapon);
-/** 武器の、レベル上限のときの基礎攻撃力 */
-const topAtk   = weapon => (weapon ? weapon.atks.at(-1) : 0);
-const isAuto   = () => current.input.statMode === 'auto';
-
-/** 読み込んだときに、このキャラが装備していた聖遺物があれば、最初から装備する */
-function wearOwned(input, id) {
-  const owned = ArtifactStore.all().filter(a => a.owner === id);
-  if (owned.length) Object.assign(input, { artSource: 'equip', equip: Object.fromEntries(owned.map(a => [a.slot, a.id])) });
-}
-
-const usesEquip = input => input.statMode === 'auto' && input.artSource === 'equip';
-/** 装備している聖遺物。消した聖遺物は、装備していないことになる */
-function equippedOf(input) {
-  const list = ArtifactStore.all();
-  const worn = ArtifactStore.SLOTS.map(slot => list.find(a => a.id === input.equip[slot] && a.slot === slot)).filter(Boolean);
-  return input.grown ? worn.map(DamagePanel.grown) : worn; // grown は、聖遺物の最適化で、最大まで強化した見込みを使うとき
-}
-/** 装備している聖遺物でそろっているセット。4つそろったら1つ、2つずつなら2つ */
-function equippedSets(input) {
-  const count = {};
-  equippedOf(input).forEach(a => { count[a.set] = (count[a.set] || 0) + 1; });
-  const ids = Object.keys(count);
-  return { four: ids.find(id => count[id] > 3) || '', two: ids.filter(id => count[id] > 1) };
-}
-
-/** オンになっている固有天賦や命ノ星座の効果で増える基礎攻撃力（マーヴィカの第2重など） */
-const batkUpOf = owner => activeTalents(owner).filter(e => e.buffs.some(b => b.to === 'batk'))
-  .filter(e => !e.label || (owner.input.effects?.[`char|${e.label}`] ?? (owner.input.effectStart ? e.first : 0)))
-  .flatMap(e => e.buffs.filter(b => b.to === 'batk')).reduce((sum, b) => sum + b.v[0], 0);
-
-/** レベルと装備から計算した能力値 */
-function panelOf(owner) {
-  const { input, trial } = owner; // trial は、聖遺物の最適化で試しているセット（js/damage-optimize.js）
-  const ids    = trial ? trial.two : usesEquip(input) ? equippedSets(input).two : [input.set1, input.set2];
-  const chosen = ids.map(id => sets.find(s => s.id === id)).filter(Boolean);
-  return DamagePanel.calculate(owner, {
-    stages, weapon: weaponOf(owner), sets: chosen, ...(trial ? { artifacts: [] } : usesEquip(input) ? { artifacts: equippedOf(input) }
-      : StandardArtifacts.isUsed(input) && { artifacts: StandardArtifacts.listOf(input) }),
-  }, activeTalents(owner), batkUpOf(owner));
-}
-
-/** キャラ画面の能力値。自動で計算しないときは、入力された数値 */
-const sheetOf = owner => (owner.input.statMode === 'auto' ? { ...owner.input, ...panelOf(owner) } : owner.input);
-/** 基礎値。自動で計算しないときは、Lv.90 とする */
-const baseOf  = ({ char, input, sheet }) => sheet?.base
-  || { hp: char.stats.baseHP, atk: char.stats.baseATK + topAtk(weaponOf({ char, input })), def: char.stats.baseDEF };
-
-/** 武器、聖遺物、天賦と命ノ星座の効果。登録した聖遺物を装備しているときは、そのセットを入力に入れる */
-function gearsOf(owner) {
-  const { input } = owner;
-  const weapon = weaponOf(owner);
-  const worn   = owner.trial || (usesEquip(input) && equippedSets(input));
-  if (worn) [input.set1, input.set2] = worn.four ? [worn.four, ''] : [worn.two[0] || '', worn.two[1] || ''];
-  const [set1, set2] = [input.set1, input.set2].map(id => sets.find(s => s.id === id));
-  if (!weapon) input.weapon = '';
-  if (!set1) input.set1 = '';
-  if (!set1 || !set2 || set1 === set2) input.set2 = '';
-  const isPair = Boolean(input.set2) || (worn && !worn.four); // 登録した聖遺物は、2つだけそろっていることもある
-  return [
-    weapon && { ...weapon, rank: Number(input.rank) },
-    ...(isPair ? [set1, set2] : [set1]).filter(Boolean).map(s => ({ id: s.id, effects: isPair ? s.two : [...s.two, ...s.four] })),
-    { id: 'char', effects: activeTalents(owner) },
-  ].filter(Boolean);
-}
-
-/** 装備している武器と聖遺物（4セット効果）が、自分で出す攻撃。通常攻撃や元素スキルなどのバフは乗らない物理ダメージ */
-function gearHits(owner) {
-  const { input, data } = owner;
-  const worn   = owner.trial || (usesEquip(input) && equippedSets(input));
-  const four   = worn ? worn.four : input.set2 ? '' : input.set1;
-  const weapon = weaponOf(owner);
-  return [weapon, sets.find(s => s.id === four)].flatMap(gear => (gear?.hits || []).map((hit, i) => ({ gear, hit, i })))
-    .filter(({ hit }) => !(hit.noArkhe && data.arkhe)).map(({ gear, hit: { stat, v, ...hit }, i }) => ({
-      ...hit, type: 'gear', cat: '', element: 'physical', src: gear.name, id: `${gear.id}|${i}`,
-      terms: stat ? [[stat, [v[Math.min(gear === weapon ? Number(input.rank) : 1, v.length) - 1]]]] : [],
-    }));
-}
-
-/** 選んだ装備と命ノ星座から、計算に入れる効果を集める */
-function updateGear() {
-  const { char } = current;
-  const own = gearsOf(current);
-  current.sheet = sheetOf(current); // 計算に使う能力値
-  const hits  = activeHits(current).map(hit => ({ ...hit, category: categoryOf(hit) }));
-  const mates = mateGears(current.mates, current, own);
-  findSpecials([...own, ...mates]);
-  fillPartners(current);
-  const star = polestarOf();
-  const all  = [...own, ...mates, teamGear({ ...current, sheet: current.mainSource || current.sheet }, star !== null && star >= 0 && DamageCore.polestar(star))];
-  current.isUseful = usefulCheck(own, hits);
-  current.effects = DamageGear.effectsOf(all, char, hits, current.isUseful,
-    e => !e.label || countOf(withTeamCount(e, current)) > 0).map(e => withTeamCount(e, current));
-  const sources = current.effects.filter(e => !e.mate).flatMap(e => e.buffs.map(DamageGear.sourceStat));
-  current.gearUses = stat => sources.includes(stat);
-}
-
-/** 月反応と星反応のうち、起こせるようにするキャラ（基礎ダメージを上げる固有天賦を持つ）がいるものを調べる */
-function findSpecials(gears) {
-  const { char, mates } = current;
-  const bases    = new Set(gears.flatMap(g => g.effects.flatMap(e => e.buffs)).filter(b => b.to.startsWith('base.')).map(b => b.to.slice(5)));
-  const elements = [char, ...mates.map(m => m.char)].map(c => c.element);
-  // 4人そろっていれば、反応に要る元素がチームにあるかも見る
-  const enabled  = Object.entries(DamageCore.SPECIAL).filter(([id, { group, by }]) => (bases.has(id) || bases.has(group))
-    && by.includes(char.element) && (elements.length < FULL_TEAM || by.every(e => elements.includes(e)))).map(([id]) => id);
-  const rows     = enabled.flatMap(id => DamageCore.SPECIAL[id].rows.filter(r => !r.by || elements.includes(r.by)).map(r => ({ id, ...r })));
-  const kinds    = [...activeHits(current).map(h => h.react).filter(Boolean), ...rows.map(r => r.id)];
-  Object.assign(current, { enabled, specialRows: rows, specialKinds: new Set(kinds.flatMap(id => [id, DamageCore.SPECIAL[id].group])) });
-}
-
-/** 極星フィールドの、氷元素と雷元素の攻撃が当たった回数。-1 はフィールドの外、null は関係の無いキャラ */
-function polestarOf() {
-  const { char, input, mates, enabled } = current;
-  const elements = [char, ...mates.map(m => m.char)].map(c => c.element);
-  if (!activeHits(current).some(h => h.react === 'sc') && !enabled.includes('sc')) return null;
-  if (input.polestar !== '') return Number(input.polestar);
-  return mates.length && !['cryo', 'electro'].every(e => elements.includes(e)) ? -1 : 12;
-}
-
-/** 単独でダメージが出る反応を、このキャラが起こせるか */
-const canTrigger = (reaction, char) => reaction.by.includes(char.element) || (reaction.id === 'shattered' && char.weapon === 'claymore');
-
-/** 効果が、このキャラのダメージに関係するかを調べる関数。本人の効果は、月反応と星反応のものだけを絞る */
-function usefulCheck(own, hits) {
-  const { char, specialKinds, enabled, specialRows } = current;
-  const sources    = own.flatMap(g => g.effects.flatMap(e => e.buffs.map(DamageGear.sourceStat)));
-  sources.push(lightStatOf(current));
-  const reactions  = [...new Set([...DamageCore.TRANSFORMATIVE.filter(r => canTrigger(r, char)).map(r => r.id),
-    ...Object.keys(DamageCore.REACTIONS).filter(id => reactingElements().some(e => reactsWith(id, e)))])];
-  const hitElements = new Set([...hits.map(elementOf), ...(current.hasInfusable ? [char.element, 'physical'] : [])].map(kindName));
-  const critElements = new Set([...hitElements, ...specialRows.map(r => r.element)]);
-  const resElements = new Set([...critElements,
-    ...DamageCore.TRANSFORMATIVE.filter(r => canTrigger(r, char)).map(r => kindName(r.element === 'converted' ? current.input.converted : r.element))]);
-  const stats = { atk: 'atk', fatk: 'atk', hp: 'hp', fhp: 'hp', def: 'def', fdef: 'def', er: 'er' };
-  return ({ to }, mate) => {
-    const parts = DamageGear.partsOf(to);
-    const key   = parts.at(-1);
-    if (key in SPECIAL_KEYS) return specialKinds.has(key);
-    if (to === 'na.el') return hits.some(h => h.category === 'na' && elementOf(h) !== 'physical');
-    if (!mate) return true;
-    if (key in stats) return current.usesStat(stats[key]) || sources.includes(stats[key]);
-    if (KIND_NAMES.has(key)) return ({ res: resElements, cr: critElements, cd: critElements }[parts[0]] || hitElements).has(key);
-    if (REACTION_IDS.has(key)) return reactions.includes(key) && !enabled.some(id => DamageCore.SPECIAL[id].replaces === key);
-    return !(key in CATEGORY_KEYS) || hits.some(h => h.category === key);
-  };
-}
-const SPECIAL_KEYS  = { lunar: 1, stellar: 1, ...DamageCore.SPECIAL };
-const CATEGORY_KEYS = { na: 1, ca: 1, pa: 1, sk: 1, bu: 1 };
-const REACTION_IDS  = new Set([...DamageCore.TRANSFORMATIVE.map(r => r.id), ...Object.keys(DamageCore.REACTIONS)]);
-const kindName      = element => (element === 'physical' ? 'phys' : element);
-const KIND_NAMES    = new Set(ELEMENT_ORDER.map(kindName));
-const reactingElements = () => [current.char.element, ...(current.hasConverted ? CONVERTIBLE : [])];
-const reactsWith    = (id, element) => Boolean((DamageCore.REACTIONS[id].amplify || DamageCore.REACTIONS[id].additive)[element]);
-
-// 効果のオンオフを覚えている所。teamInput は、仲間の能力値を計算しているときの、表示中のキャラの入力（元素共鳴のオンオフ）
-const settingsOf = effect => effect.mate?.input || (effect.gear === 'team' && current.teamInput) || current.input;
-/** 選んでいない効果の最初の段階。設定で、条件付きの効果をオフから始めることもできる（js/defaults.js） */
-const firstOf    = effect => (settingsOf(effect).effectStart || effect.byTeam ? effect.first : 0);
-const countOf    = effect => Math.min(effect.max, settingsOf(effect).effects[effect.key] ?? firstOf(effect));
-const rankOf     = effect => (effect.gear === settingsOf(effect).weapon ? Number(settingsOf(effect).rank) : 1);
-const categoryOf = hit => hit.cat ?? CATEGORY_OF[hit.type];
 
 /** 「（初照/満照）」のように段階の名前があれば、選択肢に使う */
 function stepNames({ label, max, step = 1 }) {
@@ -765,18 +603,6 @@ function saveInput() {
   save(`gw_damage_${current.char.id}`, own);
 }
 
-/** 別のキャラの画面として計算する。終わったら、表示中の内容に戻す */
-function withPage(page, run) {
-  const shown = current;
-  current = page;
-  try { return run(); } finally { current = shown; }
-}
-/** 別のキャラや装備での計算を試す */
-const tryPage = (page, run) => withPage(page, () => {
-  updateGear();
-  return run();
-});
-
 /** 折りたたむ欄の印。開いているかは current.folds に覚える */
 const foldAttr = (name, isOpen = current.folds.has(name)) => `data-fold="${name}"${isOpen ? ' open' : ''}`;
 
@@ -905,7 +731,7 @@ function relicStatsHTML() {
 function equipHTML(input) {
   const worn = equippedOf(input);
   return `
-    <p class="dmg-hint">セット: ${[input.set1, input.set2].map(id => sets.find(s => s.id === id)?.name).filter(Boolean).join('、') || 'なし'}</p>
+    <p class="dmg-hint">セット: ${[input.set1, input.set2].map(id => setOf(id)?.name).filter(Boolean).join('、') || 'なし'}</p>
     <div class="relic-list">${ArtifactStore.SLOTS.map(slot => {
       const a = worn.find(x => x.slot === slot);
       return `<button type="button" class="relic" data-equip="${slot}">${a ? ArtifactUI.cardHTML(a)
@@ -999,294 +825,4 @@ function onInput(e) {
   }
   saveInput();
   renderResults(el);
-}
-
-/* ── 計算 ── */
-const limit = (value, min, max) => Math.min(max, Math.max(min, value));
-
-/** 天賦レベルを選ぶ種類。特殊ダッシュとジャンプのレベルは、元素スキルなどと別に上げられないので Lv.1 の値だけを使う */
-const levelKey = type => ({ normal: 'normalLevel', skill: 'skillLevel', burst: 'burstLevel' }[type]);
-/** その種類の天賦レベルで決まる倍率。3つ目があれば、攻撃と違う種類のレベルを使う（セトスの元素爆発中の矢など） */
-const valuesOf = (type, data = current.data) => data.hits.flatMap(h => h.terms.filter(([, , lv]) => (lv || h.type) === type).map(([, values]) => values));
-const maxOf    = (type, data = current.data) => Math.max(1, ...(valuesOf(type, data).length
-  ? valuesOf(type, data).map(values => values.length)
-  : data.effects.flatMap(e => e.buffs.filter(b => b.lv === type).map(b => b.v.length)))); // 魈の元素爆発など、強化だけの天賦
-/** 命ノ星座の「スキルLv.+3」の分だけ、天賦レベルを動かす。入力の天賦レベルは、ゲームの画面と同じ、+3を足した後の値 */
-function raiseLevels(input, data, from, to) {
-  Object.entries(data.raises || {}).forEach(([cons, type]) => {
-    const step = (cons <= to ? 3 : 0) - (cons <= from ? 3 : 0);
-    if (step && maxOf(type, data) > 1) input[levelKey(type)] = limit(Number(input[levelKey(type)]) + step, 1, maxOf(type, data));
-  });
-}
-const levelOf  = type => (levelKey(type) ? limit(current.input[levelKey(type)], 1, maxOf(type)) : 1);
-const levels   = () => ({ normal: levelOf('normal'), skill: levelOf('skill'), burst: levelOf('burst') });
-const at       = (values, type) => values[Math.min(levelOf(type), values.length) - 1];
-
-function elementOf(hit) {
-  const { char, input } = current;
-  if (hit.element === 'infusable') return input.infused ? char.element : 'physical';
-  if (hit.element === 'converted') return input.converted;
-  if (hit.react) return DamageCore.SPECIAL[hit.react].element || char.element;
-  return hit.element || char.element;
-}
-
-function resistanceOf(element, down) {
-  const { enemy, resistance } = current.input;
-  const foe  = enemies.find(e => e.name === enemy);
-  const base = foe ? foe.res[element] : enemy === 'custom' ? resistance / 100 : 0.1;
-  return base - down;
-}
-
-/** 元素爆発に要る元素エネルギー */
-const burstCost = char => char.talents.filter(t => t.type === 'burst').flatMap(t => t.multipliers || []).find(m => m.label === '元素エネルギー')?.values[0] || 0;
-
-/** オンになっている効果のバフと、基礎値 */
-function activeBuffs() {
-  const { char, effects } = current;
-  const cost = burstCost(char);
-  return {
-    cost,
-    base: baseOf(current),
-    list: [...DamageGear.resolve(effects.map(e => ({
-      ...e, rank: rankOf(e), count: e.label && countOf(e), ...(e.mate && { levels: e.mate.levels, source: e.mate.source }),
-    })), levels(), cost), ...DamageBuffs.activeOf(current)],
-  };
-}
-
-/** 1ヒットに効くバフ。raw は、元素変化を決める前の元素 */
-const hitBuffs = (buffs, raw, element, hit = {}) => DamageGear.forHit(buffs, {
-  ...hit, element, isOwn: element === current.char.element, isConverted: raw === 'converted' && element !== current.char.element,
-});
-/** 月反応と星反応のダメージの係数 */
-const specialFactor = (id, star = polestarOf()) => (id === 'sc' && star >= 0 ? DamageCore.polestar(star).factor : DamageCore.SPECIAL[id].direct);
-/** 攻撃の、能力値ごとの倍率。lv は、攻撃と違う種類の天賦レベルで決まる倍率（セトスの元素爆発中の矢など） */
-const termsOf = hit => [
-  ...hit.terms.map(([stat, values, lv]) => [stat, at(values, lv || hit.type) * (hit.scale ? at(hit.scale.values, hit.scale.type) : 1)]),
-  ...addedTerms(hit),
-];
-/** 倍率に足す効果（ネフェルの第1重、スカークの「蛇の狡智」など）。3つ目は、内訳に出す効果 */
-function addedTerms(hit) {
-  const effects = current.effects.filter(e => !e.mate && e.buffs.some(b => b.to === 'rate'));
-  return !effects.length ? [] : DamageGear.resolve(effects.map(e => ({ ...e, rank: 1, count: e.label && countOf(e) })), levels())
-    .filter(b => b.to === 'rate' && DamageGear.matches(b.hit, { type: hit.type, category: categoryOf(hit), label: hit.label })).map(b => [b.from, b.value, b]);
-}
-
-/** 与える治療効果。能力値を手で入力するときは入力欄が無いので、いつも効いている固有天賦の分だけ */
-const healOf = ({ sheet, data }) => (sheet.heal === undefined ? (data.panel || []).filter(p => p.to === 'heal').reduce((sum, p) => sum + p.v, 0) : sheet.heal / 100);
-
-function calculate() {
-  const { input, data, char } = current;
-  const { sheet } = current;
-  const pct   = key => sheet[key] / 100;
-  const { list, base, cost } = activeBuffs();
-  const typed = {
-    level: limit(sheet.level, 1, 100), hp: sheet.hp, atk: sheet.atk, def: sheet.def, em: Math.max(0, sheet.em),
-    critRate: pct('critRate'), critDamage: pct('critDamage'), er: pct('er'), cost, heal: healOf(current),
-  };
-  const { stats, ...buffs } = DamageGear.total(list, typed, base);
-  const bonusOf = element => {
-    if (element === char.element) return pct('bonus');
-    return element === 'physical' ? pct('physicalBonus') : pct('convertedBonus');
-  };
-
-  const buffsFor = (raw, element, hit) => hitBuffs(buffs, raw, element, hit);
-  const reactionBonus = id => (buffs.add.react || 0) + (buffs.add[id] || 0);
-
-  const star = polestarOf();
-  /** 月反応と星反応のダメージ。base は「能力値×倍率」の合計か、反応のレベルごとの係数。who は、反応を起こした人の能力値とバフ */
-  const special = (id, element, baseOf, factor, hit = {}, who = { stats, buffs }) => {
-    const buff = DamageGear.forSpecial(who.buffs, [id, DamageCore.SPECIAL[id].group], { ...hit, element });
-    const rate = who.stats.critRate + buff.critRate;
-    const calc = [baseOf({ ...who.stats, atk: who.stats.atk + buff.atk }), factor, {
-      em: who.stats.em, critRate: rate, critDamage: who.stats.critDamage + buff.critDamage,
-    }, hit.once ? { ...buff, flat: buff.flat + buff.once } : buff, resistanceOf(element, buffsFor(undefined, element).resDown)];
-    return { ...DamageCore.specialDamage(...calc), rate: limit(rate, 0, 1), calc };
-  };
-  /** 反応そのもののダメージ。いっしょに起こす仲間の分も合わせる */
-  const shared = ({ id, name, factor, element }) => {
-    const people = [{ char, stats, buffs, level: typed.level }, ...current.partners.filter(p => canJoin(p.mate, id)).map(p => ({ ...p, char: p.mate.char }))];
-    const partOf = (who, hit) => ({ who, char: who.char, ...special(id, element, () => DamageCore.levelFactor(who.level), factor, hit, who) });
-    const parts  = people.map(who => partOf(who)).sort((a, b) => b.normal - a.normal);
-    parts[0]     = partOf(parts[0].who, { once: true }); // 1回の反応に1度だけ足す値は、いちばん大きい人の分に入れる
-    return {
-      id, factor, label: name, element, damage: DamageCore.sharedDamage(parts),
-      parts, share: DamageCore.SHARES[parts.findIndex(p => p.char === char)],
-    };
-  };
-
-  const hits = activeHits(current).map(hit => {
-    const element = elementOf(hit);
-    // key は、ローテーションなどで攻撃を覚えておく名前。raw は、元素変化を決める前の元素
-    const own = { ...hit, element, raw: hit.element, key: hit.type === 'gear' ? `g${hit.id}` : hit.giver ? `m${hit.id}` : hit.src ? `x${hit.label}` : `h${data.hits.indexOf(hit)}` };
-    if (hit.react) {
-      const baseOf = from => termsOf(hit).reduce((sum, [stat, rate]) => sum + from[stat] * rate, 0);
-      const { calc, ...damage } = special(hit.react, element, baseOf, specialFactor(hit.react, star), hit);
-      return { ...own, calc, damage };
-    }
-    const buff    = buffsFor(hit.element, element, { type: hit.type, label: hit.label, category: categoryOf(hit) });
-    if (hit.fixed) { // 能力値や会心、敵の防御力で変わらないダメージ
-      const damage = hit.fixed * DamageCore.resistanceFactor(resistanceOf(element, buff.resDown));
-      return { ...own, damage: { normal: damage, crit: damage, average: damage } };
-    }
-    const calc = [{
-      element, terms: termsOf(hit), bonus: bonusOf(element) + buff.bonus, multiplier: buff.multiplier, final: buff.final,
-    }, {
-      ...stats, atk: stats.atk + buff.atk, critRate: hit.crit ? 1 : stats.critRate + buff.critRate, critDamage: stats.critDamage + buff.critDamage,
-    }, {
-      enemyLevel: limit(input.enemyLevel, 1, 200),
-      defDown: Math.min(1, buff.defDown), defIgnore: Math.min(1, buff.defIgnore),
-      reaction: input.reaction, reactionBonus: reactionBonus(input.reaction),
-      flat: buff.flat, resistance: resistanceOf(element, buff.resDown),
-    }];
-    return { ...own, calc, damage: DamageCore.hitDamage(...calc) };
-  });
-  const reactions = DamageCore.TRANSFORMATIVE
-    .filter(r => canTrigger(r, char))
-    .filter(r => !current.enabled.some(id => DamageCore.SPECIAL[id].replaces === r.id)
-      && !(r.id === 'swirl' && input.converted === 'cryo' && current.enabled.includes('ss')))
-    .map(r => {
-      const element = r.element === 'converted' ? input.converted : r.element;
-      const resistance = resistanceOf(element, buffsFor(r.element, element).resDown);
-      const calc = [r, stats, { resistance, reactionBonus: reactionBonus(r.id), flat: buffs.add[`+${r.id}`], critRate: buffs.add[`cr.${r.id}`] }];
-      return { ...r, element, raw: r.element, calc, damage: DamageCore.reactionDamage(...calc) };
-    });
-  const specials = current.specialRows.map(shared);
-  return { hits, reactions, specials, typed, stats, buffs };
-}
-
-/* ── 結果 ── */
-const number = v => Math.max(0, Math.round(v)).toLocaleString('ja-JP');
-
-/** 押すと計算の内訳を出す、攻撃の名前（js/damage-explain.js） */
-const whyButton = (why, element, label) => `<button type="button" class="dmg-why" data-why="${why}" aria-label="${label}の計算の内訳">${elementIcon(element)}${label}</button>`;
-
-function resultRow({ label, element, times, damage, react, src, key }) {
-  const name = react && DamageCore.SPECIAL[react].name;
-  const tag  = src && src !== TYPE_NAMES.burst && src.replace('命ノ星座 ', ''); // 元素爆発の間だけの攻撃は、見出しで分かる
-  return `
-    <tr>
-      <th scope="row">${whyButton(key, element, label)}${name && !label.includes(name) ? `<span class="dmg-tag">${name}</span>` : ''}${tag && !label.includes(tag) ? `<span class="dmg-tag">${tag}</span>` : ''}${times ? `<span class="dmg-times">×${times}回</span>` : ''}</th>
-      <td>${number(damage.normal)}</td>
-      <td class="dmg-crit">${number(damage.crit)}</td>
-      <td>${number(damage.average)}</td>
-    </tr>`;
-}
-
-const resultTable = (title, rows) => `
-  <table class="dmg-table">
-    <thead><tr><th>${title}</th><th>会心なし</th><th>会心</th><th>期待値</th></tr></thead>
-    <tbody>${rows.map(resultRow).join('')}</tbody>
-  </table>`;
-
-/** 過負荷などの反応。会心が発生する効果があるものは、会心の列がある表に分ける */
-function reactionTables(reactions) {
-  const plain = reactions.filter(r => !r.damage.rate);
-  const crits = reactions.filter(r => r.damage.rate);
-  return (crits.length ? resultTable('反応', crits.map(r => ({ ...r, key: `r${r.id}`, label: `${r.name}（会心率${Math.round(r.damage.rate * 100)}%）` }))) : '')
-    + (plain.length ? `
-        <table class="dmg-table dmg-table--reaction">
-          <tbody>${plain.map(r => `<tr><th scope="row">${whyButton(`r${r.id}`, r.element, r.name)}</th><td>${number(r.damage.normal)}</td></tr>`).join('')}</tbody>
-        </table>` : '');
-}
-
-/** 月反応と星反応を起こす人と、1人ずつのダメージ */
-function partnersHTML(specials) {
-  const { char, joinable } = current;
-  if (!joinable.length) return `<p class="dmg-hint">${char.name}が1人で反応を起こしたときのダメージです。「編成」で仲間を選ぶと、いっしょに起こしたときの合計になります。</p>`;
-  return `
-    <p class="dmg-hint">選んだ人がいっしょに反応を起こしたときの、画面に出る合計のダメージです。</p>
-    <div class="dmg-partners">${joinable.map(({ index, char: { name }, input }) => `
-      <label class="dmg-check"><input type="checkbox" data-partner="${index}"${input.apart ? '' : ' checked'}> ${name}も反応を起こす</label>`).join('')}</div>
-    <details class="team-received" ${foldAttr('partners')}>
-      <summary>1人ずつのダメージを見る</summary>
-      ${specials.map(({ label, parts }) => `
-        <h3 class="dmg-effects__title">${label}</h3>
-        <ul>${parts.map(({ char: { name }, normal, crit, average }) => `
-          <li>${name}<span>期待値 ${number(average)}（会心なし ${number(normal)}、会心 ${number(crit)}）</span></li>`).join('')}</ul>`).join('')}
-      <p class="dmg-hint">いちばん大きい人の全部に、2番目の2分の1、3番目と4番目の12分の1ずつを足します。会心は1人ずつ別に発生します。</p>
-    </details>`;
-}
-
-/** el は、操作した欄 */
-function renderResults(el) {
-  const { char, data, input } = current;
-  const results = calculate();
-  const { hits, reactions, specials } = results;
-  $('dmgSheet').innerHTML = sheetHTML(current);
-  $('dmgTeamStats').innerHTML = teamTableHTML();
-  updateMates();
-  const types = Object.keys(TYPE_NAMES).filter(type => hits.some(h => groupOf(h) === TYPE_NAMES[type]));
-  const extras = hits.filter(h => groupOf(h) === EXTRA_NAME);
-  const gear   = hits.filter(h => groupOf(h) === GEAR_NAME);
-  const gifts  = hits.filter(h => groupOf(h) === GIFT_NAME);
-  const locked = [...new Set(data.hits.filter(h => h.cons > input.constellation && (h.upgrade ?? input.upgraded) === input.upgraded).map(h => `第${h.cons}重`))].sort();
-
-  $('dmgResult').innerHTML = `
-    ${types.map(type => `
-      <section class="dmg-panel">
-        <div class="dmg-result__head">
-          <h2 class="section-title">${TYPE_NAMES[type]}</h2>
-          ${levelKey(type) && maxOf(type) > 1 ? `<span class="dmg-level">天賦Lv.${levelOf(type)}</span>` : ''}
-        </div>
-        ${resultTable('攻撃', hits.filter(h => groupOf(h) === TYPE_NAMES[type]))}
-      </section>`).join('')}
-    ${extras.length || locked.length ? `
-      <section class="dmg-panel">
-        <h2 class="section-title">${EXTRA_NAME}</h2>
-        ${extras.length ? resultTable('攻撃', extras) : ''}
-        ${locked.length ? `<p class="dmg-hint">命ノ星座の${locked.join('、')}を解放すると、ここに攻撃が増えます。</p>` : ''}
-      </section>` : ''}
-    ${gifts.length ? `
-      <section class="dmg-panel">
-        <h2 class="section-title">${GIFT_NAME}</h2>
-        ${resultTable('攻撃', gifts)}
-        <p class="dmg-hint">${char.name}の攻撃が命中すると出て、${char.name}が与えたダメージになります。</p>
-      </section>` : ''}
-    ${gear.length ? `
-      <section class="dmg-panel">
-        <h2 class="section-title">${GEAR_NAME}</h2>
-        ${resultTable('攻撃', gear)}
-        <p class="dmg-hint">発動1回分の物理ダメージです。通常攻撃や元素スキルなどのダメージバフは乗りません。</p>
-      </section>` : ''}
-    ${specials.length ? `
-      <section class="dmg-panel">
-        <h2 class="section-title">月反応・星反応のダメージ</h2>
-        ${resultTable('反応', specials.map(s => ({ ...s, key: `s${s.label}` })))}
-        ${partnersHTML(specials)}
-      </section>` : ''}
-    ${reactions.length ? `
-      <section class="dmg-panel">
-        <h2 class="section-title">反応だけのダメージ</h2>
-        ${reactionTables(reactions)}
-        <p class="dmg-hint">${char.name}が反応を起こしたときのダメージです。${reactions.some(r => r.damage.rate) ? '会心が発生するのは、仲間などの効果があるものだけです。' : '会心は発生しません。'}</p>
-      </section>` : ''}
-    <section class="dmg-panel dmg-notes">
-      <h2 class="section-title">計算について</h2>
-      <ul>
-        <li>攻撃の名前を押すと、計算の内訳が見られます。</li>
-        <li>数値は1ヒット分です。「×2回」は、同じダメージが2回当たる攻撃です。</li>
-        <li>期待値は、会心率を考えた平均のダメージです。</li>
-        <li>反応を選ぶと、対応する元素の攻撃すべてに反応が乗ったダメージになります。実際には、反応しないヒットもあります。</li>
-        <li>武器、聖遺物、天賦、命ノ星座の効果は、「スキル」で選んだものだけが入ります。</li>
-        <li>命ノ星座の数を変えると、「スキルLv.+3」の分も天賦レベルに入ります。</li>
-        ${isAuto() ? '' : '<li>「攻撃力+20%」のような割合の効果は、キャラと武器がLv.90のときの基礎値で計算しています。</li>'}
-        <li>仲間のバフは、「編成」で選んだ仲間のものだけが入ります。同じ武器や聖遺物の効果は、重なるもの以外は1人分だけを計算します。</li>
-        <li>月反応と星反応のダメージには、敵の防御力も、「元素ダメージ+○%」や「通常攻撃ダメージ+○%」のようなバフも関係しません。</li>
-        <li>炎スライムへの炎元素のように、効かない元素や、状態によって変わる耐性は考えていません。</li>
-        ${char.id === 'varka' ? '<li>「疾風怒濤」中などの2本の剣の攻撃は、どちらが風元素かを確認できていません。「元素変化・拡散の元素」で風と対応元素を切り替えて見てください。</li>' : ''}
-        ${data.skipped.length ? `<li>まだ計算できない攻撃: ${data.skipped.join('、')}</li>` : ''}
-      </ul>
-    </section>`;
-  const star = polestarOf();
-  if (star !== null && $('dmgPolestar')) {
-    const { factor, bonus, physical } = DamageCore.polestar(Math.max(0, star));
-    $('dmgPolestar').textContent = star < 0 ? '星電導のダメージは、係数を1として計算します。'
-      : `星電導の係数${factor.toFixed(2)}、氷・雷元素ダメージ+${Math.round(bonus * 100)}%、敵の物理耐性-${physical * 100}%として計算します。`;
-  }
-  DamageBar.update(results, el);
-
-  $('dmgResistance').hidden = input.enemy !== 'custom';
-  const foe = enemies.find(e => e.name === input.enemy);
-  $('dmgResText').textContent = foe
-    ? `耐性: ${ELEMENT_ORDER.map(e => `${ELEMENT_NAMES[e]}${Math.round(foe.res[e] * 100)}%`).join('、')}` : '';
 }

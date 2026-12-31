@@ -1,5 +1,5 @@
 /**
- * damage-core.js — ダメージの計算式（画面には触らない。js/damage.js から使う）
+ * damage-core.js — ダメージの計算式（画面には触らない。js/damage-calc.js から使う）
  * ============================================================
  * 式と係数の出典:
  *   https://wikiwiki.jp/genshinwiki/ダメージ計算式

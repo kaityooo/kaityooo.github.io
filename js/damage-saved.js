@@ -10,7 +10,6 @@ const SavedTeams = (() => {
   const KEY = 'gw_teams', OPEN = 'gw_team_open', UNDO = 'gw_team_undo';
   const MAX_COMPARE = 4;
   const escape = text => String(text).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-  const nameOf = id => characters.find(c => c.id === id)?.name || id;
   const teams  = () => load(KEY) || [];
   /** 開いているチーム。先頭のキャラのページか、同じ4人を選んでいる仲間のページのときだけ */
   function opened() {
@@ -106,17 +105,14 @@ const SavedTeams = (() => {
     return tryPage(page, () => ({ id, sheet: page.sheet, rows: DamageRotation.attacks() }));
   }
   async function resultsOf(team) {
-    const members = team.members.filter(id => characters.some(c => c.id === id));
+    const members = team.members.filter(id => characterOf(id));
     return Object.fromEntries((await Promise.all(members.map(id => resultOf(team, id)))).map(r => [r.id, r]));
   }
   const strongest = rows => rows.reduce((top, r) => (r.average > top.average ? r : top), rows[0]);
 
   /* ── 画面: 保存したチームの一覧 ── */
-  const iconsHTML = members => `<span class="team-icons">${members.map(id => {
-    const { image } = characters.find(c => c.id === id) || {};
-    return `<span class="team-icon" title="${nameOf(id)}">${itemImageHTML(image?.replace('images/', 'images/small/'), nameOf(id), '👤')}</span>`;
-  }).join('')}</span>`;
-  const optionHTML = (value, label, selected) => `<option value="${value}"${value === selected ? ' selected' : ''}>${label}</option>`;
+  const iconsHTML = members => `<span class="team-icons">${members.map(id =>
+    `<span class="team-icon" title="${nameOf(id)}">${faceOf(characterOf(id), nameOf(id))}</span>`).join('')}</span>`;
 
   /** 保存していない変更があれば、「今の画面の内容」も比べられるようにする */
   const NOW = 'now';
@@ -316,7 +312,7 @@ const SavedTeams = (() => {
         <tbody>${groups.map(group => `<tr class="team-table__group"><th colspan="${columns.length + 1}">${group}</th></tr>${
           all.filter(r => r.group === group).map(r => line(`${elementIcon(r.element)}${r.label}`, columns.map(c => c.result.rows.find(x => x.key === r.key)?.[kind]), number)).join('')}`).join('')}
           <tr class="team-table__group"><th colspan="${columns.length + 1}">キャラ画面の能力値</th></tr>
-          ${stats.map(f => line(f.label || `${ELEMENT_NAMES[characters.find(c => c.id === focus).element]}元素ダメージ`, columns.map(c => c.result.sheet[f.key]), v => (f.percent ? `${v.toFixed(1)}%` : number(v)))).join('')}
+          ${stats.map(f => line(f.label || `${ELEMENT_NAMES[characterOf(focus).element]}元素ダメージ`, columns.map(c => c.result.sheet[f.key]), v => (f.percent ? `${v.toFixed(1)}%` : number(v)))).join('')}
         </tbody></table></div>`;
     }
 

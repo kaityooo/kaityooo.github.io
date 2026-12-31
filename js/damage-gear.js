@@ -1,5 +1,5 @@
 /**
- * damage-gear.js — 武器、聖遺物、固有天賦、命ノ星座などの効果の計算（画面には触らない。js/damage.js から使う）
+ * damage-gear.js — 武器、聖遺物、固有天賦、命ノ星座などの効果の計算（画面には触らない。js/damage-calc.js から使う）
  * ============================================================
  * 効果のデータは data/gear.json と data/damage/{id}.json の effects
  * （書き方は tools/gear-effects.js と tools/character-effects.js）。
@@ -58,11 +58,15 @@ const DamageGear = (() => {
    * @returns {object|null} 受けられない効果は null
    */
   function fromMate(buff, mate, char) {
-    const to = {
-      own: char.element, 'res.own': `res.${char.element}`, conv: mate.converted, 'res.converted': `res.${mate.converted}`,
-      wearer: mate.char.element, field: char.element === mate.char.element ? null : char.element,
-    }[buff.to];
-    return to === null ? null : { ...buff, to: to || buff.to };
+    switch (buff.to) {
+      case 'own':           return { ...buff, to: char.element };
+      case 'res.own':       return { ...buff, to: `res.${char.element}` };
+      case 'conv':          return { ...buff, to: mate.converted };
+      case 'res.converted': return { ...buff, to: `res.${mate.converted}` };
+      case 'wearer':        return { ...buff, to: mate.char.element };
+      case 'field':         return char.element === mate.char.element ? null : { ...buff, to: char.element };
+      default:              return buff;
+    }
   }
   /** 本人の装備の効果の対象 */
   const fromSelf = buff => (buff.to === 'field' ? null : buff.to === 'wearer' ? { ...buff, to: 'own' } : buff);
@@ -83,14 +87,22 @@ const DamageGear = (() => {
       const fits   = ({ only }) => !only || only.some(x => x === wearer.weapon || x === wearer.element || wearer.id.startsWith(x));
       const usable = [];
       const known  = [...seen];
+      const isDoubled = (buff, { label }) => (buff.who === 'team' && id !== 'char' && !stacks && known.some(k => k.id === id && k.label === label))
+        || (mate && buff.to === 'atk' && MILLENNIAL.has(id) && known.some(k => k.millennial));
+      /** 効果のバフのうち、このキャラが受けられて、計算に関係するもの */
+      const receive = effect => {
+        const buffs = [];
+        for (const buff of effect.buffs) {
+          if (mate ? !buff.who && buff.to !== 'mul' : buff.who === 'others') continue;
+          if ((buff.whose && !suits(buff.whose, char, mate)) || isDoubled(buff, effect)) continue;
+          const own = mate ? fromMate(buff, mate, char) : fromSelf(buff);
+          if (!own || (own.hit && !hits.some(h => matches(own.hit, h))) || (own.to !== 'mul' && !isUseful(own, mate))) continue;
+          buffs.push(own.hit ? { ...own, target: targetName(own.hit, hits) } : own);
+        }
+        return buffs;
+      };
       list.filter(fits).forEach(effect => {
-        const doubled = id !== 'char' && !stacks && known.some(k => k.id === id && k.label === effect.label);
-        const buffs = effect.buffs
-          .filter(b => (mate ? b.who || b.to === 'mul' : b.who !== 'others') && (!b.whose || suits(b.whose, char, mate)))
-          .filter(b => !(doubled && b.who === 'team') && !(mate && b.to === 'atk' && MILLENNIAL.has(id) && known.some(k => k.millennial)))
-          .map(b => (mate ? fromMate(b, mate, char) : fromSelf(b)))
-          .filter(b => b && (!b.hit || hits.some(h => matches(b.hit, h))) && (b.to === 'mul' || isUseful(b, mate)))
-          .map(b => (b.hit ? { ...b, target: targetName(b.hit, hits) } : b));
+        const buffs = receive(effect);
         // 倍にする効果は、倍にする相手が無ければ出さない
         if (!buffs.length || (buffs[0].to === 'mul' && !usable.some(e => e.label))) return;
         // 固有天賦と命ノ星座が同じ条件なら、1つの選択肢にまとめる
@@ -122,19 +134,24 @@ const DamageGear = (() => {
     return Array.isArray(value) ? value[count - 1] : value * count;
   }
 
+  /** 能力値そのもの以外の、効果のもとになる量 */
+  const DERIVED = {
+    cr: s => s.critRate, hp40: s => Math.max(0, s.hp - 40000), erx: s => Math.max(0, s.er - 1), ematk: s => s.em * s.atk, healhp: s => (s.heal || 0) * s.hp,
+  };
   /** もとの能力値を参照する効果の量 */
   function amountOf(buff, stats) {
     const { from, over = 0, per = 1, value, max } = buff;
     if (!from) return value;
-    const source = {
-      ...stats, cr: stats.critRate, hp40: Math.max(0, stats.hp - 40000), erx: Math.max(0, stats.er - 1), ematk: stats.em * stats.atk, healhp: (stats.heal || 0) * stats.hp,
-    }[from];
+    const source = DERIVED[from] ? DERIVED[from](stats) : stats[from];
     return Math.min(Math.max(0, source - over) / per * value, max === undefined ? Infinity : max * (buff.maxOf ? stats[buff.maxOf] : 1));
   }
 
   const ELEMENTAL = new Set(['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo', 'phys', 'el', 'own']);
   /** 能力値か元素ダメージを上げるバフか。ほかの能力値から決まった元素熟知などは、このバフのもとには数えない */
   const isAttribute = b => !b.hit && Boolean(STATS[b.to] || ELEMENTAL.has(b.to));
+
+  /** 仲間の効果のもとになる、その仲間の能力値。能力値を上げるバフには、ほかの能力値から決まった分を除いた数値（plain）を使う */
+  const sourceFor = (buff, source, cost = 0) => ({ ...source, ...(isAttribute(buff) && source.plain), cost });
 
   /**
    * オンになっている効果を、重ね数や精錬ランクで値の決まったバフの一覧にする
@@ -153,7 +170,7 @@ const DamageGear = (() => {
       return effect.buffs.filter(b => b.to !== 'mul').map(buff => {
         const rank = buff.lv ? (effect.levels || levels)[buff.lv] : effect.rank;
         return {
-          ...buff, by: effect, inScreen: effect.inScreen, light: effect.light, source: effect.source && { ...effect.source, ...(isAttribute(buff) && effect.source.plain), cost },
+          ...buff, by: effect, inScreen: effect.inScreen, light: effect.light, source: effect.source && sourceFor(buff, effect.source, cost),
           value: valueOf(buff, rank, count) * times,
           max: buff.max && pick(buff.max, rank) * (Array.isArray(pick(buff.v, rank)) ? 1 : count) * times,
         };
@@ -315,7 +332,7 @@ const DamageGear = (() => {
     return head === 'res' ? `${name}-${plain}` : name + signed(amount(value));
   }
 
-  return { effectsOf, sourceStat, partsOf, matches, amountOf, resolve, isStat, isAttribute, readsPlain, total, forHit, forSpecial, describe };
+  return { effectsOf, sourceStat, partsOf, matches, amountOf, resolve, sourceFor, isStat, isAttribute, readsPlain, total, forHit, forSpecial, describe };
 })();
 
 if (typeof module !== 'undefined') module.exports = DamageGear; // Node.js で計算を確かめるとき用

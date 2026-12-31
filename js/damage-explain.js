@@ -3,7 +3,7 @@
  * ============================================================
  * 結果の表で攻撃の名前を押すと、どの数字を掛けたり足したりしてそのダメージになったかと、
  * その数字が、どの武器、聖遺物、天賦、仲間から来ているかを出す。
- * 使う数字は、js/damage.js の calculate が攻撃ごとに calc（js/damage-core.js の関数に渡した値）として付けたもの。
+ * 使う数字は、js/damage-calc.js の calculate が攻撃ごとに calc（js/damage-core.js の関数に渡した値）として付けたもの。
  * 式を変えたら、ここの段取りも合わせて直す。合っているかは、最後の値がダメージと同じになるかで分かる（steps の value）。
  * ============================================================
  */
@@ -62,7 +62,7 @@ const DamageExplain = (() => {
   const termSteps = (hit, stats) => termsOf(hit).map(([stat, rate, buff]) => [`${buff ? `${nameOf(buff)}<small>` : ''}${STAT_NAMES[stat]} ${number(stats[stat])} × ${percent(rate)}${buff ? '</small>' : ''}`, `${buff ? '+' : ''}${number(stats[stat] * rate)}`]);
 
   /** 通常攻撃、元素スキルなど */
-  function hitHTML(hit, { typed, stats, buffs: { log } }) {
+  function hitHTML(hit, { typed, buffs: { log } }) {
     const [{ bonus, multiplier, final }, used, env] = hit.calc;
     const from = sourcesOf(log, buffs => hitBuffs(buffs, hit.raw, hit.element, { type: hit.type, label: hit.label, category: categoryOf(hit) }));
     const sheetBonus = current.sheet[hit.element === current.char.element ? 'bonus' : hit.element === 'physical' ? 'physicalBonus' : 'convertedBonus'] / 100;
