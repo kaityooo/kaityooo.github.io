@@ -513,7 +513,7 @@ function gearsOf(owner) {
   if (!set1 || !set2 || set1 === set2) input.set2 = '';
   const isPair = Boolean(input.set2) || (worn && !worn.four); // 登録した聖遺物は、2つだけそろっていることもある
   return [
-    weapon,
+    weapon && { ...weapon, rank: Number(input.rank) },
     ...(isPair ? [set1, set2] : [set1]).filter(Boolean).map(s => ({ id: s.id, effects: isPair ? s.two : [...s.two, ...s.four] })),
     { id: 'char', effects: activeTalents(owner) },
   ].filter(Boolean);
@@ -542,7 +542,7 @@ function updateGear() {
   findSpecials([...own, ...mates]);
   fillPartners(current);
   const star = polestarOf();
-  const all  = [...own, ...mates, teamGear(current, star !== null && star >= 0 && DamageCore.polestar(star))];
+  const all  = [...own, ...mates, teamGear({ ...current, sheet: current.mainSource || current.sheet }, star !== null && star >= 0 && DamageCore.polestar(star))];
   current.isUseful = usefulCheck(own, hits);
   current.effects = DamageGear.effectsOf(all, char, hits, current.isUseful,
     e => !e.label || countOf(withTeamCount(e, current)) > 0).map(e => withTeamCount(e, current));
@@ -579,10 +579,12 @@ const canTrigger = (reaction, char) => reaction.by.includes(char.element) || (re
 function usefulCheck(own, hits) {
   const { char, specialKinds, enabled, specialRows } = current;
   const sources    = own.flatMap(g => g.effects.flatMap(e => e.buffs.map(DamageGear.sourceStat)));
+  sources.push(lightStatOf(current));
   const reactions  = [...new Set([...DamageCore.TRANSFORMATIVE.filter(r => canTrigger(r, char)).map(r => r.id),
     ...Object.keys(DamageCore.REACTIONS).filter(id => reactingElements().some(e => reactsWith(id, e)))])];
   const hitElements = new Set([...hits.map(elementOf), ...(current.hasInfusable ? [char.element, 'physical'] : [])].map(kindName));
-  const resElements = new Set([...hitElements, ...specialRows.map(r => r.element),
+  const critElements = new Set([...hitElements, ...specialRows.map(r => r.element)]);
+  const resElements = new Set([...critElements,
     ...DamageCore.TRANSFORMATIVE.filter(r => canTrigger(r, char)).map(r => kindName(r.element === 'converted' ? current.input.converted : r.element))]);
   const stats = { atk: 'atk', fatk: 'atk', hp: 'hp', fhp: 'hp', def: 'def', fdef: 'def', er: 'er' };
   return ({ to }, mate) => {
@@ -592,7 +594,7 @@ function usefulCheck(own, hits) {
     if (to === 'na.el') return hits.some(h => h.category === 'na' && elementOf(h) !== 'physical');
     if (!mate) return true;
     if (key in stats) return current.usesStat(stats[key]) || sources.includes(stats[key]);
-    if (KIND_NAMES.has(key)) return (parts[0] === 'res' ? resElements : hitElements).has(key);
+    if (KIND_NAMES.has(key)) return ({ res: resElements, cr: critElements, cd: critElements }[parts[0]] || hitElements).has(key);
     if (REACTION_IDS.has(key)) return reactions.includes(key) && !enabled.some(id => DamageCore.SPECIAL[id].replaces === key);
     return !(key in CATEGORY_KEYS) || hits.some(h => h.category === key);
   };

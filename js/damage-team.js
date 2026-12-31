@@ -193,6 +193,9 @@ const manualRows = (m, page) => DamageBuffs.activeOf({
   buffs: [...(page.buffs || []).filter(r => r.team || m.index < 0), ...(m.index < 0 ? [] : m.input.buffs || [])],
 });
 
+/** 能力値のつながりをたどる回数の上限と、変わったかを比べる能力値 */
+const CHAIN_MAX   = 5;
+const SOURCE_KEYS = ['hp', 'atk', 'def', 'em', 'er', 'critRate', 'critDamage', 'heal', 'batk'];
 /**
  * 仲間それぞれの source（戦闘中の能力値）と、4人全員の after（表に出す、バフを受け取った後のステータス）を計算する。
  * 本人の装備や天賦、ほかの仲間や表示中のキャラ、元素共鳴、自分で足したバフのうち、能力値を上げるものを足す。
@@ -217,19 +220,22 @@ function fillSources(page, mates, ownGears) {
     [...DamageGear.resolve(m.boosts.map(e => ({ ...e, source: e.giver?.source })), m.levels, 0).filter(keep), ...m.rows], plainStats(m.sheet), baseOf(m));
   const sumOf    = (m, keep) => totalOf(m, keep).stats;
   const constant = b => !b.from || b.from === 'batk';
-  // 1回目は、ほかの人の能力値で量が決まる効果の無い数値。2回目は、その数値で決まる効果も足す
+  // 1回目は、ほかの人の能力値で量が決まる効果の無い数値。そのあと、その数値で決まる効果も足す。
+  // 「AのHPでBの防御力が上がり、その防御力でAの元素熟知が上がる」のようにつながることがあるので、変わらなくなるまでくり返す
   const first = all.map(m => {
-    const { em, er, critRate } = sumOf(m, b => constant(b) || b.inScreen);
+    const { em, er, critRate } = sumOf(m, b => constant(b) || (b.inScreen && !b.source));
     return { ...sumOf(m, b => constant(b) || !b.source), ...typed(m), plain: { em, er, critRate, ...typed(m) } };
   });
-  all.forEach((m, i) => { m.source = first[i]; });
   // 聖遺物の最適化で試しているときは、表示中の聖遺物のときの数値のままにする（仲間を通して変わる分は小さく、計算の手順に入れられないため）
-  if (page.fixedSource) main.source = page.fixedSource;
-  else page.mainSource = main.source;
-  const second = all.map((m, i) => ({ ...sumOf(m), ...typed(m), plain: first[i].plain }));
-  mates.forEach(mate => { mate.source = second[all.indexOf(mate)]; });
+  const apply = sources => all.forEach((m, i) => { m.source = (m === main && page.fixedSource) || sources[i]; });
+  apply(first);
+  for (let round = 0, isDone = false; round < CHAIN_MAX && !isDone; round++) {
+    const next = all.map((m, i) => ({ ...sumOf(m), ...typed(m), plain: first[i].plain }));
+    isDone = all.every((m, i) => (m === main && page.fixedSource) || SOURCE_KEYS.every(key => next[i][key] === m.source[key]));
+    apply(next);
+  }
   if (page.fixedSource) return; // 表は、画面に出すときだけ要る
-  main.source = second[0];
+  page.mainSource = main.source;
   all.forEach(m => {
     const { stats, add } = totalOf(m);
     m.after = sheetAfter(m, { ...stats, ...typed(m) }, add);
@@ -279,7 +285,7 @@ function teamGear({ char, data, sheet, mates }, polestar) {
       const [stat, per, value] = MOONLIGHT[m.char.element];
       return Math.min(MOONLIGHT_MAX, (m.source.plain?.[stat] ?? m.source[stat]) / per * value);
     };
-    // light は、本人の能力値で量が変わるときの決まり方。floor は仲間の分（聖遺物の最適化で使う）
+    // light は、本人の能力値で量が変わるときの決まり方。floor は仲間の分
     const [stat, per, value] = MOONLIGHT[char.element];
     const light = !data.moonsign && { from: stat, per, value, max: MOONLIGHT_MAX, floor: Math.max(0, ...others.filter(m => m.char !== char).map(lightOf)) };
     effects.push(teamEffect({ label: '月兆キャラ以外がスキルか爆発を使った後', src: '月兆・満照', light, buffs: [['lunar', Math.max(...others.map(lightOf))]] }));
@@ -289,6 +295,9 @@ function teamGear({ char, data, sheet, mates }, polestar) {
   }
   return { id: 'team', effects };
 }
+
+/** 月兆・満照の効果の量を決める、本人の能力値。本人が決めないときは null */
+const lightStatOf = ({ char, data, mates }) => (!data.moonsign && moonsigns({ data, mates }) > 1 ? MOONLIGHT[char.element][0] : null);
 
 /** チームの月兆キャラの人数 */
 const moonsigns = ({ data, mates }) => [{ data }, ...mates].filter(m => m.data.moonsign).length;
