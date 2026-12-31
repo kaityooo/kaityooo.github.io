@@ -257,8 +257,12 @@ const DamageOptimize = (() => {
       + group('月反応・星反応のダメージ', specials.map(s => [`s${s.label}`, s.label])) + group('反応だけのダメージ', reactions.map(r => [`r${r.id}`, r.name]));
   }
 
-  /** @param {string} [wanted] - 最初に選んでおく攻撃 */
-  function open(wanted) {
+  /**
+   * 「最適化」の画面に出す
+   * @param {HTMLElement} body
+   * @param {string} [wanted] - 最初に選んでおく攻撃
+   */
+  function show(body, wanted) {
     const { char, input } = current;
     const key  = `gw_optimize_${char.id}`;
     const best = strongest();
@@ -267,11 +271,11 @@ const DamageOptimize = (() => {
     if (old.target === ROTATION ? !rowsOf(ROTATION).length : !targetOf(old.target)) old.target = best;
     const all  = ArtifactStore.all();
     const worn = usesEquip(input) ? equippedOf(input) : [];
-    const { body, close } = ArtifactUI.openPanel('聖遺物の最適化', !all.length ? `
+    body.innerHTML = !all.length ? `
       <p class="dmg-hint">登録した聖遺物の中から、ダメージが一番高くなる組み合わせを探します。先に、手持ちの聖遺物を登録してください。</p>
       <button type="button" class="relic-btn relic-btn--main opt-start" data-action="import">UIDや画像から読み込む</button>` : `
       <form class="opt-form" autocomplete="off">
-        <p class="dmg-hint">登録した${all.length}個の聖遺物から、${char.name}のダメージが一番高くなる組み合わせを探します。武器や仲間、敵などは、ページで入力した内容を使います。</p>
+        <p class="dmg-hint">登録した${all.length}個の聖遺物から、${char.name}のダメージが一番高くなる組み合わせを探します。武器や仲間、敵などは、ほかの画面で選んだ内容を使います。</p>
         <div class="dmg-fields">
           ${field('ダメージを上げたいもの', select('target', targetOptions(old.target)), true)}
           ${field('比べる数値', select('crit', option('', '期待値（会心率を考えた平均）', '') + option('1', '会心が出たとき', old.crit ? '1' : '')), true)}
@@ -295,13 +299,9 @@ const DamageOptimize = (() => {
         <button type="submit" class="relic-btn relic-btn--main opt-start">探す</button>
         <p class="relic-form__error" role="alert"></p>
         <div class="opt-results" aria-live="polite"></div>
-      </form>`);
-    body.closest('dialog').addEventListener('close', stop);
+      </form>`;
     const form = body.querySelector('form');
-    if (!form) {
-      body.querySelector('[data-action="import"]').addEventListener('click', () => { close(); ArtifactUI.openImport({ onDone: () => selectCharacter(char.id) }); });
-      return;
-    }
+    if (!form) return;
     const { elements } = form;
     const update = () => { elements.set2.closest('label').hidden = !elements.set1.value; };
     elements.set1.addEventListener('change', update);
@@ -320,7 +320,7 @@ const DamageOptimize = (() => {
         fixed: [...form.querySelectorAll('[name="fixed"]:checked')].map(el => el.value), others: !elements.alone.checked,
       };
       save(key, want);
-      start(form, want, close);
+      start(form, want);
     });
   }
 
@@ -331,7 +331,7 @@ const DamageOptimize = (() => {
     form.querySelector('.opt-progress')?.remove();
   }
 
-  function start(form, want, close) {
+  function start(form, want) {
     const box = form.querySelector('.opt-results');
     finish(form, '');
     box.innerHTML = '<div class="opt-progress"><progress max="1"></progress><span>探しています…</span></div>';
@@ -342,7 +342,7 @@ const DamageOptimize = (() => {
       if (!done) { form.querySelector('.opt-progress progress').value = rate; return; }
       stop();
       finish(form, done.results.length ? '' : '条件に合う組み合わせがありませんでした。最低限ほしい能力値やセットの指定をゆるめてください。');
-      showResults(box, want, done, close);
+      showResults(box, want, done);
     };
     worker.onerror = e => {
       console.error('[damage-optimize.js]', e.message);
@@ -368,7 +368,7 @@ const DamageOptimize = (() => {
     }).sort((a, b) => b.damage - a.damage);
   }
 
-  function showResults(box, want, { results, complete }, close) {
+  function showResults(box, want, { results, complete }) {
     const now  = scoreOf(want);
     const rows = rank(results, want);
     const setName = id => sets.find(s => s.id === id)?.name;
@@ -387,11 +387,11 @@ const DamageOptimize = (() => {
           ${same(equip) ? '' : `<button type="button" class="relic-btn${i ? '' : ' relic-btn--main'}" data-wear="${i}">これを装備する</button>`}
         </section>`).join('')}`;
     box.querySelectorAll('[data-wear]').forEach(button => button.addEventListener('click', () => {
-      close();
       change({ statMode: 'auto', artSource: 'equip', equip: rows[button.dataset.wear].equip });
+      openPage('relic', true);
     }));
     box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
-  return { FROM, targetOptions, open, attempt, problemOf, programOf, programsOf, targetOf, strongest, valueOf, scoreOf, vectorOf, rank, ROTATION };
+  return { FROM, targetOptions, show, stop, attempt, problemOf, programOf, programsOf, targetOf, strongest, valueOf, scoreOf, vectorOf, rank, ROTATION };
 })();

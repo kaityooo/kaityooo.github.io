@@ -1,9 +1,9 @@
 /**
- * damage-team.js — ダメージ計算ページの「チーム」欄（js/damage.js より先に読み込む）
+ * damage-team.js — ダメージ計算ページの「編成」の画面と、チームの効果（js/damage.js より先に読み込む）
  * ============================================================
  * 仲間3人の装備や天賦のうち、チームやほかのキャラに効くもの（who が team か others の効果）と、
  * 元素共鳴、月兆・満照、極星フィールドの効果を集める。計算は js/damage-gear.js。
- * 仲間のレベルや装備は、そのキャラ自身のページの入力（gw_damage_{id}）と同じもの。ここで変えると、そのキャラのページも変わる。
+ * 仲間のレベルや装備は、そのキャラ自身のページの入力（gw_damage_{id}）と同じもの。変えるときは、そのキャラに切り替える（viewMember）。
  * 仲間としての設定（gw_damage_mate_{id}）には、効果のオンオフ、拡散の元素、自分で入力した能力値だけを保存する。
  * 仲間の能力値は、本人の効果と、チームのほかの人からもらう効果を足した、戦闘中の数値を計算する（fillSources）。
  * ============================================================
@@ -68,14 +68,11 @@ async function loadMates(ids, mainId, read) {
 
 /** 仲間としての設定の名前。ほかは、本人のページの入力 */
 const MATE_KEYS = ['effects', 'spread', 'typed'];
+/** 仲間としての設定を変える */
 function saveMate(mate, values) {
   Object.assign(mate.input, values);
   mate.sheet = null; // 能力値を計算し直す
-  const extra = Object.entries(values).filter(([key]) => MATE_KEYS.includes(key));
-  if (extra.length) save(mateKey(mate.char.id), { ...load(mateKey(mate.char.id)), ...Object.fromEntries(extra) });
-  if (extra.length === Object.keys(values).length) return;
-  Object.assign(mate.own, Object.fromEntries(Object.entries(values).filter(([key]) => !MATE_KEYS.includes(key))));
-  save(`gw_damage_${mate.char.id}`, splitInput(mate.own).own);
+  save(mateKey(mate.char.id), { ...load(mateKey(mate.char.id)), ...values });
 }
 
 /** 仲間としての設定に、レベルや装備も入っていたころの内容を、本人のページの入力に移す。どちらも直した内容を返す */
@@ -342,13 +339,13 @@ function teamTableHTML() {
   const received = team.map(m => [m, receivedOf(m)]).filter(([, list]) => list.length);
   return `
     <section class="dmg-panel">
-      <h2 class="section-title">バフを受け取った後のステータス</h2>
-      <p class="dmg-hint">小さい数字は、キャラ画面の数値から増えた分です。仲間のアイコンを押すと、そのキャラのダメージに切り替わります。</p>
+      <h3 class="section-title">4人のステータス（バフ込み）</h3>
+      <p class="dmg-hint">小さい数字は、キャラ画面の数値から増えた分です。</p>
       <table class="dmg-table team-stats">
         <thead><tr><td></td>${team.map(({ char, index }) => {
           const face = `<span class="team-icon">${itemImageHTML(char.image.replace('images/', 'images/small/'), '', '👤')}</span><span>${char.name}</span>`;
           return `<th scope="col">${index < 0 ? `<span class="team-stats__face is-active">${face}</span>`
-            : `<button type="button" class="team-stats__face" data-action="swap" data-mate="${index}" aria-label="${char.name}のダメージに切り替える">${face}</button>`}</th>`;
+            : `<button type="button" class="team-stats__face" data-face="${char.id}" aria-label="${char.name}に切り替える">${face}</button>`}</th>`;
         }).join('')}</tr></thead>
         <tbody>${TEAM_ROWS.filter(([key]) => key !== 'dmg' || team.some(m => m.after.dmg)).map(([key, label, percent]) => `
           <tr><th scope="row">${label}</th>${team.map(({ sheet, after }) => {
@@ -375,23 +372,6 @@ function mateSummary({ input, sheet, gears }) {
   return [`Lv.${Math.round(sheet.level)}`, Number(input.constellation) ? `第${input.constellation}重` : '無凸', ...names].join('、');
 }
 
-/** 仲間の欄の HTML にする。同じ名前の欄が表示中のキャラにもあるので、印を付ける */
-const markMate = (html, index) => html.replace(/ data-(key|roll|source|equip)=/g, ` data-mate="${index}" data-$1=`);
-
-/** 仲間のレベル、武器、聖遺物、天賦。表示中のキャラと同じことを変えられる */
-function mateBuildHTML(mate) {
-  const { index, char, data, input } = mate;
-  const levels = levelsHTML(data);
-  return markMate(`
-    ${buildHTML(mate)}
-    ${input.statMode === 'auto' ? '' : `
-      <p class="dmg-hint">${char.name}のページで入力した、キャラ画面の数値を使っています。レベルと装備から計算することもできます。</p>
-      <button type="button" class="relic-btn dmg-mate__wide" data-action="mateAuto" data-mate="${index}">レベルと装備から計算する</button>`}
-    ${levels ? `<h3 class="dmg-effects__title">天賦</h3>${levels}` : ''}
-    ${data.effects.some(e => e.upgrade) ? `
-      <label class="dmg-check"><input type="checkbox" data-key="upgraded"> 任務で解放される「${UPGRADE_NAMES[data.upgrade]}」の効果を入れる</label>` : ''}`, index);
-}
-
 /** 仲間の効果のうち、いくつがオンか */
 function effectCount(mate) {
   const effects = current.effects.filter(e => e.mate === mate);
@@ -399,7 +379,7 @@ function effectCount(mate) {
   return effects.length === on ? `効果${on}件` : `効果${effects.length}件のうち${on}件オン`;
 }
 
-/** 仲間の欄。閉じているときは、名前と装備と効果の数だけの1行 */
+/** 仲間からもらう効果の欄。閉じているときは、名前と装備と効果の数だけの1行 */
 function mateHTML(mate) {
   const { index, char } = mate;
   const effects = current.effects.filter(e => e.mate === mate);
@@ -420,11 +400,6 @@ function mateHTML(mate) {
       ${own.length ? `
         <h3 class="dmg-effects__title">${char.name}の能力値を上げる効果</h3>
         <ul class="dmg-effects">${own.map(effectRow).join('')}</ul>` : ''}
-      <details class="dmg-mate__build" data-build="${index}" ${foldAttr(`build:${char.id}`)}>
-        <summary><b>レベルと装備を変える</b></summary>
-        <p class="dmg-hint">ここで変えると、${char.name}のページの入力も変わります。</p>
-        ${mateBuildHTML(mate)}
-      </details>
       ${stats.length ? `
         <details class="dmg-mate__typed" data-typing="${index}" ${foldAttr(`typed:${char.id}`, current.folds.has(`typed:${char.id}`) || stats.some(({ key }) => Number.isFinite(mate.input.typed[key])))}>
         <summary>バフ込みの能力値を自分で入力する</summary>
@@ -438,7 +413,6 @@ function mateHTML(mate) {
             </span>
           </label>`).join('')}</div>
         </details>` : ''}
-      <button type="button" class="relic-btn dmg-mate__wide" data-action="swap" data-mate="${index}">同じチームで${char.name}のダメージを見る</button>
     </details>`;
 }
 
@@ -457,50 +431,119 @@ function updateMates() {
   });
 }
 
-/** 仲間を表示中のキャラにして、今のキャラを仲間にする。切り替えたあとは、結果を見せる */
-async function swapMate(mate) {
-  const { char, mates } = current;
-  const team = MATE_SLOTS.map(i => (i === mate.index ? char.id : mates.find(m => m.index === i)?.char.id || ''));
-  saveInput();
-  save(`gw_damage_${mate.char.id}`, { ...splitInput(mate.own).own, team });
-  await selectCharacter(mate.char.id);
-  openPage(wide.matches ? shownPage : 'result', true);
-}
-
+/** 「スキル」の画面の、チームからもらう効果 */
 function renderTeam() {
-  const { char, input, mates, effects } = current;
+  const { mates, effects } = current;
   const shared = effects.filter(e => e.gear === 'team' && !e.hidden);
   current.rows = [...effects]; // 画面に出ている効果。仲間の本人だけに効く効果は、この後ろに足す
   $('dmgTeam').innerHTML = `
-    ${CharacterPicker.slotsHTML([char.id, ...MATE_SLOTS.map(i => mates.find(m => m.index === i)?.char.id || '')])}
-    ${MATE_SLOTS.map(i => {
-      const mate = mates.find(m => m.index === i);
-      return mate ? `<div class="dmg-mate">${mateHTML(mate)}</div>` : '';
-    }).join('')}
-    ${shared.length ? `<h3 class="dmg-effects__title">チーム全体の効果</h3><ul class="dmg-effects">${shared.map(effectRow).join('')}</ul>` : ''}`;
-  mates.forEach(mate => $('dmgTeam').querySelectorAll(`[data-key][data-mate="${mate.index}"]`).forEach(el => {
-    if (el.dataset.key === 'spread') return;
-    if (el.type === 'checkbox') el.checked = mate.input[el.dataset.key];
-    else el.value = mate.input[el.dataset.key];
-  }));
+    ${mates.map(mate => `<div class="dmg-mate">${mateHTML(mate)}</div>`).join('')}
+    ${shared.length ? `<h3 class="dmg-effects__title">チーム全体の効果</h3><ul class="dmg-effects">${shared.map(effectRow).join('')}</ul>` : ''}
+    ${hintsHTML([!mates.length && '「編成」で仲間を選ぶと、仲間のバフを計算に入れます。元素共鳴は、4人そろうと加わります。'])}`;
+  syncSlots();
+  renderParty();
 }
 
-/** 選んでいる4人（仲間のデータを読み込んでいる途中でも、選んだ後の4人）。空いている枠は '' */
-const teamIds = () => [current.char.id, ...MATE_SLOTS.map(i => current.input.team[i]).map(id => (id !== current.char.id && characters.some(c => c.id === id) ? id : ''))];
+/* ── 編成 ── */
+const SLOTS_KEY = 'gw_team_slots';
+let slots = [];      // 画面に並べる4人。空いている枠は ''。表示中のキャラを切り替えても、並び順は変えない
+let activeSlot = 0;  // 次に選んだキャラを入れる枠
+let viewing = '';    // 表示中か、読み込んでいる途中のキャラ
+let partyList;       // キャラのアイコンの一覧
 
-/** チームのキャラを選ぶパネルを開く。slot は、最初に選んでおく枠 */
-function openTeamPicker(slot) {
-  CharacterPicker.open({ members: teamIds(), active: slot, onDone: applyTeam });
+function initParty() {
+  const saved = load(SLOTS_KEY);
+  if (Array.isArray(saved)) slots = saved;
+  partyList = IconList.create($('dmgPartyList'), {
+    items: characters.map(c => ({ id: c.id, name: c.name, image: c.image, attrs: `data-element="${c.element}"`, tags: { element: c.element, weapon: c.weapon } })),
+    filters: [
+      { type: 'element', label: '元素で絞り込む', options: ELEMENT_ORDER.filter(e => e !== 'physical').map(e => ({ value: e, name: `${ELEMENT_NAMES[e]}元素`, icon: `<img src="images/elements/${e}.webp" alt="">` })) },
+      { type: 'weapon', label: '武器で絞り込む', options: WEAPON_TYPES },
+    ],
+    icon: '👤', isOpen: true, onPick: pickMember,
+  });
+  $('dmgParty').addEventListener('click', e => {
+    const { pickSlot, pickRemove } = e.target.closest('button')?.dataset || {};
+    if (pickSlot) { activeSlot = Number(pickSlot); renderParty(); }
+    if (pickRemove) removeMember(Number(pickRemove));
+    $('dmgParty').querySelector(`[data-pick-slot="${pickSlot || pickRemove}"]`)?.focus({ preventScroll: true });
+  });
 }
 
-/** 選んだ4人にする。表示中のキャラが変わったときは、そのキャラのページに同じチームを入れて開く */
-async function applyTeam([main, ...team]) {
+/** 並びを、計算に使っている4人に合わせる。同じ4人なら、並び順はそのまま */
+function syncSlots() {
+  const ids  = [current.char.id, ...current.input.team.filter(id => id !== current.char.id && characters.some(c => c.id === id))];
+  const now  = slots.filter(Boolean);
+  if (now.length !== ids.length || !ids.every(id => now.includes(id))) {
+    slots = [...ids, '', '', ''].slice(0, FULL_TEAM);
+    activeSlot = Math.max(0, slots.indexOf(''));
+  }
+  save(SLOTS_KEY, slots);
+}
+
+/** 読み込めなかった仲間を知らせる */
+function showMissing() {
+  const names = characters.filter(c => current.input.team.includes(c.id) && c.id !== current.char.id && !current.mates.some(m => m.char.id === c.id)).map(c => c.name);
+  $('dmgError').textContent = names.length ? `${names.join('、')}のデータを読み込めなかったので、計算に入っていません。電波の状態を確かめて、ページを読み込み直してください。` : '';
+}
+
+/** 画面の上の顔の並びと、「編成」の4人の枠 */
+function renderParty() {
+  const find   = id => characters.find(c => c.id === id);
+  const { face } = document.activeElement.dataset;
+  const faceOf = c => itemImageHTML(c.image.replace('images/', 'images/small/'), '', '👤');
+  $('dmgFaces').innerHTML = slots.filter(Boolean).map(id => {
+    const c = find(id);
+    return `<button type="button" class="pick-face${id === viewing ? ' is-active' : ''}" data-face="${id}" data-element="${c.element}" aria-pressed="${id === viewing}" aria-label="${c.name}">${faceOf(c)}</button>`;
+  }).join('') + (slots.includes('') ? '<button type="button" class="pick-face" data-page="party" aria-label="仲間を足す"><span class="pick-plus" aria-hidden="true">＋</span></button>' : '');
+  if (face) $('dmgFaces').querySelector(`[data-face="${face}"]`)?.focus({ preventScroll: true }); // 作り直しても、押した顔から続けられるようにする
+  $('dmgParty').innerHTML = `
+    <div class="pick-slots">${slots.map((id, i) => {
+      const c = find(id);
+      return `
+        <div class="pick-slot">
+          <button type="button" class="pick-face${i === activeSlot ? ' is-active' : ''}" data-pick-slot="${i}"${c ? ` data-element="${c.element}"` : ''} aria-pressed="${i === activeSlot}" aria-label="${i + 1}人目: ${c ? c.name : '空き'}">${c ? itemImageHTML(c.image, '', '👤') : '<span class="pick-plus" aria-hidden="true">＋</span>'}</button>
+          ${c && slots.filter(Boolean).length > 1 ? `<button type="button" class="pick-remove" data-pick-remove="${i}" aria-label="${c.name}を外す"><span aria-hidden="true">×</span></button>` : ''}
+          <span class="pick-name">${c ? c.name : ''}</span>
+        </div>`;
+    }).join('')}</div>`;
+  partyList.mark(slots);
+}
+
+/** 一覧のアイコンを押したとき。選んでいる枠に入れて、次の空いている枠に進む。もう選んでいるキャラなら外す */
+function pickMember(id) {
+  const at = slots.indexOf(id);
+  if (at >= 0) { removeMember(at); return; }
+  const out = slots[activeSlot];
+  slots[activeSlot] = id;
+  if (slots.includes('')) activeSlot = slots.indexOf('');
+  applyTeam(out && out === viewing ? id : viewing);
+}
+function removeMember(at) {
+  if (slots.filter(Boolean).length < 2) return; // 1人は残す
+  const out = slots[at];
+  slots[at] = '';
+  activeSlot = at;
+  applyTeam(out === viewing ? slots.find(Boolean) : viewing);
+}
+/** 同じチームのまま、ほかの1人を表示する */
+function viewMember(id) {
+  if (id !== viewing) applyTeam(id);
+}
+
+/** 並んでいる4人を計算に使う。main は表示するキャラ。変わったときは、そのキャラの入力に同じチームを入れてから開く */
+async function applyTeam(main) {
+  const team = [...slots.filter(id => id && id !== main), '', '', ''].slice(0, MATE_SLOTS.length);
+  viewing = main;
+  save(SLOTS_KEY, slots);
+  renderParty();
   if (main === current.char.id) { await setMates(team); return; }
   saveInput();
   try {
     const [char, data] = await characterData(main);
+    if (viewing !== main) return; // 読み込み中に選び直したとき
     save(`gw_damage_${main}`, { ...splitInput(buildOf(char, data, load(`gw_damage_${main}`))).own, team });
-  } catch { /* 読み込めなかったことは、selectCharacter が伝える */ }
+  } catch { slots = []; } // 読み込めなかったことは、selectCharacter が伝える。並びは、前の4人に戻す
   await selectCharacter(main);
 }
 
@@ -509,15 +552,15 @@ let mateRequest = 0;
 async function setMates(team) {
   const mine = ++mateRequest;
   const page = current;
+  request += 1; // 別のキャラを読み込んでいる途中なら、やめる
   page.input.team = team;
   saveInput();
   const mates = await loadMates(team, page.char.id);
   if (mine !== mateRequest || page !== current) return; // 読み込み中に選び直したとき
   page.mates = mates;
+  showMissing();
   DamageBuffs.onTeamChange();
   saveInput();
-  const { pickSlot, pickRemove } = document.activeElement.dataset;
   renderInputs();
   renderResults();
-  $('dmgTeam').querySelector(`[data-pick-slot="${pickSlot || pickRemove}"]`)?.focus({ preventScroll: true }); // 欄を作り直しても、押した枠から続けられるようにする
 }

@@ -120,9 +120,8 @@ const StandardArtifacts = (() => {
     return [fitName(target), er ? `元素チャージ効率${er}%以上` : '', mains ? 'メインステータスも選ぶ' : 'メインステータスは変えない'].filter(Boolean).join('、');
   }
 
-  /** owner は、表示中のキャラか仲間。おまかせの振り分けは、仲間には出さない */
-  function html(owner, mainsHTML) {
-    const { char, input } = owner;
+  function html(mainsHTML) {
+    const { char, input } = current;
     const four  = fourStars(input);
     const free  = LIQUID - 2 * four;
     const rolls = DamagePanel.rollsOf(input, four);
@@ -144,7 +143,6 @@ const StandardArtifacts = (() => {
             <select class="dmg-input dmg-select" data-roll="${stat}">${Array.from({ length: max + 1 }, (_, n) => `<option value="${n}"${n === rolls[stat] ? ' selected' : ''}>${n}回</option>`).join('')}</select></label>`;
         }).join('')}</div>
       </details>
-      ${owner === current ? `
       <details class="dmg-fold" ${foldAttr('fit')}>
         <summary><span><b>おまかせの条件</b><span class="dmg-mate__now" id="dmgFitNow">${fitText(input)}</span></span></summary>
         <div class="dmg-fields">
@@ -156,7 +154,7 @@ const StandardArtifacts = (() => {
         </div>
       </details>
       <button type="button" class="relic-btn relic-btn--main std-fit" data-action="fit">一番強くなるように振り分ける</button>
-      <p class="dmg-hint" id="dmgFit" role="status"></p>` : ''}`;
+      <p class="dmg-hint" id="dmgFit" role="status"></p>`;
   }
 
   /** 振り分けか、おまかせの条件を変えたとき。変えた内容を返す */

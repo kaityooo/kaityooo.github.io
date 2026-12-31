@@ -122,63 +122,44 @@ const SavedTeams = (() => {
   const NOW = 'now';
   const nowTeam = () => ({ id: NOW, name: '今の画面の内容', ...snapshot() });
 
-  function open() {
-    const { body, close } = ArtifactUI.openPanel('チームの保存と比較', '<div class="team-panel"></div>');
-    const box = body.firstElementChild;
-    let chosen = new Set(), renaming = null, deleting = null;
+  /** 「チーム」の画面。message は、最初に出しておくお知らせ */
+  function show(message = '') {
+    const box = emptyBox('dmgTeams', 'team-panel');
+    let renaming = null, deleting = null;
 
-    function render(message = '') {
+    function render(text = '') {
       const list = teams();
       const mine = opened();
       const back = load(UNDO);
       const now  = nowTeam();
-      const kept = list.find(t => isSame(t, now)); // 今の内容を、もう保存してあるチーム
-      chosen = new Set([...chosen].filter(id => (id === NOW ? !kept : list.some(t => t.id === id))));
-      if (!chosen.size) chosen.add(kept ? kept.id : NOW);
       box.innerHTML = `
         <section class="team-now">
           <h3 class="dmg-effects__title">今のチーム</h3>
-          ${iconsHTML(now.members)}
+          ${iconsHTML(slots.filter(Boolean))}
           <form class="team-save">
             <input class="dmg-input" name="name" type="text" maxlength="30" aria-label="チームの名前" placeholder="チームの名前" value="${escape(freshName(list))}">
             <button type="submit" class="relic-btn relic-btn--main">新しく保存</button>
           </form>
           ${mine && !isSame(mine, now) ? `<button type="button" class="relic-btn team-wide" data-do="overwrite">「${escape(mine.name)}」に上書き保存</button>` : ''}
           ${back ? `<button type="button" class="relic-btn team-wide" data-do="undo">「${escape(back.name)}」を開く前の入力に戻す</button>` : ''}
-          <p class="team-message" role="status">${escape(message)}</p>
+          <p class="team-message" role="status">${escape(text)}</p>
         </section>
         <h3 class="dmg-effects__title">保存したチーム</h3>
-        ${list.length ? `<p class="dmg-hint">選んだチームを、4つまで並べて比べられます。</p>
-        ${kept ? '' : `<label class="dmg-check"><input type="checkbox" value="${NOW}"${chosen.has(NOW) ? ' checked' : ''}> 今の画面の内容（まだ保存していない変更があります）</label>`}
+        ${list.length ? `
         <ul class="team-list">${list.map(t => `
           <li class="team-card" data-id="${t.id}">
             ${renaming === t.id ? `
               <form class="team-save"><input class="dmg-input" name="name" type="text" maxlength="30" aria-label="新しい名前" value="${escape(t.name)}"><button type="submit" class="relic-btn relic-btn--main">変更</button></form>` : `
-              <label class="team-card__head"><input type="checkbox" value="${t.id}"${chosen.has(t.id) ? ' checked' : ''}>
-                <span><b>${escape(t.name)}</b>${mine?.id === t.id ? '<span class="dmg-tag">開いています</span>' : ''}${iconsHTML(t.members)}</span></label>
+              <div class="team-card__head"><span><b>${escape(t.name)}</b>${mine?.id === t.id ? '<span class="dmg-tag">開いています</span>' : ''}${iconsHTML(t.members)}</span></div>
               <div class="team-card__buttons">
                 <button type="button" class="relic-btn" data-do="open">開く</button>
                 <button type="button" class="relic-btn" data-do="rename">名前を変える</button>
                 <button type="button" class="relic-btn relic-btn--danger" data-do="delete">${deleting === t.id ? '本当に削除' : '削除'}</button>
               </div>`}
-          </li>`).join('')}</ul>
-        <div class="relic-panel__foot"><button type="button" class="relic-btn relic-btn--main" data-do="compare"></button></div>`
-    : '<p class="dmg-hint">まだありません。今のチームに名前を付けて保存すると、武器や聖遺物を変えたときのダメージを比べられます。</p>'}`;
-      countUp();
-    }
-    function countUp() {
-      const button = box.querySelector('[data-do="compare"]');
-      if (!button) return;
-      button.textContent = chosen.size > 1 ? `選んだ${chosen.size}つを比べる` : '2つ以上選ぶと比べられます';
-      button.disabled = chosen.size < 2;
-      box.querySelectorAll('input[type="checkbox"]').forEach(el => { el.disabled = !el.checked && chosen.size >= MAX_COMPARE; });
+          </li>`).join('')}</ul>`
+    : '<p class="dmg-hint">まだありません。今のチームに名前を付けて保存すると、「比較」で、武器や聖遺物を変えたときのダメージを比べられます。</p>'}`;
     }
 
-    box.addEventListener('change', e => {
-      if (e.target.type !== 'checkbox') return;
-      chosen[e.target.checked ? 'add' : 'delete'](e.target.value);
-      countUp();
-    });
     box.addEventListener('submit', e => {
       e.preventDefault();
       const name = e.target.elements.name.value.trim();
@@ -205,11 +186,51 @@ const SavedTeams = (() => {
         render(`「${team.name}」を削除しました。`);
         showName();
       }
-      if (act === 'open') { close(); await openTeam(team); }
-      if (act === 'undo') { close(); await undo(load(UNDO)); }
-      if (act === 'compare') compare([...(chosen.has(NOW) ? [nowTeam()] : []), ...teams().filter(t => chosen.has(t.id))]);
+      if (act === 'open') { await openTeam(team); show(`「${team.name}」を開きました。`); }
+      if (act === 'undo') { await undo(load(UNDO)); show('開く前の入力に戻しました。'); }
     });
-    render();
+    render(message);
+  }
+
+  /** 「比較」の画面。比べるチームを選ぶ */
+  let chosen = new Set();
+  function showCompare() {
+    const box  = emptyBox('dmgCompare', 'team-panel');
+    const list = teams();
+    const now  = nowTeam();
+    const kept = list.find(t => isSame(t, now)); // 今の内容を、もう保存してあるチーム
+    if (list.length + !kept < 2) {
+      box.innerHTML = `<p class="dmg-hint">保存したチームを並べて、ダメージを比べられます。先に、「チーム」で${list.length ? 'もう1つ' : '今のチームを'}保存してください。</p>
+        <button type="button" class="relic-btn team-wide" data-page="teams">「チーム」を開く</button>`;
+      return;
+    }
+    chosen = new Set([...chosen].filter(id => (id === NOW ? !kept : list.some(t => t.id === id))));
+    if (!chosen.size) chosen.add(kept ? kept.id : NOW);
+    const choice = (id, name, members, isOpen) => `
+      <li class="team-card"><label class="team-card__head"><input type="checkbox" value="${id}"${chosen.has(id) ? ' checked' : ''}>
+        <span><b>${escape(name)}</b>${isOpen ? '<span class="dmg-tag">開いています</span>' : ''}${iconsHTML(members)}</span></label></li>`;
+    box.innerHTML = `
+      <p class="dmg-hint">チームを、4つまで選んで比べられます。</p>
+      <ul class="team-list">${kept ? '' : choice(NOW, '今の画面の内容（保存していない変更があります）', slots.filter(Boolean))}${list.map(t => choice(t.id, t.name, t.members, opened()?.id === t.id)).join('')}</ul>
+      <button type="button" class="relic-btn relic-btn--main team-wide" data-do="compare"></button>
+      <div class="compare-result"></div>`;
+    const button = box.querySelector('[data-do="compare"]');
+    function countUp() {
+      button.textContent = chosen.size > 1 ? `選んだ${chosen.size}つを比べる` : '2つ以上選ぶと比べられます';
+      button.disabled = chosen.size < 2;
+      box.querySelectorAll('.team-list input').forEach(el => { el.disabled = !el.checked && chosen.size >= MAX_COMPARE; });
+    }
+    box.querySelector('.team-list').addEventListener('change', e => {
+      chosen[e.target.checked ? 'add' : 'delete'](e.target.value);
+      countUp();
+    });
+    button.addEventListener('click', async () => {
+      const result = document.createElement('div'); // 前の結果に付けた動きも、一緒に消す
+      box.querySelector('.compare-result').replaceChildren(result);
+      await compare([...(chosen.has(NOW) ? [nowTeam()] : []), ...teams().filter(t => chosen.has(t.id))], result);
+      result.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+    countUp();
   }
 
   /** 「雷電将軍のチーム2」のような、まだ使っていない名前 */
@@ -229,8 +250,8 @@ const SavedTeams = (() => {
   }
 
   /* ── 画面: 比較 ── */
-  async function compare(list) {
-    const { body } = ArtifactUI.openPanel('チームを比べる', '<div class="loading-state"><div class="spinner"></div><p>計算しています...</p></div>');
+  async function compare(list, body) {
+    body.innerHTML = '<div class="loading-state"><div class="spinner"></div><p>計算しています...</p></div>';
     let results, rotations;
     try {
       [results, rotations] = await Promise.all([Promise.all(list.map(resultsOf)), Promise.all(list.map(DamageRotation.totalOf))]);
@@ -305,13 +326,13 @@ const SavedTeams = (() => {
         <label class="dmg-field"><span class="dmg-field__label">比べる数値</span>
           <select class="dmg-input dmg-select" data-kind>${optionHTML('average', '期待値（会心率を考えた平均）', kind)}${optionHTML('crit', '会心が出たとき', kind)}</select></label>
         <h3 class="dmg-effects__title">ダメージ</h3>
-        <p class="dmg-hint">攻撃は1ヒットのダメージです。${rotations.some(Boolean) ? '' : '「ローテーションの合計を出す」で攻撃の回数を入れておくと、チーム全体の合計でも比べられます。'}</p>
+        <p class="dmg-hint">攻撃は1ヒットのダメージです。${rotations.some(Boolean) ? '' : '「最適化」のローテーションで攻撃の回数を入れておくと、チーム全体の合計でも比べられます。'}</p>
         <div class="team-bars">${bars()}</div>
         ${shared.length ? `
           <h3 class="dmg-effects__title">同じキャラの攻撃を並べる</h3>
           <select class="dmg-input dmg-select" data-focus aria-label="並べるキャラ">${shared.map(id => optionHTML(id, nameOf(id), focus)).join('')}</select>
           ${table()}` : ''}
-        ${fresh.length ? `<p class="dmg-hint">${fresh.map(nameOf).join('、')}は、まだ武器を選んでいないため、自分の攻撃は武器なしのダメージです。そのキャラのページで入力してから、上書き保存してください。</p>` : ''}`;
+        ${fresh.length ? `<p class="dmg-hint">${fresh.map(nameOf).join('、')}は、まだ武器を選んでいないため、自分の攻撃は武器なしのダメージです。チームを開いて、そのキャラの「武器」で選んでから、上書き保存してください。</p>` : ''}`;
     }
     body.addEventListener('change', e => {
       const { pick } = e.target.dataset;
@@ -322,13 +343,11 @@ const SavedTeams = (() => {
       } else if ('kind' in e.target.dataset) kind = e.target.value;
       else focus = e.target.value;
       const selector = pick !== undefined ? `[data-pick="${pick}"]` : 'kind' in e.target.dataset ? '[data-kind]' : '[data-focus]';
-      const { scrollTop } = body;
       render();
-      body.scrollTop = scrollTop;
       body.querySelector(selector).focus({ preventScroll: true });
     });
     render();
   }
 
-  return { open, showName, snapshot, readerOf, inputOf, resultsOf, saveAs, openTeam };
+  return { show, showCompare, showName, snapshot, readerOf, inputOf, resultsOf, saveAs, openTeam };
 })();
