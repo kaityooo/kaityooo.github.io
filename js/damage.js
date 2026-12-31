@@ -601,8 +601,10 @@ const categoryOf = hit => hit.cat ?? CATEGORY_OF[hit.type];
 /** 「（初照/満照）」のように段階の名前があれば、選択肢に使う */
 function stepNames({ label, max, step = 1 }) {
   const names = label.match(/（([^（）]+\/[^（）]+)）$/)?.[1].split('/') || label.split('/');
-  return names.length === max && max > 1 ? { title: label.replace(/（[^（）]+\/[^（）]+）$/, ''), names }
-    : { title: label, names: Array.from({ length: max }, (_, i) => String((i + 1) * step)) };
+  // 「（1滴/2滴/3滴）」のように、段階より名前が1つ多ければ、最初の名前は「なし」の代わり
+  const zero  = max > 1 && names.length === max + 1 && /^1\D/.test(names[0]) ? names.shift() : 'なし';
+  return names.length === max && max > 1 ? { title: label.replace(/（[^（）]+\/[^（）]+）$/, ''), names, zero }
+    : { title: label, zero, names: Array.from({ length: max }, (_, i) => String((i + 1) * step)) };
 }
 
 const effectText = effect => effect.buffs
@@ -613,7 +615,7 @@ function effectRow(effect) {
   const source = effect.src ? `<span class="dmg-effect__source">${effect.src}</span>` : '';
   const text   = `<span class="dmg-effect__text" data-text="${(current.rows || current.effects).indexOf(effect)}">${effectText(effect)}</span>`;
   if (!effect.label) return `<li class="dmg-effect"><span>常に有効${source}${text}</span></li>`;
-  const { title, names } = stepNames(effect);
+  const { title, names, zero } = stepNames(effect);
   const isShown = effect.shown && (effect.mate || !isAuto()); // 自動の計算には、条件付きの効果は入っていない
   const data = `data-effect="${effect.key}"${effect.mate ? ` data-mate="${effect.mate.index}"` : ''}`;
   const name = `<span>${title}${source}${isShown ? '<span class="dmg-effect__note">キャラ画面の数値に入っていなければ選ぶ</span>' : ''}${text}</span>`;
@@ -621,7 +623,7 @@ function effectRow(effect) {
     ? `<li><label class="dmg-effect"><input type="checkbox" ${data}${countOf(effect) ? ' checked' : ''}>${name}</label></li>`
     : `<li><label class="dmg-effect">${name}
         <select class="dmg-input dmg-select" ${data}>
-          ${['なし', ...names].map((n, i) => `<option value="${i}"${i === countOf(effect) ? ' selected' : ''}>${n}</option>`).join('')}
+          ${[zero, ...names].map((n, i) => `<option value="${i}"${i === countOf(effect) ? ' selected' : ''}>${n}</option>`).join('')}
         </select></label></li>`;
 }
 
@@ -1000,6 +1002,7 @@ function raiseLevels(input, data, from, to) {
   });
 }
 const levelOf  = type => (levelKey(type) ? limit(current.input[levelKey(type)], 1, maxOf(type)) : 1);
+const levels   = () => ({ normal: levelOf('normal'), skill: levelOf('skill'), burst: levelOf('burst') });
 const at       = (values, type) => values[Math.min(levelOf(type), values.length) - 1];
 
 function elementOf(hit) {
@@ -1029,7 +1032,7 @@ function activeBuffs() {
     base: baseOf(current),
     list: [...DamageGear.resolve(effects.map(e => ({
       ...e, rank: rankOf(e), count: e.label && countOf(e), ...(e.mate && { levels: e.mate.levels, source: e.mate.source }),
-    })), { normal: levelOf('normal'), skill: levelOf('skill'), burst: levelOf('burst') }, cost), ...DamageBuffs.activeOf(current)],
+    })), levels(), cost), ...DamageBuffs.activeOf(current)],
   };
 }
 
@@ -1040,7 +1043,16 @@ const hitBuffs = (buffs, raw, element, hit = {}) => DamageGear.forHit(buffs, {
 /** 月反応と星反応のダメージの係数 */
 const specialFactor = (id, star = polestarOf()) => (id === 'sc' && star >= 0 ? DamageCore.polestar(star).factor : DamageCore.SPECIAL[id].direct);
 /** 攻撃の、能力値ごとの倍率。lv は、攻撃と違う種類の天賦レベルで決まる倍率（セトスの元素爆発中の矢など） */
-const termsOf = hit => hit.terms.map(([stat, values, lv]) => [stat, at(values, lv || hit.type) * (hit.scale ? at(hit.scale.values, hit.scale.type) : 1)]);
+const termsOf = hit => [
+  ...hit.terms.map(([stat, values, lv]) => [stat, at(values, lv || hit.type) * (hit.scale ? at(hit.scale.values, hit.scale.type) : 1)]),
+  ...addedTerms(hit),
+];
+/** 倍率に足す効果（ネフェルの第1重、スカークの「蛇の狡智」など）。3つ目は、内訳に出す効果 */
+function addedTerms(hit) {
+  const effects = current.effects.filter(e => !e.mate && e.buffs.some(b => b.to === 'rate'));
+  return !effects.length ? [] : DamageGear.resolve(effects.map(e => ({ ...e, rank: 1, count: e.label && countOf(e) })), levels())
+    .filter(b => b.to === 'rate' && DamageGear.matches(b.hit, { type: hit.type, category: categoryOf(hit), label: hit.label })).map(b => [b.from, b.value, b]);
+}
 
 /** 与える治療効果。能力値を手で入力するときは入力欄が無いので、いつも効いている固有天賦の分だけ */
 const healOf = ({ sheet, data }) => (sheet.heal === undefined ? (data.panel || []).filter(p => p.to === 'heal').reduce((sum, p) => sum + p.v, 0) : sheet.heal / 100);

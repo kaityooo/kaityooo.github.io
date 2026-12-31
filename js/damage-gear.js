@@ -286,6 +286,7 @@ const DamageGear = (() => {
       const limit  = max ? `（最大${buff.maxOf ? `${SOURCE_NAMES[buff.maxOf]}の${percent(max)}` : amount(max)}）` : '';
       return per ? `${source}${per}ごとに${signed(amount(value))}${limit}` : `${source}の${percent(value)}分アップ${limit}`;
     };
+    if (head === 'rate') return `${target}の倍率に、${SOURCE_NAMES[from]}の${percent(value)}を足す`;
     if (head === 'ign') return `${target || (tail ? CATEGORIES[tail] : '')}${target || tail ? 'は' : ''}敵の防御力を${plain}無視`;
     if (head === 'defdown') return `敵の防御力-${plain}`;
     if (head === 'base') return `${SPECIAL[tail]}の基礎ダメージ${from ? `が${sourceText()}` : `+${plain}`}`;

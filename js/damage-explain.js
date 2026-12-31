@@ -59,7 +59,7 @@ const DamageExplain = (() => {
   };
   const resistanceStep = (value, from) => ['敵の耐性', times(DamageCore.resistanceFactor(value)), fromHTML([
     ['耐性', percent(value + (from.resDown || []).reduce((sum, [, v]) => sum + v, 0))], ...(from.resDown || []).map(([name, v]) => [name, `−${percent(v)}`])])];
-  const termSteps = (hit, stats) => termsOf(hit).map(([stat, rate]) => [`${STAT_NAMES[stat]} ${number(stats[stat])} × ${percent(rate)}`, number(stats[stat] * rate)]);
+  const termSteps = (hit, stats) => termsOf(hit).map(([stat, rate, buff]) => [`${buff ? `${nameOf(buff)}<small>` : ''}${STAT_NAMES[stat]} ${number(stats[stat])} × ${percent(rate)}${buff ? '</small>' : ''}`, `${buff ? '+' : ''}${number(stats[stat] * rate)}`]);
 
   /** 通常攻撃、元素スキルなど */
   function hitHTML(hit, { typed, stats, buffs: { log } }) {
@@ -93,7 +93,7 @@ const DamageExplain = (() => {
 
   /** 計算に使った能力値 */
   function statList(hit, { log, typed, stats }, usesEM, from = {}) {
-    const names = [...new Set([...(hit?.terms || []).map(([stat]) => stat), ...(usesEM ? ['em'] : [])])];
+    const names = [...new Set([...(hit?.terms ? termsOf(hit) : []).map(([stat]) => stat), ...(usesEM ? ['em'] : [])])];
     if (!names.length) return '';
     const extra = (from.atk || []).map(([name, value]) => ({ stat: 'atk', value, buff: { by: { src: name } } })); // 一部の攻撃だけ、攻撃力が増える効果
     return `<h3 class="dmg-effects__title">使った能力値</h3><ol class="why-steps">${statsHTML([...log, ...extra], typed, names.map(n => [n, stats[n]]))}</ol>`;

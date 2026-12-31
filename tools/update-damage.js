@@ -167,6 +167,18 @@ function parseFormat(format) {
   return isSum ? [{ times, terms: parts }] : parts.map(p => ({ times: p.times, element: p.element, terms: [p] }));
 }
 
+/** 強化効果に使う、丸める前の倍率の一覧。「{param2:F2P}/{param3:F2P}」のように並ぶものは、段階ごとの値にする */
+function exactRows(key, slot) {
+  const params = db.stats.talents[key][slot];
+  return (ja.talents[key][slot].attributes?.labels || []).flatMap(line => {
+    const [label, ...rest] = line.split('|');
+    const last = rest.join('|').match(/\{param\d+:\w+\}(?:\/\{param\d+:\w+\})*/g)?.pop();
+    if (!last) return [];
+    const names = [...last.matchAll(/param\d+/g)].map(m => m[0]);
+    return [{ label, values: params[names[0]].map((v, i) => (names.length > 1 ? names.map(n => params[n][i]) : v)) }];
+  });
+}
+
 function buildHits(key, slot, type, element, isCatalyst) {
   const talent = ja.talents[key][slot];
   const params = db.stats.talents[key][slot];
@@ -204,8 +216,7 @@ function buildHits(key, slot, type, element, isCatalyst) {
     const format = rest.join('|');
     if (!/\{param\d+:\w*P\}/.test(format)) return;
     if (LUNAR[key]?.[1].test(label) && (slot === 'combat3' || !/^スキル/.test(label))) {
-      const drop = format.match(/^(草露1滴)につき/)?.[1];
-      add(drop ? `${label}（${drop}）` : label, format, LUNAR[key][0]);
+      add(label, format, LUNAR[key][0]); // 「草露1滴につき」は、消費した数を character-effects.js で選ぶ
       return;
     }
     if (!/ダメージ|狙い撃ち/.test(label) || NOT_DAMAGE.test(label)) return;
@@ -297,7 +308,8 @@ Object.keys(ja.talents).forEach(key => {
   const typed   = all.map(h => ({ ...h, cat: h.cat ?? TYPE_CATEGORY[h.type] }));
   effectIds.delete(id);
   panelIds.delete(id);
-  const effects = buildEffects(id, char, typed, skipped, w => warnings.push(w));
+  const exact   = Object.fromEntries(SLOTS.filter(([slot]) => ja.talents[key][slot]?.name).map(([slot, type]) => [type, exactRows(key, slot)]));
+  const effects = buildEffects(id, char, typed, skipped, exact, w => warnings.push(w));
   const raises  = raisesOf(char);
   write(`data/damage/${id}.json`, {
     hits: all, skipped, effects, ...(Object.keys(raises).length && { raises }),
