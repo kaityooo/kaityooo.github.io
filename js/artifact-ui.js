@@ -274,7 +274,7 @@ const ArtifactUI = (() => {
       </section>
       <section class="relic-import">
         <h3 class="dmg-effects__title">ファイルから読み込む</h3>
-        <p class="dmg-hint">このサイトのバックアップ、「原神シミュII」のバックアップ、PC用ツール「Inventory Kamera」などの GOOD 形式のファイルを読み込めます。GOOD 形式なら、キャラのレベル、天賦、命ノ星座、武器も入ります。</p>
+        <p class="dmg-hint">このサイトのバックアップ、「原神シミュ2」のバックアップ、PC用ツール「Inventory Kamera」などの GOOD 形式のファイルを読み込めます。GOOD 形式なら、キャラのレベル、天賦、命ノ星座、武器も入ります。</p>
         <label class="relic-btn relic-file">ファイルを選ぶ<input type="file" accept=".json,application/json"></label>
       </section>
       <p class="relic-form__error" role="alert"></p>
