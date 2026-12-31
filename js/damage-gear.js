@@ -69,7 +69,7 @@ const DamageGear = (() => {
 
   /**
    * 装備から、このキャラに関係する効果を集める
-   * @param {object[]} gears - [{ id, effects, stacks, mate }] 武器と聖遺物、キャラ自身。mate は仲間のものだけ { char, converted, index }
+   * @param {object[]} gears - [{ id, effects, stacks, rank, mate }] 武器と聖遺物、キャラ自身。rank は武器の精錬ランク、mate は仲間のものだけ { char, converted, index }
    * @param {object} char - 効果を受けるキャラ { id, element, weapon }
    * @param {object[]} hits - 計算できる攻撃 [{ type, category, label }]
    * @param {function} isUseful - この計算で使える効果かを、buff と mate から決める
@@ -78,7 +78,7 @@ const DamageGear = (() => {
    */
   function effectsOf(gears, char, hits, isUseful = () => true, isOn = () => true) {
     const seen = []; // チームに効く装備の効果。同じ装備の効果は、ほとんどが重ならない
-    return gears.flatMap(({ id, effects: list, stacks, mate }) => {
+    const usableOf = ({ id, effects: list, stacks, mate }) => {
       const wearer = mate?.char || char;
       const fits   = ({ only }) => !only || only.some(x => x === wearer.weapon || x === wearer.element || wearer.id.startsWith(x));
       const usable = [];
@@ -108,7 +108,11 @@ const DamageGear = (() => {
         }
       });
       return usable;
-    });
+    };
+    // 同じ武器を2人が持っているときは、精錬ランクの高いほうの効果を使うので、高いほうから調べる。返す順番は gears のまま
+    const found = new Map();
+    [...gears].sort((a, b) => (b.rank || 0) - (a.rank || 0)).forEach(gear => found.set(gear, usableOf(gear)));
+    return gears.flatMap(gear => found.get(gear));
   }
 
   /** 精錬ランクと重ね数から値を決める */
@@ -195,7 +199,8 @@ const DamageGear = (() => {
     };
     // 本人の画面の数値に入っている変換は、参照する能力値が増えた分だけを足す（仲間からもらう分は入っていないので、全部足す）
     const own    = b => (readsPlain(b) ? { ...out, em: out.em - derived.em, er: out.er - derived.er, critRate: out.critRate - derived.critRate } : out);
-    const gain   = b => amountOf(b, b.source || own(b)) - (b.inScreen && !b.source ? amountOf(b, { ...stats, batk: base.atk }) : 0);
+    const light  = ({ light: l }) => Math.max(l.floor, amountOf(l, { ...out, em: out.em - derived.em })); // 月兆・満照の、仲間の分と本人の分の大きいほう
+    const gain   = b => (b.light && !b.source ? light(b) : amountOf(b, b.source || own(b))) - (b.inScreen && !b.source ? amountOf(b, { ...stats, batk: base.atk }) : 0);
     // 能力値を上げる効果のあとで、その能力値を参照する効果を計算する
     const apply  = b => {
       const amount = gain(b);

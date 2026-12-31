@@ -92,7 +92,7 @@ const DamageSearch = (() => {
 
     extra.set(p.extra);
     for (const op of p.own) {
-      const value = amount(op, op.onSheet ? sheet : now, op.less) - (op.minus ? amount(op, sheet) : 0);
+      const value = amount(op, now, op.less) - (op.minus ? amount(op, sheet) : 0);
       for (const [part, times] of op.parts) extra[part] += value * times;
     }
     const [bonus, critRate, critDamage, flat, atk, defIgnore, defDown, resDown, reaction, base, up] = extra;
@@ -187,7 +187,7 @@ const DamageSearch = (() => {
     for (const op of p.gains) now[op.to] += relaxedGain(op, now) * op.times;
     extra.set(p.extra);
     for (const op of p.own) {
-      const value = op.onSheet ? relaxedAmount(op, sheet) : relaxedGain(op, now);
+      const value = relaxedGain(op, now);
       for (const [part, times] of op.parts) extra[part] += value * times;
     }
     const [bonus, critRate, critDamage, flat, atk, , , , reaction, base, up] = extra;

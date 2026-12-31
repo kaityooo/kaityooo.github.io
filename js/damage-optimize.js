@@ -109,7 +109,7 @@ const DamageOptimize = (() => {
       } else if (b.light || !isFixed(b)) {
         const parts = partsOf(only(b, 1));
         const list  = PARTS.map((name, i) => [i, parts[name] || 0]).filter(([, v]) => v);
-        const own1  = b.light ? { ...op(b.light), onSheet: true } : { ...op(b), minus: Boolean(b.inScreen) }; // 画面の数値に入っている変換は、戦闘中に増えた分だけ
+        const own1  = b.light ? op({ ...b.light, to: 'em' }) : { ...op(b), minus: Boolean(b.inScreen) }; // 画面の数値に入っている変換は、戦闘中に増えた分だけ
         if (list.length) own.push({ ...own1, parts: list });
         if (parts.multiplier !== 1) factors.push({ op: own1, key: !b.hit && b.to });
       } else if (b.hit) sums.targeted.push({ hit: b.hit, to: b.to, value: fixed(b) });
