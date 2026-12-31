@@ -601,6 +601,7 @@ a.material-card:focus-visible { outline: 2px solid var(--gold-light); outline-of
     min-height: min(240px, 50vh); max-height: 50vh; /* 短い解説でも、指でつかんで下に動かせる高さにする */
     border-width: 1px 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 4px 0 var(--bg-hover), 0 8px 30px rgba(0,0,0,0.7); /* 1つ目は .header-nav と同じ、隙間をふさぐ帯 */
   }
   /* 下にスワイプして閉じられることを示すつまみ */
   .term-panel::before { content: ''; position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: var(--radius-pill); background: var(--border-medium); }
@@ -1134,7 +1135,12 @@ body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; gap: 0;
     background: var(--bg-base); border-top: 1px solid var(--border-light);
     padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 4px 0 var(--bg-base);
   }
+  /* iPhone の Safari では、画面の下に固定したものとブラウザのバーの間に、1px ほど後ろの中身が見えることがある。
+     同じ色の影を下に 4px 伸ばしてふさぐ（.header-nav と .term-panel にも付けている） */
+  .filter-panel, .dmg-bar { box-shadow: 0 4px 0 var(--bg-hover); }
+  .relic-panel { box-shadow: 0 4px 0 var(--bg-card); }
   .header-nav .nav-link {
     flex: 1; height: 56px; padding: 0; border-radius: 0; font-size: 0.72rem; white-space: nowrap;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
