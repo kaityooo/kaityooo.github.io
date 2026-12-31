@@ -149,7 +149,7 @@ const DamageGear = (() => {
       return effect.buffs.filter(b => b.to !== 'mul').map(buff => {
         const rank = buff.lv ? (effect.levels || levels)[buff.lv] : effect.rank;
         return {
-          ...buff, inScreen: effect.inScreen, light: effect.light, source: effect.source && { ...effect.source, ...(isAttribute(buff) && effect.source.plain), cost },
+          ...buff, by: effect, inScreen: effect.inScreen, light: effect.light, source: effect.source && { ...effect.source, ...(isAttribute(buff) && effect.source.plain), cost },
           value: valueOf(buff, rank, count) * times,
           max: buff.max && pick(buff.max, rank) * (Array.isArray(pick(buff.v, rank)) ? 1 : count) * times,
         };
@@ -160,6 +160,8 @@ const DamageGear = (() => {
   /** 元素熟知などをもとに、能力値か元素ダメージを上げるバフか。もとには、ほかの能力値から決まった分を数えない */
   const readsPlain = b => isAttribute(b) && ['em', 'er', 'erx', 'cr'].includes(b.from);
 
+  /** バフの対象の名前と、上がる能力値の名前が違うもの */
+  const RAISED = { cr: 'critRate', cd: 'critDamage', batk: 'atk', fatk: 'atk', fhp: 'hp', fdef: 'def' };
   /** 能力値そのものを上げるバフか */
   const isStat = b => Boolean(STATS[b.to] && !b.hit);
 
@@ -168,12 +170,13 @@ const DamageGear = (() => {
    * @param {object[]} buffs - resolve の結果
    * @param {object} stats - 入力された能力値 { hp, atk, def, em, er, critRate, critDamage, cost: 元素爆発の元素エネルギー }
    * @param {object} base  - 基礎値 { hp, atk, def }。割合の効果はこの値に掛ける
-   * @returns {{ stats, add, targeted }} stats は足した後の能力値、add は対象ごとのバフの合計、targeted は一部の攻撃だけのバフ
+   * @returns {{ stats, add, targeted, log }} stats は足した後の能力値、add は対象ごとのバフの合計、targeted は一部の攻撃だけのバフ、
+   *   log は1つずつの量 { buff, value, stat: 能力値を上げるものなら、その名前 }（内訳を見せるのに使う）
    */
   function total(buffs, stats, base) {
     const out = { ...stats, batk: base.atk };
     const add = {};
-    const targeted = [];
+    const targeted = [], log = [];
     // ほかの能力値から決まった元素熟知、元素チャージ効率、会心率は、能力値か元素ダメージを上げる変換のもとには数えない。数えない分を覚えておく
     const derived = { em: 0, er: 0, critRate: 0 };
     const raise = (to, amount) => {
@@ -186,6 +189,7 @@ const DamageGear = (() => {
       else if (to === 'cd') out.critDamage += amount;
     };
     const put = (buff, amount) => {
+      log.push({ buff, value: amount });
       if (buff.hit) targeted.push({ hit: buff.hit, to: buff.to, value: amount });
       else add[buff.to] = (add[buff.to] || 0) + amount;
     };
@@ -195,15 +199,17 @@ const DamageGear = (() => {
     // 能力値を上げる効果のあとで、その能力値を参照する効果を計算する
     const apply  = b => {
       const amount = gain(b);
+      const key    = RAISED[b.to] || b.to;
+      const before = out[key];
       raise(b.to, amount);
-      const key = b.to === 'cr' ? 'critRate' : b.to;
+      log.push({ buff: b, stat: key, value: out[key] - before });
       if (b.from && b.from !== 'batk' && key in derived) derived[key] += amount;
     };
     buffs.filter(b => isStat(b) && (!b.from || b.source)).forEach(apply);
     const mine = buffs.filter(b => isStat(b) && b.from && !b.source);
     [...mine.filter(readsPlain), ...mine.filter(b => !readsPlain(b))].forEach(apply);
     buffs.filter(b => !isStat(b)).forEach(b => put(b, gain(b)));
-    return { stats: out, add, targeted };
+    return { stats: out, add, targeted, log };
   }
 
   /**

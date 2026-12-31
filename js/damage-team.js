@@ -116,7 +116,7 @@ const teamBuffsOf = effects => effects.flatMap(e => e.buffs.filter(isTeamBuff));
 const isUnlocked    = ({ cons = 0, until, upgrade }, input) => cons <= input.constellation && !(until <= input.constellation)
   && (upgrade === undefined || upgrade === input.upgraded);
 const activeTalents = ({ data, input }) => data.effects.filter(e => isUnlocked(e, input));
-const activeHits    = ({ data, input }) => data.hits.filter(h => isUnlocked(h, input));
+const activeHits    = owner => [...owner.data.hits.filter(h => isUnlocked(h, owner.input)), ...gearHits(owner)];
 
 /** 仲間が拡散などで強化する元素。選んでいなければ、効果を受けるキャラの元素 */
 const spreadOf = ({ input }, { element }) => input.spread || (CONVERTIBLE.includes(element) ? element : CONVERTIBLE[0]);
@@ -234,8 +234,8 @@ function fillPartners(page) {
     const effects = gather(mate, members, page, isUseful, () => teamGear({ char: mate.char, data: mate.data, sheet: mate.source, mates: others }));
     mate.reacts   = effects;
     const list    = DamageGear.resolve(effects.map(e => ({ ...e, source: (e.giver || mate).source })), mate.levels, 0);
-    const { add } = DamageGear.total([...list, ...manualRows(mate, page).filter(isUseful)], mate.source, baseOf(mate));
-    return { mate, buffs: { add, targeted: [] }, stats: mate.source, level: limit(mate.sheet.level, 1, 100) };
+    const { add, log } = DamageGear.total([...list, ...manualRows(mate, page).filter(isUseful)], mate.source, baseOf(mate));
+    return { mate, buffs: { add, targeted: [], log }, stats: mate.source, level: limit(mate.sheet.level, 1, 100) };
   });
   mates.forEach(mate => { mate.converted = spreadOf(mate, page.char); });
 }

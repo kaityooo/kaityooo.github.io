@@ -349,4 +349,57 @@ function parseLine(line, ranks, byLevel) {
   };
 }
 
-module.exports = { WEAPONS, NO_EFFECT, SETS, parseLine, toValue };
+/**
+ * 武器と聖遺物（4セット効果）が、自分で出す攻撃。'名前|倍率|そのほか'
+ *   倍率     … 能力値=値。値の書き方は効果と同じ（2 は武器の説明文の {2}、#200% はそのままの値）。fixed=#27000 は、能力値で変わらないダメージ
+ *   そのほか … crit（必ず会心）、noarkhe（アルケーを持つキャラでは出ない）
+ * 元素が書かれていないものは物理ダメージで、通常攻撃や元素スキルなどのバフは乗らない（gcsim で確認。無い炎烈獅牙は、同じ扱いとした）。
+ */
+const PROCS = {
+  aquilafavonia: ['西風の鷹の攻撃|atk=2'],
+  ashgravendrinkinghorn: ['攻撃が命中した時の範囲攻撃|hp=0'],
+  blazinglionfang: ['出撃した時の範囲攻撃|atk=1'],
+  crescentpike: ['通常攻撃・重撃の追加攻撃|atk=0'],
+  debateclub: ['通常攻撃・重撃の追加攻撃|atk=0'],
+  dragonspinespear: ['恒氷晶核|atk=1', '恒氷晶核（氷元素の影響を受けた敵）|atk=2'],
+  endoftheline: ['「廻流」の範囲攻撃（最大3回）|atk=0'],
+  eyeofperception: ['昭心法珠|atk=0'],
+  filletblade: ['追加攻撃|atk=0'],
+  frostbearer: ['恒氷晶核|atk=1', '恒氷晶核（氷元素の影響を受けた敵）|atk=2'],
+  halberd: ['通常攻撃の追加攻撃|atk=0'],
+  kagotsurubeisshin: ['鋭い風|atk=#180%'],
+  kingssquire: ['「森の教え」が終わった時の攻撃|atk=1'],
+  luxurioussealord: ['マグロの衝撃|atk=1'],
+  messenger: ['弱点に命中した時の追加攻撃|atk=0|crit'],
+  prizedisshinblade: ['怨霊|atk=#180%'],
+  prototypearchaic: ['通常攻撃・重撃の追加攻撃|atk=0'],
+  scionoftheblazingsun: ['陽炎の矢|atk=0'],
+  sequenceofsolitude: ['攻撃が命中した時の範囲攻撃|hp=0'],
+  skywardatlas: ['高天流雲の攻撃|atk=1'],
+  skywardblade: ['通常攻撃・重撃の追加攻撃|atk=3'],
+  skywardharp: ['攻撃が命中した時の追加攻撃|atk=#125%'],
+  skywardpride: ['真空の刃（最大8回）|atk=1'],
+  skywardspine: ['真空刃|atk=3'],
+  snowtombedstarsilver: ['恒氷晶核|atk=1', '恒氷晶核（氷元素の影響を受けた敵）|atk=2'],
+  swordofdescension: ['通常攻撃・重撃の追加攻撃（PlayStation だけ）|atk=#200%'],
+  swordofnarzissenkreuz: ['エネルギー衝撃|atk=0|noarkhe'],
+  theflute: ['音律の力|atk=0'],
+  theviridescenthunt: ['風の目（1回分。最大8回）|atk=0'],
+  oceanhuedclam: ['海染の泡（記録した回復量が上限の30000の時）|fixed=#27000'],
+};
+/** 追加攻撃のように見えるが、PROCS に書かないもの（攻撃力の分だけダメージが増える効果など） */
+const PROC_CHECKED = new Set([]);
+
+/** PROCS の1件を読み取る。ranks は精錬ランクごとの説明文の値 */
+function parseProc(line, ranks) {
+  const [label, formula, option = ''] = line.split('|');
+  const [stat, value] = formula.split('=');
+  const v = value[0] === '#' ? [toValue(value.slice(1))] : ranks.map(values => toValue(values[Number(value)]));
+  if (v.some(n => !(n > 0))) throw new Error(`倍率が読み取れません: ${line}`);
+  return {
+    label, ...(stat === 'fixed' ? { fixed: v[0] } : { stat, v }),
+    ...(/crit/.test(option) && { crit: true }), ...(/noarkhe/.test(option) && { noArkhe: true }),
+  };
+}
+
+module.exports = { WEAPONS, NO_EFFECT, SETS, PROCS, PROC_CHECKED, parseLine, parseProc, toValue };
