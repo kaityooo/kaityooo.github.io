@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   migrateMates();
   buildPage();
   await selectCharacter(characters.some(c => c.id === wanted) ? wanted : characters[0].id);
+  restoreScroll();
 });
 
 // 設定や聖遺物のページで変えてから「戻る」で戻ったとき、前の内容で上書きしないように読み直す
@@ -273,6 +274,20 @@ function change(values) {
 const scrolls = {}; // 画面ごとの、離れたときの位置
 let shownPage = '';
 const pageLinks = () => [...document.querySelectorAll('.calc-menu a[href^="damage.html#"]')];
+
+// ページが読み込み直されても（iPhone では、ほかのアプリに切り替えたあとなどに起きる）、同じ位置から続けられるようにする
+const SCROLL_KEY = 'gw_damage_scroll';
+addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'hidden') return;
+  try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify([shownPage, scrollY])); } catch { /* 位置が戻らないだけ */ }
+});
+function restoreScroll() {
+  if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+  try {
+    const [name, top] = JSON.parse(sessionStorage.getItem(SCROLL_KEY)) || [];
+    if (name === shownPage) scrollTo({ top, behavior: 'instant' });
+  } catch { /* 一番上から見せる */ }
+}
 
 /**
  * 画面を切り替える

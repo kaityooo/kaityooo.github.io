@@ -5,10 +5,12 @@
  * 「ここを基準にする」を押すと、もう一度押すまで、そのときのダメージと比べ続ける。
  * 仲間に切り替えて装備を変えている間も、見ているキャラのダメージを出し続ける（チームから外れたら、表示中のキャラに変える）。
  * 選んだ攻撃は、キャラごとに localStorage の gw_damage_watch に保存する。選んでいなければ、開いたときに一番強い攻撃。
+ * どのキャラを見ているかと、基準にしたダメージは、gw_damage_bar に保存する（ページが読み込み直されても続けられるように）。
  * ============================================================
  */
 const DamageBar = (() => {
   const KEY = 'gw_damage_watch';
+  const STATE = 'gw_damage_bar';
   const MEMBER = '@'; // 「○○のダメージを見る」の選択肢の印
   let typing = ''; // 数値を入力している欄。「300」と打つ途中の「3」や「30」とは比べない
   /** 見ているキャラ。shown は攻撃ごとの期待値、before は比べる相手、watch は選んだ攻撃 */
@@ -26,11 +28,15 @@ const DamageBar = (() => {
       <button type="button" class="dmg-bar__pin" id="dmgPin"></button>
     </div>`;
 
+  const keep = () => save(STATE, { id: seen.id, ...(seen.pinned && { pinned: true, before: seen.before }) });
+
   function init() {
+    seen = { ...seen, ...load(STATE) };
     $('dmgWatch').addEventListener('change', e => {
       const { value } = e.target;
       if (value.startsWith(MEMBER)) {
         seen = { id: value.slice(1) };
+        keep();
         refresh();
         return;
       }
@@ -41,6 +47,7 @@ const DamageBar = (() => {
     $('dmgPin').addEventListener('click', () => {
       seen.pinned = !seen.pinned;
       seen.before = seen.pinned ? seen.shown : null;
+      keep();
       show();
     });
     $('dmgContent').addEventListener('focusout', () => { typing = ''; });
@@ -77,7 +84,10 @@ const DamageBar = (() => {
     const same  = field && field === typing;
     typing = field;
     const isMember = [current.char, ...current.mates.map(m => m.char)].some(c => c.id === seen.id);
-    if (!isMember) seen = { id: current.char.id };
+    if (!isMember) {
+      seen = { id: current.char.id };
+      keep();
+    }
     const isSwitched = page !== current; // キャラを切り替えただけなら、ダメージは変わっていない
     page = current;
     refresh(same || isSwitched, results);
