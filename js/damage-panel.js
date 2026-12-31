@@ -173,7 +173,7 @@ const DamagePanel = (() => {
     const total = stat => base[stat] * (1 + (sum[stat] || 0)) + (sum[`f${stat}`] || 0);
     const elemental = key => 100 * ((sum.el || 0) + (sum[key] || 0));
     const result = () => ({
-      hp: total('hp'), atk: total('atk'), def: total('def'), em: sum.em || 0, er: sum.er * 100, critRate: sum.cr * 100, critDamage: sum.cd * 100,
+      hp: total('hp'), atk: total('atk'), def: total('def'), em: sum.em || 0, er: sum.er * 100, critRate: sum.cr * 100, critDamage: sum.cd * 100, heal: (sum.heal || 0) * 100,
       bonus: elemental(char.element), convertedBonus: elemental(input.converted), physicalBonus: (sum.phys || 0) * 100,
     });
     const raw = result();

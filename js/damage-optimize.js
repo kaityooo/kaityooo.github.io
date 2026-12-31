@@ -7,8 +7,8 @@
  * ============================================================
  */
 const DamageOptimize = (() => {
-  const STATS = ['hp', 'atk', 'def', 'em', 'er', 'cr', 'cd', 'bonus', 'phys', 'converted']; // DamageSearch の能力値の並び
-  const FROM  = { ...Object.fromEntries(STATS.map((s, i) => [s, i])), hp40: DamageSearch.HP40, erx: DamageSearch.ERX, ematk: DamageSearch.EM_ATK };
+  const STATS = ['hp', 'atk', 'def', 'em', 'er', 'cr', 'cd', 'bonus', 'phys', 'converted', 'heal']; // DamageSearch の能力値の並び
+  const FROM  = { ...Object.fromEntries(STATS.map((s, i) => [s, i])), hp40: DamageSearch.HP40, erx: DamageSearch.ERX, ematk: DamageSearch.EM_ATK, healhp: DamageSearch.HEAL_HP };
   /** 攻撃1つだけのバフの並び。DamageSearch の extra と同じ */
   const PARTS = ['bonus', 'critRate', 'critDamage', 'flat', 'atk', 'defIgnore', 'defDown', 'resDown', 'reaction', 'baseBonus', 'up'];
   const MINIMUMS = [
@@ -113,7 +113,7 @@ const DamageOptimize = (() => {
     const [forWeapon, forTalents] = DamagePanel.conversions(weaponOf(), Number(input.rank), activeTalents(current));
     return {
       kind: isHit ? 'hit' : special ? 'special' : 'reaction', crit: crit || Boolean(target.crit),
-      start: Float64Array.from([raw.hp, raw.atk, raw.def, raw.em, raw.er / 100, raw.critRate / 100, raw.critDamage / 100, raw.bonus / 100, raw.physicalBonus / 100, raw.convertedBonus / 100]),
+      start: Float64Array.from([raw.hp, raw.atk, raw.def, raw.em, raw.er / 100, raw.critRate / 100, raw.critDamage / 100, raw.bonus / 100, raw.physicalBonus / 100, raw.convertedBonus / 100, raw.heal / 100]),
       bonusAt: isHit ? bonusAt(target.element) : FROM.bonus,
       screen: [forWeapon, forTalents].map(bs => bs.map(b => [b, statOf(b.to, target, base)]).filter(([, s]) => s)
         .map(([b, [to, times]]) => ({ ...op(b), over: b.over || 0, to, times }))), // キャラ画面の数値には、戦闘中に増える分は無い
@@ -134,7 +134,7 @@ const DamageOptimize = (() => {
     const add = (stat, value) => {
       if (['hp', 'atk', 'def'].includes(stat)) v[FROM[stat]] += value * base[stat];
       else if (['fhp', 'fatk', 'fdef'].includes(stat)) v[FROM[stat.slice(1)]] += value;
-      else if (['em', 'er', 'cr', 'cd'].includes(stat)) v[FROM[stat]] += value;
+      else if (['em', 'er', 'cr', 'cd', 'heal'].includes(stat)) v[FROM[stat]] += value;
       else if (bonus[stat]) v[FROM[bonus[stat]]] += value;
     };
     add(a.main, DamagePanel.mainValue(a));

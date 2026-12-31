@@ -20,9 +20,9 @@ const DamageGear = (() => {
   };
   const TYPES      = { n: 'normal', s: 'skill', b: 'burst' };
   const TYPE_NAMES = { n: '通常攻撃', s: '元素スキル', b: '元素爆発' };
-  const SOURCES    = { hp40: 'hp', erx: 'er', batk: null, cost: null, ematk: 'atk' }; // 能力値の欄と名前が違うもの
+  const SOURCES    = { hp40: 'hp', erx: 'er', batk: null, cost: null, ematk: 'atk', healhp: 'hp' }; // 能力値の欄と名前が違うもの
   const SOURCE_NAMES = {
-    ...STATS, hp40: 'HP上限の40000を超えた分', erx: '元素チャージ効率の100%を超えた分', batk: '基礎攻撃力', ematk: '元素熟知×攻撃力', cost: '元素爆発の元素エネルギー',
+    ...STATS, hp40: 'HP上限の40000を超えた分', erx: '元素チャージ効率の100%を超えた分', batk: '基礎攻撃力', ematk: '元素熟知×攻撃力', healhp: 'HP上限×与える治療効果', cost: '元素爆発の元素エネルギー',
   };
   const SPECIAL    = { lunar: '月反応', lc: '月感電反応', lb: '月開花反応', lcr: '月結晶反応', stellar: '星反応', sc: '星電導反応', ss: '星拡散反応' };
   const MILLENNIAL = new Set(['freedomsworn', 'elegyfortheend', 'songofbrokenpines']); // 「千年の大楽章」の攻撃力アップは重ならない
@@ -123,7 +123,7 @@ const DamageGear = (() => {
     const { from, over = 0, per = 1, value, max } = buff;
     if (!from) return value;
     const source = {
-      ...stats, cr: stats.critRate, hp40: Math.max(0, stats.hp - 40000), erx: Math.max(0, stats.er - 1), ematk: stats.em * stats.atk,
+      ...stats, cr: stats.critRate, hp40: Math.max(0, stats.hp - 40000), erx: Math.max(0, stats.er - 1), ematk: stats.em * stats.atk, healhp: (stats.heal || 0) * stats.hp,
     }[from];
     return Math.min(Math.max(0, source - over) / per * value, max === undefined ? Infinity : max * (buff.maxOf ? stats[buff.maxOf] : 1));
   }
@@ -225,7 +225,7 @@ const DamageGear = (() => {
       bonus:      sum('dmg', 'dmg', kind, ...(kind === 'phys' ? [] : ['el']), ...(isOwn ? ['own'] : []), ...(isConverted ? ['conv'] : []), ...(category ? [category] : []), ...(category === 'na' && kind !== 'phys' ? ['na.el'] : [])),
       critRate:   sum('cr', `cr.${kind}`, `cr.${category}`),
       critDamage: sum('cd', `cd.${kind}`, `cd.${category}`),
-      flat:       sum('+', ...(category ? ['+all', `+${category}`] : []), `+${kind}`), // +all は、通常攻撃、重撃、落下攻撃、元素スキル、元素爆発のすべて
+      flat:       sum('+', ...(category ? ['+all', `+${category}`, `+${kind}`] : [])), // +all は、通常攻撃、重撃、落下攻撃、元素スキル、元素爆発のすべて。+氷元素なども、この5種類だけ
       atk:        sum('fatk'),
       defIgnore:  sum('ign', 'ign', `ign.${category}`),
       defDown:    sum(null, 'defdown'),

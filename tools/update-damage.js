@@ -68,12 +68,12 @@ const PHYSICAL = {
   xinyan:   /^スキルダメージ$/, // 元素爆発だけ（元素スキルは炎元素）
 };
 const PHYSICAL_SLOT = { eula: 'combat3', freminet: 'combat2', xinyan: 'combat3' };
-/** 元素変化で元素が決まるもの（ファルカは、2本の剣のどちらが風元素かがデータに無いので、選んで切り替えてもらう） */
+/** 元素変化で元素が決まるもの */
 const CONVERTED = {
   kaedeharakazuha: /^付加元素/, sucrose: /^付加元素/, venti: /^付加元素/, traveleranemo: /^付加元素/,
   sayu: /追加元素ダメージ$/, lynette: /^リボンバレット/, chasca: /・光[輝溢]の/, prune: /^カンカン/,
   shikanoinheizou: /^廻風真眼/, jahoda: /^ニャンコボール/,
-  varka: /^(疾風怒濤・|出づる四風|蒼牙|スキル1段)/,
+  varka: /^(疾風怒濤・1段|疾風怒濤・[23]段.*2ヒット目|(疾風怒濤・[45]段|疾風怒濤・重撃|出づる四風|蒼牙).*1ヒット目|スキル1段)/, // 2本の剣のうち、倍率が高いほう。もう1本は風元素（gcsim と目標サイトで確認）
 };
 /** 名前には書かれていないが、月反応・星反応のダメージになるもの */
 const LUNAR = {
@@ -108,10 +108,13 @@ const BY_LABEL = {
 };
 const CATEGORY = {
   chasca:   [[/^マルチ照準一回押し/, 'na'], [/^シャドウチェイサー弾/, 'ca']],
-  clorinde: [[/^(駆猟|穿夜)/, 'na'], [/^迸発の刃/, '']],
-  freminet: [[/^霊息の棘/, '']],
+  charlotte: [[/^霊息の棘/, 'ca']],
+  clorinde: [[/^(駆猟|穿夜)/, 'na'], [/^迸発の刃/, 'sk']],
+  freminet: [[/^霊息の棘/, 'sk']],
+  furina:   [[/^霊息の棘/, 'na']],
   gaming:   [[/踏雲献瑞/, 'pa']],
-  mavuika:  [[/^双駆輪の突進/, '']],
+  lyney:    [[/^霊息の棘/, 'ca']],
+  mavuika:  [[/^双駆輪の突進/, '']], // どの種類にも入らない（KQM と gcsim で確認）
   mualani:  [[/^サメサメバイト/, 'na']],
   nefer:    [[/^自身の幻の戯/, 'ca']],
   razor:    [[/^狼の魂/, 'bu']],
@@ -132,10 +135,10 @@ function categoryOf(key, type, label) {
   if (PLUNGING.test(label)) return 'pa';
   if (CHARGED.test(label)) return 'ca';
   if (NORMAL.test(label) && !/^断流·斬/.test(label)) return 'na';
-  if (type === 'normal' && !/^(霊息の棘|迸発の刃)/.test(label)) {
+  if (type === 'normal') {
     warnings.push(`${ja.characters[key]?.name || key}: 「${label}」が通常攻撃か重撃か分かりません。CHARGED か CATEGORY に足してください`);
   }
-  return type === 'normal' ? '' : TYPE_CATEGORY[type];
+  return TYPE_CATEGORY[type];
 }
 
 const REACTIONS = { 月感電: 'lc', 月開花: 'lb', 月結晶: 'lcr', 星電導: 'sc', 星拡散: 'ss' };
@@ -183,10 +186,11 @@ function buildHits(key, slot, type, element, isCatalyst) {
     const parsed = parseFormat(format);
     if (!parsed) { warn(`「${label}|${format}」を読み取れません`); return; }
     parsed.forEach((hit, i) => {
-      const el = react ? undefined : hit.element || elementOf(label);
+      const name = parsed.length > 1 ? `${label}（${i + 1}ヒット目）` : label;
+      const el   = react ? undefined : hit.element || elementOf(name);
       out.hits.push({
         type,
-        label: parsed.length > 1 ? `${label}（${i + 1}ヒット目）` : label,
+        label: name,
         ...(react && { react }),
         ...(el && { element: el }),
         ...(hit.times > 1 && { times: hit.times }),

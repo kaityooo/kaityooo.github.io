@@ -1038,6 +1038,9 @@ const specialFactor = (id, star = polestarOf()) => (id === 'sc' && star >= 0 ? D
 /** 攻撃の、能力値ごとの倍率。lv は、攻撃と違う種類の天賦レベルで決まる倍率（セトスの元素爆発中の矢など） */
 const termsOf = hit => hit.terms.map(([stat, values, lv]) => [stat, at(values, lv || hit.type) * (hit.scale ? at(hit.scale.values, hit.scale.type) : 1)]);
 
+/** 与える治療効果。能力値を手で入力するときは入力欄が無いので、いつも効いている固有天賦の分だけ */
+const healOf = ({ sheet, data }) => (sheet.heal === undefined ? (data.panel || []).filter(p => p.to === 'heal').reduce((sum, p) => sum + p.v, 0) : sheet.heal / 100);
+
 function calculate() {
   const { input, data, char } = current;
   const { sheet } = current;
@@ -1045,7 +1048,7 @@ function calculate() {
   const { list, base, cost } = activeBuffs();
   const typed = {
     level: limit(sheet.level, 1, 100), hp: sheet.hp, atk: sheet.atk, def: sheet.def, em: Math.max(0, sheet.em),
-    critRate: pct('critRate'), critDamage: pct('critDamage'), er: pct('er'), cost,
+    critRate: pct('critRate'), critDamage: pct('critDamage'), er: pct('er'), cost, heal: healOf(current),
   };
   const { stats, ...buffs } = DamageGear.total(list, typed, base);
   const bonusOf = element => {
