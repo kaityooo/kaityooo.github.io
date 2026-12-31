@@ -299,6 +299,7 @@ function openPage(name, isNew = false) {
 
 /** 開くたびに作り直す画面 */
 function refreshPage() {
+  DamageOptimize.stop(); // 「最適化」から離れたら、聖遺物を探すのをやめる
   if (!current) return;
   if (shownPage === 'teams') SavedTeams.show();
   if (shownPage === 'compare') SavedTeams.showCompare();
