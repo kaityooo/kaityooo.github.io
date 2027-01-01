@@ -139,6 +139,10 @@ function render(char, upgrade) {
   addTooltips(view);
   if (upgrade) initUpgradeToggle(char, upgrade);
   initSectionTabs();
+  // 設定を変えて「戻る」で戻ったとき
+  addEventListener('pageshow', e => {
+    if (e.persisted && JSON.stringify(TalentDefaults.get()) !== shownStart) showStartLevels(char);
+  });
 }
 
 /* ============================================================
@@ -422,6 +426,7 @@ function buildTalents(char) {
   return `
     <div class="talents-section">
       <h2 class="section-title">天賦</h2>
+      <p class="talent-start"><a href="settings.html#talents">最初に表示するレベルを変える</a></p>
       ${char.talents.map(t => buildTalentCard(t)).join('')}
     </div>`;
 }
@@ -536,6 +541,20 @@ function initSliders(char) {
       });
       scrollToLevel(tableWrap, lv);
     });
+  });
+  showStartLevels(char);
+}
+
+/** 設定ページで決めたレベルに合わせる（上限が低い天賦は、その上限まで） */
+let shownStart;
+function showStartLevels(char) {
+  const start = TalentDefaults.get();
+  shownStart = JSON.stringify(start);
+  char.talents?.forEach(({ id, type }) => {
+    const slider = document.getElementById(`slider_${id}`);
+    if (!slider || !start[type]) return;
+    slider.value = Math.min(start[type], slider.max);
+    slider.dispatchEvent(new Event('input'));
   });
 }
 

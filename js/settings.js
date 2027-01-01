@@ -1,4 +1,4 @@
-/* settings.js — 設定のページ（テーマは js/theme.js、ダメージ計算の初期値は js/defaults.js、ファイルへの保存は js/backup.js） */
+/* settings.js — 設定のページ（テーマは js/theme.js、最初の天賦レベルとダメージ計算の初期値は js/defaults.js、ファイルへの保存は js/backup.js） */
 document.addEventListener('DOMContentLoaded', () => {
   const box = document.getElementById('settingsContent');
   const THEMES = [
@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const select = (key, label, items) => `
     <label class="dmg-field"><span class="dmg-field__label">${label}</span>
       <select class="dmg-input dmg-select" data-key="${key}">${items.map(([value, name]) => `<option value="${value}">${name}</option>`).join('')}</select></label>`;
+  const talentSelect = (type, label, max) => select(type, label, range(1, max)).replace('data-key=', 'data-talent=');
   const field  = (key, label, min, max, unit = '') => `
     <label class="dmg-field"><span class="dmg-field__label">${label}</span><span class="dmg-field__box">
       <input type="number" inputmode="decimal" step="any" min="${min}" max="${max}" class="dmg-input" data-key="${key}">${unit && `<span class="dmg-field__unit">${unit}</span>`}</span></label>`;
@@ -23,6 +24,12 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="theme-list" role="radiogroup" aria-label="画面の色">${THEMES.map(([value, name, note]) => `
         <label class="theme-choice"><input type="radio" name="theme" value="${value}"${Theme.get() === value ? ' checked' : ''}>
           <span><b>${name}</b><span class="theme-choice__note">${note}</span></span></label>`).join('')}</div>
+    </section>
+    <section class="dmg-panel" id="talents">
+      <h2 class="section-title">キャラ図鑑の天賦レベル</h2>
+      <p class="dmg-hint">キャラのページを開いたときに、最初に選ばれている天賦レベルです。上限がこれより低いキャラでは、その上限になります。</p>
+      <div class="dmg-fields">${talentSelect('normal', '通常攻撃のLv.', 11)}${talentSelect('skill', '元素スキルのLv.', 13)}${talentSelect('burst', '元素爆発のLv.', 13)}</div>
+      <p class="dmg-hint" id="talentMessage" role="status"></p>
     </section>
     <section class="dmg-panel">
       <h2 class="section-title">ダメージ計算の初期値</h2>
@@ -53,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="backupResult" role="status"></div>
     </section>`;
 
+  const NOT_SAVED = '端末の空きが足りないため、保存できませんでした。';
   const message = text => { document.getElementById('settingsMessage').textContent = text; };
   function show() {
     const values = Defaults.get();
@@ -60,6 +68,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (el.type === 'checkbox') el.checked = values[el.dataset.key];
       else el.value = values[el.dataset.key];
     });
+    const levels = TalentDefaults.get();
+    box.querySelectorAll('[data-talent]').forEach(el => { el.value = levels[el.dataset.talent]; });
   }
   /** 敵を変えたら、今の敵の入力（gw_damage_enemy）も合わせる */
   function saveEnemy() {
@@ -68,7 +78,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   box.addEventListener('change', ({ target }) => {
     if (target.name === 'theme') { Theme.set(target.value); return; }
-    const { key } = target.dataset;
+    const { key, talent } = target.dataset;
+    if (talent) {
+      const isSaved = TalentDefaults.set({ ...TalentDefaults.saved(), [talent]: Number(target.value) });
+      show();
+      document.getElementById('talentMessage').textContent = isSaved ? '保存しました。' : NOT_SAVED;
+      return;
+    }
     if (!key) return;
     const isEnemy = target.type === 'number';
     const initial = Defaults.INITIAL[key];
@@ -78,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const done    = Defaults.set({ ...Defaults.saved(), [key]: value });
     if (done && isEnemy) saveEnemy();
     show();
-    message(done ? '保存しました。' : '端末の空きが足りないため、保存できませんでした。');
+    message(done ? '保存しました。' : NOT_SAVED);
   });
   document.getElementById('defaultsReset').addEventListener('click', () => {
     const { enemyLevel, resistance } = Defaults.saved();
