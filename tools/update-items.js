@@ -118,6 +118,26 @@ write('data/weapons.json', {
 });
 
 /* ── 聖遺物 ── */
+/** 手に入る秘境（国と名前）。秘境の難しさごとのデータを、入口の名前でまとめる */
+function domainsOf(name) {
+  const found = new Map();
+  Object.values(ja.domains).filter(d => d.domainType === 'UI_ABYSSUS_RELIC' && d.rewardPreview.some(r => r.name === name))
+    .forEach(d => found.set(d.entranceName, { region: d.regionName, place: d.entranceName }));
+  return [...found.values()];
+}
+/** 倒すと落とす敵の種類（COMMON、ELITE、BOSS） */
+const dropsFrom = name => new Set(Object.values(ja.enemies)
+  .filter(e => e.rewardPreview?.some(r => r.name === name)).map(e => e.enemyType));
+function sourcesOf(name) {
+  const domains = domainsOf(name);
+  const types   = dropsFrom(name);
+  const isBossOnly = types.size === 1 && types.has('BOSS');
+  return {
+    domains,
+    ...(types.size && { drop: isBossOnly ? 'ボスや週ボス' : '敵やボス' }),
+  };
+}
+
 const artifacts = Object.entries(ja.artifacts).map(([key, a]) => ({
   id: key,
   sortId: a.id,
@@ -128,6 +148,7 @@ const artifacts = Object.entries(ja.artifacts).map(([key, a]) => ({
   version: db.version.artifacts[key],
   effects: [1, 2, 4].filter(n => a[`effect${n}Pc`])
     .map(n => ({ count: n, text: html(a[`effect${n}Pc`]) })),
+  ...sourcesOf(a.name),
   pieces: PIECES.filter(p => a[p]).map(p => ({
     slot: p,
     name: a[p].name,
@@ -135,6 +156,8 @@ const artifacts = Object.entries(ja.artifacts).map(([key, a]) => ({
     image: imageIfExists(`images/artifacts/${key}_${p}.webp`),
   })),
 })).sort(byRarityThenNew).map(({ sortId, ...a }) => a);
+const noSource = artifacts.filter(a => !a.domains.length && !a.drop);
+if (noSource.length) console.log(`要確認: 入手場所が分かりません: ${noSource.map(a => a.name).join(', ')}`);
 write('data/artifacts.json', { artifacts });
 
 console.log(`武器 ${weapons.length} 件、聖遺物 ${artifacts.length} 件を書き出しました`);

@@ -11,7 +11,6 @@ const MATERIAL_KINDS = [
   { value: 'enemy',     name: '敵の素材' },
   { value: 'gem',       name: '元素の宝石' },
 ];
-const REGIONS  = ['モンド', '璃月', '稲妻', 'スメール', 'フォンテーヌ', 'ナタ', 'ナド・クライ', 'スネージナヤ'];
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土']; // JavaScript の曜日番号の順
 
 const materialKind = value => MATERIAL_KINDS.find(k => k.value === value)?.name || value;
@@ -41,5 +40,48 @@ function materialUsers(data, material) {
       return { name: c.name, image: c.image, href: `character.html?id=${c.page || id}` };
     }),
     weapons: material.weapons.map(id => ({ ...data.weapons[id], href: `weapon.html?id=${id}` })),
+  };
+}
+
+/** 育成素材のカードを並べる順（キャラと武器のページ） */
+const MATERIAL_ORDER = ['talent', 'weapon', 'weekly', 'gem', 'boss', 'specialty', 'enemy'];
+
+/** 必要な素材のカード。counts は { 素材のID: 段階ごとの数 }、from は素材のページから戻る先のキャラか武器のID */
+const materialCards = (data, counts, from) => data.materials.filter(m => counts[m.id])
+  .sort((a, b) => MATERIAL_ORDER.indexOf(a.kind) - MATERIAL_ORDER.indexOf(b.kind))
+  .map(m => materialCard({
+    href:  `material.html?id=${m.id}&from=${from}`,
+    kind:  `${materialKind(m.kind)}${m.days ? `<span class="material-card__days">（${daysText(m.days)}）</span>` : ''}`,
+    name:  materialName(m),
+    items: m.tiers.map((t, i) => ({ ...t, count: counts[m.id][i] })).filter(t => t.count),
+  }));
+
+/** 素材1種類。段階のある素材は、段階ごとに画像と数を並べる。href が無いもの（モラなど）は押せない */
+function materialCard({ href, kind, name, items, wide = false }) {
+  const tag = href ? 'a' : 'div';
+  return `
+    <${tag} ${href ? `href="${href}"` : ''} class="material-card${wide ? ' material-card--wide' : ''}">
+      <span class="material-card__kind">${kind}</span>
+      <span class="material-card__name">${name}</span>
+      <span class="material-card__items">
+        ${items.map(item => `
+        <span class="material-count">
+          ${item.image ? `<img src="${item.image}" alt="${item.name}" title="${item.name}" width="40" height="40" loading="lazy">` : ''}
+          <span>×${item.count.toLocaleString()}</span>
+        </span>`).join('')}
+      </span>
+    </${tag}>`;
+}
+
+/**
+ * 素材のページなどから戻ったときに、見ていた位置に戻す
+ * 内容は開いてから作るので、ブラウザ任せだと一番上に戻ることがある
+ * @returns {Function} 内容を作り終えたら呼ぶ
+ */
+function rememberScroll() {
+  addEventListener('pagehide', () => history.replaceState({ scrollY }, ''));
+  return () => {
+    const y = history.state?.scrollY;
+    if (y && scrollY === 0) scrollTo({ top: y, behavior: 'instant' });
   };
 }

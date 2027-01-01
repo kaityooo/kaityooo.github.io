@@ -8556,1031 +8556,2565 @@
  "weapons": {
   "torrentsofspring": {
    "name": "春の水",
-   "image": "images/weapons/torrentsofspring.webp"
+   "image": "images/weapons/torrentsofspring.webp",
+   "counts": {
+    "primechimericnexus": [27,23,15],
+    "triumphofthepalestararmy": [6,14,14,5],
+    "accretedgrowth": [41,27,23]
+   },
+   "mora": 225000
   },
   "silverdawn": {
    "name": "白銀の夜明け",
-   "image": "images/weapons/silverdawn.webp"
+   "image": "images/weapons/silverdawn.webp",
+   "counts": {
+    "etherealcrystalscalestone": [27,23,15],
+    "thefrostemperorsfarewell": [6,14,14,5],
+    "snowbornheartofignorance": [41,27,23]
+   },
+   "mora": 225000
   },
   "starsealededict": {
    "name": "秘星の聖典",
-   "image": "images/weapons/starsealededict.webp"
+   "image": "images/weapons/starsealededict.webp",
+   "counts": {
+    "etherealcrystalscalestone": [27,23,15],
+    "thefrostemperorsfarewell": [6,14,14,5],
+    "snowbornheartofignorance": [41,27,23]
+   },
+   "mora": 225000
   },
   "beyondthechrysalis": {
    "name": "蝶の羽化",
-   "image": "images/weapons/beyondthechrysalis.webp"
+   "image": "images/weapons/beyondthechrysalis.webp",
+   "counts": {
+    "primechimericnexus": [27,23,15],
+    "triumphofthepalestararmy": [6,14,14,5],
+    "coiledcoreoflife": [41,27,23]
+   },
+   "mora": 225000
   },
   "hymnofthemaelstrom": {
    "name": "旋流の讃美歌",
-   "image": "images/weapons/hymnofthemaelstrom.webp"
+   "image": "images/weapons/hymnofthemaelstrom.webp",
+   "counts": {
+    "etherealcrystalscalestone": [27,23,15],
+    "accretedgrowth": [41,27,23],
+    "revelryofthecellaredspiritualnectar": [6,14,14,5]
+   },
+   "mora": 225000
   },
   "whitelakefrostfeather": {
    "name": "白銀の湖を舞う翼",
-   "image": "images/weapons/whitelakefrostfeather.webp"
+   "image": "images/weapons/whitelakefrostfeather.webp",
+   "counts": {
+    "primechimericnexus": [27,23,15],
+    "coiledcoreoflife": [41,27,23],
+    "revelryofthecellaredspiritualnectar": [6,14,14,5]
+   },
+   "mora": 225000
   },
   "exaiphanesblade": {
    "name": "星鋒の剣",
-   "image": "images/weapons/exaiphanesblade.webp"
+   "image": "images/weapons/exaiphanesblade.webp",
+   "counts": {},
+   "mora": 0
   },
   "ateaspoonoftranscendence": {
    "name": "超越の鍵",
-   "image": "images/weapons/ateaspoonoftranscendence.webp"
+   "image": "images/weapons/ateaspoonoftranscendence.webp",
+   "counts": {
+    "frostetchedwarrant": [27,23,15],
+    "aureateradianceofthefarnorthscions": [6,14,14,5],
+    "unblemishedlunariron": [41,27,23]
+   },
+   "mora": 225000
   },
   "disasterandremorse": {
    "name": "災憾",
-   "image": "images/weapons/disasterandremorse.webp"
+   "image": "images/weapons/disasterandremorse.webp",
+   "counts": {
+    "energynectar": [27,23,15],
+    "scatteredpieceofdecarabiansdream": [6,14,14,5],
+    "radiantexoskeleton": [41,27,23]
+   },
+   "mora": 225000
   },
   "angelosheptades": {
    "name": "塵と光の七つの誓約",
-   "image": "images/weapons/angelosheptades.webp"
+   "image": "images/weapons/angelosheptades.webp",
+   "counts": {
+    "precisiondriveshaft": [27,23,15],
+    "artfuldevicewish": [6,14,14,5],
+    "jeweledflaminghilt": [41,27,23]
+   },
+   "mora": 225000
   },
   "goldenfrostboundoath": {
    "name": "霜契の金枝",
-   "image": "images/weapons/goldenfrostboundoath.webp"
+   "image": "images/weapons/goldenfrostboundoath.webp",
+   "counts": {
+    "frostetchedwarrant": [27,23,15],
+    "jeweledflaminghilt": [41,27,23],
+    "blazeoflongnightflint": [6,14,14,5]
+   },
+   "mora": 225000
   },
   "gestofthemightywolf": {
    "name": "狼の武勲詩",
-   "image": "images/weapons/gestofthemightywolf.webp"
+   "image": "images/weapons/gestofthemightywolf.webp",
+   "counts": {
+    "lieutenantsinsignia": [27,23,15],
+    "borealwolfsnostalgia": [6,14,14,5],
+    "hookedbeakofthedeepshadow": [41,27,23]
+   },
+   "mora": 225000
   },
   "lightbearingmoonshard": {
    "name": "三日月の含光",
-   "image": "images/weapons/lightbearingmoonshard.webp"
+   "image": "images/weapons/lightbearingmoonshard.webp",
+   "counts": {
+    "precisiondriveshaft": [27,23,15],
+    "chunkofaerosiderite": [6,14,14,5],
+    "mistshroudhelmet": [41,27,23]
+   },
+   "mora": 225000
   },
   "nocturnescurtaincall": {
    "name": "帳の夜曲",
-   "image": "images/weapons/nocturnescurtaincall.webp"
+   "image": "images/weapons/nocturnescurtaincall.webp",
+   "counts": {
+    "frostetchedwarrant": [27,23,15],
+    "aureateradianceofthefarnorthscions": [6,14,14,5],
+    "hookedbeakofthedeepshadow": [41,27,23]
+   },
+   "mora": 225000
   },
   "athameartis": {
    "name": "黒蝕",
-   "image": "images/weapons/athameartis.webp"
+   "image": "images/weapons/athameartis.webp",
+   "counts": {
+    "precisiondriveshaft": [27,23,15],
+    "scatteredpieceofdecarabiansdream": [6,14,14,5],
+    "frostnightsglory": [41,27,23]
+   },
+   "mora": 225000
   },
   "thedaybreakchronicles": {
    "name": "暁を告げる歴史",
-   "image": "images/weapons/thedaybreakchronicles.webp"
+   "image": "images/weapons/thedaybreakchronicles.webp",
+   "counts": {
+    "goldenraveninsignia": [27,23,15],
+    "dreamofthedandeliongladiator": [6,14,14,5],
+    "blackcrystalhorn": [41,27,23]
+   },
+   "mora": 225000
   },
   "reliquaryoftruth": {
    "name": "真言の匣",
-   "image": "images/weapons/reliquaryoftruth.webp"
+   "image": "images/weapons/reliquaryoftruth.webp",
+   "counts": {
+    "crystallinecystdust": [27,23,15],
+    "radiantexoskeleton": [41,27,23],
+    "oasisgardenstruth": [6,14,14,5]
+   },
+   "mora": 225000
   },
   "bloodsoakedruins": {
    "name": "血染めの荒れ地",
-   "image": "images/weapons/bloodsoakedruins.webp"
+   "image": "images/weapons/bloodsoakedruins.webp",
+   "counts": {
+    "frostetchedwarrant": [27,23,15],
+    "blazeoflongnightflint": [6,14,14,5],
+    "mistshroudhelmet": [41,27,23]
+   },
+   "mora": 225000
   },
   "nightweaverslookingglass": {
    "name": "夜を紡ぐ天鏡",
-   "image": "images/weapons/nightweaverslookingglass.webp"
+   "image": "images/weapons/nightweaverslookingglass.webp",
+   "counts": {
+    "precisiondriveshaft": [27,23,15],
+    "artfuldevicewish": [6,14,14,5],
+    "frostnightsglory": [41,27,23]
+   },
+   "mora": 225000
   },
   "fracturedhalo": {
    "name": "砕け散る光輪",
-   "image": "images/weapons/fracturedhalo.webp"
+   "image": "images/weapons/fracturedhalo.webp",
+   "counts": {
+    "tyrantsfang": [27,23,15],
+    "blazingsacrificialheartssplendor": [6,14,14,5],
+    "blazingprismshell": [41,27,23]
+   },
+   "mora": 225000
   },
   "azurelight": {
    "name": "蒼耀",
-   "image": "images/weapons/azurelight.webp"
+   "image": "images/weapons/azurelight.webp",
+   "counts": {
+    "sauriancrownedwarriorsgoldenwhistle": [27,23,15],
+    "nightwindsmysticrevelation": [6,14,14,5],
+    "illusoryleafcoil": [41,27,23]
+   },
+   "mora": 225000
   },
   "symphonistofscents": {
    "name": "香りのシンフォニスト",
-   "image": "images/weapons/symphonistofscents.webp"
+   "image": "images/weapons/symphonistofscents.webp",
+   "counts": {
+    "xenochromaticcrystal": [27,23,15],
+    "essenceofpuresacreddewdrop": [6,14,14,5],
+    "newborntaintedhydrophantasm": [41,27,23]
+   },
+   "mora": 225000
   },
   "vividnotions": {
    "name": "ヴィヴィッド・ハート",
-   "image": "images/weapons/vividnotions.webp"
+   "image": "images/weapons/vividnotions.webp",
+   "counts": {
+    "tyrantsfang": [27,23,15],
+    "blazingprismshell": [41,27,23],
+    "deliriousdivinityofthesacredlord": [6,14,14,5]
+   },
+   "mora": 225000
   },
   "sunnymorningsleepin": {
    "name": "寝正月の初晴",
-   "image": "images/weapons/sunnymorningsleepin.webp"
+   "image": "images/weapons/sunnymorningsleepin.webp",
+   "counts": {
+    "spectralnucleus": [27,23,15],
+    "narukamisvalor": [6,14,14,5],
+    "ignitedseeingeye": [41,27,23]
+   },
+   "mora": 225000
   },
   "athousandblazingsuns": {
    "name": "千烈の日輪",
-   "image": "images/weapons/athousandblazingsuns.webp"
+   "image": "images/weapons/athousandblazingsuns.webp",
+   "counts": {
+    "tyrantsfang": [27,23,15],
+    "blazingsacrificialheartssplendor": [6,14,14,5],
+    "heartofthesecretsource": [41,27,23]
+   },
+   "mora": 225000
   },
   "starcallerswatch": {
    "name": "祭星者の眺め",
-   "image": "images/weapons/starcallerswatch.webp"
+   "image": "images/weapons/starcallerswatch.webp",
+   "counts": {
+    "sauriancrownedwarriorsgoldenwhistle": [27,23,15],
+    "deliriousdivinityofthesacredlord": [6,14,14,5],
+    "sigilofastridingwill": [41,27,23]
+   },
+   "mora": 225000
   },
   "astralvulturescrimsonplumage": {
    "name": "星鷲の紅き羽",
-   "image": "images/weapons/astralvulturescrimsonplumage.webp"
+   "image": "images/weapons/astralvulturescrimsonplumage.webp",
+   "counts": {
+    "sauriancrownedwarriorsgoldenwhistle": [27,23,15],
+    "nightwindsmysticrevelation": [6,14,14,5],
+    "illusoryleafcoil": [41,27,23]
+   },
+   "mora": 225000
   },
   "peakpatrolsong": {
    "name": "岩峰を巡る歌",
-   "image": "images/weapons/peakpatrolsong.webp"
+   "image": "images/weapons/peakpatrolsong.webp",
+   "counts": {
+    "tyrantsfang": [27,23,15],
+    "nightwindsmysticrevelation": [6,14,14,5],
+    "heartofthesecretsource": [41,27,23]
+   },
+   "mora": 225000
   },
   "fangofthemountainking": {
    "name": "山の王の長牙",
-   "image": "images/weapons/fangofthemountainking.webp"
+   "image": "images/weapons/fangofthemountainking.webp",
+   "counts": {
+    "sauriancrownedwarriorsgoldenwhistle": [27,23,15],
+    "deliriousdivinityofthesacredlord": [6,14,14,5],
+    "ignitedseeingeye": [41,27,23]
+   },
+   "mora": 225000
   },
   "surfsup": {
    "name": "サーフィンタイム",
-   "image": "images/weapons/surfsup.webp"
+   "image": "images/weapons/surfsup.webp",
+   "counts": {
+    "tyrantsfang": [27,23,15],
+    "blazingsacrificialheartssplendor": [6,14,14,5],
+    "sigilofastridingwill": [41,27,23]
+   },
+   "mora": 225000
   },
   "lumidouceelegy": {
    "name": "ルミドゥースの挽歌",
-   "image": "images/weapons/lumidouceelegy.webp"
+   "image": "images/weapons/lumidouceelegy.webp",
+   "counts": {
+    "energynectar": [27,23,15],
+    "goldengobletofthepristinesea": [6,14,14,5],
+    "stillsmolderinghilt": [41,27,23]
+   },
+   "mora": 225000
   },
   "absolution": {
    "name": "赦罪",
-   "image": "images/weapons/absolution.webp"
+   "image": "images/weapons/absolution.webp",
+   "counts": {
+    "artificeddynamicgear": [27,23,15],
+    "echoofanancientchord": [6,14,14,5],
+    "operativesconstancy": [41,27,23]
+   },
+   "mora": 225000
   },
   "silvershowerheartstrings": {
    "name": "白雨心弦",
-   "image": "images/weapons/silvershowerheartstrings.webp"
+   "image": "images/weapons/silvershowerheartstrings.webp",
+   "counts": {
+    "xenochromaticcrystal": [27,23,15],
+    "essenceofpuresacreddewdrop": [6,14,14,5],
+    "chasmlightfin": [41,27,23]
+   },
+   "mora": 225000
   },
   "crimsonmoonssemblance": {
    "name": "赤月のシルエット",
-   "image": "images/weapons/crimsonmoonssemblance.webp"
+   "image": "images/weapons/crimsonmoonssemblance.webp",
+   "counts": {
+    "artificeddynamicgear": [27,23,15],
+    "goldengobletofthepristinesea": [6,14,14,5],
+    "stillsmolderinghilt": [41,27,23]
+   },
+   "mora": 225000
   },
   "urakumisugiri": {
    "name": "有楽御簾切",
-   "image": "images/weapons/urakumisugiri.webp"
+   "image": "images/weapons/urakumisugiri.webp",
+   "counts": {
+    "famedhandguard": [27,23,15],
+    "goldenbranchofadistantsea": [6,14,14,5],
+    "chaosoculus": [41,27,23]
+   },
+   "mora": 225000
   },
   "cranesechoingcall": {
    "name": "鶴鳴の余韻",
-   "image": "images/weapons/cranesechoingcall.webp"
+   "image": "images/weapons/cranesechoingcall.webp",
+   "counts": {
+    "forbiddencursescroll": [27,23,15],
+    "chasmlightfin": [41,27,23],
+    "mistveiledprimoelixir": [6,14,14,5]
+   },
+   "mora": 225000
   },
   "verdict": {
    "name": "裁断",
-   "image": "images/weapons/verdict.webp"
+   "image": "images/weapons/verdict.webp",
+   "counts": {
+    "artificeddynamicgear": [27,23,15],
+    "echoofanancientchord": [6,14,14,5],
+    "alienlifecore": [41,27,23]
+   },
+   "mora": 225000
   },
   "splendoroftranquilwaters": {
    "name": "静水流転の輝き",
-   "image": "images/weapons/splendoroftranquilwaters.webp"
+   "image": "images/weapons/splendoroftranquilwaters.webp",
+   "counts": {
+    "xenochromaticcrystal": [27,23,15],
+    "essenceofpuresacreddewdrop": [6,14,14,5],
+    "newborntaintedhydrophantasm": [41,27,23]
+   },
+   "mora": 225000
   },
   "cashflowsupervision": {
    "name": "凛流の監視者",
-   "image": "images/weapons/cashflowsupervision.webp"
+   "image": "images/weapons/cashflowsupervision.webp",
+   "counts": {
+    "xenochromaticcrystal": [27,23,15],
+    "goldengobletofthepristinesea": [6,14,14,5],
+    "operativesconstancy": [41,27,23]
+   },
+   "mora": 225000
   },
   "tomeoftheeternalflow": {
    "name": "久遠流転の大典",
-   "image": "images/weapons/tomeoftheeternalflow.webp"
+   "image": "images/weapons/tomeoftheeternalflow.webp",
+   "counts": {
+    "artificeddynamicgear": [27,23,15],
+    "essenceofpuresacreddewdrop": [6,14,14,5],
+    "alienlifecore": [41,27,23]
+   },
+   "mora": 225000
   },
   "thefirstgreatmagic": {
    "name": "始まりの大魔術",
-   "image": "images/weapons/thefirstgreatmagic.webp"
+   "image": "images/weapons/thefirstgreatmagic.webp",
+   "counts": {
+    "xenochromaticcrystal": [27,23,15],
+    "newborntaintedhydrophantasm": [41,27,23],
+    "echoofanancientchord": [6,14,14,5]
+   },
+   "mora": 225000
   },
   "jadefallssplendor": {
    "name": "碧落の瓏",
-   "image": "images/weapons/jadefallssplendor.webp"
+   "image": "images/weapons/jadefallssplendor.webp",
+   "counts": {
+    "crystallinecystdust": [27,23,15],
+    "divinebodyfromguyun": [6,14,14,5],
+    "wanderersbloomingflower": [41,27,23]
+   },
+   "mora": 225000
   },
   "beaconofthereedsea": {
    "name": "葦海の標",
-   "image": "images/weapons/beaconofthereedsea.webp"
+   "image": "images/weapons/beaconofthereedsea.webp",
+   "counts": {
+    "richredbrocade": [27,23,15],
+    "oldendaysofscorchingmight": [6,14,14,5],
+    "markedshell": [41,27,23]
+   },
+   "mora": 225000
   },
   "lightoffoliarincision": {
    "name": "萃光の裁葉",
-   "image": "images/weapons/lightoffoliarincision.webp"
+   "image": "images/weapons/lightoffoliarincision.webp",
+   "counts": {
+    "richredbrocade": [27,23,15],
+    "markedshell": [41,27,23],
+    "goldentalismanoftheforestdew": [6,14,14,5]
+   },
+   "mora": 225000
   },
   "tulaytullahsremembrance": {
    "name": "トゥライトゥーラの記憶",
-   "image": "images/weapons/tulaytullahsremembrance.webp"
+   "image": "images/weapons/tulaytullahsremembrance.webp",
+   "counts": {
+    "crystallinecystdust": [27,23,15],
+    "oldendaysofscorchingmight": [6,14,14,5],
+    "robustfungalnucleus": [41,27,23]
+   },
+   "mora": 225000
   },
   "athousandfloatingdreams": {
    "name": "千夜に浮かぶ夢",
-   "image": "images/weapons/athousandfloatingdreams.webp"
+   "image": "images/weapons/athousandfloatingdreams.webp",
+   "counts": {
+    "crystallinecystdust": [27,23,15],
+    "oasisgardenstruth": [6,14,14,5],
+    "radiantprism": [41,27,23]
+   },
+   "mora": 225000
   },
   "keyofkhajnisut": {
    "name": "聖顕の鍵",
-   "image": "images/weapons/keyofkhajnisut.webp"
+   "image": "images/weapons/keyofkhajnisut.webp",
+   "counts": {
+    "richredbrocade": [27,23,15],
+    "goldentalismanoftheforestdew": [6,14,14,5],
+    "radiantprism": [41,27,23]
+   },
+   "mora": 225000
   },
   "staffofthescarletsands": {
    "name": "赤砂の杖",
-   "image": "images/weapons/staffofthescarletsands.webp"
+   "image": "images/weapons/staffofthescarletsands.webp",
+   "counts": {
+    "crystallinecystdust": [27,23,15],
+    "oasisgardenstruth": [6,14,14,5],
+    "chaosbolt": [41,27,23]
+   },
+   "mora": 225000
   },
   "hunterspath": {
    "name": "狩人の道",
-   "image": "images/weapons/hunterspath.webp"
+   "image": "images/weapons/hunterspath.webp",
+   "counts": {
+    "richredbrocade": [27,23,15],
+    "oldendaysofscorchingmight": [6,14,14,5],
+    "robustfungalnucleus": [41,27,23]
+   },
+   "mora": 225000
   },
   "aquasimulacra": {
    "name": "若水",
-   "image": "images/weapons/aquasimulacra.webp"
+   "image": "images/weapons/aquasimulacra.webp",
+   "counts": {
+    "spectralnucleus": [27,23,15],
+    "divinebodyfromguyun": [6,14,14,5],
+    "deathlystatuette": [41,27,23]
+   },
+   "mora": 225000
   },
   "harangeppakufutsu": {
    "name": "波乱月白経津",
-   "image": "images/weapons/harangeppakufutsu.webp"
+   "image": "images/weapons/harangeppakufutsu.webp",
+   "counts": {
+    "famedhandguard": [27,23,15],
+    "narukamisvalor": [6,14,14,5],
+    "deathlystatuette": [41,27,23]
+   },
+   "mora": 225000
   },
   "kagurasverity": {
    "name": "神楽の真意",
-   "image": "images/weapons/kagurasverity.webp"
+   "image": "images/weapons/kagurasverity.webp",
+   "counts": {
+    "spectralnucleus": [27,23,15],
+    "maskofthekijin": [6,14,14,5],
+    "concealedtalon": [41,27,23]
+   },
+   "mora": 225000
   },
   "calamityqueller": {
    "name": "息災",
-   "image": "images/weapons/calamityqueller.webp"
+   "image": "images/weapons/calamityqueller.webp",
+   "counts": {
+    "energynectar": [27,23,15],
+    "mistveiledprimoelixir": [6,14,14,5],
+    "mistgrasswick": [41,27,23]
+   },
+   "mora": 225000
   },
   "redhornstonethresher": {
    "name": "赤角石塵滅砕",
-   "image": "images/weapons/redhornstonethresher.webp"
+   "image": "images/weapons/redhornstonethresher.webp",
+   "counts": {
+    "famedhandguard": [27,23,15],
+    "narukamisvalor": [6,14,14,5],
+    "concealedtalon": [41,27,23]
+   },
+   "mora": 225000
   },
   "polarstar": {
    "name": "冬極の白星",
-   "image": "images/weapons/polarstar.webp"
+   "image": "images/weapons/polarstar.webp",
+   "counts": {
+    "spectralnucleus": [27,23,15],
+    "maskofthekijin": [6,14,14,5],
+    "concealedtalon": [41,27,23]
+   },
+   "mora": 225000
   },
   "engulfinglightning": {
    "name": "草薙の稲光",
-   "image": "images/weapons/engulfinglightning.webp"
+   "image": "images/weapons/engulfinglightning.webp",
+   "counts": {
+    "famedhandguard": [27,23,15],
+    "chaosoculus": [41,27,23],
+    "maskofthekijin": [6,14,14,5]
+   },
+   "mora": 225000
   },
   "everlastingmoonglow": {
    "name": "不滅の月華",
-   "image": "images/weapons/everlastingmoonglow.webp"
+   "image": "images/weapons/everlastingmoonglow.webp",
+   "counts": {
+    "spectralnucleus": [27,23,15],
+    "goldenbranchofadistantsea": [6,14,14,5],
+    "polarizingprism": [41,27,23]
+   },
+   "mora": 225000
   },
   "mistsplitterreforged": {
    "name": "霧切の廻光",
-   "image": "images/weapons/mistsplitterreforged.webp"
+   "image": "images/weapons/mistsplitterreforged.webp",
+   "counts": {
+    "famedhandguard": [27,23,15],
+    "goldenbranchofadistantsea": [6,14,14,5],
+    "chaosoculus": [41,27,23]
+   },
+   "mora": 225000
   },
   "thunderingpulse": {
    "name": "飛雷の鳴弦",
-   "image": "images/weapons/thunderingpulse.webp"
+   "image": "images/weapons/thunderingpulse.webp",
+   "counts": {
+    "weatheredarrowhead": [27,23,15],
+    "narukamisvalor": [6,14,14,5],
+    "polarizingprism": [41,27,23]
+   },
+   "mora": 225000
   },
   "freedomsworn": {
    "name": "蒼古なる自由への誓い",
-   "image": "images/weapons/freedomsworn.webp"
+   "image": "images/weapons/freedomsworn.webp",
+   "counts": {
+    "forbiddencursescroll": [27,23,15],
+    "dreamofthedandeliongladiator": [6,14,14,5],
+    "chaoscore": [41,27,23]
+   },
+   "mora": 225000
   },
   "songofbrokenpines": {
    "name": "松韻の響く頃",
-   "image": "images/weapons/songofbrokenpines.webp"
+   "image": "images/weapons/songofbrokenpines.webp",
+   "counts": {
+    "ominousmask": [27,23,15],
+    "scatteredpieceofdecarabiansdream": [6,14,14,5],
+    "blackcrystalhorn": [41,27,23]
+   },
+   "mora": 225000
   },
   "elegyfortheend": {
    "name": "終焉を嘆く詩",
-   "image": "images/weapons/elegyfortheend.webp"
+   "image": "images/weapons/elegyfortheend.webp",
+   "counts": {
+    "lieutenantsinsignia": [27,23,15],
+    "borealwolfsnostalgia": [6,14,14,5],
+    "blackcrystalhorn": [41,27,23]
+   },
+   "mora": 225000
   },
   "primordialjadecutter": {
    "name": "磐岩結緑",
-   "image": "images/weapons/primordialjadecutter.webp"
+   "image": "images/weapons/primordialjadecutter.webp",
+   "counts": {
+    "goldenraveninsignia": [27,23,15],
+    "mistveiledprimoelixir": [6,14,14,5],
+    "mistgrasswick": [41,27,23]
+   },
+   "mora": 225000
   },
   "staffofhoma": {
    "name": "護摩の杖",
-   "image": "images/weapons/staffofhoma.webp"
+   "image": "images/weapons/staffofhoma.webp",
+   "counts": {
+    "slimeconcentrate": [27,23,15],
+    "chunkofaerosiderite": [6,14,14,5],
+    "leylinesprout": [41,27,23]
+   },
+   "mora": 225000
   },
   "summitshaper": {
    "name": "斬山の刃",
-   "image": "images/weapons/summitshaper.webp"
+   "image": "images/weapons/summitshaper.webp",
+   "counts": {
+    "ominousmask": [27,23,15],
+    "divinebodyfromguyun": [6,14,14,5],
+    "inspectorssacrificialknife": [41,27,23]
+   },
+   "mora": 225000
   },
   "theunforged": {
    "name": "無工の剣",
-   "image": "images/weapons/theunforged.webp"
+   "image": "images/weapons/theunforged.webp",
+   "counts": {
+    "goldenraveninsignia": [27,23,15],
+    "mistveiledprimoelixir": [6,14,14,5],
+    "mistgrasswick": [41,27,23]
+   },
+   "mora": 225000
   },
   "vortexvanquisher": {
    "name": "破天の槍",
-   "image": "images/weapons/vortexvanquisher.webp"
+   "image": "images/weapons/vortexvanquisher.webp",
+   "counts": {
+    "goldenraveninsignia": [27,23,15],
+    "chunkofaerosiderite": [6,14,14,5],
+    "fossilizedboneshard": [41,27,23]
+   },
+   "mora": 225000
   },
   "memoryofdust": {
    "name": "浮世の錠",
-   "image": "images/weapons/memoryofdust.webp"
+   "image": "images/weapons/memoryofdust.webp",
+   "counts": {
+    "ominousmask": [27,23,15],
+    "chunkofaerosiderite": [6,14,14,5],
+    "fossilizedboneshard": [41,27,23]
+   },
+   "mora": 225000
   },
   "aquilafavonia": {
    "name": "風鷹剣",
-   "image": "images/weapons/aquilafavonia.webp"
+   "image": "images/weapons/aquilafavonia.webp",
+   "counts": {
+    "weatheredarrowhead": [27,23,15],
+    "scatteredpieceofdecarabiansdream": [6,14,14,5],
+    "blackcrystalhorn": [41,27,23]
+   },
+   "mora": 225000
   },
   "skywardblade": {
    "name": "天空の刃",
-   "image": "images/weapons/skywardblade.webp"
+   "image": "images/weapons/skywardblade.webp",
+   "counts": {
+    "slimeconcentrate": [27,23,15],
+    "borealwolfsnostalgia": [6,14,14,5],
+    "leylinesprout": [41,27,23]
+   },
+   "mora": 225000
   },
   "skywardpride": {
    "name": "天空の傲",
-   "image": "images/weapons/skywardpride.webp"
+   "image": "images/weapons/skywardpride.webp",
+   "counts": {
+    "slimeconcentrate": [27,23,15],
+    "borealwolfsnostalgia": [6,14,14,5],
+    "leylinesprout": [41,27,23]
+   },
+   "mora": 225000
   },
   "wolfsgravestone": {
    "name": "狼の末路",
-   "image": "images/weapons/wolfsgravestone.webp"
+   "image": "images/weapons/wolfsgravestone.webp",
+   "counts": {
+    "forbiddencursescroll": [27,23,15],
+    "dreamofthedandeliongladiator": [6,14,14,5],
+    "chaoscore": [41,27,23]
+   },
+   "mora": 225000
   },
   "skywardspine": {
    "name": "天空の脊",
-   "image": "images/weapons/skywardspine.webp"
+   "image": "images/weapons/skywardspine.webp",
+   "counts": {
+    "forbiddencursescroll": [27,23,15],
+    "dreamofthedandeliongladiator": [6,14,14,5],
+    "chaoscore": [41,27,23]
+   },
+   "mora": 225000
   },
   "primordialjadewingedspear": {
    "name": "和璞鳶",
-   "image": "images/weapons/primordialjadewingedspear.webp"
+   "image": "images/weapons/primordialjadewingedspear.webp",
+   "counts": {
+    "lieutenantsinsignia": [27,23,15],
+    "divinebodyfromguyun": [6,14,14,5],
+    "inspectorssacrificialknife": [41,27,23]
+   },
+   "mora": 225000
   },
   "skywardatlas": {
    "name": "天空の巻",
-   "image": "images/weapons/skywardatlas.webp"
+   "image": "images/weapons/skywardatlas.webp",
+   "counts": {
+    "weatheredarrowhead": [27,23,15],
+    "borealwolfsnostalgia": [6,14,14,5],
+    "leylinesprout": [41,27,23]
+   },
+   "mora": 225000
   },
   "lostprayertothesacredwinds": {
    "name": "四風原典",
-   "image": "images/weapons/lostprayertothesacredwinds.webp"
+   "image": "images/weapons/lostprayertothesacredwinds.webp",
+   "counts": {
+    "slimeconcentrate": [27,23,15],
+    "dreamofthedandeliongladiator": [6,14,14,5],
+    "chaoscore": [41,27,23]
+   },
+   "mora": 225000
   },
   "skywardharp": {
    "name": "天空の翼",
-   "image": "images/weapons/skywardharp.webp"
+   "image": "images/weapons/skywardharp.webp",
+   "counts": {
+    "weatheredarrowhead": [27,23,15],
+    "borealwolfsnostalgia": [6,14,14,5],
+    "leylinesprout": [41,27,23]
+   },
+   "mora": 225000
   },
   "amosbow": {
    "name": "アモスの弓",
-   "image": "images/weapons/amosbow.webp"
+   "image": "images/weapons/amosbow.webp",
+   "counts": {
+    "slimeconcentrate": [27,23,15],
+    "dreamofthedandeliongladiator": [6,14,14,5],
+    "chaoscore": [41,27,23]
+   },
+   "mora": 225000
   },
   "blazinglionfang": {
    "name": "炎烈獅牙",
-   "image": "images/weapons/blazinglionfang.webp"
+   "image": "images/weapons/blazinglionfang.webp",
+   "counts": {
+    "primechimericnexus": [18,15,10],
+    "snowbornheartofignorance": [27,18,15],
+    "blazingsacrificialheartssplendor": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "newbough": {
    "name": "新たなる枝",
-   "image": "images/weapons/newbough.webp"
+   "image": "images/weapons/newbough.webp",
+   "counts": {
+    "primechimericnexus": [18,15,10],
+    "coiledcoreoflife": [27,18,15],
+    "revelryofthecellaredspiritualnectar": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "silverlight": {
    "name": "銀灯",
-   "image": "images/weapons/silverlight.webp"
+   "image": "images/weapons/silverlight.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "wintersheavyheart": {
    "name": "雪に沈む心",
-   "image": "images/weapons/wintersheavyheart.webp"
+   "image": "images/weapons/wintersheavyheart.webp",
+   "counts": {
+    "etherealcrystalscalestone": [18,15,10],
+    "thefrostemperorsfarewell": [4,9,9,3],
+    "coiledcoreoflife": [27,18,15]
+   },
+   "mora": 150000
   },
   "breezebornerefrain": {
    "name": "風に遊ぶ弦",
-   "image": "images/weapons/breezebornerefrain.webp"
+   "image": "images/weapons/breezebornerefrain.webp",
+   "counts": {
+    "primechimericnexus": [18,15,10],
+    "accretedgrowth": [27,18,15],
+    "thefrostemperorsfarewell": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "hereticsmoltenblade": {
    "name": "異端を狩る熔刃",
-   "image": "images/weapons/hereticsmoltenblade.webp"
+   "image": "images/weapons/hereticsmoltenblade.webp",
+   "counts": {
+    "sauriancrownedwarriorsgoldenwhistle": [18,15,10],
+    "blazingsacrificialheartssplendor": [4,9,9,3],
+    "blazingprismshell": [27,18,15]
+   },
+   "mora": 150000
   },
   "emberwell": {
    "name": "導炎の源",
-   "image": "images/weapons/emberwell.webp"
+   "image": "images/weapons/emberwell.webp",
+   "counts": {
+    "etherealcrystalscalestone": [18,15,10],
+    "triumphofthepalestararmy": [4,9,9,3],
+    "accretedgrowth": [27,18,15]
+   },
+   "mora": 150000
   },
   "forgedbythegoldenmelody": {
    "name": "シンフォニーの鋳影",
-   "image": "images/weapons/forgedbythegoldenmelody.webp"
+   "image": "images/weapons/forgedbythegoldenmelody.webp",
+   "counts": {
+    "xenochromaticcrystal": [18,15,10],
+    "essenceofpuresacreddewdrop": [4,9,9,3],
+    "stillsmolderinghilt": [27,18,15]
+   },
+   "mora": 150000
   },
   "bladeofatonement": {
    "name": "救済の剣",
-   "image": "images/weapons/bladeofatonement.webp"
+   "image": "images/weapons/bladeofatonement.webp",
+   "counts": {
+    "primechimericnexus": [18,15,10],
+    "triumphofthepalestararmy": [4,9,9,3],
+    "coiledcoreoflife": [27,18,15]
+   },
+   "mora": 150000
   },
   "frostbreath": {
    "name": "氷の吐息",
-   "image": "images/weapons/frostbreath.webp"
+   "image": "images/weapons/frostbreath.webp",
+   "counts": {
+    "primechimericnexus": [18,15,10],
+    "accretedgrowth": [27,18,15],
+    "revelryofthecellaredspiritualnectar": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "songofthevigil": {
    "name": "遠望の歌",
-   "image": "images/weapons/songofthevigil.webp"
+   "image": "images/weapons/songofthevigil.webp",
+   "counts": {
+    "etherealcrystalscalestone": [18,15,10],
+    "thefrostemperorsfarewell": [4,9,9,3],
+    "coiledcoreoflife": [27,18,15]
+   },
+   "mora": 150000
   },
   "clashofkings": {
    "name": "諸王の対局",
-   "image": "images/weapons/clashofkings.webp"
+   "image": "images/weapons/clashofkings.webp",
+   "counts": {
+    "richredbrocade": [18,15,10],
+    "goldentalismanoftheforestdew": [4,9,9,3],
+    "radiantprism": [27,18,15]
+   },
+   "mora": 150000
   },
   "echoesoftheheart": {
    "name": "胸中の谺",
-   "image": "images/weapons/echoesoftheheart.webp"
+   "image": "images/weapons/echoesoftheheart.webp",
+   "counts": {
+    "etherealcrystalscalestone": [18,15,10],
+    "triumphofthepalestararmy": [4,9,9,3],
+    "accretedgrowth": [27,18,15]
+   },
+   "mora": 150000
   },
   "jadevista": {
    "name": "千鈞懸黎",
-   "image": "images/weapons/jadevista.webp"
+   "image": "images/weapons/jadevista.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "covenantoffrostandsnow": {
    "name": "霜雪の契",
-   "image": "images/weapons/covenantoffrostandsnow.webp"
+   "image": "images/weapons/covenantoffrostandsnow.webp",
+   "counts": {
+    "primechimericnexus": [18,15,10],
+    "triumphofthepalestararmy": [4,9,9,3],
+    "coiledcoreoflife": [27,18,15]
+   },
+   "mora": 150000
   },
   "rainbowserpentsrainbow": {
    "name": "虹蛇の雨弦",
-   "image": "images/weapons/rainbowserpentsrainbow.webp"
+   "image": "images/weapons/rainbowserpentsrainbow.webp",
+   "counts": {
+    "frostetchedwarrant": [18,15,10],
+    "nightwindsmysticrevelation": [4,9,9,3],
+    "illusoryleafcoil": [27,18,15]
+   },
+   "mora": 150000
   },
   "sacrificersstaff": {
    "name": "聖祭者の輝杖",
-   "image": "images/weapons/sacrificersstaff.webp"
+   "image": "images/weapons/sacrificersstaff.webp",
+   "counts": {
+    "precisiondriveshaft": [18,15,10],
+    "blazeoflongnightflint": [4,9,9,3],
+    "mistshroudhelmet": [27,18,15]
+   },
+   "mora": 150000
   },
   "dawningfrost": {
    "name": "霜辰",
-   "image": "images/weapons/dawningfrost.webp"
+   "image": "images/weapons/dawningfrost.webp",
+   "counts": {
+    "frostetchedwarrant": [18,15,10],
+    "artfuldevicewish": [4,9,9,3],
+    "frostnightsglory": [27,18,15]
+   },
+   "mora": 150000
   },
   "serenityscall": {
    "name": "静謐の笛",
-   "image": "images/weapons/serenityscall.webp"
+   "image": "images/weapons/serenityscall.webp",
+   "counts": {
+    "frostetchedwarrant": [18,15,10],
+    "artfuldevicewish": [4,9,9,3],
+    "frostnightsglory": [27,18,15]
+   },
+   "mora": 150000
   },
   "moonweaversdawn": {
    "name": "月紡ぎの曙光",
-   "image": "images/weapons/moonweaversdawn.webp"
+   "image": "images/weapons/moonweaversdawn.webp",
+   "counts": {
+    "precisiondriveshaft": [18,15,10],
+    "aureateradianceofthefarnorthscions": [4,9,9,3],
+    "radiantexoskeleton": [27,18,15]
+   },
+   "mora": 150000
   },
   "masterkey": {
    "name": "万能の鍵",
-   "image": "images/weapons/masterkey.webp"
+   "image": "images/weapons/masterkey.webp",
+   "counts": {
+    "precisiondriveshaft": [18,15,10],
+    "aureateradianceofthefarnorthscions": [4,9,9,3],
+    "radiantexoskeleton": [27,18,15]
+   },
+   "mora": 150000
   },
   "prospectorsshovel": {
    "name": "金掘りのシャベル",
-   "image": "images/weapons/prospectorsshovel.webp"
+   "image": "images/weapons/prospectorsshovel.webp",
+   "counts": {
+    "precisiondriveshaft": [18,15,10],
+    "blazeoflongnightflint": [4,9,9,3],
+    "mistshroudhelmet": [27,18,15]
+   },
+   "mora": 150000
   },
   "etherlightspindlelute": {
    "name": "天光のリュート",
-   "image": "images/weapons/etherlightspindlelute.webp"
+   "image": "images/weapons/etherlightspindlelute.webp",
+   "counts": {
+    "frostetchedwarrant": [18,15,10],
+    "aureateradianceofthefarnorthscions": [4,9,9,3],
+    "radiantexoskeleton": [27,18,15]
+   },
+   "mora": 150000
   },
   "blackmarrowlantern": {
    "name": "烏髄の孤灯",
-   "image": "images/weapons/blackmarrowlantern.webp"
+   "image": "images/weapons/blackmarrowlantern.webp",
+   "counts": {
+    "frostetchedwarrant": [18,15,10],
+    "artfuldevicewish": [4,9,9,3],
+    "frostnightsglory": [27,18,15]
+   },
+   "mora": 150000
   },
   "snarehook": {
    "name": "羅網の針",
-   "image": "images/weapons/snarehook.webp"
+   "image": "images/weapons/snarehook.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "blazeoflongnightflint": [4,9,9,3],
+    "mistshroudhelmet": [27,18,15]
+   },
+   "mora": 150000
   },
   "flameforgedinsight": {
    "name": "知恵の溶炎",
-   "image": "images/weapons/flameforgedinsight.webp"
+   "image": "images/weapons/flameforgedinsight.webp",
+   "counts": {
+    "xenochromaticcrystal": [18,15,10],
+    "blazingprismshell": [27,18,15],
+    "deliriousdivinityofthesacredlord": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "sequenceofsolitude": {
    "name": "冷寂の音",
-   "image": "images/weapons/sequenceofsolitude.webp"
+   "image": "images/weapons/sequenceofsolitude.webp",
+   "counts": {
+    "artificeddynamicgear": [18,15,10],
+    "blazingprismshell": [27,18,15],
+    "echoofanancientchord": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "tamayurateinoohanashi": {
    "name": "玉響停の御噺",
-   "image": "images/weapons/tamayurateinoohanashi.webp"
+   "image": "images/weapons/tamayurateinoohanashi.webp",
+   "counts": {
+    "famedhandguard": [18,15,10],
+    "illusoryleafcoil": [27,18,15],
+    "maskofthekijin": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "calamityofeshu": {
    "name": "厄水の災い",
-   "image": "images/weapons/calamityofeshu.webp"
+   "image": "images/weapons/calamityofeshu.webp",
+   "counts": {
+    "sauriancrownedwarriorsgoldenwhistle": [18,15,10],
+    "illusoryleafcoil": [27,18,15],
+    "deliriousdivinityofthesacredlord": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "waveridingwhirl": {
    "name": "波乗りの旋回",
-   "image": "images/weapons/waveridingwhirl.webp"
+   "image": "images/weapons/waveridingwhirl.webp",
+   "counts": {
+    "tyrantsfang": [18,15,10],
+    "blazingsacrificialheartssplendor": [4,9,9,3],
+    "sigilofastridingwill": [27,18,15]
+   },
+   "mora": 150000
   },
   "flowerwreathedfeathers": {
    "name": "花飾りの羽",
-   "image": "images/weapons/flowerwreathedfeathers.webp"
+   "image": "images/weapons/flowerwreathedfeathers.webp",
+   "counts": {
+    "sauriancrownedwarriorsgoldenwhistle": [18,15,10],
+    "nightwindsmysticrevelation": [4,9,9,3],
+    "ignitedseeingeye": [27,18,15]
+   },
+   "mora": 150000
   },
   "sturdybone": {
    "name": "ストロング・ボーン",
-   "image": "images/weapons/sturdybone.webp"
+   "image": "images/weapons/sturdybone.webp",
+   "counts": {
+    "sauriancrownedwarriorsgoldenwhistle": [18,15,10],
+    "blazingsacrificialheartssplendor": [4,9,9,3],
+    "sigilofastridingwill": [27,18,15]
+   },
+   "mora": 150000
   },
   "fruitfulhook": {
    "name": "実りの鉤鉈",
-   "image": "images/weapons/fruitfulhook.webp"
+   "image": "images/weapons/fruitfulhook.webp",
+   "counts": {
+    "tyrantsfang": [18,15,10],
+    "nightwindsmysticrevelation": [4,9,9,3],
+    "heartofthesecretsource": [27,18,15]
+   },
+   "mora": 150000
   },
   "mountainbracingbolt": {
    "name": "鎮山の釘",
-   "image": "images/weapons/mountainbracingbolt.webp"
+   "image": "images/weapons/mountainbracingbolt.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "deliriousdivinityofthesacredlord": [4,9,9,3],
+    "ignitedseeingeye": [27,18,15]
+   },
+   "mora": 150000
   },
   "fluteofezpitzal": {
    "name": "エズピツァルの笛",
-   "image": "images/weapons/fluteofezpitzal.webp"
+   "image": "images/weapons/fluteofezpitzal.webp",
+   "counts": {
+    "tyrantsfang": [18,15,10],
+    "blazingsacrificialheartssplendor": [4,9,9,3],
+    "stillsmolderinghilt": [27,18,15]
+   },
+   "mora": 150000
   },
   "earthshaker": {
    "name": "アースシェイカー",
-   "image": "images/weapons/earthshaker.webp"
+   "image": "images/weapons/earthshaker.webp",
+   "counts": {
+    "sauriancrownedwarriorsgoldenwhistle": [18,15,10],
+    "blazingsacrificialheartssplendor": [4,9,9,3],
+    "ignitedseeingeye": [27,18,15]
+   },
+   "mora": 150000
   },
   "footprintoftherainbow": {
    "name": "虹の行方",
-   "image": "images/weapons/footprintoftherainbow.webp"
+   "image": "images/weapons/footprintoftherainbow.webp",
+   "counts": {
+    "sauriancrownedwarriorsgoldenwhistle": [18,15,10],
+    "deliriousdivinityofthesacredlord": [4,9,9,3],
+    "heartofthesecretsource": [27,18,15]
+   },
+   "mora": 150000
   },
   "ashgravendrinkinghorn": {
    "name": "蒼紋の角杯",
-   "image": "images/weapons/ashgravendrinkinghorn.webp"
+   "image": "images/weapons/ashgravendrinkinghorn.webp",
+   "counts": {
+    "tyrantsfang": [18,15,10],
+    "nightwindsmysticrevelation": [4,9,9,3],
+    "heartofthesecretsource": [27,18,15]
+   },
+   "mora": 150000
   },
   "ringofyaxche": {
    "name": "ヤシュチェの環",
-   "image": "images/weapons/ringofyaxche.webp"
+   "image": "images/weapons/ringofyaxche.webp",
+   "counts": {
+    "ominousmask": [18,15,10],
+    "deliriousdivinityofthesacredlord": [4,9,9,3],
+    "sigilofastridingwill": [27,18,15]
+   },
+   "mora": 150000
   },
   "chainbreaker": {
    "name": "チェーンブレイカー",
-   "image": "images/weapons/chainbreaker.webp"
+   "image": "images/weapons/chainbreaker.webp",
+   "counts": {
+    "tyrantsfang": [18,15,10],
+    "nightwindsmysticrevelation": [4,9,9,3],
+    "chasmlightfin": [27,18,15]
+   },
+   "mora": 150000
   },
   "cloudforged": {
    "name": "築雲",
-   "image": "images/weapons/cloudforged.webp"
+   "image": "images/weapons/cloudforged.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "stillsmolderinghilt": [27,18,15]
+   },
+   "mora": 150000
   },
   "dialoguesofthedesertsages": {
    "name": "砂中の賢者達の問答",
-   "image": "images/weapons/dialoguesofthedesertsages.webp"
+   "image": "images/weapons/dialoguesofthedesertsages.webp",
+   "counts": {
+    "spectralnucleus": [18,15,10],
+    "chasmlightfin": [27,18,15],
+    "goldentalismanoftheforestdew": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "ultimateoverlordsmegamagicsword": {
    "name": "「スーパーアルティメット覇王魔剣」",
-   "image": "images/weapons/ultimateoverlordsmegamagicsword.webp"
+   "image": "images/weapons/ultimateoverlordsmegamagicsword.webp",
+   "counts": {
+    "artificeddynamicgear": [18,15,10],
+    "goldengobletofthepristinesea": [4,9,9,3],
+    "operativesconstancy": [27,18,15]
+   },
+   "mora": 150000
   },
   "swordofnarzissenkreuz": {
    "name": "水仙十字の剣",
-   "image": "images/weapons/swordofnarzissenkreuz.webp"
+   "image": "images/weapons/swordofnarzissenkreuz.webp",
+   "counts": {
+    "xenochromaticcrystal": [18,15,10],
+    "echoofanancientchord": [4,9,9,3],
+    "operativesconstancy": [27,18,15]
+   },
+   "mora": 150000
   },
   "thedockhandsassistant": {
    "name": "船渠剣",
-   "image": "images/weapons/thedockhandsassistant.webp"
+   "image": "images/weapons/thedockhandsassistant.webp",
+   "counts": {
+    "xenochromaticcrystal": [18,15,10],
+    "essenceofpuresacreddewdrop": [4,9,9,3],
+    "operativesconstancy": [27,18,15]
+   },
+   "mora": 150000
   },
   "portablepowersaw": {
    "name": "携帯型チェーンソー",
-   "image": "images/weapons/portablepowersaw.webp"
+   "image": "images/weapons/portablepowersaw.webp",
+   "counts": {
+    "artificeddynamicgear": [18,15,10],
+    "goldengobletofthepristinesea": [4,9,9,3],
+    "alienlifecore": [27,18,15]
+   },
+   "mora": 150000
   },
   "prospectorsdrill": {
    "name": "プロスペクタードリル",
-   "image": "images/weapons/prospectorsdrill.webp"
+   "image": "images/weapons/prospectorsdrill.webp",
+   "counts": {
+    "artificeddynamicgear": [18,15,10],
+    "echoofanancientchord": [4,9,9,3],
+    "operativesconstancy": [27,18,15]
+   },
+   "mora": 150000
   },
   "balladoftheboundlessblue": {
    "name": "果てなき紺碧の唄",
-   "image": "images/weapons/balladoftheboundlessblue.webp"
+   "image": "images/weapons/balladoftheboundlessblue.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "rangegauge": {
    "name": "レンジゲージ",
-   "image": "images/weapons/rangegauge.webp"
+   "image": "images/weapons/rangegauge.webp",
+   "counts": {
+    "xenochromaticcrystal": [18,15,10],
+    "newborntaintedhydrophantasm": [27,18,15],
+    "echoofanancientchord": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "wolffang": {
    "name": "狼牙",
-   "image": "images/weapons/wolffang.webp"
+   "image": "images/weapons/wolffang.webp",
+   "counts": {
+    "ominousmask": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "finaleofthedeep": {
    "name": "海淵のフィナーレ",
-   "image": "images/weapons/finaleofthedeep.webp"
+   "image": "images/weapons/finaleofthedeep.webp",
+   "counts": {
+    "famedhandguard": [18,15,10],
+    "essenceofpuresacreddewdrop": [4,9,9,3],
+    "newborntaintedhydrophantasm": [27,18,15]
+   },
+   "mora": 150000
   },
   "fleuvecendreferryman": {
    "name": "サーンドルの渡し守",
-   "image": "images/weapons/fleuvecendreferryman.webp"
+   "image": "images/weapons/fleuvecendreferryman.webp",
+   "counts": {
+    "xenochromaticcrystal": [18,15,10],
+    "newborntaintedhydrophantasm": [27,18,15],
+    "echoofanancientchord": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "talkingstick": {
    "name": "話死合い棒",
-   "image": "images/weapons/talkingstick.webp"
+   "image": "images/weapons/talkingstick.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "oasisgardenstruth": [4,9,9,3],
+    "markedshell": [27,18,15]
+   },
+   "mora": 150000
   },
   "tidalshadow": {
    "name": "タイダル·シャドー",
-   "image": "images/weapons/tidalshadow.webp"
+   "image": "images/weapons/tidalshadow.webp",
+   "counts": {
+    "artificeddynamicgear": [18,15,10],
+    "goldengobletofthepristinesea": [4,9,9,3],
+    "alienlifecore": [27,18,15]
+   },
+   "mora": 150000
   },
   "balladofthefjords": {
    "name": "フィヨルドの歌",
-   "image": "images/weapons/balladofthefjords.webp"
+   "image": "images/weapons/balladofthefjords.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "goldengobletofthepristinesea": [4,9,9,3],
+    "wanderersbloomingflower": [27,18,15]
+   },
+   "mora": 150000
   },
   "rightfulreward": {
    "name": "正義の報酬",
-   "image": "images/weapons/rightfulreward.webp"
+   "image": "images/weapons/rightfulreward.webp",
+   "counts": {
+    "artificeddynamicgear": [18,15,10],
+    "goldengobletofthepristinesea": [4,9,9,3],
+    "alienlifecore": [27,18,15]
+   },
+   "mora": 150000
   },
   "sacrificialjade": {
    "name": "古祠の瓏",
-   "image": "images/weapons/sacrificialjade.webp"
+   "image": "images/weapons/sacrificialjade.webp",
+   "counts": {
+    "forbiddencursescroll": [18,15,10],
+    "divinebodyfromguyun": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "flowingpurity": {
    "name": "純水流華",
-   "image": "images/weapons/flowingpurity.webp"
+   "image": "images/weapons/flowingpurity.webp",
+   "counts": {
+    "xenochromaticcrystal": [18,15,10],
+    "essenceofpuresacreddewdrop": [4,9,9,3],
+    "alienlifecore": [27,18,15]
+   },
+   "mora": 150000
   },
   "scionoftheblazingsun": {
    "name": "烈日の後嗣",
-   "image": "images/weapons/scionoftheblazingsun.webp"
+   "image": "images/weapons/scionoftheblazingsun.webp",
+   "counts": {
+    "crystallinecystdust": [18,15,10],
+    "wanderersbloomingflower": [27,18,15],
+    "oldendaysofscorchingmight": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "songofstillness": {
    "name": "静寂の唄",
-   "image": "images/weapons/songofstillness.webp"
+   "image": "images/weapons/songofstillness.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "newborntaintedhydrophantasm": [27,18,15],
+    "echoofanancientchord": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "ibispiercer": {
    "name": "トキの嘴",
-   "image": "images/weapons/ibispiercer.webp"
+   "image": "images/weapons/ibispiercer.webp",
+   "counts": {
+    "richredbrocade": [18,15,10],
+    "wanderersbloomingflower": [27,18,15],
+    "goldentalismanoftheforestdew": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "mailedflower": {
    "name": "鉄彩の花",
-   "image": "images/weapons/mailedflower.webp"
+   "image": "images/weapons/mailedflower.webp",
+   "counts": {
+    "spectralnucleus": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "markedshell": [27,18,15]
+   },
+   "mora": 150000
   },
   "toukaboushigure": {
    "name": "東花坊時雨",
-   "image": "images/weapons/toukaboushigure.webp"
+   "image": "images/weapons/toukaboushigure.webp",
+   "counts": {
+    "famedhandguard": [18,15,10],
+    "narukamisvalor": [4,9,9,3],
+    "radiantprism": [27,18,15]
+   },
+   "mora": 150000
   },
   "xiphosmoonlight": {
    "name": "サイフォスの月明かり",
-   "image": "images/weapons/xiphosmoonlight.webp"
+   "image": "images/weapons/xiphosmoonlight.webp",
+   "counts": {
+    "richredbrocade": [18,15,10],
+    "goldentalismanoftheforestdew": [4,9,9,3],
+    "radiantprism": [27,18,15]
+   },
+   "mora": 150000
   },
   "makhairaaquamarine": {
    "name": "マカイラの水色",
-   "image": "images/weapons/makhairaaquamarine.webp"
+   "image": "images/weapons/makhairaaquamarine.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "oldendaysofscorchingmight": [4,9,9,3],
+    "chaosbolt": [27,18,15]
+   },
+   "mora": 150000
   },
   "missivewindspear": {
    "name": "風信の矛",
-   "image": "images/weapons/missivewindspear.webp"
+   "image": "images/weapons/missivewindspear.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "deathlystatuette": [27,18,15]
+   },
+   "mora": 150000
   },
   "wanderingevenstar": {
    "name": "彷徨える星",
-   "image": "images/weapons/wanderingevenstar.webp"
+   "image": "images/weapons/wanderingevenstar.webp",
+   "counts": {
+    "crystallinecystdust": [18,15,10],
+    "oasisgardenstruth": [4,9,9,3],
+    "robustfungalnucleus": [27,18,15]
+   },
+   "mora": 150000
   },
   "sapwoodblade": {
    "name": "原木刀",
-   "image": "images/weapons/sapwoodblade.webp"
+   "image": "images/weapons/sapwoodblade.webp",
+   "counts": {
+    "richredbrocade": [18,15,10],
+    "goldentalismanoftheforestdew": [4,9,9,3],
+    "chaosbolt": [27,18,15]
+   },
+   "mora": 150000
   },
   "forestregalia": {
    "name": "森林のレガリア",
-   "image": "images/weapons/forestregalia.webp"
+   "image": "images/weapons/forestregalia.webp",
+   "counts": {
+    "richredbrocade": [18,15,10],
+    "goldentalismanoftheforestdew": [4,9,9,3],
+    "chaosbolt": [27,18,15]
+   },
+   "mora": 150000
   },
   "moonpiercer": {
    "name": "ムーンピアサー",
-   "image": "images/weapons/moonpiercer.webp"
+   "image": "images/weapons/moonpiercer.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "oasisgardenstruth": [4,9,9,3],
+    "chaosbolt": [27,18,15]
+   },
+   "mora": 150000
   },
   "fruitoffulfillment": {
    "name": "満悦の実",
-   "image": "images/weapons/fruitoffulfillment.webp"
+   "image": "images/weapons/fruitoffulfillment.webp",
+   "counts": {
+    "crystallinecystdust": [18,15,10],
+    "oasisgardenstruth": [4,9,9,3],
+    "deathlystatuette": [27,18,15]
+   },
+   "mora": 150000
   },
   "kingssquire": {
    "name": "王の近侍",
-   "image": "images/weapons/kingssquire.webp"
+   "image": "images/weapons/kingssquire.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "oldendaysofscorchingmight": [4,9,9,3],
+    "robustfungalnucleus": [27,18,15]
+   },
+   "mora": 150000
   },
   "endoftheline": {
    "name": "竭沢",
-   "image": "images/weapons/endoftheline.webp"
+   "image": "images/weapons/endoftheline.webp",
+   "counts": {
+    "crystallinecystdust": [18,15,10],
+    "oldendaysofscorchingmight": [4,9,9,3],
+    "robustfungalnucleus": [27,18,15]
+   },
+   "mora": 150000
   },
   "kagotsurubeisshin": {
    "name": "籠釣瓶一心",
-   "image": "images/weapons/kagotsurubeisshin.webp"
+   "image": "images/weapons/kagotsurubeisshin.webp",
+   "counts": {
+    "spectralnucleus": [18,15,10],
+    "deathlystatuette": [27,18,15],
+    "maskofthekijin": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "prizedisshinblade": {
    "name": "「一心伝」名刀",
-   "image": "images/weapons/prizedisshinblade.webp"
+   "image": "images/weapons/prizedisshinblade.webp",
+   "counts": {},
+   "mora": 150000
   },
   "fadingtwilight": {
    "name": "落霞",
-   "image": "images/weapons/fadingtwilight.webp"
+   "image": "images/weapons/fadingtwilight.webp",
+   "counts": {
+    "forbiddencursescroll": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "inspectorssacrificialknife": [27,18,15]
+   },
+   "mora": 150000
   },
   "oathsworneye": {
    "name": "誓いの明瞳",
-   "image": "images/weapons/oathsworneye.webp"
+   "image": "images/weapons/oathsworneye.webp",
+   "counts": {
+    "spectralnucleus": [18,15,10],
+    "goldenbranchofadistantsea": [4,9,9,3],
+    "concealedtalon": [27,18,15]
+   },
+   "mora": 150000
   },
   "cinnabarspindle": {
    "name": "シナバースピンドル",
-   "image": "images/weapons/cinnabarspindle.webp"
+   "image": "images/weapons/cinnabarspindle.webp",
+   "counts": {
+    "ominousmask": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "akuoumaru": {
    "name": "惡王丸",
-   "image": "images/weapons/akuoumaru.webp"
+   "image": "images/weapons/akuoumaru.webp",
+   "counts": {
+    "famedhandguard": [18,15,10],
+    "goldenbranchofadistantsea": [4,9,9,3],
+    "concealedtalon": [27,18,15]
+   },
+   "mora": 150000
   },
   "wavebreakersfin": {
    "name": "斬波のひれ長",
-   "image": "images/weapons/wavebreakersfin.webp"
+   "image": "images/weapons/wavebreakersfin.webp",
+   "counts": {
+    "famedhandguard": [18,15,10],
+    "maskofthekijin": [4,9,9,3],
+    "concealedtalon": [27,18,15]
+   },
+   "mora": 150000
   },
   "mouunsmoon": {
    "name": "曚雲の月",
-   "image": "images/weapons/mouunsmoon.webp"
+   "image": "images/weapons/mouunsmoon.webp",
+   "counts": {
+    "spectralnucleus": [18,15,10],
+    "narukamisvalor": [4,9,9,3],
+    "polarizingprism": [27,18,15]
+   },
+   "mora": 150000
   },
   "luxurioussealord": {
    "name": "銜玉の海皇",
-   "image": "images/weapons/luxurioussealord.webp"
+   "image": "images/weapons/luxurioussealord.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "thecatch": {
    "name": "「漁獲」",
-   "image": "images/weapons/thecatch.webp"
+   "image": "images/weapons/thecatch.webp",
+   "counts": {
+    "spectralnucleus": [18,15,10],
+    "chaosoculus": [27,18,15],
+    "maskofthekijin": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "predator": {
    "name": "プレデター",
-   "image": "images/weapons/predator.webp"
+   "image": "images/weapons/predator.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "narukamisvalor": [4,9,9,3],
+    "polarizingprism": [27,18,15]
+   },
+   "mora": 150000
   },
   "amenomakageuchi": {
    "name": "天目影打",
-   "image": "images/weapons/amenomakageuchi.webp"
+   "image": "images/weapons/amenomakageuchi.webp",
+   "counts": {
+    "famedhandguard": [18,15,10],
+    "goldenbranchofadistantsea": [4,9,9,3],
+    "chaosoculus": [27,18,15]
+   },
+   "mora": 150000
   },
   "katsuragikirinagamasa": {
    "name": "桂木斬長正",
-   "image": "images/weapons/katsuragikirinagamasa.webp"
+   "image": "images/weapons/katsuragikirinagamasa.webp",
+   "counts": {
+    "famedhandguard": [18,15,10],
+    "narukamisvalor": [4,9,9,3],
+    "chaosoculus": [27,18,15]
+   },
+   "mora": 150000
   },
   "kitaincrossspear": {
    "name": "喜多院十文字槍",
-   "image": "images/weapons/kitaincrossspear.webp"
+   "image": "images/weapons/kitaincrossspear.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "chaosoculus": [27,18,15],
+    "maskofthekijin": [4,9,9,3]
+   },
+   "mora": 150000
   },
   "hakushinring": {
    "name": "白辰の輪",
-   "image": "images/weapons/hakushinring.webp"
+   "image": "images/weapons/hakushinring.webp",
+   "counts": {
+    "forbiddencursescroll": [18,15,10],
+    "goldenbranchofadistantsea": [4,9,9,3],
+    "polarizingprism": [27,18,15]
+   },
+   "mora": 150000
   },
   "hamayumi": {
    "name": "破魔の弓",
-   "image": "images/weapons/hamayumi.webp"
+   "image": "images/weapons/hamayumi.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "narukamisvalor": [4,9,9,3],
+    "polarizingprism": [27,18,15]
+   },
+   "mora": 150000
   },
   "dodocotales": {
    "name": "ドドコの物語",
-   "image": "images/weapons/dodocotales.webp"
+   "image": "images/weapons/dodocotales.webp",
+   "counts": {
+    "ominousmask": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "leylinesprout": [27,18,15]
+   },
+   "mora": 150000
   },
   "mitternachtswaltz": {
    "name": "幽夜のワルツ",
-   "image": "images/weapons/mitternachtswaltz.webp"
+   "image": "images/weapons/mitternachtswaltz.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "thealleyflash": {
    "name": "ダークアレイの閃光",
-   "image": "images/weapons/thealleyflash.webp"
+   "image": "images/weapons/thealleyflash.webp",
+   "counts": {
+    "forbiddencursescroll": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "wineandsong": {
    "name": "ダークアレイの酒と詩",
-   "image": "images/weapons/wineandsong.webp"
+   "image": "images/weapons/wineandsong.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "leylinesprout": [27,18,15]
+   },
+   "mora": 150000
   },
   "alleyhunter": {
    "name": "ダークアレイの狩人",
-   "image": "images/weapons/alleyhunter.webp"
+   "image": "images/weapons/alleyhunter.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "windblumeode": {
    "name": "風花の頌歌",
-   "image": "images/weapons/windblumeode.webp"
+   "image": "images/weapons/windblumeode.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "leylinesprout": [27,18,15]
+   },
+   "mora": 150000
   },
   "lithicblade": {
    "name": "千岩古剣",
-   "image": "images/weapons/lithicblade.webp"
+   "image": "images/weapons/lithicblade.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "divinebodyfromguyun": [4,9,9,3],
+    "inspectorssacrificialknife": [27,18,15]
+   },
+   "mora": 150000
   },
   "lithicspear": {
    "name": "千岩長槍",
-   "image": "images/weapons/lithicspear.webp"
+   "image": "images/weapons/lithicspear.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "festeringdesire": {
    "name": "腐植の剣",
-   "image": "images/weapons/festeringdesire.webp"
+   "image": "images/weapons/festeringdesire.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "snowtombedstarsilver": {
    "name": "雪葬の星銀",
-   "image": "images/weapons/snowtombedstarsilver.webp"
+   "image": "images/weapons/snowtombedstarsilver.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "dragonspinespear": {
    "name": "ドラゴンスピア",
-   "image": "images/weapons/dragonspinespear.webp"
+   "image": "images/weapons/dragonspinespear.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "frostbearer": {
    "name": "冬忍びの実",
-   "image": "images/weapons/frostbearer.webp"
+   "image": "images/weapons/frostbearer.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "royalspear": {
    "name": "旧貴族猟槍",
-   "image": "images/weapons/royalspear.webp"
+   "image": "images/weapons/royalspear.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "mistveiledprimoelixir": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "favoniussword": {
    "name": "西風剣",
-   "image": "images/weapons/favoniussword.webp"
+   "image": "images/weapons/favoniussword.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "theflute": {
    "name": "笛の剣",
-   "image": "images/weapons/theflute.webp"
+   "image": "images/weapons/theflute.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "leylinesprout": [27,18,15]
+   },
+   "mora": 150000
   },
   "sacrificialsword": {
    "name": "祭礼の剣",
-   "image": "images/weapons/sacrificialsword.webp"
+   "image": "images/weapons/sacrificialsword.webp",
+   "counts": {
+    "forbiddencursescroll": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "royallongsword": {
    "name": "旧貴族長剣",
-   "image": "images/weapons/royallongsword.webp"
+   "image": "images/weapons/royallongsword.webp",
+   "counts": {
+    "ominousmask": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "lionsroar": {
    "name": "匣中龍吟",
-   "image": "images/weapons/lionsroar.webp"
+   "image": "images/weapons/lionsroar.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "divinebodyfromguyun": [4,9,9,3],
+    "inspectorssacrificialknife": [27,18,15]
+   },
+   "mora": 150000
   },
   "prototyperancour": {
    "name": "斬岩·試作",
-   "image": "images/weapons/prototyperancour.webp"
+   "image": "images/weapons/prototyperancour.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "mistveiledprimoelixir": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "ironsting": {
    "name": "鉄蜂の刺し",
-   "image": "images/weapons/ironsting.webp"
+   "image": "images/weapons/ironsting.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "blackclifflongsword": {
    "name": "黒岩の長剣",
-   "image": "images/weapons/blackclifflongsword.webp"
+   "image": "images/weapons/blackclifflongsword.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "divinebodyfromguyun": [4,9,9,3],
+    "inspectorssacrificialknife": [27,18,15]
+   },
+   "mora": 150000
   },
   "theblacksword": {
    "name": "黒剣",
-   "image": "images/weapons/theblacksword.webp"
+   "image": "images/weapons/theblacksword.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "leylinesprout": [27,18,15]
+   },
+   "mora": 150000
   },
   "swordofdescension": {
    "name": "降臨の剣",
-   "image": "images/weapons/swordofdescension.webp"
+   "image": "images/weapons/swordofdescension.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "leylinesprout": [27,18,15]
+   },
+   "mora": 150000
   },
   "favoniusgreatsword": {
    "name": "西風大剣",
-   "image": "images/weapons/favoniusgreatsword.webp"
+   "image": "images/weapons/favoniusgreatsword.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "thebell": {
    "name": "鐘の剣",
-   "image": "images/weapons/thebell.webp"
+   "image": "images/weapons/thebell.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "sacrificialgreatsword": {
    "name": "祭礼の大剣",
-   "image": "images/weapons/sacrificialgreatsword.webp"
+   "image": "images/weapons/sacrificialgreatsword.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "leylinesprout": [27,18,15]
+   },
+   "mora": 150000
   },
   "royalgreatsword": {
    "name": "旧貴族大剣",
-   "image": "images/weapons/royalgreatsword.webp"
+   "image": "images/weapons/royalgreatsword.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "rainslasher": {
    "name": "雨裁",
-   "image": "images/weapons/rainslasher.webp"
+   "image": "images/weapons/rainslasher.webp",
+   "counts": {
+    "forbiddencursescroll": [18,15,10],
+    "mistveiledprimoelixir": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "prototypearchaic": {
    "name": "古華·試作",
-   "image": "images/weapons/prototypearchaic.webp"
+   "image": "images/weapons/prototypearchaic.webp",
+   "counts": {
+    "ominousmask": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "whiteblind": {
    "name": "白影の剣",
-   "image": "images/weapons/whiteblind.webp"
+   "image": "images/weapons/whiteblind.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "divinebodyfromguyun": [4,9,9,3],
+    "inspectorssacrificialknife": [27,18,15]
+   },
+   "mora": 150000
   },
   "blackcliffslasher": {
    "name": "黒岩の斬刀",
-   "image": "images/weapons/blackcliffslasher.webp"
+   "image": "images/weapons/blackcliffslasher.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "mistveiledprimoelixir": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "serpentspine": {
    "name": "螭龍の剣",
-   "image": "images/weapons/serpentspine.webp"
+   "image": "images/weapons/serpentspine.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "dragonsbane": {
    "name": "匣中滅龍",
-   "image": "images/weapons/dragonsbane.webp"
+   "image": "images/weapons/dragonsbane.webp",
+   "counts": {
+    "forbiddencursescroll": [18,15,10],
+    "mistveiledprimoelixir": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "prototypestarglitter": {
    "name": "星鎌·試作",
-   "image": "images/weapons/prototypestarglitter.webp"
+   "image": "images/weapons/prototypestarglitter.webp",
+   "counts": {
+    "ominousmask": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "crescentpike": {
    "name": "流月の針",
-   "image": "images/weapons/crescentpike.webp"
+   "image": "images/weapons/crescentpike.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "divinebodyfromguyun": [4,9,9,3],
+    "inspectorssacrificialknife": [27,18,15]
+   },
+   "mora": 150000
   },
   "blackcliffpole": {
    "name": "黒岩の突槍",
-   "image": "images/weapons/blackcliffpole.webp"
+   "image": "images/weapons/blackcliffpole.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "mistveiledprimoelixir": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "deathmatch": {
    "name": "死闘の槍",
-   "image": "images/weapons/deathmatch.webp"
+   "image": "images/weapons/deathmatch.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "leylinesprout": [27,18,15]
+   },
+   "mora": 150000
   },
   "favoniuslance": {
    "name": "西風長槍",
-   "image": "images/weapons/favoniuslance.webp"
+   "image": "images/weapons/favoniuslance.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "favoniuscodex": {
    "name": "西風秘典",
-   "image": "images/weapons/favoniuscodex.webp"
+   "image": "images/weapons/favoniuscodex.webp",
+   "counts": {
+    "forbiddencursescroll": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "thewidsith": {
    "name": "流浪楽章",
-   "image": "images/weapons/thewidsith.webp"
+   "image": "images/weapons/thewidsith.webp",
+   "counts": {
+    "ominousmask": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "leylinesprout": [27,18,15]
+   },
+   "mora": 150000
   },
   "sacrificialfragments": {
    "name": "祭礼の断片",
-   "image": "images/weapons/sacrificialfragments.webp"
+   "image": "images/weapons/sacrificialfragments.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "royalgrimoire": {
    "name": "旧貴族秘法録",
-   "image": "images/weapons/royalgrimoire.webp"
+   "image": "images/weapons/royalgrimoire.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "solarpearl": {
    "name": "匣中日月",
-   "image": "images/weapons/solarpearl.webp"
+   "image": "images/weapons/solarpearl.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "divinebodyfromguyun": [4,9,9,3],
+    "inspectorssacrificialknife": [27,18,15]
+   },
+   "mora": 150000
   },
   "prototypeamber": {
    "name": "金珀·試作",
-   "image": "images/weapons/prototypeamber.webp"
+   "image": "images/weapons/prototypeamber.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "mistveiledprimoelixir": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "mappamare": {
    "name": "万国諸海の図譜",
-   "image": "images/weapons/mappamare.webp"
+   "image": "images/weapons/mappamare.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "blackcliffagate": {
    "name": "黒岩の緋玉",
-   "image": "images/weapons/blackcliffagate.webp"
+   "image": "images/weapons/blackcliffagate.webp",
+   "counts": {
+    "forbiddencursescroll": [18,15,10],
+    "divinebodyfromguyun": [4,9,9,3],
+    "inspectorssacrificialknife": [27,18,15]
+   },
+   "mora": 150000
   },
   "eyeofperception": {
    "name": "昭心",
-   "image": "images/weapons/eyeofperception.webp"
+   "image": "images/weapons/eyeofperception.webp",
+   "counts": {
+    "ominousmask": [18,15,10],
+    "mistveiledprimoelixir": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "favoniuswarbow": {
    "name": "西風猟弓",
-   "image": "images/weapons/favoniuswarbow.webp"
+   "image": "images/weapons/favoniuswarbow.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "thestringless": {
    "name": "絶弦",
-   "image": "images/weapons/thestringless.webp"
+   "image": "images/weapons/thestringless.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "sacrificialbow": {
    "name": "祭礼の弓",
-   "image": "images/weapons/sacrificialbow.webp"
+   "image": "images/weapons/sacrificialbow.webp",
+   "counts": {
+    "slimeconcentrate": [18,15,10],
+    "borealwolfsnostalgia": [4,9,9,3],
+    "leylinesprout": [27,18,15]
+   },
+   "mora": 150000
   },
   "royalbow": {
    "name": "旧貴族長弓",
-   "image": "images/weapons/royalbow.webp"
+   "image": "images/weapons/royalbow.webp",
+   "counts": {
+    "forbiddencursescroll": [18,15,10],
+    "dreamofthedandeliongladiator": [4,9,9,3],
+    "chaoscore": [27,18,15]
+   },
+   "mora": 150000
   },
   "rust": {
    "name": "弓蔵",
-   "image": "images/weapons/rust.webp"
+   "image": "images/weapons/rust.webp",
+   "counts": {
+    "ominousmask": [18,15,10],
+    "divinebodyfromguyun": [4,9,9,3],
+    "inspectorssacrificialknife": [27,18,15]
+   },
+   "mora": 150000
   },
   "prototypecrescent": {
    "name": "澹月·試作",
-   "image": "images/weapons/prototypecrescent.webp"
+   "image": "images/weapons/prototypecrescent.webp",
+   "counts": {
+    "goldenraveninsignia": [18,15,10],
+    "mistveiledprimoelixir": [4,9,9,3],
+    "mistgrasswick": [27,18,15]
+   },
+   "mora": 150000
   },
   "compoundbow": {
    "name": "リングボウ",
-   "image": "images/weapons/compoundbow.webp"
+   "image": "images/weapons/compoundbow.webp",
+   "counts": {
+    "lieutenantsinsignia": [18,15,10],
+    "chunkofaerosiderite": [4,9,9,3],
+    "fossilizedboneshard": [27,18,15]
+   },
+   "mora": 150000
   },
   "blackcliffwarbow": {
    "name": "黒岩の戦弓",
-   "image": "images/weapons/blackcliffwarbow.webp"
+   "image": "images/weapons/blackcliffwarbow.webp",
+   "counts": {
+    "energynectar": [18,15,10],
+    "divinebodyfromguyun": [4,9,9,3],
+    "inspectorssacrificialknife": [27,18,15]
+   },
+   "mora": 150000
   },
   "theviridescenthunt": {
    "name": "蒼翠の狩猟弓",
-   "image": "images/weapons/theviridescenthunt.webp"
+   "image": "images/weapons/theviridescenthunt.webp",
+   "counts": {
+    "weatheredarrowhead": [18,15,10],
+    "scatteredpieceofdecarabiansdream": [4,9,9,3],
+    "blackcrystalhorn": [27,18,15]
+   },
+   "mora": 150000
   },
   "coolsteel": {
    "name": "冷刃",
-   "image": "images/weapons/coolsteel.webp"
+   "image": "images/weapons/coolsteel.webp",
+   "counts": {
+    "weatheredarrowhead": [12,10,6],
+    "scatteredpieceofdecarabiansdream": [3,6,6,2],
+    "blackcrystalhorn": [18,12,10]
+   },
+   "mora": 105000
   },
   "harbingerofdawn": {
    "name": "黎明の神剣",
-   "image": "images/weapons/harbingerofdawn.webp"
+   "image": "images/weapons/harbingerofdawn.webp",
+   "counts": {
+    "slimeconcentrate": [12,10,6],
+    "borealwolfsnostalgia": [3,6,6,2],
+    "leylinesprout": [18,12,10]
+   },
+   "mora": 105000
   },
   "travelershandysword": {
    "name": "旅道の剣",
-   "image": "images/weapons/travelershandysword.webp"
+   "image": "images/weapons/travelershandysword.webp",
+   "counts": {
+    "forbiddencursescroll": [12,10,6],
+    "dreamofthedandeliongladiator": [3,6,6,2],
+    "chaoscore": [18,12,10]
+   },
+   "mora": 105000
   },
   "darkironsword": {
    "name": "暗鉄剣",
-   "image": "images/weapons/darkironsword.webp"
+   "image": "images/weapons/darkironsword.webp",
+   "counts": {
+    "ominousmask": [12,10,6],
+    "divinebodyfromguyun": [3,6,6,2],
+    "inspectorssacrificialknife": [18,12,10]
+   },
+   "mora": 105000
   },
   "filletblade": {
    "name": "チ虎魚の刀",
-   "image": "images/weapons/filletblade.webp"
+   "image": "images/weapons/filletblade.webp",
+   "counts": {
+    "goldenraveninsignia": [12,10,6],
+    "mistveiledprimoelixir": [3,6,6,2],
+    "mistgrasswick": [18,12,10]
+   },
+   "mora": 105000
   },
   "skyridersword": {
    "name": "飛天御剣",
-   "image": "images/weapons/skyridersword.webp"
+   "image": "images/weapons/skyridersword.webp",
+   "counts": {
+    "lieutenantsinsignia": [12,10,6],
+    "chunkofaerosiderite": [3,6,6,2],
+    "fossilizedboneshard": [18,12,10]
+   },
+   "mora": 105000
   },
   "ferrousshadow": {
    "name": "鉄影段平",
-   "image": "images/weapons/ferrousshadow.webp"
+   "image": "images/weapons/ferrousshadow.webp",
+   "counts": {
+    "energynectar": [12,10,6],
+    "scatteredpieceofdecarabiansdream": [3,6,6,2],
+    "blackcrystalhorn": [18,12,10]
+   },
+   "mora": 105000
   },
   "bloodtaintedgreatsword": {
    "name": "龍血を浴びた剣",
-   "image": "images/weapons/bloodtaintedgreatsword.webp"
+   "image": "images/weapons/bloodtaintedgreatsword.webp",
+   "counts": {
+    "weatheredarrowhead": [12,10,6],
+    "borealwolfsnostalgia": [3,6,6,2],
+    "leylinesprout": [18,12,10]
+   },
+   "mora": 105000
   },
   "whiteirongreatsword": {
    "name": "白鉄の大剣",
-   "image": "images/weapons/whiteirongreatsword.webp"
+   "image": "images/weapons/whiteirongreatsword.webp",
+   "counts": {
+    "slimeconcentrate": [12,10,6],
+    "dreamofthedandeliongladiator": [3,6,6,2],
+    "chaoscore": [18,12,10]
+   },
+   "mora": 105000
   },
   "debateclub": {
    "name": "理屈責め",
-   "image": "images/weapons/debateclub.webp"
+   "image": "images/weapons/debateclub.webp",
+   "counts": {
+    "ominousmask": [12,10,6],
+    "mistveiledprimoelixir": [3,6,6,2],
+    "mistgrasswick": [18,12,10]
+   },
+   "mora": 105000
   },
   "skyridergreatsword": {
    "name": "飛天大御剣",
-   "image": "images/weapons/skyridergreatsword.webp"
+   "image": "images/weapons/skyridergreatsword.webp",
+   "counts": {
+    "goldenraveninsignia": [12,10,6],
+    "chunkofaerosiderite": [3,6,6,2],
+    "fossilizedboneshard": [18,12,10]
+   },
+   "mora": 105000
   },
   "whitetassel": {
    "name": "白纓槍",
-   "image": "images/weapons/whitetassel.webp"
+   "image": "images/weapons/whitetassel.webp",
+   "counts": {
+    "lieutenantsinsignia": [12,10,6],
+    "divinebodyfromguyun": [3,6,6,2],
+    "inspectorssacrificialknife": [18,12,10]
+   },
+   "mora": 105000
   },
   "halberd": {
    "name": "鉾槍",
-   "image": "images/weapons/halberd.webp"
+   "image": "images/weapons/halberd.webp",
+   "counts": {
+    "energynectar": [12,10,6],
+    "mistveiledprimoelixir": [3,6,6,2],
+    "mistgrasswick": [18,12,10]
+   },
+   "mora": 105000
   },
   "blacktassel": {
    "name": "黒纓槍",
-   "image": "images/weapons/blacktassel.webp"
+   "image": "images/weapons/blacktassel.webp",
+   "counts": {
+    "weatheredarrowhead": [12,10,6],
+    "chunkofaerosiderite": [3,6,6,2],
+    "fossilizedboneshard": [18,12,10]
+   },
+   "mora": 105000
   },
   "magicguide": {
    "name": "魔導緒論",
-   "image": "images/weapons/magicguide.webp"
+   "image": "images/weapons/magicguide.webp",
+   "counts": {
+    "slimeconcentrate": [12,10,6],
+    "scatteredpieceofdecarabiansdream": [3,6,6,2],
+    "blackcrystalhorn": [18,12,10]
+   },
+   "mora": 105000
   },
   "thrillingtalesofdragonslayers": {
    "name": "龍殺しの英傑譚",
-   "image": "images/weapons/thrillingtalesofdragonslayers.webp"
+   "image": "images/weapons/thrillingtalesofdragonslayers.webp",
+   "counts": {
+    "forbiddencursescroll": [12,10,6],
+    "borealwolfsnostalgia": [3,6,6,2],
+    "leylinesprout": [18,12,10]
+   },
+   "mora": 105000
   },
   "otherworldlystory": {
    "name": "異世界旅行記",
-   "image": "images/weapons/otherworldlystory.webp"
+   "image": "images/weapons/otherworldlystory.webp",
+   "counts": {
+    "ominousmask": [12,10,6],
+    "dreamofthedandeliongladiator": [3,6,6,2],
+    "chaoscore": [18,12,10]
+   },
+   "mora": 105000
   },
   "emeraldorb": {
    "name": "翡玉法珠",
-   "image": "images/weapons/emeraldorb.webp"
+   "image": "images/weapons/emeraldorb.webp",
+   "counts": {
+    "goldenraveninsignia": [12,10,6],
+    "divinebodyfromguyun": [3,6,6,2],
+    "inspectorssacrificialknife": [18,12,10]
+   },
+   "mora": 105000
   },
   "twinnephrite": {
    "name": "特級の宝玉",
-   "image": "images/weapons/twinnephrite.webp"
+   "image": "images/weapons/twinnephrite.webp",
+   "counts": {
+    "lieutenantsinsignia": [12,10,6],
+    "mistveiledprimoelixir": [3,6,6,2],
+    "mistgrasswick": [18,12,10]
+   },
+   "mora": 105000
   },
   "ravenbow": {
    "name": "鴉羽の弓",
-   "image": "images/weapons/ravenbow.webp"
+   "image": "images/weapons/ravenbow.webp",
+   "counts": {
+    "weatheredarrowhead": [12,10,6],
+    "scatteredpieceofdecarabiansdream": [3,6,6,2],
+    "blackcrystalhorn": [18,12,10]
+   },
+   "mora": 105000
   },
   "sharpshootersoath": {
    "name": "シャープシューターの誓い",
-   "image": "images/weapons/sharpshootersoath.webp"
+   "image": "images/weapons/sharpshootersoath.webp",
+   "counts": {
+    "slimeconcentrate": [12,10,6],
+    "borealwolfsnostalgia": [3,6,6,2],
+    "leylinesprout": [18,12,10]
+   },
+   "mora": 105000
   },
   "recurvebow": {
    "name": "リカーブボウ",
-   "image": "images/weapons/recurvebow.webp"
+   "image": "images/weapons/recurvebow.webp",
+   "counts": {
+    "forbiddencursescroll": [12,10,6],
+    "dreamofthedandeliongladiator": [3,6,6,2],
+    "chaoscore": [18,12,10]
+   },
+   "mora": 105000
   },
   "slingshot": {
    "name": "弾弓",
-   "image": "images/weapons/slingshot.webp"
+   "image": "images/weapons/slingshot.webp",
+   "counts": {
+    "ominousmask": [12,10,6],
+    "divinebodyfromguyun": [3,6,6,2],
+    "inspectorssacrificialknife": [18,12,10]
+   },
+   "mora": 105000
   },
   "messenger": {
    "name": "文使い",
-   "image": "images/weapons/messenger.webp"
+   "image": "images/weapons/messenger.webp",
+   "counts": {
+    "goldenraveninsignia": [12,10,6],
+    "mistveiledprimoelixir": [3,6,6,2],
+    "mistgrasswick": [18,12,10]
+   },
+   "mora": 105000
   },
   "silversword": {
    "name": "銀の剣",
-   "image": "images/weapons/silversword.webp"
+   "image": "images/weapons/silversword.webp",
+   "counts": {
+    "weatheredarrowhead": [0,7,5],
+    "scatteredpieceofdecarabiansdream": [0,1,4,1],
+    "blackcrystalhorn": [0,8,6]
+   },
+   "mora": 35000
   },
   "oldmercspal": {
    "name": "傭兵の重剣",
-   "image": "images/weapons/oldmercspal.webp"
+   "image": "images/weapons/oldmercspal.webp",
+   "counts": {
+    "slimeconcentrate": [0,7,5],
+    "borealwolfsnostalgia": [0,1,4,1],
+    "leylinesprout": [0,8,6]
+   },
+   "mora": 35000
   },
   "ironpoint": {
    "name": "鉄尖槍",
-   "image": "images/weapons/ironpoint.webp"
+   "image": "images/weapons/ironpoint.webp",
+   "counts": {
+    "forbiddencursescroll": [0,7,5],
+    "dreamofthedandeliongladiator": [0,1,4,1],
+    "chaoscore": [0,8,6]
+   },
+   "mora": 35000
   },
   "pocketgrimoire": {
    "name": "ポケット魔導書",
-   "image": "images/weapons/pocketgrimoire.webp"
+   "image": "images/weapons/pocketgrimoire.webp",
+   "counts": {
+    "ominousmask": [0,7,5],
+    "scatteredpieceofdecarabiansdream": [0,1,4,1],
+    "blackcrystalhorn": [0,8,6]
+   },
+   "mora": 35000
   },
   "seasonedhuntersbow": {
    "name": "歴戦の狩猟弓",
-   "image": "images/weapons/seasonedhuntersbow.webp"
+   "image": "images/weapons/seasonedhuntersbow.webp",
+   "counts": {
+    "goldenraveninsignia": [0,7,5],
+    "borealwolfsnostalgia": [0,1,4,1],
+    "leylinesprout": [0,8,6]
+   },
+   "mora": 35000
   },
   "dullblade": {
    "name": "無鋒の剣",
-   "image": "images/weapons/dullblade.webp"
+   "image": "images/weapons/dullblade.webp",
+   "counts": {
+    "weatheredarrowhead": [0,5,3],
+    "scatteredpieceofdecarabiansdream": [0,1,3,1],
+    "blackcrystalhorn": [0,6,5]
+   },
+   "mora": 20000
   },
   "wastergreatsword": {
    "name": "訓練用大剣",
-   "image": "images/weapons/wastergreatsword.webp"
+   "image": "images/weapons/wastergreatsword.webp",
+   "counts": {
+    "slimeconcentrate": [0,5,3],
+    "borealwolfsnostalgia": [0,1,3,1],
+    "leylinesprout": [0,6,5]
+   },
+   "mora": 20000
   },
   "beginnersprotector": {
    "name": "新米の長槍",
-   "image": "images/weapons/beginnersprotector.webp"
+   "image": "images/weapons/beginnersprotector.webp",
+   "counts": {
+    "forbiddencursescroll": [0,5,3],
+    "dreamofthedandeliongladiator": [0,1,3,1],
+    "chaoscore": [0,6,5]
+   },
+   "mora": 20000
   },
   "apprenticesnotes": {
    "name": "生徒ノート",
-   "image": "images/weapons/apprenticesnotes.webp"
+   "image": "images/weapons/apprenticesnotes.webp",
+   "counts": {
+    "ominousmask": [0,5,3],
+    "scatteredpieceofdecarabiansdream": [0,1,3,1],
+    "blackcrystalhorn": [0,6,5]
+   },
+   "mora": 20000
   },
   "huntersbow": {
    "name": "狩猟弓",
-   "image": "images/weapons/huntersbow.webp"
+   "image": "images/weapons/huntersbow.webp",
+   "counts": {
+    "goldenraveninsignia": [0,5,3],
+    "borealwolfsnostalgia": [0,1,3,1],
+    "leylinesprout": [0,6,5]
+   },
+   "mora": 20000
   }
  },
  "shared": {
@@ -9600,6 +11134,32 @@
    "level": 1672530,
    "ascension": 420000,
    "talents": 4957500
+  },
+  "ore": {
+   "name": "仕上げ用魔鉱",
+   "image": "images/materials/mysticenhancementore.webp"
+  },
+  "weaponLevel": {
+   "1": {
+    "ore": 72,
+    "mora": 71988
+   },
+   "2": {
+    "ore": 108,
+    "mora": 107968
+   },
+   "3": {
+    "ore": 399,
+    "mora": 398820
+   },
+   "4": {
+    "ore": 605,
+    "mora": 604265
+   },
+   "5": {
+    "ore": 907,
+    "mora": 906445
+   }
   }
  }
 }

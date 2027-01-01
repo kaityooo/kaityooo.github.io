@@ -11,6 +11,8 @@
  *   - 元素   : 7元素を固定リストで「常に全種類表示」
  *   - 武器   : 全5種類を常時表示
  *   - レアリティ: データ内に存在する値を動的生成（★4 / ★5 など）
+ *   - 国     : 固定リスト。どの国でもないキャラは「その他」
+ *   - 並べ替え: Lv.90 の基礎ステータスの高い順。標準は data/index.json の順（レアリティ、実装の新しい順）
  *   - 名前   : 部分一致（ひらがなでもカタカナの名前に一致）
  *   - 全条件 : AND で結合
  * ============================================================
@@ -36,13 +38,32 @@ const ALL_WEAPONS = [
   { value: 'catalyst', name: '法器' },
 ];
 
+/* ── 国: 所属の書き方が国名でないキャラは、ここで国に直す ── */
+const REGION_NAMES = { ファデュイ: 'スネージナヤ' };
+const OTHER_REGION = 'その他';
+const regionOf = c => {
+  const region = REGION_NAMES[c.region] || c.region;
+  return REGIONS.includes(region) ? region : OTHER_REGION;
+};
+
+/* ── 並べ替え: 値は data の stats の名前 ── */
+const SORTS = [
+  { value: 'baseHP',  name: 'HP' },
+  { value: 'baseATK', name: '攻撃力' },
+  { value: 'baseDEF', name: '防御力' },
+];
+
 /* ── フィルター状態（初期値はすべて "all"） ── */
 const filterState = {
   element: 'all',
   weapon:  'all',
   rarity:  'all',
+  region:  'all',
+  sort:    'all', // 「全て」と同じ扱いで、並べ替えなし（標準）
   word:    '',
 };
+
+const FILTER_TYPES = Object.keys(filterState).filter(type => type !== 'word');
 
 /* ── キャッシュ ── */
 let allCharacters = [];
@@ -132,6 +153,13 @@ function buildFilters() {
   bar.appendChild(search);
   bar.appendChild(makeSeparator());
 
+  /* ── 並べ替え ── */
+  bar.appendChild(createLabel('並べ替え（Lv.90の基礎ステータス）'));
+  bar.appendChild(makeFilterBtn('sort', 'all', '標準', true));
+  SORTS.forEach(s => bar.appendChild(makeFilterBtn('sort', s.value, `${s.name}が高い順`)));
+
+  bar.appendChild(makeSeparator());
+
   /* ── 元素（固定7種、常時表示） ─────────────────────── */
   bar.appendChild(createLabel('元素'));
   bar.appendChild(makeFilterBtn('element', 'all', '全て', /* active */ true));
@@ -182,10 +210,17 @@ function buildFilters() {
     bar.appendChild(btn);
   });
 
+  bar.appendChild(makeSeparator());
+
+  /* ── 国 ── */
+  bar.appendChild(createLabel('国'));
+  bar.appendChild(makeFilterBtn('region', 'all', '全て', true));
+  [...REGIONS, OTHER_REGION].forEach(r => bar.appendChild(makeFilterBtn('region', r, r)));
+
   filterSheet = initFilterSheet(bar, search, () => {
     clearFilters();
     applyFilters();
-  });
+  }, '絞り込み・並べ替え');
 }
 
 /** 選んでいる絞り込みを、スマホの一覧の上に並べる形で返す */
@@ -194,10 +229,14 @@ function activeFilters() {
     element: ALL_ELEMENTS.find(e => e.value === filterState.element)?.name,
     weapon:  ALL_WEAPONS.find(w => w.value === filterState.weapon)?.name,
     rarity:  filterState.rarity === 'all' ? '' : `★${filterState.rarity}`,
+    region:  filterState.region === 'all' ? '' : filterState.region,
+    sort:    currentSort() && `${currentSort().name}が高い順`,
   };
   return Object.entries(names).filter(([, name]) => name)
     .map(([type, label]) => ({ label, clear: () => onFilterClick(type, 'all') }));
 }
+
+const currentSort = () => SORTS.find(s => s.value === filterState.sort);
 
 /* ── ラベル要素を生成 ── */
 function createLabel(text) {
@@ -223,7 +262,7 @@ function makeSeparator() {
 
 /**
  * フィルターボタンを生成する（汎用）
- * @param {string} type     - フィルター種別 ('element'|'weapon'|'rarity')
+ * @param {string} type     - フィルター種別 ('element'|'weapon'|'rarity'|'region'|'sort')
  * @param {string} value    - フィルター値 ('all' or 具体値)
  * @param {string} label    - 表示テキスト
  * @param {boolean} isActive - 初期アクティブ状態
@@ -263,7 +302,7 @@ function syncFilterButtons() {
 /** 詳細ページから戻ったときに、前の検索と絞り込みに戻す */
 function restoreFilters() {
   const saved = loadListState();
-  ['element', 'weapon', 'rarity'].forEach(type => {
+  FILTER_TYPES.forEach(type => {
     const values = [...document.querySelectorAll(`.filter-btn[data-filter-type="${type}"]`)].map(b => b.dataset.filterValue);
     if (values.includes(saved[type])) filterState[type] = saved[type];
   });
@@ -284,8 +323,12 @@ function applyFilters() {
     const elOk = filterState.element === 'all' || c.element === filterState.element;
     const wpOk = filterState.weapon  === 'all' || c.weapon  === filterState.weapon;
     const raOk = filterState.rarity  === 'all' || String(c.rarity) === filterState.rarity;
-    return elOk && wpOk && raOk && toSearchText(c.name).includes(word);
+    const reOk = filterState.region  === 'all' || regionOf(c)   === filterState.region;
+    return elOk && wpOk && raOk && reOk && toSearchText(c.name).includes(word);
   });
+  const sort = currentSort();
+  if (sort) filtered.sort((a, b) => b.stats[sort.value] - a.stats[sort.value]); // 同じ値は標準の順のまま
+  sortLabels.forEach((el, c) => showSortValue(el, c));
   document.getElementById('itemCount').textContent = `${filtered.length}件 / 全${allCharacters.length}件`;
   filterSheet.update(filtered.length, activeFilters());
   renderGrid(filtered);
@@ -302,11 +345,9 @@ function resetFilters() {
   applyFilters();
 }
 
-/** 元素・武器・レアリティを「全て」に戻す */
+/** 名前の検索以外を「全て」と「標準」に戻す */
 function clearFilters() {
-  filterState.element = 'all';
-  filterState.weapon  = 'all';
-  filterState.rarity  = 'all';
+  FILTER_TYPES.forEach(type => { filterState[type] = 'all'; });
   syncFilterButtons();
 }
 
@@ -348,6 +389,15 @@ function renderGrid(chars) {
    キャラクターカード生成
    ============================================================ */
 
+/** 並べ替えに使っている値を出す欄。カードは使い回すので、並べ替えが変わるたびに全員分を書き直す */
+const sortLabels = new Map();
+
+function showSortValue(el, c) {
+  const sort = currentSort();
+  el.hidden = !sort;
+  el.textContent = sort ? `${sort.name} ${c.stats[sort.value].toLocaleString()}` : '';
+}
+
 function makeCard(c, isFirst) {
   const elInfo = ALL_ELEMENTS.find(e => e.value === c.element) || { name: c.element };
   const stars  = '★'.repeat(c.rarity);
@@ -383,7 +433,11 @@ function makeCard(c, isFirst) {
         </span>
         <span class="char-card__stars">${stars}</span>
       </div>
+      <div class="char-card__sort"></div>
     </div>`;
+  const sortLabel = a.querySelector('.char-card__sort');
+  sortLabels.set(c, sortLabel);
+  showSortValue(sortLabel, c);
   return a;
 }
 

@@ -6,7 +6,13 @@
    "element": "electro",
    "weapon": "claymore",
    "rarity": 5,
-   "image": "images/charactericon/danica.webp"
+   "region": "スネージナヤ",
+   "image": "images/charactericon/danica.webp",
+   "stats": {
+    "baseHP": 13042,
+    "baseATK": 337,
+    "baseDEF": 776
+   }
   },
   {
    "id": "anastasya",
@@ -14,7 +20,13 @@
    "element": "cryo",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/anastasya.webp"
+   "region": "スネージナヤ",
+   "image": "images/charactericon/anastasya.webp",
+   "stats": {
+    "baseHP": 12736,
+    "baseATK": 356,
+    "baseDEF": 779
+   }
   },
   {
    "id": "mitya",
@@ -22,7 +34,13 @@
    "element": "electro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/mitya.webp"
+   "region": "スネージナヤ",
+   "image": "images/charactericon/mitya.webp",
+   "stats": {
+    "baseHP": 11634,
+    "baseATK": 263,
+    "baseDEF": 792
+   }
   },
   {
    "id": "vodyanitsa",
@@ -30,7 +48,13 @@
    "element": "hydro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/vodyanitsa.webp"
+   "region": "スネージナヤ",
+   "image": "images/charactericon/vodyanitsa.webp",
+   "stats": {
+    "baseHP": 14818,
+    "baseATK": 108,
+    "baseDEF": 484
+   }
   },
   {
    "id": "vesna",
@@ -38,7 +62,13 @@
    "element": "anemo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/vesna.webp"
+   "region": "スネージナヤ",
+   "image": "images/charactericon/vesna.webp",
+   "stats": {
+    "baseHP": 13262,
+    "baseATK": 354,
+    "baseDEF": 730
+   }
   },
   {
    "id": "odette",
@@ -46,7 +76,13 @@
    "element": "cryo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/odette.webp"
+   "region": "スネージナヤ",
+   "image": "images/charactericon/odette.webp",
+   "stats": {
+    "baseHP": 12981,
+    "baseATK": 335,
+    "baseDEF": 787
+   }
   },
   {
    "id": "sandrone",
@@ -54,7 +90,13 @@
    "element": "cryo",
    "weapon": "claymore",
    "rarity": 5,
-   "image": "images/charactericon/sandrone.webp"
+   "region": "スネージナヤ",
+   "image": "images/charactericon/sandrone.webp",
+   "stats": {
+    "baseHP": 13226,
+    "baseATK": 342,
+    "baseDEF": 752
+   }
   },
   {
    "id": "lohen",
@@ -62,7 +104,13 @@
    "element": "cryo",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/lohen.webp"
+   "region": "モンド",
+   "image": "images/charactericon/lohen.webp",
+   "stats": {
+    "baseHP": 12858,
+    "baseATK": 344,
+    "baseDEF": 784
+   }
   },
   {
    "id": "nicole",
@@ -70,7 +118,13 @@
    "element": "pyro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/nicole.webp"
+   "region": "",
+   "image": "images/charactericon/nicole.webp",
+   "stats": {
+    "baseHP": 10409,
+    "baseATK": 342,
+    "baseDEF": 563
+   }
   },
   {
    "id": "linnea",
@@ -78,7 +132,13 @@
    "element": "geo",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/linnea.webp"
+   "region": "ナド・クライ",
+   "image": "images/charactericon/linnea.webp",
+   "stats": {
+    "baseHP": 9895,
+    "baseATK": 144,
+    "baseDEF": 907
+   }
   },
   {
    "id": "varka",
@@ -86,7 +146,13 @@
    "element": "anemo",
    "weapon": "claymore",
    "rarity": 5,
-   "image": "images/charactericon/varka.webp"
+   "region": "モンド",
+   "image": "images/charactericon/varka.webp",
+   "stats": {
+    "baseHP": 12613,
+    "baseATK": 353,
+    "baseDEF": 795
+   }
   },
   {
    "id": "columbina",
@@ -94,7 +160,13 @@
    "element": "hydro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/columbina.webp"
+   "region": "ナド・クライ",
+   "image": "images/charactericon/columbina.webp",
+   "stats": {
+    "baseHP": 14695,
+    "baseATK": 96,
+    "baseDEF": 515
+   }
   },
   {
    "id": "zibai",
@@ -102,7 +174,13 @@
    "element": "geo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/zibai.webp"
+   "region": "",
+   "image": "images/charactericon/zibai.webp",
+   "stats": {
+    "baseHP": 12919,
+    "baseATK": 225,
+    "baseDEF": 957
+   }
   },
   {
    "id": "durin",
@@ -110,7 +188,13 @@
    "element": "pyro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/durin.webp"
+   "region": "モンド",
+   "image": "images/charactericon/durin.webp",
+   "stats": {
+    "baseHP": 12430,
+    "baseATK": 347,
+    "baseDEF": 822
+   }
   },
   {
    "id": "nefer",
@@ -118,7 +202,13 @@
    "element": "dendro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/nefer.webp"
+   "region": "ナド・クライ",
+   "image": "images/charactericon/nefer.webp",
+   "stats": {
+    "baseHP": 12704,
+    "baseATK": 344,
+    "baseDEF": 799
+   }
   },
   {
    "id": "lauma",
@@ -126,7 +216,13 @@
    "element": "dendro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/lauma.webp"
+   "region": "ナド・クライ",
+   "image": "images/charactericon/lauma.webp",
+   "stats": {
+    "baseHP": 10654,
+    "baseATK": 255,
+    "baseDEF": 669
+   }
   },
   {
    "id": "flins",
@@ -134,7 +230,13 @@
    "element": "electro",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/flins.webp"
+   "region": "ナド・クライ",
+   "image": "images/charactericon/flins.webp",
+   "stats": {
+    "baseHP": 12491,
+    "baseATK": 352,
+    "baseDEF": 809
+   }
   },
   {
    "id": "ineffa",
@@ -142,7 +244,13 @@
    "element": "electro",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/ineffa.webp"
+   "region": "ナド・クライ",
+   "image": "images/charactericon/ineffa.webp",
+   "stats": {
+    "baseHP": 12613,
+    "baseATK": 330,
+    "baseDEF": 828
+   }
   },
   {
    "id": "skirk",
@@ -150,7 +258,13 @@
    "element": "cryo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/skirk.webp"
+   "region": "",
+   "image": "images/charactericon/skirk.webp",
+   "stats": {
+    "baseHP": 12417,
+    "baseATK": 359,
+    "baseDEF": 806
+   }
   },
   {
    "id": "escoffier",
@@ -158,7 +272,13 @@
    "element": "cryo",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/escoffier.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/escoffier.webp",
+   "stats": {
+    "baseHP": 13348,
+    "baseATK": 347,
+    "baseDEF": 732
+   }
   },
   {
    "id": "varesa",
@@ -166,7 +286,13 @@
    "element": "electro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/varesa.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/varesa.webp",
+   "stats": {
+    "baseHP": 12699,
+    "baseATK": 356,
+    "baseDEF": 782
+   }
   },
   {
    "id": "yumemizukimizuki",
@@ -174,7 +300,13 @@
    "element": "anemo",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/yumemizukimizuki.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/yumemizukimizuki.webp",
+   "stats": {
+    "baseHP": 12736,
+    "baseATK": 215,
+    "baseDEF": 757
+   }
   },
   {
    "id": "mavuika",
@@ -182,7 +314,13 @@
    "element": "pyro",
    "weapon": "claymore",
    "rarity": 5,
-   "image": "images/charactericon/mavuika.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/mavuika.webp",
+   "stats": {
+    "baseHP": 12552,
+    "baseATK": 359,
+    "baseDEF": 792
+   }
   },
   {
    "id": "citlali",
@@ -190,7 +328,13 @@
    "element": "cryo",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/citlali.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/citlali.webp",
+   "stats": {
+    "baseHP": 11634,
+    "baseATK": 127,
+    "baseDEF": 763
+   }
   },
   {
    "id": "chasca",
@@ -198,7 +342,13 @@
    "element": "anemo",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/chasca.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/chasca.webp",
+   "stats": {
+    "baseHP": 9797,
+    "baseATK": 347,
+    "baseDEF": 615
+   }
   },
   {
    "id": "xilonen",
@@ -206,7 +356,13 @@
    "element": "geo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/xilonen.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/xilonen.webp",
+   "stats": {
+    "baseHP": 12405,
+    "baseATK": 275,
+    "baseDEF": 930
+   }
   },
   {
    "id": "kinich",
@@ -214,7 +370,13 @@
    "element": "dendro",
    "weapon": "claymore",
    "rarity": 5,
-   "image": "images/charactericon/kinich.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/kinich.webp",
+   "stats": {
+    "baseHP": 12858,
+    "baseATK": 332,
+    "baseDEF": 802
+   }
   },
   {
    "id": "mualani",
@@ -222,7 +384,13 @@
    "element": "hydro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/mualani.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/mualani.webp",
+   "stats": {
+    "baseHP": 15185,
+    "baseATK": 182,
+    "baseDEF": 570
+   }
   },
   {
    "id": "emilie",
@@ -230,7 +398,13 @@
    "element": "dendro",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/emilie.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/emilie.webp",
+   "stats": {
+    "baseHP": 13568,
+    "baseATK": 335,
+    "baseDEF": 730
+   }
   },
   {
    "id": "sigewinne",
@@ -238,7 +412,13 @@
    "element": "hydro",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/sigewinne.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/sigewinne.webp",
+   "stats": {
+    "baseHP": 13348,
+    "baseATK": 193,
+    "baseDEF": 500
+   }
   },
   {
    "id": "clorinde",
@@ -246,7 +426,13 @@
    "element": "electro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/clorinde.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/clorinde.webp",
+   "stats": {
+    "baseHP": 12956,
+    "baseATK": 337,
+    "baseDEF": 784
+   }
   },
   {
    "id": "chiori",
@@ -254,7 +440,13 @@
    "element": "geo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/chiori.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/chiori.webp",
+   "stats": {
+    "baseHP": 11438,
+    "baseATK": 323,
+    "baseDEF": 953
+   }
   },
   {
    "id": "xianyun",
@@ -262,7 +454,13 @@
    "element": "anemo",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/xianyun.webp"
+   "region": "璃月",
+   "image": "images/charactericon/xianyun.webp",
+   "stats": {
+    "baseHP": 10409,
+    "baseATK": 335,
+    "baseDEF": 573
+   }
   },
   {
    "id": "navia",
@@ -270,7 +468,13 @@
    "element": "geo",
    "weapon": "claymore",
    "rarity": 5,
-   "image": "images/charactericon/navia.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/navia.webp",
+   "stats": {
+    "baseHP": 12650,
+    "baseATK": 352,
+    "baseDEF": 793
+   }
   },
   {
    "id": "furina",
@@ -278,7 +482,13 @@
    "element": "hydro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/furina.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/furina.webp",
+   "stats": {
+    "baseHP": 15307,
+    "baseATK": 244,
+    "baseDEF": 696
+   }
   },
   {
    "id": "wriothesley",
@@ -286,7 +496,13 @@
    "element": "cryo",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/wriothesley.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/wriothesley.webp",
+   "stats": {
+    "baseHP": 13593,
+    "baseATK": 311,
+    "baseDEF": 763
+   }
   },
   {
    "id": "neuvillette",
@@ -294,7 +510,13 @@
    "element": "hydro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/neuvillette.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/neuvillette.webp",
+   "stats": {
+    "baseHP": 14695,
+    "baseATK": 208,
+    "baseDEF": 576
+   }
   },
   {
    "id": "lyney",
@@ -302,7 +524,13 @@
    "element": "pyro",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/lyney.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/lyney.webp",
+   "stats": {
+    "baseHP": 11021,
+    "baseATK": 318,
+    "baseDEF": 538
+   }
   },
   {
    "id": "baizhu",
@@ -310,7 +538,13 @@
    "element": "dendro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/baizhu.webp"
+   "region": "璃月",
+   "image": "images/charactericon/baizhu.webp",
+   "stats": {
+    "baseHP": 13348,
+    "baseATK": 193,
+    "baseDEF": 500
+   }
   },
   {
    "id": "dehya",
@@ -318,7 +552,13 @@
    "element": "pyro",
    "weapon": "claymore",
    "rarity": 5,
-   "image": "images/charactericon/dehya.webp"
+   "region": "スメール",
+   "image": "images/charactericon/dehya.webp",
+   "stats": {
+    "baseHP": 15675,
+    "baseATK": 265,
+    "baseDEF": 628
+   }
   },
   {
    "id": "alhaitham",
@@ -326,7 +566,13 @@
    "element": "dendro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/alhaitham.webp"
+   "region": "スメール",
+   "image": "images/charactericon/alhaitham.webp",
+   "stats": {
+    "baseHP": 13348,
+    "baseATK": 313,
+    "baseDEF": 782
+   }
   },
   {
    "id": "wanderer",
@@ -334,7 +580,13 @@
    "element": "anemo",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/wanderer.webp"
+   "region": "スメール",
+   "image": "images/charactericon/wanderer.webp",
+   "stats": {
+    "baseHP": 10164,
+    "baseATK": 328,
+    "baseDEF": 607
+   }
   },
   {
    "id": "nahida",
@@ -342,7 +594,13 @@
    "element": "dendro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/nahida.webp"
+   "region": "スメール",
+   "image": "images/charactericon/nahida.webp",
+   "stats": {
+    "baseHP": 10360,
+    "baseATK": 299,
+    "baseDEF": 630
+   }
   },
   {
    "id": "nilou",
@@ -350,7 +608,13 @@
    "element": "hydro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/nilou.webp"
+   "region": "スメール",
+   "image": "images/charactericon/nilou.webp",
+   "stats": {
+    "baseHP": 15185,
+    "baseATK": 230,
+    "baseDEF": 729
+   }
   },
   {
    "id": "cyno",
@@ -358,7 +622,13 @@
    "element": "electro",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/cyno.webp"
+   "region": "スメール",
+   "image": "images/charactericon/cyno.webp",
+   "stats": {
+    "baseHP": 12491,
+    "baseATK": 318,
+    "baseDEF": 859
+   }
   },
   {
    "id": "tighnari",
@@ -366,7 +636,13 @@
    "element": "dendro",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/tighnari.webp"
+   "region": "スメール",
+   "image": "images/charactericon/tighnari.webp",
+   "stats": {
+    "baseHP": 10850,
+    "baseATK": 268,
+    "baseDEF": 630
+   }
   },
   {
    "id": "kamisatoayato",
@@ -374,7 +650,13 @@
    "element": "hydro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/kamisatoayato.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/kamisatoayato.webp",
+   "stats": {
+    "baseHP": 13715,
+    "baseATK": 299,
+    "baseDEF": 769
+   }
   },
   {
    "id": "yaemiko",
@@ -382,7 +664,13 @@
    "element": "electro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/yaemiko.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/yaemiko.webp",
+   "stats": {
+    "baseHP": 10372,
+    "baseATK": 340,
+    "baseDEF": 569
+   }
   },
   {
    "id": "shenhe",
@@ -390,7 +678,13 @@
    "element": "cryo",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/shenhe.webp"
+   "region": "璃月",
+   "image": "images/charactericon/shenhe.webp",
+   "stats": {
+    "baseHP": 12993,
+    "baseATK": 304,
+    "baseDEF": 830
+   }
   },
   {
    "id": "aratakiitto",
@@ -398,7 +692,13 @@
    "element": "geo",
    "weapon": "claymore",
    "rarity": 5,
-   "image": "images/charactericon/aratakiitto.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/aratakiitto.webp",
+   "stats": {
+    "baseHP": 12858,
+    "baseATK": 227,
+    "baseDEF": 959
+   }
   },
   {
    "id": "raiden",
@@ -406,7 +706,13 @@
    "element": "electro",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/raiden.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/raiden.webp",
+   "stats": {
+    "baseHP": 12907,
+    "baseATK": 337,
+    "baseDEF": 789
+   }
   },
   {
    "id": "sangonomiyakokomi",
@@ -414,7 +720,13 @@
    "element": "hydro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/sangonomiyakokomi.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/sangonomiyakokomi.webp",
+   "stats": {
+    "baseHP": 13471,
+    "baseATK": 234,
+    "baseDEF": 657
+   }
   },
   {
    "id": "aloy",
@@ -422,7 +734,13 @@
    "element": "cryo",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/aloy.webp"
+   "region": "",
+   "image": "images/charactericon/aloy.webp",
+   "stats": {
+    "baseHP": 10899,
+    "baseATK": 234,
+    "baseDEF": 676
+   }
   },
   {
    "id": "kamisatoayaka",
@@ -430,7 +748,13 @@
    "element": "cryo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/kamisatoayaka.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/kamisatoayaka.webp",
+   "stats": {
+    "baseHP": 12858,
+    "baseATK": 342,
+    "baseDEF": 784
+   }
   },
   {
    "id": "yoimiya",
@@ -438,7 +762,13 @@
    "element": "pyro",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/yoimiya.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/yoimiya.webp",
+   "stats": {
+    "baseHP": 10164,
+    "baseATK": 323,
+    "baseDEF": 615
+   }
   },
   {
    "id": "kazuha",
@@ -446,7 +776,13 @@
    "element": "anemo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/kazuha.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/kazuha.webp",
+   "stats": {
+    "baseHP": 13348,
+    "baseATK": 297,
+    "baseDEF": 807
+   }
   },
   {
    "id": "eula",
@@ -454,7 +790,13 @@
    "element": "cryo",
    "weapon": "claymore",
    "rarity": 5,
-   "image": "images/charactericon/eula.webp"
+   "region": "モンド",
+   "image": "images/charactericon/eula.webp",
+   "stats": {
+    "baseHP": 13226,
+    "baseATK": 342,
+    "baseDEF": 751
+   }
   },
   {
    "id": "xiao",
@@ -462,7 +804,13 @@
    "element": "anemo",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/xiao.webp"
+   "region": "璃月",
+   "image": "images/charactericon/xiao.webp",
+   "stats": {
+    "baseHP": 12736,
+    "baseATK": 349,
+    "baseDEF": 799
+   }
   },
   {
    "id": "hutao",
@@ -470,7 +818,13 @@
    "element": "pyro",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/hutao.webp"
+   "region": "璃月",
+   "image": "images/charactericon/hutao.webp",
+   "stats": {
+    "baseHP": 15552,
+    "baseATK": 106,
+    "baseDEF": 876
+   }
   },
   {
    "id": "ganyu",
@@ -478,7 +832,13 @@
    "element": "cryo",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/ganyu.webp"
+   "region": "璃月",
+   "image": "images/charactericon/ganyu.webp",
+   "stats": {
+    "baseHP": 9797,
+    "baseATK": 335,
+    "baseDEF": 630
+   }
   },
   {
    "id": "albedo",
@@ -486,7 +846,13 @@
    "element": "geo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/albedo.webp"
+   "region": "モンド",
+   "image": "images/charactericon/albedo.webp",
+   "stats": {
+    "baseHP": 13226,
+    "baseATK": 251,
+    "baseDEF": 876
+   }
   },
   {
    "id": "zhongli",
@@ -494,7 +860,13 @@
    "element": "geo",
    "weapon": "polearm",
    "rarity": 5,
-   "image": "images/charactericon/zhongli.webp"
+   "region": "璃月",
+   "image": "images/charactericon/zhongli.webp",
+   "stats": {
+    "baseHP": 14695,
+    "baseATK": 251,
+    "baseDEF": 738
+   }
   },
   {
    "id": "tartaglia",
@@ -502,7 +874,13 @@
    "element": "hydro",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/tartaglia.webp"
+   "region": "スネージナヤ",
+   "image": "images/charactericon/tartaglia.webp",
+   "stats": {
+    "baseHP": 13103,
+    "baseATK": 301,
+    "baseDEF": 815
+   }
   },
   {
    "id": "jean",
@@ -510,7 +888,13 @@
    "element": "anemo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/jean.webp"
+   "region": "モンド",
+   "image": "images/charactericon/jean.webp",
+   "stats": {
+    "baseHP": 14695,
+    "baseATK": 239,
+    "baseDEF": 769
+   }
   },
   {
    "id": "traveleranemo",
@@ -518,7 +902,13 @@
    "element": "anemo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/traveler.webp"
+   "region": "",
+   "image": "images/charactericon/traveler.webp",
+   "stats": {
+    "baseHP": 10875,
+    "baseATK": 212,
+    "baseDEF": 683
+   }
   },
   {
    "id": "travelercryo",
@@ -526,7 +916,13 @@
    "element": "cryo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/traveler.webp"
+   "region": "",
+   "image": "images/charactericon/traveler.webp",
+   "stats": {
+    "baseHP": 10875,
+    "baseATK": 212,
+    "baseDEF": 683
+   }
   },
   {
    "id": "travelerdendro",
@@ -534,7 +930,13 @@
    "element": "dendro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/traveler.webp"
+   "region": "",
+   "image": "images/charactericon/traveler.webp",
+   "stats": {
+    "baseHP": 10875,
+    "baseATK": 212,
+    "baseDEF": 683
+   }
   },
   {
    "id": "travelerelectro",
@@ -542,7 +944,13 @@
    "element": "electro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/traveler.webp"
+   "region": "",
+   "image": "images/charactericon/traveler.webp",
+   "stats": {
+    "baseHP": 10875,
+    "baseATK": 212,
+    "baseDEF": 683
+   }
   },
   {
    "id": "travelergeo",
@@ -550,7 +958,13 @@
    "element": "geo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/traveler.webp"
+   "region": "",
+   "image": "images/charactericon/traveler.webp",
+   "stats": {
+    "baseHP": 10875,
+    "baseATK": 212,
+    "baseDEF": 683
+   }
   },
   {
    "id": "travelerhydro",
@@ -558,7 +972,13 @@
    "element": "hydro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/traveler.webp"
+   "region": "",
+   "image": "images/charactericon/traveler.webp",
+   "stats": {
+    "baseHP": 10875,
+    "baseATK": 212,
+    "baseDEF": 683
+   }
   },
   {
    "id": "travelerpyro",
@@ -566,7 +986,13 @@
    "element": "pyro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/traveler.webp"
+   "region": "",
+   "image": "images/charactericon/traveler.webp",
+   "stats": {
+    "baseHP": 10875,
+    "baseATK": 212,
+    "baseDEF": 683
+   }
   },
   {
    "id": "diluc",
@@ -574,7 +1000,13 @@
    "element": "pyro",
    "weapon": "claymore",
    "rarity": 5,
-   "image": "images/charactericon/diluc.webp"
+   "region": "モンド",
+   "image": "images/charactericon/diluc.webp",
+   "stats": {
+    "baseHP": 12981,
+    "baseATK": 335,
+    "baseDEF": 784
+   }
   },
   {
    "id": "venti",
@@ -582,7 +1014,13 @@
    "element": "anemo",
    "weapon": "bow",
    "rarity": 5,
-   "image": "images/charactericon/venti.webp"
+   "region": "モンド",
+   "image": "images/charactericon/venti.webp",
+   "stats": {
+    "baseHP": 10531,
+    "baseATK": 263,
+    "baseDEF": 669
+   }
   },
   {
    "id": "klee",
@@ -590,7 +1028,13 @@
    "element": "pyro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/klee.webp"
+   "region": "モンド",
+   "image": "images/charactericon/klee.webp",
+   "stats": {
+    "baseHP": 10287,
+    "baseATK": 311,
+    "baseDEF": 615
+   }
   },
   {
    "id": "qiqi",
@@ -598,7 +1042,13 @@
    "element": "cryo",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/qiqi.webp"
+   "region": "璃月",
+   "image": "images/charactericon/qiqi.webp",
+   "stats": {
+    "baseHP": 12368,
+    "baseATK": 287,
+    "baseDEF": 922
+   }
   },
   {
    "id": "mona",
@@ -606,7 +1056,13 @@
    "element": "hydro",
    "weapon": "catalyst",
    "rarity": 5,
-   "image": "images/charactericon/mona.webp"
+   "region": "モンド",
+   "image": "images/charactericon/mona.webp",
+   "stats": {
+    "baseHP": 10409,
+    "baseATK": 287,
+    "baseDEF": 653
+   }
   },
   {
    "id": "keqing",
@@ -614,7 +1070,13 @@
    "element": "electro",
    "weapon": "sword",
    "rarity": 5,
-   "image": "images/charactericon/keqing.webp"
+   "region": "璃月",
+   "image": "images/charactericon/keqing.webp",
+   "stats": {
+    "baseHP": 13103,
+    "baseATK": 323,
+    "baseDEF": 799
+   }
   },
   {
    "id": "valeriy",
@@ -622,7 +1084,13 @@
    "element": "electro",
    "weapon": "sword",
    "rarity": 4,
-   "image": "images/charactericon/valeriy.webp"
+   "region": "スネージナヤ",
+   "image": "images/charactericon/valeriy.webp",
+   "stats": {
+    "baseHP": 10005,
+    "baseATK": 255,
+    "baseDEF": 703
+   }
   },
   {
    "id": "alyosha",
@@ -630,7 +1098,13 @@
    "element": "electro",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/alyosha.webp"
+   "region": "スネージナヤ",
+   "image": "images/charactericon/alyosha.webp",
+   "stats": {
+    "baseHP": 11962,
+    "baseATK": 265,
+    "baseDEF": 703
+   }
   },
   {
    "id": "prune",
@@ -638,7 +1112,13 @@
    "element": "anemo",
    "weapon": "catalyst",
    "rarity": 4,
-   "image": "images/charactericon/prune.webp"
+   "region": "モンド",
+   "image": "images/charactericon/prune.webp",
+   "stats": {
+    "baseHP": 9679,
+    "baseATK": 221,
+    "baseDEF": 580
+   }
   },
   {
    "id": "illuga",
@@ -646,7 +1126,13 @@
    "element": "geo",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/illuga.webp"
+   "region": "ナド・クライ",
+   "image": "images/charactericon/illuga.webp",
+   "stats": {
+    "baseHP": 11962,
+    "baseATK": 191,
+    "baseDEF": 814
+   }
   },
   {
    "id": "jahoda",
@@ -654,7 +1140,13 @@
    "element": "anemo",
    "weapon": "bow",
    "rarity": 4,
-   "image": "images/charactericon/jahoda.webp"
+   "region": "ナド・クライ",
+   "image": "images/charactericon/jahoda.webp",
+   "stats": {
+    "baseHP": 9646,
+    "baseATK": 223,
+    "baseDEF": 580
+   }
   },
   {
    "id": "aino",
@@ -662,7 +1154,13 @@
    "element": "hydro",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/aino.webp"
+   "region": "ナド・クライ",
+   "image": "images/charactericon/aino.webp",
+   "stats": {
+    "baseHP": 11201,
+    "baseATK": 242,
+    "baseDEF": 607
+   }
   },
   {
    "id": "dahlia",
@@ -670,7 +1168,13 @@
    "element": "hydro",
    "weapon": "sword",
    "rarity": 4,
-   "image": "images/charactericon/dahlia.webp"
+   "region": "モンド",
+   "image": "images/charactericon/dahlia.webp",
+   "stats": {
+    "baseHP": 12506,
+    "baseATK": 189,
+    "baseDEF": 560
+   }
   },
   {
    "id": "ifa",
@@ -678,7 +1182,13 @@
    "element": "anemo",
    "weapon": "catalyst",
    "rarity": 4,
-   "image": "images/charactericon/ifa.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/ifa.webp",
+   "stats": {
+    "baseHP": 10081,
+    "baseATK": 178,
+    "baseDEF": 605
+   }
   },
   {
    "id": "iansan",
@@ -686,7 +1196,13 @@
    "element": "electro",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/iansan.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/iansan.webp",
+   "stats": {
+    "baseHP": 10657,
+    "baseATK": 257,
+    "baseDEF": 638
+   }
   },
   {
    "id": "lanyan",
@@ -694,7 +1210,13 @@
    "element": "anemo",
    "weapon": "catalyst",
    "rarity": 4,
-   "image": "images/charactericon/lanyan.webp"
+   "region": "璃月",
+   "image": "images/charactericon/lanyan.webp",
+   "stats": {
+    "baseHP": 9244,
+    "baseATK": 251,
+    "baseDEF": 580
+   }
   },
   {
    "id": "ororon",
@@ -702,7 +1224,13 @@
    "element": "electro",
    "weapon": "bow",
    "rarity": 4,
-   "image": "images/charactericon/ororon.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/ororon.webp",
+   "stats": {
+    "baseHP": 9244,
+    "baseATK": 244,
+    "baseDEF": 587
+   }
   },
   {
    "id": "kachina",
@@ -710,7 +1238,13 @@
    "element": "geo",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/kachina.webp"
+   "region": "ナタ",
+   "image": "images/charactericon/kachina.webp",
+   "stats": {
+    "baseHP": 11799,
+    "baseATK": 217,
+    "baseDEF": 792
+   }
   },
   {
    "id": "sethos",
@@ -718,7 +1252,13 @@
    "element": "electro",
    "weapon": "bow",
    "rarity": 4,
-   "image": "images/charactericon/sethos.webp"
+   "region": "スメール",
+   "image": "images/charactericon/sethos.webp",
+   "stats": {
+    "baseHP": 9787,
+    "baseATK": 227,
+    "baseDEF": 560
+   }
   },
   {
    "id": "gaming",
@@ -726,7 +1266,13 @@
    "element": "pyro",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/gaming.webp"
+   "region": "璃月",
+   "image": "images/charactericon/gaming.webp",
+   "stats": {
+    "baseHP": 11419,
+    "baseATK": 302,
+    "baseDEF": 703
+   }
   },
   {
    "id": "chevreuse",
@@ -734,7 +1280,13 @@
    "element": "pyro",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/chevreuse.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/chevreuse.webp",
+   "stats": {
+    "baseHP": 11962,
+    "baseATK": 193,
+    "baseDEF": 605
+   }
   },
   {
    "id": "charlotte",
@@ -742,7 +1294,13 @@
    "element": "cryo",
    "weapon": "catalyst",
    "rarity": 4,
-   "image": "images/charactericon/charlotte.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/charlotte.webp",
+   "stats": {
+    "baseHP": 10766,
+    "baseATK": 173,
+    "baseDEF": 546
+   }
   },
   {
    "id": "lynette",
@@ -750,7 +1308,13 @@
    "element": "anemo",
    "weapon": "sword",
    "rarity": 4,
-   "image": "images/charactericon/lynette.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/lynette.webp",
+   "stats": {
+    "baseHP": 12397,
+    "baseATK": 232,
+    "baseDEF": 712
+   }
   },
   {
    "id": "freminet",
@@ -758,7 +1322,13 @@
    "element": "cryo",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/freminet.webp"
+   "region": "フォンテーヌ",
+   "image": "images/charactericon/freminet.webp",
+   "stats": {
+    "baseHP": 12071,
+    "baseATK": 255,
+    "baseDEF": 708
+   }
   },
   {
    "id": "kirara",
@@ -766,7 +1336,13 @@
    "element": "dendro",
    "weapon": "sword",
    "rarity": 4,
-   "image": "images/charactericon/kirara.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/kirara.webp",
+   "stats": {
+    "baseHP": 12180,
+    "baseATK": 223,
+    "baseDEF": 546
+   }
   },
   {
    "id": "kaveh",
@@ -774,7 +1350,13 @@
    "element": "dendro",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/kaveh.webp"
+   "region": "スメール",
+   "image": "images/charactericon/kaveh.webp",
+   "stats": {
+    "baseHP": 11962,
+    "baseATK": 234,
+    "baseDEF": 751
+   }
   },
   {
    "id": "mika",
@@ -782,7 +1364,13 @@
    "element": "cryo",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/mika.webp"
+   "region": "モンド",
+   "image": "images/charactericon/mika.webp",
+   "stats": {
+    "baseHP": 12506,
+    "baseATK": 223,
+    "baseDEF": 713
+   }
   },
   {
    "id": "yaoyao",
@@ -790,7 +1378,13 @@
    "element": "dendro",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/yaoyao.webp"
+   "region": "璃月",
+   "image": "images/charactericon/yaoyao.webp",
+   "stats": {
+    "baseHP": 12289,
+    "baseATK": 212,
+    "baseDEF": 751
+   }
   },
   {
    "id": "faruzan",
@@ -798,7 +1392,13 @@
    "element": "anemo",
    "weapon": "bow",
    "rarity": 4,
-   "image": "images/charactericon/faruzan.webp"
+   "region": "スメール",
+   "image": "images/charactericon/faruzan.webp",
+   "stats": {
+    "baseHP": 9570,
+    "baseATK": 196,
+    "baseDEF": 628
+   }
   },
   {
    "id": "layla",
@@ -806,7 +1406,13 @@
    "element": "cryo",
    "weapon": "sword",
    "rarity": 4,
-   "image": "images/charactericon/layla.webp"
+   "region": "スメール",
+   "image": "images/charactericon/layla.webp",
+   "stats": {
+    "baseHP": 11092,
+    "baseATK": 217,
+    "baseDEF": 655
+   }
   },
   {
    "id": "candace",
@@ -814,7 +1420,13 @@
    "element": "hydro",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/candace.webp"
+   "region": "スメール",
+   "image": "images/charactericon/candace.webp",
+   "stats": {
+    "baseHP": 10875,
+    "baseATK": 212,
+    "baseDEF": 683
+   }
   },
   {
    "id": "collei",
@@ -822,7 +1434,13 @@
    "element": "dendro",
    "weapon": "bow",
    "rarity": 4,
-   "image": "images/charactericon/collei.webp"
+   "region": "スメール",
+   "image": "images/charactericon/collei.webp",
+   "stats": {
+    "baseHP": 9787,
+    "baseATK": 200,
+    "baseDEF": 601
+   }
   },
   {
    "id": "dori",
@@ -830,7 +1448,13 @@
    "element": "electro",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/dori.webp"
+   "region": "スメール",
+   "image": "images/charactericon/dori.webp",
+   "stats": {
+    "baseHP": 12397,
+    "baseATK": 223,
+    "baseDEF": 723
+   }
   },
   {
    "id": "shikanoinheizou",
@@ -838,7 +1462,13 @@
    "element": "anemo",
    "weapon": "catalyst",
    "rarity": 4,
-   "image": "images/charactericon/shikanoinheizou.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/shikanoinheizou.webp",
+   "stats": {
+    "baseHP": 10657,
+    "baseATK": 225,
+    "baseDEF": 684
+   }
   },
   {
    "id": "kukishinobu",
@@ -846,7 +1476,13 @@
    "element": "electro",
    "weapon": "sword",
    "rarity": 4,
-   "image": "images/charactericon/kukishinobu.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/kukishinobu.webp",
+   "stats": {
+    "baseHP": 12289,
+    "baseATK": 212,
+    "baseDEF": 751
+   }
   },
   {
    "id": "yunjin",
@@ -854,7 +1490,13 @@
    "element": "geo",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/yunjin.webp"
+   "region": "璃月",
+   "image": "images/charactericon/yunjin.webp",
+   "stats": {
+    "baseHP": 10657,
+    "baseATK": 191,
+    "baseDEF": 734
+   }
   },
   {
    "id": "gorou",
@@ -862,7 +1504,13 @@
    "element": "geo",
    "weapon": "bow",
    "rarity": 4,
-   "image": "images/charactericon/gorou.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/gorou.webp",
+   "stats": {
+    "baseHP": 9570,
+    "baseATK": 183,
+    "baseDEF": 648
+   }
   },
   {
    "id": "thoma",
@@ -870,7 +1518,13 @@
    "element": "pyro",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/thoma.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/thoma.webp",
+   "stats": {
+    "baseHP": 10331,
+    "baseATK": 202,
+    "baseDEF": 751
+   }
   },
   {
    "id": "kujousara",
@@ -878,7 +1532,13 @@
    "element": "electro",
    "weapon": "bow",
    "rarity": 4,
-   "image": "images/charactericon/kujousara.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/kujousara.webp",
+   "stats": {
+    "baseHP": 9570,
+    "baseATK": 195,
+    "baseDEF": 628
+   }
   },
   {
    "id": "sayu",
@@ -886,7 +1546,13 @@
    "element": "anemo",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/sayu.webp"
+   "region": "稲妻",
+   "image": "images/charactericon/sayu.webp",
+   "stats": {
+    "baseHP": 11854,
+    "baseATK": 244,
+    "baseDEF": 745
+   }
   },
   {
    "id": "yanfei",
@@ -894,7 +1560,13 @@
    "element": "pyro",
    "weapon": "catalyst",
    "rarity": 4,
-   "image": "images/charactericon/yanfei.webp"
+   "region": "璃月",
+   "image": "images/charactericon/yanfei.webp",
+   "stats": {
+    "baseHP": 9352,
+    "baseATK": 240,
+    "baseDEF": 587
+   }
   },
   {
    "id": "rosaria",
@@ -902,7 +1574,13 @@
    "element": "cryo",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/rosaria.webp"
+   "region": "モンド",
+   "image": "images/charactericon/rosaria.webp",
+   "stats": {
+    "baseHP": 12289,
+    "baseATK": 240,
+    "baseDEF": 710
+   }
   },
   {
    "id": "diona",
@@ -910,7 +1588,13 @@
    "element": "cryo",
    "weapon": "bow",
    "rarity": 4,
-   "image": "images/charactericon/diona.webp"
+   "region": "モンド",
+   "image": "images/charactericon/diona.webp",
+   "stats": {
+    "baseHP": 9570,
+    "baseATK": 212,
+    "baseDEF": 601
+   }
   },
   {
    "id": "xinyan",
@@ -918,7 +1602,13 @@
    "element": "pyro",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/xinyan.webp"
+   "region": "璃月",
+   "image": "images/charactericon/xinyan.webp",
+   "stats": {
+    "baseHP": 11201,
+    "baseATK": 249,
+    "baseDEF": 799
+   }
   },
   {
    "id": "lisa",
@@ -926,7 +1616,13 @@
    "element": "electro",
    "weapon": "catalyst",
    "rarity": 4,
-   "image": "images/charactericon/lisa.webp"
+   "region": "モンド",
+   "image": "images/charactericon/lisa.webp",
+   "stats": {
+    "baseHP": 9570,
+    "baseATK": 232,
+    "baseDEF": 573
+   }
   },
   {
    "id": "barbara",
@@ -934,7 +1630,13 @@
    "element": "hydro",
    "weapon": "catalyst",
    "rarity": 4,
-   "image": "images/charactericon/barbara.webp"
+   "region": "モンド",
+   "image": "images/charactericon/barbara.webp",
+   "stats": {
+    "baseHP": 9787,
+    "baseATK": 159,
+    "baseDEF": 669
+   }
   },
   {
    "id": "kaeya",
@@ -942,7 +1644,13 @@
    "element": "cryo",
    "weapon": "sword",
    "rarity": 4,
-   "image": "images/charactericon/kaeya.webp"
+   "region": "モンド",
+   "image": "images/charactericon/kaeya.webp",
+   "stats": {
+    "baseHP": 11636,
+    "baseATK": 223,
+    "baseDEF": 792
+   }
   },
   {
    "id": "razor",
@@ -950,7 +1658,13 @@
    "element": "electro",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/razor.webp"
+   "region": "モンド",
+   "image": "images/charactericon/razor.webp",
+   "stats": {
+    "baseHP": 11962,
+    "baseATK": 234,
+    "baseDEF": 751
+   }
   },
   {
    "id": "amber",
@@ -958,7 +1672,13 @@
    "element": "pyro",
    "weapon": "bow",
    "rarity": 4,
-   "image": "images/charactericon/amber.webp"
+   "region": "モンド",
+   "image": "images/charactericon/amber.webp",
+   "stats": {
+    "baseHP": 9461,
+    "baseATK": 223,
+    "baseDEF": 601
+   }
   },
   {
    "id": "xiangling",
@@ -966,7 +1686,13 @@
    "element": "pyro",
    "weapon": "polearm",
    "rarity": 4,
-   "image": "images/charactericon/xiangling.webp"
+   "region": "璃月",
+   "image": "images/charactericon/xiangling.webp",
+   "stats": {
+    "baseHP": 10875,
+    "baseATK": 225,
+    "baseDEF": 669
+   }
   },
   {
    "id": "beidou",
@@ -974,7 +1700,13 @@
    "element": "electro",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/beidou.webp"
+   "region": "璃月",
+   "image": "images/charactericon/beidou.webp",
+   "stats": {
+    "baseHP": 13050,
+    "baseATK": 225,
+    "baseDEF": 648
+   }
   },
   {
    "id": "xingqiu",
@@ -982,7 +1714,13 @@
    "element": "hydro",
    "weapon": "sword",
    "rarity": 4,
-   "image": "images/charactericon/xingqiu.webp"
+   "region": "璃月",
+   "image": "images/charactericon/xingqiu.webp",
+   "stats": {
+    "baseHP": 10222,
+    "baseATK": 202,
+    "baseDEF": 758
+   }
   },
   {
    "id": "ningguang",
@@ -990,7 +1728,13 @@
    "element": "geo",
    "weapon": "catalyst",
    "rarity": 4,
-   "image": "images/charactericon/ningguang.webp"
+   "region": "璃月",
+   "image": "images/charactericon/ningguang.webp",
+   "stats": {
+    "baseHP": 9787,
+    "baseATK": 212,
+    "baseDEF": 573
+   }
   },
   {
    "id": "fischl",
@@ -998,7 +1742,13 @@
    "element": "electro",
    "weapon": "bow",
    "rarity": 4,
-   "image": "images/charactericon/fischl.webp"
+   "region": "モンド",
+   "image": "images/charactericon/fischl.webp",
+   "stats": {
+    "baseHP": 9189,
+    "baseATK": 244,
+    "baseDEF": 594
+   }
   },
   {
    "id": "bennett",
@@ -1006,7 +1756,13 @@
    "element": "pyro",
    "weapon": "sword",
    "rarity": 4,
-   "image": "images/charactericon/bennett.webp"
+   "region": "モンド",
+   "image": "images/charactericon/bennett.webp",
+   "stats": {
+    "baseHP": 12397,
+    "baseATK": 191,
+    "baseDEF": 771
+   }
   },
   {
    "id": "noelle",
@@ -1014,7 +1770,13 @@
    "element": "geo",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/noelle.webp"
+   "region": "モンド",
+   "image": "images/charactericon/noelle.webp",
+   "stats": {
+    "baseHP": 12071,
+    "baseATK": 191,
+    "baseDEF": 799
+   }
   },
   {
    "id": "chongyun",
@@ -1022,7 +1784,13 @@
    "element": "cryo",
    "weapon": "claymore",
    "rarity": 4,
-   "image": "images/charactericon/chongyun.webp"
+   "region": "璃月",
+   "image": "images/charactericon/chongyun.webp",
+   "stats": {
+    "baseHP": 10984,
+    "baseATK": 223,
+    "baseDEF": 648
+   }
   },
   {
    "id": "sucrose",
@@ -1030,7 +1798,13 @@
    "element": "anemo",
    "weapon": "catalyst",
    "rarity": 4,
-   "image": "images/charactericon/sucrose.webp"
+   "region": "モンド",
+   "image": "images/charactericon/sucrose.webp",
+   "stats": {
+    "baseHP": 9244,
+    "baseATK": 170,
+    "baseDEF": 703
+   }
   }
  ]
 }
