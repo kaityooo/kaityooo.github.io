@@ -38,13 +38,9 @@ const ALL_WEAPONS = [
   { value: 'catalyst', name: '法器' },
 ];
 
-/* ── 国: 所属の書き方が国名でないキャラは、ここで国に直す ── */
-const REGION_NAMES = { ファデュイ: 'スネージナヤ' };
+/* ── 国: どの国でもないキャラ（旅人など）は「その他」にまとめる ── */
 const OTHER_REGION = 'その他';
-const regionOf = c => {
-  const region = REGION_NAMES[c.region] || c.region;
-  return REGIONS.includes(region) ? region : OTHER_REGION;
-};
+const regionOf = c => (REGIONS.includes(c.region) ? c.region : OTHER_REGION);
 
 /* ── 並べ替え: 値は data の stats の名前 ── */
 const SORTS = [

@@ -435,6 +435,20 @@
    }
   },
   {
+   "id": "arlecchino",
+   "name": "アルレッキーノ",
+   "element": "pyro",
+   "weapon": "polearm",
+   "rarity": 5,
+   "region": "スネージナヤ",
+   "image": "images/charactericon/arlecchino.webp",
+   "stats": {
+    "baseHP": 13103,
+    "baseATK": 342,
+    "baseDEF": 765
+   }
+  },
+  {
    "id": "chiori",
    "name": "千織",
    "element": "geo",
@@ -642,6 +656,20 @@
     "baseHP": 10850,
     "baseATK": 268,
     "baseDEF": 630
+   }
+  },
+  {
+   "id": "yelan",
+   "name": "夜蘭",
+   "element": "hydro",
+   "weapon": "bow",
+   "rarity": 5,
+   "region": "璃月",
+   "image": "images/charactericon/yelan.webp",
+   "stats": {
+    "baseHP": 14450,
+    "baseATK": 244,
+    "baseDEF": 548
    }
   },
   {

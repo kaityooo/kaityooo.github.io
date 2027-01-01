@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const [gear, list, index, { artifacts }] = await Promise.all(
       ['gear', 'characters', 'index', 'artifacts'].map(name => fetchJSON(`data/${name}.json`)));
     const names = Object.fromEntries(list.characters.map(c => [c.id, c.name]));
-    // 手書きのキャラ（夜蘭など）は一覧用の要約に無いので、1人ずつ取得する
+    // 手書きのキャラがいると一覧用の要約に無いので、1人ずつ取得する
     await Promise.all(index.characters.filter(id => !names[id]).map(async id => { names[id] = (await fetchJSON(`data/${id}.json`)).name; }));
     ({ sets } = gear);
     setNames = Object.fromEntries(artifacts.map(a => [a.id, a.nameEn])); // バックアップの名前に使う
