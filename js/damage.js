@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     const [list, foes, gear, { characters: ids }] = await Promise.all(['characters', 'enemies', 'gear', 'index'].map(name => fetchJSON(`data/${name}.json`)));
     const known = new Set(list.characters.map(c => c.id));
-    // 手書きのキャラ（夜蘭など）は一覧用の要約に無いので、1人ずつ取得する
+    // 手書きのキャラがいると一覧用の要約に無いので、1人ずつ取得する
     const rest = await Promise.all(ids.filter(id => !known.has(id)).map(id => fetchJSON(`data/${id}.json`)));
     characters = [...list.characters, ...rest];
     enemies    = foes.enemies;
