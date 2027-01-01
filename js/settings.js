@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const box = document.getElementById('settingsContent');
   const THEMES = [
     ['dark', '暗い画面', '黒を基調にした、いつもの色です'],
-    ['light', '明るい画面', '白を基調にした色です'],
+    ['light', '明るい画面', '生成り色を基調にした、落ち着いた色です'],
     ['system', '端末に合わせる', 'スマホやパソコンの設定に合わせて切り替わります'],
   ];
   const STAGES = ['1', '20', '20+', '40', '40+', '50', '50+', '60', '60+', '70', '70+', '80', '80+', '90'];

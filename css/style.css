@@ -69,50 +69,50 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --ink: 0 0 0;
-  --bg-header:    rgba(255,255,255,0.96);
-  --bg-float:     rgba(255,255,255,0.96);
+  --ink: 60 48 24;
+  --bg-header:    rgba(243,239,229,0.96);
+  --bg-float:     rgba(245,241,232,0.96);
   --image-shade:  rgba(0,0,0,0.10);
-  --bg-root:      #f5f4f1;
-  --bg-base:      #ffffff;
-  --bg-surface:   #efede7;
-  --bg-card:      #ffffff;
-  --bg-hover:     #ebe8e0;
-  --bg-input:     #ffffff;
+  --bg-root:      #ebe7dc;
+  --bg-base:      #f3efe5;
+  --bg-surface:   #e5e0d3;
+  --bg-card:      #f5f1e8;
+  --bg-hover:     #ddd7c8;
+  --bg-input:     #f8f5ed;
 
-  --border-faint:  rgb(var(--ink) / 0.10);
-  --border-light:  rgb(var(--ink) / 0.16);
-  --border-medium: rgb(var(--ink) / 0.28);
+  --border-faint:  rgb(var(--ink) / 0.13);
+  --border-light:  rgb(var(--ink) / 0.20);
+  --border-medium: rgb(var(--ink) / 0.34);
   --border-gold:   rgba(150,110,10,0.50);
 
-  --text-primary:   #222222;
-  --text-secondary: #555555;
-  --text-muted:     #6c6c6c;
-  --text-gold:      #855f00;
-  --text-gold-light:#7d5900;
+  --text-primary:   #38332a;
+  --text-secondary: #585246;
+  --text-muted:     #665f52;
+  --text-gold:      #765400;
+  --text-gold-light:#705000;
 
-  --gold:       #c09a2c;
-  --gold-light: #a67c10;
+  --gold:       #b3903a;
+  --gold-light: #96721a;
   --gold-dim:   #b07f00;
-  --badge-gold: #7d5900;
+  --badge-gold: #705000;
   --gold-bg:    rgba(200,168,64,0.14);
   --gold-bg-h:  rgba(200,168,64,0.24);
 
-  --c-pyro:    #c43e17;
-  --c-hydro:   #0f7596;
-  --c-anemo:   #0c7a72;
-  --c-electro: #7a47b6;
-  --c-dendro:  #497a11;
-  --c-cryo:    #1b7896;
-  --c-geo:     #975a16;
+  --c-pyro:    #a93a1a;
+  --c-hydro:   #16647f;
+  --c-anemo:   #156860;
+  --c-electro: #6f46a3;
+  --c-dendro:  #45690f;
+  --c-cryo:    #24667f;
+  --c-geo:     #835015;
 
-  --star5: #916a00;
-  --star4: #7d4bb8;
-  --star3: #2f6f9f;
-  --star2: #3c7a50;
+  --star5: #7c5b00;
+  --star4: #7047a6;
+  --star3: #2f6289;
+  --star2: #3a6a49;
 
-  --text-bad:  #b3361f;
-  --text-good: #22743a;
+  --text-bad:  #a3331f;
+  --text-good: #286439;
 
   --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
   --shadow-md: 0 4px 16px rgba(0,0,0,0.12);

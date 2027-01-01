@@ -7,7 +7,7 @@
  */
 const Theme = (() => {
   const KEY    = 'gw_theme';
-  const BARS   = { dark: '#111111', light: '#f5f4f1' }; // ブラウザの上のバーの色。css の --bg-root と同じ
+  const BARS   = { dark: '#111111', light: '#ebe7dc' }; // ブラウザの上のバーの色。css の --bg-root と同じ
   const system = matchMedia('(prefers-color-scheme: light)');
 
   function get() {
