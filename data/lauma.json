@@ -9,6 +9,21 @@
  "region": "ナド・クライ",
  "image": "images/charactericon/lauma.webp",
  "description": "月光と森の祝福を受けて、「霜月の子」に生まれた聖女。民にとっての希望である。",
+ "profile": {
+  "title": "永月の祀り歌",
+  "birthday": "3月1日",
+  "affiliation": "霜月の子",
+  "constellation": "白銀の鹿座",
+  "voice": "桑島法子",
+  "version": "6.0",
+  "dish": {
+   "name": "森のささやき",
+   "rarity": 3,
+   "base": "ハーベスト・オブ・ザ・デイ",
+   "effect": "選択したキャラのHP上限の34%を回復し、その後30秒間、5秒毎にHPを980回復する。",
+   "image": "images/foods/whisperinthewoods.webp"
+  }
+ },
  "stats": {
   "baseHP": 10654,
   "baseATK": 255,

@@ -9,6 +9,21 @@
  "region": "",
  "image": "images/charactericon/zibai.webp",
  "description": "璃月の伝説で語られる白馬の仙人——兹白。璃月の仙人に関する物語の中で、最も謎に包まれた存在とされている。",
+ "profile": {
+  "title": "隙を過ぐ仙駒、幽隠の泉",
+  "birthday": "5月15日",
+  "affiliation": "璃月港",
+  "constellation": "白駒座",
+  "voice": "福圓美里",
+  "version": "6.3",
+  "dish": {
+   "name": "春鮮揚げ",
+   "rarity": 3,
+   "base": "カリカリ春巻き",
+   "effect": "チーム全員の防御力+282、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/flavorofspring.webp"
+  }
+ },
  "stats": {
   "baseHP": 12919,
   "baseATK": 225,

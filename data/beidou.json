@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/beidou.webp",
  "description": "武装船隊「南十字」の頭領。豪快な姉貴。",
+ "profile": {
+  "title": "無冠の龍王",
+  "birthday": "2月14日",
+  "affiliation": "南十字船隊",
+  "constellation": "南天海山座",
+  "voice": "小清水亜美",
+  "version": "1.0",
+  "dish": {
+   "name": "豚肉の唐辛子炒め",
+   "rarity": 1,
+   "base": "豚肉の油炒め",
+   "effect": "選択したキャラを復活させ、HP上限の10%を回復し、さらにHPを150回復する。",
+   "image": "images/foods/flashfriedfilet.webp"
+  }
+ },
  "stats": {
   "baseHP": 13050,
   "baseATK": 225,

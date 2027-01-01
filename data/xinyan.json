@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/xinyan.webp",
  "description": "璃月港唯一のロックミュージシャン。音楽と情熱で「先入観」への反抗を歌う。",
+ "profile": {
+  "title": "爆熱リズム",
+  "birthday": "10月16日",
+  "affiliation": "「赤弦」",
+  "constellation": "紅檀四弦座",
+  "voice": "たかはし智秋",
+  "version": "1.1",
+  "dish": {
+   "name": "ロック·チキン！",
+   "rarity": 2,
+   "base": "椒椒鶏",
+   "effect": "チーム全員の会心率+16%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/rockinriffinchicken.webp"
+  }
+ },
  "stats": {
   "baseHP": 11201,
   "baseATK": 249,

@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/ganyu.webp",
  "description": "月海亭の秘書。その身には仙獣「麒麟」の血が流れている。",
+ "profile": {
+  "title": "循々守月",
+  "birthday": "12月2日",
+  "affiliation": "月海亭",
+  "constellation": "仙麟座",
+  "voice": "上田麗奈",
+  "version": "1.2",
+  "dish": {
+   "name": "盛世太平",
+   "rarity": 3,
+   "base": "四方平和",
+   "effect": "選択したキャラのHP上限の40%を回復し、さらにHPを2350回復する。",
+   "image": "images/foods/prosperouspeace.webp"
+  }
+ },
  "stats": {
   "baseHP": 9797,
   "baseATK": 335,

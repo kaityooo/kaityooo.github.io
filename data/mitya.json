@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/mitya.webp",
  "description": "優秀なエネルギーの専門家。あの手この手で逃走を図る「おサボり」マスター。",
+ "profile": {
+  "title": "規律の虚無",
+  "birthday": "2月8日",
+  "affiliation": "スネージナヤ皇立エネルギー協会",
+  "constellation": "ゴルディアスの結び目座",
+  "voice": "小林裕介",
+  "version": "7.2",
+  "dish": {
+   "name": "「エネルギー補給食」",
+   "rarity": 1,
+   "base": "セラーガーデン・スモークソーセージ",
+   "effect": "選択したキャラのHP上限の16%を回復し、さらにHPを1350回復する。",
+   "image": "images/foods/energyreplenishingmeal.webp"
+  }
+ },
  "stats": {
   "baseHP": 11634,
   "baseATK": 263,

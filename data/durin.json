@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/durin.webp",
  "description": "魔女Mの物語から生まれた龍は、ついに人の世界にたどり着いた。彼の「物語」は、これからも紡がれていく。",
+ "profile": {
+  "title": "「消えない炎」",
+  "birthday": "3月14日",
+  "affiliation": "魔女会",
+  "constellation": "ドラコ・ルベド座",
+  "voice": "小林千晃",
+  "version": "6.2",
+  "dish": {
+   "name": "リンゴと肉の煮込み（試作品）",
+   "rarity": 3,
+   "base": "北地のリンゴと肉の煮込み",
+   "effect": "選択したキャラのHP上限の40%を回復し、さらにHPを2350回復する。",
+   "image": "images/foods/applestewtrialversion.webp"
+  }
+ },
  "stats": {
   "baseHP": 12430,
   "baseATK": 347,

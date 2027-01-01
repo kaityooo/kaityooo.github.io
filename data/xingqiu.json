@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/xingqiu.webp",
  "description": "よく本売り場で見かける少年。手には剣を、胸の中には義侠心を。",
+ "profile": {
+  "title": "少壮気鋭",
+  "birthday": "10月9日",
+  "affiliation": "飛雲商会",
+  "constellation": "錦織座",
+  "voice": "皆川純子",
+  "version": "1.0",
+  "dish": {
+   "name": "江湖百味",
+   "rarity": 2,
+   "base": "水晶蝦",
+   "effect": "選択したキャラのHP上限の26%を回復し、その後30秒間、5秒毎にHPを570回復する。",
+   "image": "images/foods/alldelicacyparcels.webp"
+  }
+ },
  "stats": {
   "baseHP": 10222,
   "baseATK": 202,

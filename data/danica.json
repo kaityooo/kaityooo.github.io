@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/danica.webp",
  "description": "スネージナヤパレスの宮廷メイド長。厳格に職務をこなし、強大な戦闘力を誇る。",
+ "profile": {
+  "title": "スネージナヤパレスに侍る影",
+  "birthday": "4月9日",
+  "affiliation": "スネージナヤパレス",
+  "constellation": "カサートカ座",
+  "voice": "原由実",
+  "version": "7.3",
+  "dish": {
+   "name": "「朝の秩序」",
+   "rarity": 3,
+   "base": "キャビアのブリニ",
+   "effect": "チーム全員の攻撃力+274、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/orderofthemorning.webp"
+  }
+ },
  "stats": {
   "baseHP": 13042,
   "baseATK": 337,

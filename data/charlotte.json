@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/charlotte.webp",
  "description": "元気に満ち溢れるスチームバード新聞の記者。いつも「真相」を求めて駆け回っている。",
+ "profile": {
+  "title": "真実を求める曇りなきモノクル",
+  "birthday": "4月10日",
+  "affiliation": "スチームバード新聞社",
+  "constellation": "真実明鏡座",
+  "voice": "和氣あず未",
+  "version": "4.2",
+  "dish": {
+   "name": "独占秘話·グルメコラム",
+   "rarity": 3,
+   "base": "フィッシュアンドチップス",
+   "effect": "スタミナを130回復する。",
+   "image": "images/foods/exclusivescoopgourmetcolumn.webp"
+  }
+ },
  "stats": {
   "baseHP": 10766,
   "baseATK": 173,

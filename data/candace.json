@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/candace.webp",
  "description": "琥珀色の左目を持つ、キングデシェレトの末裔。アアル村のガーディアンをしている。",
+ "profile": {
+  "title": "浮金の誓願",
+  "birthday": "5月3日",
+  "affiliation": "アアル村",
+  "constellation": "矢盾座",
+  "voice": "柚木涼香",
+  "version": "3.1",
+  "dish": {
+   "name": "至れり尽くせり",
+   "rarity": 2,
+   "base": "アアルコシャリ",
+   "effect": "スタミナを80回復する。",
+   "image": "images/foods/utmostcare.webp"
+  }
+ },
  "stats": {
   "baseHP": 10875,
   "baseATK": 212,

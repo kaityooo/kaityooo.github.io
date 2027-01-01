@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/chevreuse.webp",
  "description": "心の中にある「正義」を常に遵守する特巡隊隊長。その手にある銃は罪人だけに向けられる。",
+ "profile": {
+  "title": "厳罰を与える法の通暁者",
+  "birthday": "1月10日",
+  "affiliation": "特巡隊",
+  "constellation": "刀銃座",
+  "voice": "下地紫野",
+  "version": "4.3",
+  "dish": {
+   "name": "罪·対処不必要型",
+   "rarity": 3,
+   "base": "ポンコロ·ワッカリング",
+   "effect": "チーム全員の与える治療効果+25%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/sinthekindthatdoesntneedtobedealtwith.webp"
+  }
+ },
  "stats": {
   "baseHP": 11962,
   "baseATK": 193,

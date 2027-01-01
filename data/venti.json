@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/venti.webp",
  "description": "モンドの街にいる、数多くの自由な吟遊詩人の一人。",
+ "profile": {
+  "title": "風色の詩人",
+  "birthday": "6月16日",
+  "affiliation": "モンド城",
+  "constellation": "歌仙座",
+  "voice": "村瀬歩",
+  "version": "1.0",
+  "dish": {
+   "name": "真·風神ヒュッツポット",
+   "rarity": 3,
+   "base": "風神ヒュッツポット",
+   "effect": "チーム全員が滑翔とダッシュに消費するスタミナ-25%、継続時間1800秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/abuoyantbreeze.webp"
+  }
+ },
  "stats": {
   "baseHP": 10531,
   "baseATK": 263,

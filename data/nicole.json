@@ -9,6 +9,21 @@
  "region": "",
  "image": "images/charactericon/nicole.webp",
  "description": "沈黙の「魔女」、声を捨てた「天の使い」。",
+ "profile": {
+  "title": "心に宿る静寂と喧騒",
+  "birthday": "9月29日",
+  "affiliation": "魔女会",
+  "constellation": "レリクアリウム座",
+  "voice": "豊口めぐみ",
+  "version": "6.6",
+  "dish": {
+   "name": "「金細工の宝箱」",
+   "rarity": 3,
+   "base": "肉詰め豆腐",
+   "effect": "スタミナを130回復する。",
+   "image": "images/foods/gildedchest.webp"
+  }
+ },
  "stats": {
   "baseHP": 10409,
   "baseATK": 342,

@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/yanfei.webp",
  "description": "仙獣の血が流れる聡明な少女。璃月港で有名な法律家として活躍している。",
+ "profile": {
+  "title": "無邪気な知恵",
+  "birthday": "7月28日",
+  "affiliation": "煙緋法律事務所",
+  "constellation": "法獣座",
+  "voice": "花守ゆみり",
+  "version": "1.5",
+  "dish": {
+   "name": "「法律ここにあり」",
+   "rarity": 2,
+   "base": "かにみそ豆腐",
+   "effect": "選択したキャラを復活させ、HP上限の15%を回復し、さらにHPを550回復する。",
+   "image": "images/foods/myway.webp"
+  }
+ },
  "stats": {
   "baseHP": 9352,
   "baseATK": 240,

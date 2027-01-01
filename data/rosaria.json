@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/rosaria.webp",
  "description": "身にまとう服装以外、何ひとつとして聖職者とは思えないシスター。冷たい言動の中には、相手を見透かす鋭さが隠されている。また、いつも一人で行動をしている。",
+ "profile": {
+  "title": "荊冠の恩典",
+  "birthday": "1月24日",
+  "affiliation": "西風教会",
+  "constellation": "荊冠座",
+  "voice": "加隈亜衣",
+  "version": "1.4",
+  "dish": {
+   "name": "ヴァーディクトディナー",
+   "rarity": 2,
+   "base": "鳥肉のスイートフラワー漬け焼き",
+   "effect": "選択したキャラのHP上限の30%を回復し、さらにHPを1750回復する。",
+   "image": "images/foods/dinnerofjudgment.webp"
+  }
+ },
  "stats": {
   "baseHP": 12289,
   "baseATK": 240,

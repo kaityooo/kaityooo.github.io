@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/arlecchino.webp",
  "description": "ファデュイ執行官第四位「召使」。冷静かつ冷徹な外交官。「壁炉の家」の子供たちがみな畏れ、頼りにする「お父様」。",
+ "profile": {
+  "title": "暝天の凶月",
+  "birthday": "8月22日",
+  "affiliation": "ファデュイ",
+  "constellation": "浄煉の炎座",
+  "voice": "森なな子",
+  "version": "4.6",
+  "dish": {
+   "name": "炉火の昔語り",
+   "rarity": 3,
+   "base": "タルタルタワー",
+   "effect": "選択したキャラのHP上限の40%を回復し、さらにHPを2350回復する。",
+   "image": "images/foods/hearthfirestrail.webp"
+  }
+ },
  "stats": {
   "baseHP": 13103,
   "baseATK": 342,

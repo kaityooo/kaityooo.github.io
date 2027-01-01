@@ -9,6 +9,21 @@
  "region": "ナド・クライ",
  "image": "images/charactericon/jahoda.webp",
  "description": "「秘聞の館」のとても頼れる万能な従業員（自称）。",
+ "profile": {
+  "title": "風を繋ぎ、影を捕らえる",
+  "birthday": "1月5日",
+  "affiliation": "秘聞の館",
+  "constellation": "ベリー座",
+  "voice": "稲垣好",
+  "version": "6.2",
+  "dish": {
+   "name": "「宿題」",
+   "rarity": 3,
+   "base": "ツインベリーロール",
+   "effect": "選択したキャラのHP上限の40%を回復し、さらにHPを2350回復する。",
+   "image": "images/foods/afterclasspractice.webp"
+  }
+ },
  "stats": {
   "baseHP": 9646,
   "baseATK": 223,

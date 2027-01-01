@@ -153,6 +153,29 @@ function buildStats(key) {
   };
 }
 
+/* ── プロフィール。旅人だけ、誕生日や称号が元データに無い ── */
+const DISH_IMAGE = 'images/foods';
+function buildProfile(key, talentKey) {
+  const c       = ja.characters[key];
+  const actor   = k => ja.characters[k].cv.japanese.split('&')[0]; // 旅人の「&」の後ろは、一緒に話すパイモンの声優
+  const dishKey = Object.keys(ja.foods).find(k => ja.foods[k].characterId === c.id);
+  const dish    = ja.foods[dishKey];
+  const image   = `${DISH_IMAGE}/${dishKey}.webp`;
+  const birthday = c.birthdaymmdd?.split('/').map(Number);
+  return {
+    ...(c.title && { title: html(c.title) }),
+    ...(birthday?.[1] && { birthday: `${birthday[0]}月${birthday[1]}日` }),
+    ...(c.affiliation && { affiliation: html(c.affiliation) }),
+    ...(c.constellation && { constellation: c.constellation }),
+    voice: key === 'aether' ? `${actor('aether')}（空）、${actor('lumine')}（蛍）` : actor(key),
+    version: db.version.talents[talentKey] || db.version.characters[key],
+    ...(dish && { dish: {
+      name: dish.name, rarity: dish.rarity, base: dish.baseDishName, effect: html(dish.effect),
+      image: fs.existsSync(abs(image)) ? image : '',
+    } }),
+  };
+}
+
 /* ── キャラ1人分 ── */
 function buildCharacter({ key, talentKey = key, id, name, nameEn, element, image = id }) {
   const c   = ja.characters[key];
@@ -168,6 +191,7 @@ function buildCharacter({ key, talentKey = key, id, name, nameEn, element, image
     region: c.region || '',
     image:  fs.existsSync(abs(img)) ? img : '',
     description: html(c.description),
+    profile:        buildProfile(key, talentKey),
     stats:          buildStats(key),
     talents:        buildTalents(talentKey, element),
     passiveTalents: buildPassives(talentKey),

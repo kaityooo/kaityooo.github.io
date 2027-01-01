@@ -9,6 +9,21 @@
  "region": "ナド・クライ",
  "image": "images/charactericon/flins.webp",
  "description": "ナド・クライの「ライトキーパー」として、北の島で灯台と墓地を守り続ける謎の紳士。言葉や仕草の端々に教養が垣間見える。",
+ "profile": {
+  "title": "闇影と灯り",
+  "birthday": "10月31日",
+  "affiliation": "ライトキーパー",
+  "constellation": "夜行の灯り座",
+  "voice": "中村悠一",
+  "version": "6.0",
+  "dish": {
+   "name": "長き夜に燃ゆる炎",
+   "rarity": 1,
+   "base": "燻製フィッシュステーキ",
+   "effect": "選択したキャラのHP上限の16%を回復し、さらにHPを1350回復する。",
+   "image": "images/foods/longnightalight.webp"
+  }
+ },
  "stats": {
   "baseHP": 12491,
   "baseATK": 352,

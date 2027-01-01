@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/gaming.webp",
  "description": "剣鞘鏢局の鏢師であり、威水獣舞隊の責任者。",
+ "profile": {
+  "title": "頭角を現す駿猊",
+  "birthday": "12月22日",
+  "affiliation": "剣鞘鏢局",
+  "constellation": "醒獅座",
+  "voice": "小松昌平",
+  "version": "4.4",
+  "dish": {
+   "name": "飲茶しようぜ！",
+   "rarity": 1,
+   "base": "蜜汁チャーシュー",
+   "effect": "選択したキャラのHP上限の14%を回復し、その後30秒間、5秒毎にHPを350回復する。",
+   "image": "images/foods/yummyyumcha.webp"
+  }
+ },
  "stats": {
   "baseHP": 11419,
   "baseATK": 302,

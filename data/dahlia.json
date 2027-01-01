@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/dahlia.webp",
  "description": "西風教会の助祭にして、教会における風神の代理人。",
+ "profile": {
+  "title": "礼賛の祝祭",
+  "birthday": "5月25日",
+  "affiliation": "西風教会",
+  "constellation": "礼賛歌座",
+  "voice": "山本和臣",
+  "version": "5.7",
+  "dish": {
+   "name": "「夜の歓談」",
+   "rarity": 3,
+   "base": "エビのポテトカナッペ",
+   "effect": "選択したキャラのHP上限の34%を回復し、その後30秒間、5秒毎にHPを980回復する。",
+   "image": "images/foods/chatterofjoyfulnights.webp"
+  }
+ },
  "stats": {
   "baseHP": 12506,
   "baseATK": 189,

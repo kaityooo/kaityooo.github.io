@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/odette.webp",
  "description": "スネージナヤの有名なバレリーナ。雪の中で凛と咲き誇る花。",
+ "profile": {
+  "title": "凛風とともに舞い戻る雪",
+  "birthday": "2月20日",
+  "affiliation": "コロレフスキー劇団",
+  "constellation": "雪鳥座",
+  "voice": "上坂すみれ",
+  "version": "7.0",
+  "dish": {
+   "name": "「湖畔の雪鳥」",
+   "rarity": 3,
+   "base": "白の雪玉花",
+   "effect": "チーム全員の攻撃力+274、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/lakesidesnowswan.webp"
+  }
+ },
  "stats": {
   "baseHP": 12981,
   "baseATK": 335,

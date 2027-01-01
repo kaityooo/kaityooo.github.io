@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/tighnari.webp",
  "description": "植物学に精通している若き学者、アビディアの森のレンジャー長を務めている。まっすぐな性格で熱意があり、考えなしに行動してしまう者を指導するのが得意。",
+ "profile": {
+  "title": "緑土逍遥",
+  "birthday": "12月29日",
+  "affiliation": "ガンダルヴァー村",
+  "constellation": "フェネック座",
+  "voice": "小林沙苗",
+  "version": "3.0",
+  "dish": {
+   "name": "レンジャー長のイチオシ",
+   "rarity": 2,
+   "base": "山盛りキノコ",
+   "effect": "チーム全員の防御力+151、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/forestwatcherschoice.webp"
+  }
+ },
  "stats": {
   "baseHP": 10850,
   "baseATK": 268,

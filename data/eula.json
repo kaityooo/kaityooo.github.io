@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/eula.webp",
  "description": "古き一族出身の「波花騎士」。同時に西風騎士団の遊撃小隊隊長でもある。旧貴族の末裔でありながら、敵対関係にある西風騎士団に入団した理由は、未だ謎に包まれている。",
+ "profile": {
+  "title": "波沫のワルツ",
+  "birthday": "10月25日",
+  "affiliation": "西風騎士団",
+  "constellation": "波沫座",
+  "voice": "佐藤利奈",
+  "version": "1.5",
+  "dish": {
+   "name": "荒波パイ",
+   "rarity": 4,
+   "base": "ムーンパイ",
+   "effect": "チーム全員のシールド強化+40%、防御力+282、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/stormcrestpie.webp"
+  }
+ },
  "stats": {
   "baseHP": 13226,
   "baseATK": 342,

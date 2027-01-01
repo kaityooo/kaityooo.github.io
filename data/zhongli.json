@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/zhongli.webp",
  "description": "「往生堂」に招かれた謎の客卿。博識であり、あらゆることに精通している。",
+ "profile": {
+  "title": "浮世閑歩",
+  "birthday": "12月31日",
+  "affiliation": "璃月港",
+  "constellation": "岩王帝君座",
+  "voice": "前野智昭",
+  "version": "1.1",
+  "dish": {
+   "name": "とろ火で煮込んだ腌篤鮮",
+   "rarity": 3,
+   "base": "腌篤鮮",
+   "effect": "選択したキャラのHP上限の34%を回復し、その後30秒間、5秒毎にHPを980回復する。",
+   "image": "images/foods/slowcookedbambooshootsoup.webp"
+  }
+ },
  "stats": {
   "baseHP": 14695,
   "baseATK": 251,

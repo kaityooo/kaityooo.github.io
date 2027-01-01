@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/vodyanitsa.webp",
  "description": "コロレフスキー劇団のプリマドンナを務める、群れを離れた水の精。",
+ "profile": {
+  "title": "水底に響く歌声",
+  "birthday": "3月29日",
+  "affiliation": "コロレフスキー劇団",
+  "constellation": "ザラターヤ・ルイープカ座",
+  "voice": "伊藤かな恵",
+  "version": "7.1",
+  "dish": {
+   "name": "鱗光のアリア",
+   "rarity": 3,
+   "base": "モルス",
+   "effect": "選択したキャラのHP上限の34%を回復し、その後30秒間、5秒毎にHPを980回復する。",
+   "image": "images/foods/iridescentaria.webp"
+  }
+ },
  "stats": {
   "baseHP": 14818,
   "baseATK": 108,

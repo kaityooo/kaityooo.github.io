@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/escoffier.webp",
  "description": "フォンテーヌに名を馳せる「元ホテル・ドゥボールのシェフ」。「カーネル・デセール」の肩書きを持つ「科学料理」の先駆者でもある。料理に関する要求が非常に高い。",
+ "profile": {
+  "title": "絢爛のフレーバー",
+  "birthday": "6月8日",
+  "affiliation": "フォンテーヌ",
+  "constellation": "ピエス・モンテ座",
+  "voice": "佐藤聡美",
+  "version": "5.6",
+  "dish": {
+   "name": "ドゥボールケーキ・デラックス",
+   "rarity": 4,
+   "base": "ミニドゥボールケーキ・改良版",
+   "effect": "チーム全員の攻撃力+384、会心率+14%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/gateaudebordmagnifique.webp"
+  }
+ },
  "stats": {
   "baseHP": 13348,
   "baseATK": 347,

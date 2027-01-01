@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/varesa.webp",
  "description": "のんびりまったりした「豊穣の邦」の戦士で、果樹園のお世話係。強い英雄に憧れており、食べることが大好き。",
+ "profile": {
+  "title": "おっとりパワフル！",
+  "birthday": "11月15日",
+  "affiliation": "テテオカン",
+  "constellation": "マスクド・ウォーリアー座",
+  "voice": "M・A・O",
+  "version": "5.5",
+  "dish": {
+   "name": "マウント・マッシュルーム（一人前）",
+   "rarity": 2,
+   "base": "チーズとキノコの串焼き",
+   "effect": "チーム全員の会心率+16%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/mtmushroomforone.webp"
+  }
+ },
  "stats": {
   "baseHP": 12699,
   "baseATK": 356,

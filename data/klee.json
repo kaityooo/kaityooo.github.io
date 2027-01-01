@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/klee.webp",
  "description": "西風騎士団反省室の常連で、モンドの爆破スペシャリスト。人呼んで「逃げ回る太陽」。",
+ "profile": {
+  "title": "逃げ回る太陽",
+  "birthday": "7月27日",
+  "affiliation": "西風騎士団",
+  "constellation": "四つ葉座",
+  "voice": "久野美咲",
+  "version": "1.0",
+  "dish": {
+   "name": "魚香トースト",
+   "rarity": 2,
+   "base": "漁師トースト",
+   "effect": "チーム全員の防御力+151、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/fishflavoredtoast.webp"
+  }
+ },
  "stats": {
   "baseHP": 10287,
   "baseATK": 311,

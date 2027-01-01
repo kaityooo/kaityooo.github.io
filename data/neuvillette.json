@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/neuvillette.webp",
  "description": "フォンテーヌの最高審判官。一分の隙もない「公正無私」な振る舞いで名高い。",
+ "profile": {
+  "title": "告諭の潮騒",
+  "birthday": "12月18日",
+  "affiliation": "フォンテーヌ廷",
+  "constellation": "？？？",
+  "voice": "神谷浩史",
+  "version": "4.1",
+  "dish": {
+   "name": "「無欠のピュルテ」",
+   "rarity": 3,
+   "base": "コンソメスープ",
+   "effect": "チーム全員の会心率+20%、会心ダメージ+20%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/consommepurete.webp"
+  }
+ },
  "stats": {
   "baseHP": 14695,
   "baseATK": 208,

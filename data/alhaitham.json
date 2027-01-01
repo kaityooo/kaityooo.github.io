@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/alhaitham.webp",
  "description": "スメール教令院の現書記官。並外れた知恵と才能の持ち主。悠々自適の生活を送っており、人に行方を知られることは滅多にない。",
+ "profile": {
+  "title": "権謀教戒",
+  "birthday": "2月11日",
+  "affiliation": "スメール教令院",
+  "constellation": "隼座",
+  "voice": "梅原裕一郎",
+  "version": "3.4",
+  "dish": {
+   "name": "「理想的状況」",
+   "rarity": 3,
+   "base": "シャフリサブスシチュー",
+   "effect": "選択したキャラのHP上限の40%を回復し、さらにHPを2350回復する。",
+   "image": "images/foods/idealcircumstance.webp"
+  }
+ },
  "stats": {
   "baseHP": 13348,
   "baseATK": 313,

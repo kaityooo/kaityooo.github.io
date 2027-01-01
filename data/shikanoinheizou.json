@@ -9,6 +9,21 @@
  "region": "稲妻",
  "image": "images/charactericon/shikanoinheizou.webp",
  "description": "天領奉行の天才少年探偵。直感が鋭く、洞察力に優れている。",
+ "profile": {
+  "title": "乂安を願う者",
+  "birthday": "7月24日",
+  "affiliation": "天領奉行",
+  "constellation": "子鹿座",
+  "voice": "井口祐一",
+  "version": "2.8",
+  "dish": {
+   "name": "唯一の真相",
+   "rarity": 2,
+   "base": "カツサンド",
+   "effect": "チーム全員の攻撃力+114、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/theonlytruth.webp"
+  }
+ },
  "stats": {
   "baseHP": 10657,
   "baseATK": 225,

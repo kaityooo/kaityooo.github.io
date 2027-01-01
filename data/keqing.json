@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/keqing.webp",
  "description": "「璃月七星」の一人、「玉衡」。「帝君の一言で決まる璃月」に不満を持っている——だが実のところ、神は彼女のような者を高く評価している。",
+ "profile": {
+  "title": "疾雷快雨",
+  "birthday": "11月20日",
+  "affiliation": "璃月七星",
+  "constellation": "紫金錘重座",
+  "voice": "喜多村英梨",
+  "version": "1.0",
+  "dish": {
+   "name": "九死一生の焼き魚",
+   "rarity": 1,
+   "base": "チ虎魚焼き",
+   "effect": "選択したキャラのHP上限の16%を回復し、さらにHPを1350回復する。",
+   "image": "images/foods/survivalgrilledfish.webp"
+  }
+ },
  "stats": {
   "baseHP": 13103,
   "baseATK": 323,

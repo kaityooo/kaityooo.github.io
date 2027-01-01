@@ -9,6 +9,21 @@
  "region": "ナド・クライ",
  "image": "images/charactericon/ineffa.webp",
  "description": "各国のパーツを使って組み立てられた万能型ロボット。胸部の秘源コアは、かなり古いもののようだ…",
+ "profile": {
+  "title": "ブンブンサンダーウェーブ",
+  "birthday": "4月2日",
+  "affiliation": "カチャカチャ・クルムカケ工房",
+  "constellation": "バニラ・プラニフォリア座",
+  "voice": "中島愛",
+  "version": "5.8",
+  "dish": {
+   "name": "「ゴロピシャ電光斬！」",
+   "rarity": 3,
+   "base": "ホワイトベリークルムカケ",
+   "effect": "チーム全員のシールド強化+35%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/thunderclapslash.webp"
+  }
+ },
  "stats": {
   "baseHP": 12613,
   "baseATK": 330,

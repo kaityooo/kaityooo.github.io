@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/chongyun.webp",
  "description": "妖魔退治一族の少年方士。自身の「純陽の体」を抑えるために色々と苦労している。",
+ "profile": {
+  "title": "雪消の跡",
+  "birthday": "9月7日",
+  "affiliation": "天衡方士",
+  "constellation": "乾坤鋒座",
+  "voice": "斉藤壮馬",
+  "version": "1.0",
+  "dish": {
+   "name": "山幸の冷やし麺",
+   "rarity": 2,
+   "base": "山幸の麺",
+   "effect": "スタミナを80回復する。",
+   "image": "images/foods/coldnoodleswithmountaindelicacies.webp"
+  }
+ },
  "stats": {
   "baseHP": 10984,
   "baseATK": 223,

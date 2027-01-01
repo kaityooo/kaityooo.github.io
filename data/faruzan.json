@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/faruzan.webp",
  "description": "「百年前」から訪れた学者。自ら好んで先輩と名乗り、各種古代文字や古典ギミックに精通している。",
+ "profile": {
+  "title": "機求封秘",
+  "birthday": "8月20日",
+  "affiliation": "ハルヴァタット学院",
+  "constellation": "藤蔓の花飾座",
+  "voice": "堀江由衣",
+  "version": "3.3",
+  "dish": {
+   "name": "古風な製法のデーツナン",
+   "rarity": 3,
+   "base": "デーツナン",
+   "effect": "選択したキャラを復活させ、HP上限の20%を回復し、さらにHPを1500回復する。",
+   "image": "images/foods/traditionallymadecharcoalbakedajilenakhcake.webp"
+  }
+ },
  "stats": {
   "baseHP": 9570,
   "baseATK": 196,

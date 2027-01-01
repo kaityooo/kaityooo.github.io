@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/layla.webp",
  "description": "理論占星学を専攻するルタワヒスト学院の学生。時々夢遊状態になる。寝不足が長期にわたり続いており、睡眠障害に悩まされている。",
+ "profile": {
+  "title": "綺思と夜星",
+  "birthday": "12月19日",
+  "affiliation": "ルタワヒスト学院",
+  "constellation": "夜鶯座",
+  "voice": "富田美憂",
+  "version": "3.2",
+  "dish": {
+   "name": "安眠へのデザイア",
+   "rarity": 2,
+   "base": "ローズシュリカンド",
+   "effect": "選択したキャラのHP上限の26%を回復し、その後30秒間、5秒毎にHPを570回復する。",
+   "image": "images/foods/extravagantslumber.webp"
+  }
+ },
  "stats": {
   "baseHP": 11092,
   "baseATK": 217,

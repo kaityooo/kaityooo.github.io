@@ -9,6 +9,21 @@
  "region": "稲妻",
  "image": "images/charactericon/kujousara.webp",
  "description": "「天領奉行」の大将。果敢かつ勇猛である。",
+ "profile": {
+  "title": "黒羽鳴鏑",
+  "birthday": "7月14日",
+  "affiliation": "天領奉行",
+  "constellation": "羽団扇座",
+  "voice": "瀬戸麻沙美",
+  "version": "2.1",
+  "dish": {
+   "name": "永遠なる信仰",
+   "rarity": 1,
+   "base": "鳥卵の玉子焼き",
+   "effect": "選択したキャラを復活させ、HP上限の10%を回復し、さらにHPを150回復する。",
+   "image": "images/foods/faitheternal.webp"
+  }
+ },
  "stats": {
   "baseHP": 9570,
   "baseATK": 195,

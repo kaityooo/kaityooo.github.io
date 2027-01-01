@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/kachina.webp",
  "description": "古名「ウッサビーティ」を授かったナナツカヤンの若き戦士。挫折の中で成長し続ける、善良で粘り強い少女。",
+ "profile": {
+  "title": "金の混じる原鉱",
+  "birthday": "4月22日",
+  "affiliation": "ナナツカヤン",
+  "constellation": "ナキウサギ座",
+  "voice": "久保ユリカ",
+  "version": "5.0",
+  "dish": {
+   "name": "きっちりチップス",
+   "rarity": 2,
+   "base": "グレインチップス",
+   "effect": "選択したキャラのHP上限の26%を回復し、その後30秒間、5秒毎にHPを570回復する。",
+   "image": "images/foods/impeccablyorganized.webp"
+  }
+ },
  "stats": {
   "baseHP": 11799,
   "baseATK": 217,

@@ -1098,6 +1098,127 @@ body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
 .dmg-link { margin: 0; align-self: flex-start; color: var(--text-gold-light); border-color: var(--border-gold); }
 
 /* ============================================================
+   18.6 お気に入り、プロフィール、比較、育成計画、敵図鑑
+   ============================================================ */
+/* キャラ図鑑の上の、ほかの機能へのリンク */
+.quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 20px; }
+.quick-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border: 1px solid var(--border-light); border-radius: var(--radius-pill); background: var(--bg-card); color: var(--text-secondary); font-size: 0.8rem; transition: color var(--tr), border-color var(--tr); }
+.quick-links a:hover { color: var(--text-gold-light); border-color: var(--border-gold); }
+.quick-links a:focus-visible, .cmp-char__link:focus-visible, .cmp-material:focus-visible, .cmp-talent > summary:focus-visible, .plan-card > summary:focus-visible, .plan-need__name:focus-visible, a.tier:focus-visible, .hero-actions .back-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
+/* お気に入り（js/favorites.js） */
+.hero-actions { grid-column: 2; display: flex; flex-wrap: wrap; align-self: start; gap: 8px; margin-top: -14px; }
+.char-portrait:has(~ .hero-actions) { grid-row: 1 / span 2; }
+.hero-actions .back-btn { margin: 0; }
+.favorite-btn svg, .favorite-choose svg { fill: none; }
+.favorite-btn[aria-pressed="true"] { border-color: var(--border-gold); background: var(--gold-bg); color: var(--text-gold-light); }
+.favorite-btn[aria-pressed="true"] svg, .char-card__favorite svg { fill: currentColor; }
+.char-card__favorite { display: none; position: absolute; left: 6px; top: 6px; z-index: 1; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: rgba(10,10,10,0.75); color: #e8c870; }
+.is-favorite .char-card__favorite, .is-choosing .char-card__favorite { display: grid; }
+.is-choosing .char-card:not(.is-favorite) { opacity: 0.55; }
+.is-choosing .char-card:not(.is-favorite) .char-card__favorite svg { fill: none; }
+.is-choosing .char-card.is-favorite { border-color: var(--gold); }
+.choose-bar { display: none; position: fixed; left: 50%; bottom: 24px; z-index: 210; transform: translateX(-50%); align-items: center; gap: 16px; padding: 10px 12px 10px 20px; border: 1px solid var(--border-gold); border-radius: var(--radius-lg); background: var(--bg-hover); box-shadow: var(--shadow-md); font-size: 0.84rem; line-height: 1.5; }
+.is-choosing .choose-bar { display: flex; }
+.is-choosing .to-top { display: none; }
+.choose-bar button { flex-shrink: 0; height: 40px; padding: 0 20px; border: 0; border-radius: var(--radius-md); background: var(--gold); color: var(--on-gold); font-size: 0.86rem; font-weight: 700; }
+.choose-bar button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
+/* プロフィール（キャラの詳細） */
+.profile-info { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-bottom: 16px; }
+.profile-info > div { flex-wrap: nowrap; }
+.profile-info dt { flex-shrink: 0; min-width: 6em; }
+.profile-dish .passive-card__name { margin: 2px 0 4px; }
+.plan-link { margin: 14px 0 0; }
+
+/* 敵図鑑 */
+.enemy-title { font-size: 0.8rem; color: var(--text-secondary); }
+.enemy-text { margin: 0 28px 24px; font-size: 0.86rem; line-height: 1.85; color: var(--text-secondary); }
+.res-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+.res-cell { padding: 12px 4px; text-align: center; background: var(--bg-surface); border: 1px solid var(--border-faint); border-radius: var(--radius-md); }
+.res-cell__name { display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 4px; font-size: 0.8rem; color: var(--text-secondary); }
+.res-cell__value { font-size: 1.15rem; font-weight: 700; line-height: 1.3; font-feature-settings: "tnum"; }
+.res-cell.is-high .res-cell__value { color: var(--text-bad); }
+.res-cell.is-low .res-cell__value { color: var(--text-good); }
+a.tier { transition: border-color var(--tr); }
+a.tier:hover { border-color: var(--border-gold); }
+.tier .tier__name, .tier .material-card__kind { display: block; }
+
+/* キャラの比較（js/compare.js） */
+.cmp-view { display: flex; flex-direction: column; gap: 20px; }
+.cmp-message { margin-bottom: 14px; font-size: 0.86rem; color: var(--text-gold-light); }
+.cmp-message:empty { display: none; }
+.cmp-cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.cmp-head { position: sticky; top: calc(54px + env(safe-area-inset-top)); z-index: 100; padding: 10px 0; background: var(--bg-root); border-bottom: 1px solid var(--border-light); }
+.cmp-char__link { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.cmp-char__link .pick-face { width: 76px; background: color-mix(in srgb, var(--el-color) 45%, var(--bg-surface)); border-color: transparent; }
+.cmp-char__name { margin-top: 4px; font-size: 0.9rem; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.cmp-tags { display: flex; flex-direction: column; align-items: center; min-width: 0; font-size: 0.76rem; line-height: 1.6; color: var(--text-secondary); }
+.cmp-tags > span:first-child { display: flex; align-items: center; gap: 3px; }
+.cmp-row { padding: 10px 0; border-top: 1px solid var(--border-faint); }
+.cmp-row:first-child, .section-title + .cmp-row { border-top: 0; }
+.cmp-row__label { margin-bottom: 4px; font-size: 0.76rem; color: var(--text-secondary); text-align: center; }
+.cmp-cell { min-width: 0; padding: 4px 6px; text-align: center; font-size: 0.8rem; line-height: 1.5; overflow-wrap: anywhere; }
+.cmp-cell > b { display: block; font-size: 1.05rem; font-feature-settings: "tnum"; }
+.cmp-cell.is-best > b { color: var(--text-gold-light); }
+.cmp-bar { display: block; height: 4px; margin-top: 4px; border-radius: var(--radius-pill); background: rgb(var(--ink) / 0.10); overflow: hidden; }
+.cmp-bar i { display: block; height: 100%; background: var(--border-medium); }
+.is-best .cmp-bar i { background: var(--gold); }
+.cmp-talent { border-top: 1px solid var(--border-faint); }
+.cmp-talent > summary { display: flex; align-items: center; justify-content: space-between; min-height: 46px; font-size: 0.88rem; font-weight: 700; cursor: pointer; list-style: none; }
+.cmp-talent > summary::-webkit-details-marker { display: none; }
+.cmp-talent > summary::after { content: '＋'; color: var(--text-secondary); }
+.cmp-talent[open] > summary::after { content: '－'; }
+.cmp-talent .cmp-cell { padding: 10px; background: var(--bg-surface); border-radius: var(--radius-md); text-align: left; }
+.cmp-talent[open] { padding-bottom: 14px; }
+.cmp-talent__name { font-weight: 700; line-height: 1.45; }
+.cmp-values { margin-top: 6px; }
+.cmp-values > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding: 5px 0; border-top: 1px solid var(--border-faint); }
+.cmp-values dt { color: var(--text-secondary); font-size: 0.76rem; }
+.cmp-values dd { margin-left: auto; font-weight: 700; text-align: right; font-feature-settings: "tnum"; }
+.cmp-material { display: flex; flex-direction: column; align-items: center; font-size: 0.76rem; line-height: 1.45; }
+.cmp-material:hover span { color: var(--text-gold-light); }
+.cmp-material + .cmp-material { margin-top: 10px; }
+.cmp-material img { width: 44px; height: 44px; object-fit: contain; }
+.cmp-material small { color: var(--text-secondary); }
+.cmp-material em { margin-top: 2px; padding: 0 8px; border: 1px solid var(--border-gold); border-radius: var(--radius-pill); color: var(--text-gold-light); font-size: 0.68rem; font-style: normal; }
+
+/* 育成計画（js/plan.js） */
+.plan-layout { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); align-items: start; gap: 28px; }
+.plan-picker > div, .cmp-picker > div { padding-bottom: 4px; }
+.plan-picker .pick-grid, .cmp-picker .pick-grid { max-height: 46vh; padding: 4px 4px 12px; overflow-y: auto; }
+.plan-card { margin-bottom: 10px; background: var(--bg-card); border: 1px solid var(--border-faint); border-radius: var(--radius-md); }
+.plan-card > summary { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; cursor: pointer; list-style: none; }
+.plan-card > summary::-webkit-details-marker { display: none; }
+.plan-card > summary::after { content: '＋'; margin-left: auto; color: var(--text-secondary); }
+.plan-card[open] > summary::after { content: '－'; }
+.plan-card__face { flex-shrink: 0; width: 48px; }
+.plan-card__text { display: flex; flex-direction: column; min-width: 0; font-size: 0.76rem; line-height: 1.55; color: var(--text-secondary); }
+.plan-card__text b { font-size: 0.92rem; color: var(--text-primary); }
+.plan-fields { display: grid; grid-template-columns: 5.6em minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 4px 14px 0; font-size: 0.84rem; }
+.plan-fields__head { font-size: 0.76rem; color: var(--text-secondary); text-align: center; }
+.plan-card .item-note { padding: 0 14px; color: var(--text-gold-light); }
+.plan-card .item-note:empty { display: none; }
+.plan-card__foot { display: flex; gap: 8px; padding: 12px 14px 14px; }
+.plan-card__foot .relic-btn { flex: 1; }
+.plan-total { margin-bottom: 4px; font-size: 0.92rem; font-weight: 700; color: var(--text-gold-light); }
+.plan-needs { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; margin-top: 14px; }
+.plan-need { padding: 14px; background: var(--bg-card); border: 1px solid var(--border-faint); border-radius: var(--radius-md); }
+.plan-need__head { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 6px; }
+.plan-need__name { font-size: 0.95rem; font-weight: 700; line-height: 1.5; }
+a.plan-need__name { text-decoration: underline; text-decoration-color: var(--border-medium); text-underline-offset: 4px; }
+.plan-need__users { font-size: 0.74rem; line-height: 1.5; color: var(--text-secondary); }
+.plan-today { display: inline-block; margin-left: 4px; padding: 0 8px; border: 1px solid var(--border-gold); border-radius: var(--radius-pill); color: var(--text-gold-light); font-size: 0.68rem; }
+.plan-tier { display: grid; grid-template-columns: 36px minmax(0, 1fr) 84px 62px; align-items: center; gap: 10px; padding: 6px 0; }
+.plan-tier__image img { width: 36px; height: 36px; object-fit: contain; }
+.plan-tier__text { display: flex; flex-direction: column; min-width: 0; font-size: 0.74rem; line-height: 1.45; color: var(--text-secondary); }
+.plan-tier__text b { font-size: 0.86rem; color: var(--text-primary); font-feature-settings: "tnum"; }
+.plan-tier .dmg-input { text-align: right; }
+.plan-tier__lack { display: flex; flex-direction: column; font-size: 0.7rem; line-height: 1.4; text-align: right; color: var(--text-secondary); }
+.plan-tier__lack b { font-size: 0.92rem; color: var(--text-bad); font-feature-settings: "tnum"; }
+.plan-tier__lack.is-enough b { color: var(--text-good); }
+
+/* ============================================================
    19. レスポンシブ
    ============================================================ */
 /* ダメージ計算の広い画面。メニューを左に、結果を入力の横にいつも出す（js/calc-header.js、js/damage.js） */
@@ -1107,6 +1228,8 @@ body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
   .is-calc .site-main, .is-calc .site-footer { width: calc(100% - 200px); margin: 0 0 0 200px; }
   .calc-menu { display: block; position: fixed; inset: calc(54px + env(safe-area-inset-top)) auto 0 0; z-index: 150; width: 200px; height: auto; max-height: none; }
   .calc-next { display: none; }
+  /* 育成素材のページの中にある敵図鑑を見ているときは、「敵」だけを選んだ色にする */
+  .header-nav:has(.nav-link--wide.active) .nav-link:not(.nav-link--wide) { color: var(--text-secondary); }
 }
 @media (max-width: 1100px) {
   .dmg-layout { grid-template-columns: minmax(0, 640px); }
@@ -1116,6 +1239,8 @@ body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
 [data-page="teams"] .dmg-layout, [data-page="optimize"] .dmg-layout, [data-page="compare"] .dmg-layout, [data-page="damage"] .dmg-layout { grid-template-columns: minmax(0, 760px); }
 [data-page="teams"] .dmg-layout > .dmg-results, [data-page="optimize"] .dmg-layout > .dmg-results, [data-page="compare"] .dmg-layout > .dmg-results, [data-page="damage"] .dmg-inputs { display: none; }
 @media (max-width: 900px) {
+  .header-nav .nav-link.nav-link--wide { display: none; }
+  .plan-layout { grid-template-columns: minmax(0, 1fr); }
   .site-main { padding: 28px 20px; }
   .char-hero-card__inner { grid-template-columns: 168px 1fr; gap: 24px; }
   .char-info__name-ja { font-size: 1.55rem; }
@@ -1272,6 +1397,29 @@ body:has(.dmg-bar:not([hidden])) .to-top { bottom: 90px; }
   .day-bar { flex-wrap: nowrap; gap: 5px; padding: 10px; }
   .day-btn { flex: 1; min-width: 0; min-height: 48px; padding: 4px 2px; flex-direction: column; gap: 0; line-height: 1.4; border-radius: var(--radius-md); }
   .user-list { grid-template-columns: repeat(4, 1fr); }
+
+  .quick-links { margin: 0 0 12px; }
+  .quick-links a { flex: 1; justify-content: center; padding: 0 8px; white-space: nowrap; }
+  .hero-actions { grid-column: 1 / -1; margin-top: -4px; }
+  .char-portrait:has(~ .hero-actions) { grid-row: auto; }
+  .hero-actions .back-btn { flex: 1 0 auto; justify-content: center; min-height: 40px; padding: 6px 12px; }
+  .choose-bar { left: 0; right: 0; bottom: calc(57px + env(safe-area-inset-bottom)); transform: none; justify-content: space-between; padding: 10px 14px; border-width: 1px 0; border-radius: 0; font-size: 0.8rem; }
+  .is-choosing .site-wrapper { padding-bottom: calc(130px + env(safe-area-inset-bottom)); }
+  .view-tab { padding: 10px 9px; font-size: 0.82rem; white-space: nowrap; }
+  .view-tabs { justify-content: space-between; }
+  .profile-info { grid-template-columns: 1fr; }
+  .plan-link { justify-content: center; width: 100%; }
+  .enemy-text { margin: 0 14px 14px; }
+  .res-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .res-cell { padding: 8px 4px; }
+  .tier-list { grid-template-columns: minmax(0, 1fr); }
+  .cmp-view { gap: 24px; }
+  .cmp-cells { gap: 8px; }
+  .cmp-head { top: env(safe-area-inset-top); }
+  .cmp-char__link .pick-face { width: 46px; }
+  .cmp-char__name { font-size: 0.8rem; }
+  .cmp-talent .cmp-cell { padding: 8px; }
+  .plan-needs { grid-template-columns: minmax(0, 1fr); }
 
   .dmg-bar { margin: 14px -14px 0; padding: 6px 10px calc(6px + env(safe-area-inset-bottom)) 14px; gap: 10px; border-width: 1px 0 0; border-radius: 0; }
   .dmg-bar__attack { flex: 1; }

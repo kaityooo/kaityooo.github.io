@@ -9,6 +9,21 @@
  "region": "稲妻",
  "image": "images/charactericon/chiori.webp",
  "description": "「千織屋」店主。フォンテーヌの有名なファッションデザイナー。",
+ "profile": {
+  "title": "雷鳴の裁錦師",
+  "birthday": "8月17日",
+  "affiliation": "フォンテーヌ廷",
+  "constellation": "糸切鋏座",
+  "voice": "竹達彩奈",
+  "version": "4.5",
+  "dish": {
+   "name": "「ファッションショー」",
+   "rarity": 3,
+   "base": "夕暮れの鯛焼き",
+   "effect": "選択したキャラのHP上限の34%を回復し、その後30秒間、5秒毎にHPを980回復する。",
+   "image": "images/foods/fashionshow.webp"
+  }
+ },
  "stats": {
   "baseHP": 11438,
   "baseATK": 323,

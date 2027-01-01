@@ -9,6 +9,21 @@
  "region": "稲妻",
  "image": "images/charactericon/aratakiitto.webp",
  "description": "稲妻城の花見坂で活動する「荒瀧派」の初代親分。なにっ！？荒瀧派なんて聞いたこともないだと？喧嘩売ってんのか、コラァ！？",
+ "profile": {
+  "title": "花坂豪快",
+  "birthday": "6月1日",
+  "affiliation": "荒瀧派",
+  "constellation": "天ノ牛座",
+  "voice": "西川貴教",
+  "version": "2.3",
+  "dish": {
+   "name": "強者の道のり",
+   "rarity": 2,
+   "base": "焼きそば",
+   "effect": "選択したキャラを復活させ、HP上限の15%を回復し、さらにHPを550回復する。",
+   "image": "images/foods/wayofthestrong.webp"
+  }
+ },
  "stats": {
   "baseHP": 12858,
   "baseATK": 227,

@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/sethos.webp",
  "description": "沈黙の殿の継承者。砂漠より訪れ、秘密を背負っている。",
+ "profile": {
+  "title": "知恵のはかり手",
+  "birthday": "5月31日",
+  "affiliation": "沈黙の殿",
+  "constellation": "バシレウス·デルタ座",
+  "voice": "千葉翔也",
+  "version": "4.7",
+  "dish": {
+   "name": "ウマウマシャワルマサンド",
+   "rarity": 2,
+   "base": "シャワルマサンド",
+   "effect": "チーム全員の攻撃力+114、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/superdeeduperdeliciousmeatroll.webp"
+  }
+ },
  "stats": {
   "baseHP": 9787,
   "baseATK": 227,

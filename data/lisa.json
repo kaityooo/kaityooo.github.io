@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/lisa.webp",
  "description": "無気力だが博学な図書館司書。スメール教令院「200年に1人」の天才卒業生。",
+ "profile": {
+  "title": "薔薇の魔女",
+  "birthday": "6月9日",
+  "affiliation": "西風騎士団",
+  "constellation": "砂時計座",
+  "voice": "田中理恵",
+  "version": "1.0",
+  "dish": {
+   "name": "魔法のミートソース",
+   "rarity": 2,
+   "base": "完熟トマトのミートソース",
+   "effect": "選択したキャラのHP上限の26%を回復し、その後30秒間、5秒毎にHPを570回復する。",
+   "image": "images/foods/mysteriousbolognese.webp"
+  }
+ },
  "stats": {
   "baseHP": 9570,
   "baseATK": 232,

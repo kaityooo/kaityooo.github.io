@@ -9,6 +9,21 @@
  "region": "稲妻",
  "image": "images/charactericon/kamisatoayaka.webp",
  "description": "稲妻「社奉行」神里家の令嬢。容姿端麗で品行方正な人物。",
+ "profile": {
+  "title": "白鷺氷華",
+  "birthday": "9月28日",
+  "affiliation": "社奉行",
+  "constellation": "雪鶴座",
+  "voice": "早見沙織",
+  "version": "2.0",
+  "dish": {
+   "name": "「紅炉一点雪」",
+   "rarity": 3,
+   "base": "緋櫻餅",
+   "effect": "選択したキャラを復活させ、HP上限の20%を回復し、さらにHPを1500回復する。",
+   "image": "images/foods/snowonthehearth.webp"
+  }
+ },
  "stats": {
   "baseHP": 12858,
   "baseATK": 342,

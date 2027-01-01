@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/valeriy.webp",
  "description": "「特殊任務隊」隊長。要人警護と定刻通りの予定進行に長けた将校。",
+ "profile": {
+  "title": "轟雷の要塞",
+  "birthday": "3月24日",
+  "affiliation": "ファデュイ第一近衛擲弾兵団",
+  "constellation": "ウルスス・マグヌス座",
+  "voice": "古川慎",
+  "version": "7.2",
+  "dish": {
+   "name": "「応急バリケード」",
+   "rarity": 2,
+   "base": "グルポフ黒パン",
+   "effect": "選択したキャラのHP上限の26%を回復し、その後30秒間、5秒毎にHPを570回復する。",
+   "image": "images/foods/emergencybarricade.webp"
+  }
+ },
  "stats": {
   "baseHP": 10005,
   "baseATK": 255,

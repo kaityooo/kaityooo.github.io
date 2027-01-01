@@ -3,16 +3,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   const container = document.getElementById('itemContent');
   const id = new URLSearchParams(location.search).get('id') || '';
   try {
+    const enemiesReady = fetchJSON('data/enemy-list.json').catch(e => { console.warn('[material.js]', e); return { enemies: [] }; });
     const data     = await fetchJSON('data/materials.json');
     const material = data.materials.find(m => m.id === id);
     if (!material) throw new Error(`素材がありません: ${id}`);
     const users = materialUsers(data, material);
-    showBack(data);
+    const { enemies } = await enemiesReady;
+    showBack(data, enemies);
     document.title = `${materialName(material)} — 原神 Wiki`;
     container.innerHTML = `
       <div class="char-detail-layout">
         ${buildHero(material)}
         ${buildTiers(material)}
+        ${buildUsers('落とす敵', enemies.filter(e => e.drops.includes(id)).map(e => ({ ...e, href: enemyHref(e) })))}
         ${buildUsers('使うキャラ', users.characters)}
         ${buildUsers('使う武器', users.weapons)}
       </div>`;
@@ -22,16 +25,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
-/** キャラか武器のページから来たときは、見ていたページに戻るボタンを出す */
-function showBack(data) {
+/** キャラ、武器、敵のページから来たときは、見ていたページに戻るボタンを出す */
+function showBack(data, enemies) {
   const from = new URLSearchParams(location.search).get('from');
-  const list = ['characters', 'weapons'].find(key => from && Object.hasOwn(data[key], from));
-  if (!list) return;
-  const href = `${list === 'weapons' ? 'weapon' : 'character'}.html?id=${from}`;
+  if (!from) return;
+  const pages = { character: data.characters, weapon: data.weapons, enemy: Object.fromEntries(enemies.map(e => [e.id, e])) };
+  const page  = Object.keys(pages).find(key => Object.hasOwn(pages[key], from));
+  if (!page) return;
+  const href = `${page}.html?id=${from}`;
   const a = document.createElement('a');
   a.href = href;
   a.className = 'back-btn';
-  a.textContent = `← ${data[list][from].name}に戻る`;
+  a.textContent = `← ${pages[page][from].name}に戻る`;
   a.addEventListener('click', e => {
     // 直前のページがそのページなら、ブラウザの「戻る」と同じにして、見ていた位置に戻す
     if (document.referrer !== new URL(href, location.href).href || e.ctrlKey || e.metaKey || e.shiftKey) return;

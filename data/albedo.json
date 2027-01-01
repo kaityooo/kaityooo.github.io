@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/albedo.webp",
  "description": "西風騎士団の首席錬金術師兼調査小隊隊長。「白亜の申し子」と呼ばれる天才。",
+ "profile": {
+  "title": "白亜の申し子",
+  "birthday": "9月13日",
+  "affiliation": "西風騎士団",
+  "constellation": "白亜の申し子座",
+  "voice": "野島健児",
+  "version": "1.2",
+  "dish": {
+   "name": "「林の夢」",
+   "rarity": 3,
+   "base": "バター魚焼き",
+   "effect": "チーム全員のシールド強化+35%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/woodlanddream.webp"
+  }
+ },
  "stats": {
   "baseHP": 13226,
   "baseATK": 251,

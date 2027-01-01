@@ -9,6 +9,21 @@
  "region": "ナド・クライ",
  "image": "images/charactericon/aino.webp",
  "description": "ナド・クライの天才機械技師。面白い機械とお菓子が大好き。",
+ "profile": {
+  "title": "ドンドンワンダフルマシーン",
+  "birthday": "9月21日",
+  "affiliation": "カチャカチャ・クルムカケ工房",
+  "constellation": "ビョンビョン・ボックス座",
+  "voice": "高森奈津美",
+  "version": "6.0",
+  "dish": {
+   "name": "ガチャガチャスイートカップ",
+   "rarity": 3,
+   "base": "ソマルケーキ",
+   "effect": "選択したキャラを復活させ、HP上限の20%を回復し、さらにHPを1500回復する。",
+   "image": "images/foods/clinkclankconfectionerycup.webp"
+  }
+ },
  "stats": {
   "baseHP": 11201,
   "baseATK": 242,

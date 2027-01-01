@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/lynette.webp",
  "description": "口数が少なく、表情に乏しいマジックアシスタント。その性格は猫のようにつかみどころがない。",
+ "profile": {
+  "title": "綺影で魅せるエレガンス",
+  "birthday": "2月2日",
+  "affiliation": "ブーフ·ド·エテの館",
+  "constellation": "白尾猫座",
+  "voice": "篠原侑",
+  "version": "4.0",
+  "dish": {
+   "name": "アフタヌーンティー",
+   "rarity": 3,
+   "base": "晶螺マドレーヌ",
+   "effect": "チーム全員の与える治療効果+25%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/aleisurelysip.webp"
+  }
+ },
  "stats": {
   "baseHP": 12397,
   "baseATK": 232,

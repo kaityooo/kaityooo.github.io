@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/vesna.webp",
  "description": "「冬契軍」司令官、女皇の刃。",
+ "profile": {
+  "title": "雪の宴に咲く刃",
+  "birthday": "2月4日",
+  "affiliation": "冬契軍",
+  "constellation": "セリョーシュカ座",
+  "voice": "平野綾",
+  "version": "7.1",
+  "dish": {
+   "name": "白霜氷花スープ",
+   "rarity": 3,
+   "base": "雪国スープ",
+   "effect": "チーム全員の防御力+282、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/hoarfrostsoup.webp"
+  }
+ },
  "stats": {
   "baseHP": 13262,
   "baseATK": 354,

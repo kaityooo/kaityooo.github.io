@@ -9,6 +9,21 @@
  "region": "",
  "image": "images/charactericon/skirk.webp",
  "description": "かつて深淵の裂け目や原始胎海に足を踏み入れた来訪者であり、タルタリヤに武芸を仕込んだ師。孤独に戦う。",
+ "profile": {
+  "title": "虚淵の暗星",
+  "birthday": "11月5日",
+  "affiliation": "宇宙の劫災",
+  "constellation": "クリスタリナ座",
+  "voice": "能登麻美子",
+  "version": "5.7",
+  "dish": {
+   "name": "「暗き淵の獲物」",
+   "rarity": 1,
+   "base": "魚のミントソースグリル",
+   "effect": "選択したキャラのHP上限の16%を回復し、さらにHPを1350回復する。",
+   "image": "images/foods/abyssalbounty.webp"
+  }
+ },
  "stats": {
   "baseHP": 12417,
   "baseATK": 359,

@@ -9,6 +9,21 @@
  "region": "ナド・クライ",
  "image": "images/charactericon/nefer.webp",
  "description": "博識で有能な「秘聞の館」のオーナー。",
+ "profile": {
+  "title": "砂に埋もれた秘話",
+  "birthday": "5月9日",
+  "affiliation": "秘聞の館",
+  "constellation": "遊戯駒座",
+  "voice": "水樹奈々",
+  "version": "6.1",
+  "dish": {
+   "name": "「秘話の駆け引き」",
+   "rarity": 2,
+   "base": "パニプリ",
+   "effect": "選択したキャラを復活させ、HP上限の15%を回復し、さらにHPを550回復する。",
+   "image": "images/foods/secretsexchanged.webp"
+  }
+ },
  "stats": {
   "baseHP": 12704,
   "baseATK": 344,
