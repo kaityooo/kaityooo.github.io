@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/diluc.webp",
  "description": "モンドの大半の酒造を掌握する貴公子。財力も人望も実力も、見くびってはならない。",
+ "profile": {
+  "title": "アカツキの裏面",
+  "birthday": "4月30日",
+  "affiliation": "アカツキワイナリー",
+  "constellation": "夜梟座",
+  "voice": "小野賢章",
+  "version": "1.0",
+  "dish": {
+   "name": "「モンドの過去」",
+   "rarity": 3,
+   "base": "「お肉ツミツミ」",
+   "effect": "チーム全員の会心率+20%、会心ダメージ+20%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/onceuponatimeinmondstadt.webp"
+  }
+ },
  "stats": {
   "baseHP": 12981,
   "baseATK": 335,

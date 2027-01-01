@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/iansan.webp",
  "description": "「豊穣の邦」トレーニングジムのトレーナー。ナタの有名な栄養士。",
+ "profile": {
+  "title": "百折不撓の熔岩",
+  "birthday": "8月8日",
+  "affiliation": "テテオカン",
+  "constellation": "カルノタウルス座",
+  "voice": "大橋彩香",
+  "version": "5.5",
+  "dish": {
+   "name": "ゴールドヘルシーメニュー",
+   "rarity": 2,
+   "base": "カラフルフォレスト",
+   "effect": "選択したキャラを復活させ、HP上限の15%を回復し、さらにHPを550回復する。",
+   "image": "images/foods/goldstandardhealthymeal.webp"
+  }
+ },
  "stats": {
   "baseHP": 10657,
   "baseATK": 257,

@@ -9,6 +9,21 @@
  "region": "ナド・クライ",
  "image": "images/charactericon/linnea.webp",
  "description": "冒険者協会（ナド・クライ支部）顧問＆博物学者。",
+ "profile": {
+  "title": "博聞の旅路",
+  "birthday": "5月23日",
+  "affiliation": "冒険者協会",
+  "constellation": "予見鳥座",
+  "voice": "白石晴香",
+  "version": "6.5",
+  "dish": {
+   "name": "「虹色の木漏れ日」",
+   "rarity": 3,
+   "base": "ホワイトベリークッコ",
+   "effect": "スタミナを130回復する。",
+   "image": "images/foods/iridescenceunderthetreesshade.webp"
+  }
+ },
  "stats": {
   "baseHP": 9895,
   "baseATK": 144,

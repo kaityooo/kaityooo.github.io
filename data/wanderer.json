@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/wanderer.webp",
  "description": "正体が謎に包まれた放浪者。修験者のような身なりをしているが、それらしき言動は見られない。",
+ "profile": {
+  "title": "久世浮傾",
+  "birthday": "1月3日",
+  "affiliation": "なし",
+  "constellation": "浪客座",
+  "voice": "柿原徹也",
+  "version": "3.3",
+  "dish": {
+   "name": "真味茶漬け",
+   "rarity": 3,
+   "base": "うな茶漬け",
+   "effect": "チーム全員の与える治療効果+25%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/shimichazuke.webp"
+  }
+ },
  "stats": {
   "baseHP": 10164,
   "baseATK": 328,

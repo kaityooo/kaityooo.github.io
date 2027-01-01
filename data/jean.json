@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/jean.webp",
  "description": "正直で真面目な蒲公英騎士。モンド西風騎士団の代理団長。",
+ "profile": {
+  "title": "蒲公英騎士",
+  "birthday": "3月14日",
+  "affiliation": "西風騎士団",
+  "constellation": "仔獅子座",
+  "voice": "斎藤千和",
+  "version": "1.0",
+  "dish": {
+   "name": "眠気覚ましピザ",
+   "rarity": 3,
+   "base": "キノコピザ",
+   "effect": "選択したキャラのHP上限の34%を回復し、その後30秒間、5秒毎にHPを980回復する。",
+   "image": "images/foods/invigoratingpizza.webp"
+  }
+ },
  "stats": {
   "baseHP": 14695,
   "baseATK": 239,

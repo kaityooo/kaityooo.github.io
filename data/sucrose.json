@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/sucrose.webp",
  "description": "この世界のありとあらゆるものに強い好奇心を抱く錬金術師。研究分野は「生物錬金」。",
+ "profile": {
+  "title": "無害の甘味",
+  "birthday": "11月26日",
+  "affiliation": "西風騎士団",
+  "constellation": "フラスコ座",
+  "voice": "藤田茜",
+  "version": "1.0",
+  "dish": {
+   "name": "五九三式栄養食",
+   "rarity": 3,
+   "base": "かにみそとハムのグリル野菜",
+   "effect": "選択したキャラを復活させ、HP上限の20%を回復し、さらにHPを1500回復する。",
+   "image": "images/foods/nutritiousmealv593.webp"
+  }
+ },
  "stats": {
   "baseHP": 9244,
   "baseATK": 170,

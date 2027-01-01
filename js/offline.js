@@ -144,7 +144,7 @@
     } else if (record) {
       show('保存が途中です', '続きから保存', startSave);
     } else {
-      show('', '全データを保存（約18MB）', startSave);
+      show('', '全データを保存（約25MB）', startSave);
     }
   }
 

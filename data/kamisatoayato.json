@@ -9,6 +9,21 @@
  "region": "稲妻",
  "image": "images/charactericon/kamisatoayato.webp",
  "description": "若く有能な社奉行神里家の現当主。穏やかで礼儀正しく、物事をそつなく処理する。",
+ "profile": {
+  "title": "磐祭葉守",
+  "birthday": "3月26日",
+  "affiliation": "社奉行",
+  "constellation": "神守柏座",
+  "voice": "石田彰",
+  "version": "2.6",
+  "dish": {
+   "name": "「静寂閑雅」",
+   "rarity": 3,
+   "base": "緋櫻天ぷら",
+   "effect": "チーム全員のシールド強化+35%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/quietelegance.webp"
+  }
+ },
  "stats": {
   "baseHP": 13715,
   "baseATK": 299,

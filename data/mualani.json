@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/mualani.webp",
  "description": "ナタ中に名を馳せるガイドであり、マリングッズ店の経営者でもある、さまざまな水上スポーツに精通した波追い人。",
+ "profile": {
+  "title": "ざぶざぶウェーブチェイサー",
+  "birthday": "8月3日",
+  "affiliation": "メツトリ",
+  "constellation": "ナミアザラシ座",
+  "voice": "東山奈央",
+  "version": "5.0",
+  "dish": {
+   "name": "幸運のおすそわけ",
+   "rarity": 3,
+   "base": "アカラジェ",
+   "effect": "チーム全員のシールド強化+35%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/passtheluck.webp"
+  }
+ },
  "stats": {
   "baseHP": 15185,
   "baseATK": 182,

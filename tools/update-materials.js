@@ -1,7 +1,9 @@
 /**
  * update-materials.js — 育成素材データの生成ツール
  * ============================================================
- * npm パッケージ genshin-db（ゲーム内テキストの日本語データ）から data/materials.json を作り直します。
+ * npm パッケージ genshin-db（ゲーム内テキストの日本語データ）から次の2つを作り直します。
+ *   data/materials.json … 素材と、使うキャラ・武器
+ *   data/plan.json      … キャラの突破と天賦の、1段階ごとに必要な素材（育成計画のページで使う）
  * ふだんは update-all.js から実行します（未実装のものを除くため）。
  * サイトに載っているキャラと武器が使う素材だけを載せるので、
  * update-items.js と update-characters.js の後に実行してください。
@@ -38,6 +40,9 @@ const NORMAL_ATTACK_COSTS = { travelergeo: 'traveleranemo' };
 const LEVEL_EXP    = 8362650;
 const EXP_PER_BOOK = 20000; // 大英雄の経験
 const EXP_PER_MORA = 5;
+
+// レベルの区切りごとの、そのレベルまでの経験値の合計。出典は LEVEL_EXP と同じ
+const EXP_AT = { 1: 0, 20: 120175, 40: 698500, 50: 1277600, 60: 2131725, 70: 3327650, 80: 4939525, 90: LEVEL_EXP };
 
 // 武器を最大レベル（★1と★2は70、ほかは90）まで上げる経験値。★1から順。genshin-db に無い
 // 出典: ゲーム内データの WeaponLevelExcelConfigData（requiredExps の合計）
@@ -198,4 +203,49 @@ const shared = {
 fs.writeFileSync(path.join(ROOT, 'data/materials.json'), `${JSON.stringify({
   materials: result.map(({ sortId, ...m }) => m), characters, weapons, shared,
 }, null, 1).replace(/\[[\d\s,]+\]/g, list => list.replace(/\s+/g, ''))}\n`);
-console.log(`育成素材 ${result.length} 件を書き出しました`);
+
+/* ── 育成計画: 1段階ごとの必要な数 ── */
+const tierOf = new Map(allTiers.flatMap(tiers => tiers.map((m, i) => [m.id, [tiers[0].key, i]])));
+
+/** 1段階分の素材を { 素材のキー: [段階, 数] } にする。モラと知恵の冠は全キャラ同じなので、別にまとめる */
+function stepCosts(list) {
+  const step = {};
+  list.filter(c => !SKIP.has(c.name)).forEach(c => {
+    const [key, tier] = tierOf.get(c.id);
+    if (step[key]) throw new Error(`1段階で、同じ素材の違う段階を使います: ${c.name}`);
+    step[key] = [tier, c.count];
+  });
+  return step;
+}
+const ASCENDS = [1, 2, 3, 4, 5, 6].map(n => `ascend${n}`);
+const LEVELS  = [2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `lvl${n}`);
+const countIn = (list, name) => list.find(c => c.name === name)?.count || 0;
+const onlyOne = (label, lists) => {
+  const values = new Set(lists.map(list => JSON.stringify(list)));
+  if (values.size !== 1) throw new Error(`${label}がキャラによって違います`);
+  return lists[0];
+};
+
+const planned = Object.keys(required).map(id => {
+  const key = DB_KEYS[id] || id;
+  return { id, ascension: ja.characters[id.startsWith('traveler') ? 'aether' : key].costs,
+    skill: ja.talents[key].costs, normal: ja.talents[NORMAL_ATTACK_COSTS[id]]?.costs };
+});
+const plan = {
+  expAt: EXP_AT, expPerBook: EXP_PER_BOOK, expPerMora: EXP_PER_MORA,
+  mora: {
+    ascension: onlyOne('突破のモラ', planned.map(p => ASCENDS.map(n => countIn(p.ascension[n], 'モラ')))),
+    talent:    onlyOne('天賦のモラ', planned.map(p => LEVELS.map(n => countIn(p.skill[n], 'モラ')))),
+  },
+  crown: onlyOne('知恵の冠', planned.map(p => LEVELS.map(n => countIn(p.skill[n], '知恵の冠')))),
+  // ascension は突破1〜6、talent は天賦Lv.2〜10。normal は、通常攻撃だけ素材が違うキャラにある
+  characters: Object.fromEntries(planned.map(({ id, ascension, skill, normal }) => [id, {
+    ascension: ASCENDS.map(n => stepCosts(ascension[n])),
+    talent:    LEVELS.map(n => stepCosts(skill[n])),
+    ...(normal && { normal: LEVELS.map(n => stepCosts(normal[n])) }),
+  }])),
+};
+fs.writeFileSync(path.join(ROOT, 'data/plan.json'), `{\n${Object.entries(plan).map(([name, value]) => (name === 'characters'
+  ? ` "characters": {\n${Object.entries(value).map(([id, c]) => `  "${id}": ${JSON.stringify(c)}`).join(',\n')}\n }`
+  : ` "${name}": ${JSON.stringify(value)}`)).join(',\n')}\n}\n`);
+console.log(`育成素材 ${result.length} 件と、${planned.length} キャラの育成計画用のデータを書き出しました`);

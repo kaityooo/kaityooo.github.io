@@ -9,6 +9,14 @@
  "region": "稲妻",
  "image": "images/charactericon/raiden.webp",
  "description": "御建鳴神主尊大御所様。永劫不変の「永遠」を稲妻の民に約束する。",
+ "profile": {
+  "title": "一心浄土",
+  "birthday": "6月26日",
+  "affiliation": "稲妻城",
+  "constellation": "天下人座",
+  "voice": "沢城みゆき",
+  "version": "2.1"
+ },
  "stats": {
   "baseHP": 12907,
   "baseATK": 337,

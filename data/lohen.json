@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/lohen.webp",
  "description": "西風騎士団遠距離小隊副隊長。型破りな行動を取り、常軌を逸した戦術を好む騎士。",
+ "profile": {
+  "title": "鋭鋒の矢",
+  "birthday": "4月3日",
+  "affiliation": "西風騎士団",
+  "constellation": "騎士兎座",
+  "voice": "天﨑滉平",
+  "version": "6.6",
+  "dish": {
+   "name": "退屈しのぎのバブルガム",
+   "rarity": 3,
+   "base": "ミントバブルガム",
+   "effect": "選択したキャラを復活させ、HP上限の20%を回復し、さらにHPを1500回復する。",
+   "image": "images/foods/boredombustingbubblegum.webp"
+  }
+ },
  "stats": {
   "baseHP": 12858,
   "baseATK": 344,

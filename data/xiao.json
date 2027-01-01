@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/xiao.webp",
  "description": "璃月を守る仙人·「夜叉」。またの名を「降魔大聖」、「護法夜叉大将」。",
+ "profile": {
+  "title": "護法夜叉",
+  "birthday": "4月17日",
+  "affiliation": "璃月仙人",
+  "constellation": "金翼鵬王座",
+  "voice": "松岡禎丞",
+  "version": "1.3",
+  "dish": {
+   "name": "「夢」",
+   "rarity": 2,
+   "base": "杏仁豆腐",
+   "effect": "チーム全員の攻撃力+114、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/sweetdream.webp"
+  }
+ },
  "stats": {
   "baseHP": 12736,
   "baseATK": 349,

@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/noelle.webp",
  "description": "「西風騎士団」の頼もしいメイド。いつか本当の騎士になることを夢見ている。",
+ "profile": {
+  "title": "騎士道の花咲",
+  "birthday": "3月21日",
+  "affiliation": "西風騎士団",
+  "constellation": "心護座",
+  "voice": "高尾奏音",
+  "version": "1.0",
+  "dish": {
+   "name": "ふわふわパンケーキ",
+   "rarity": 2,
+   "base": "午後のパンケーキ",
+   "effect": "選択したキャラを復活させ、HP上限の15%を回復し、さらにHPを550回復する。",
+   "image": "images/foods/lighterthanairpancake.webp"
+  }
+ },
  "stats": {
   "baseHP": 12071,
   "baseATK": 191,

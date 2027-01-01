@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/clorinde.webp",
  "description": "その手に握る剣でフォンテーヌ廷の「正義」を守る、無敗の決闘代理人。",
+ "profile": {
+  "title": "燭火を携えた影の狩人",
+  "birthday": "9月20日",
+  "affiliation": "法廷",
+  "constellation": "レイピア座",
+  "voice": "石川由依",
+  "version": "4.7",
+  "dish": {
+   "name": "「狩りの収穫」",
+   "rarity": 2,
+   "base": "鴨胸肉のオレンジソースソテー",
+   "effect": "スタミナを80回復する。",
+   "image": "images/foods/taggedandbagged.webp"
+  }
+ },
  "stats": {
   "baseHP": 12956,
   "baseATK": 337,

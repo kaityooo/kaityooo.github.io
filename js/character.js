@@ -127,12 +127,16 @@ function render(char, upgrade) {
       ${buildHero(char, el)}
       <nav class="section-tabs" id="sectionTabs" aria-label="ページ内の移動"></nav>
       ${buildStats(char)}
-      ${buildMaterials()}
+      ${buildMaterials(char.id)}
       ${upgrade ? buildUpgradeToggle(upgrade, isOn) : ''}
       ${buildTalents(view)}
       ${buildPassives(view)}
       ${buildConstellations(view)}
+      ${buildProfile(char)}
     </div>`;
+
+  const favorite = document.getElementById('favoriteButton');
+  favorite.addEventListener('click', () => favorite.setAttribute('aria-pressed', String(Favorites.toggle(char.id))));
 
   // スライダー初期化（DOM生成後）
   initSliders(char);
@@ -154,6 +158,7 @@ const SECTIONS = [
   { selector: '.talents-section',        name: '天賦' },
   { selector: '.passives-section',       name: '固有天賦' },
   { selector: '.constellations-section', name: '命ノ星座' },
+  { selector: '.profile-section',        name: '情報' },
 ];
 
 function initSectionTabs() {
@@ -299,7 +304,12 @@ function buildHero(char, el) {
             ${char.region ? `<span class="badge badge--region">🗺️ ${char.region}</span>` : ''}
           </div>
           ${char.description ? `<p class="char-info__description">${char.description}</p>` : ''}
+        </div>
+
+        <div class="hero-actions">
           <a href="damage.html?id=${char.id}" class="back-btn dmg-link">ダメージを計算する</a>
+          <button type="button" class="back-btn favorite-btn" id="favoriteButton" aria-pressed="${Favorites.has(char.id)}">${Favorites.icon}お気に入り</button>
+          <a href="compare.html?ids=${char.id}" class="back-btn">比べる</a>
         </div>
 
       </div>
@@ -309,9 +319,6 @@ function buildHero(char, el) {
 /* ============================================================
    2. ステータス
    ============================================================ */
-/** レベルの段階。「80+」は突破した後（tools/panel-stats.js の STAGES と同じ並び） */
-const STAT_STAGES = ['1', '20', '20+', '40', '40+', '50', '50+', '60', '60+', '70', '70+', '80', '80+', '90', '95', '100'];
-
 function buildStats(char) {
   const s = char.stats;
   if (!s) return '';
@@ -367,12 +374,12 @@ function initStatLevel(char, data) {
   };
   const update = () => {
     const i    = Number(slider.value);
-    const text = STAT_STAGES[i].replace('+', '（突破後）');
+    const text = stageText(STAT_STAGES[i]);
     slider.style.setProperty('--pct', `${(i / (STAT_STAGES.length - 1)) * 100}%`);
     slider.setAttribute('aria-valuetext', `Lv.${text}`);
     control.querySelector('.stat-level__current').textContent = text;
     ['hp', 'atk', 'def'].forEach(stat => show(stat, fmt(Math.round(base[stat][i]))));
-    show('bonus', bonus.to === 'em' ? String(Math.round(bonus.v[i])) : `${Number((bonus.v[i] * 100 + 1e-6).toFixed(1))}%`);
+    show('bonus', bonusText(bonus, i));
   };
   slider.addEventListener('input', update);
   slider.disabled = false;
@@ -383,7 +390,7 @@ function initStatLevel(char, data) {
    2.5 育成素材（data/materials.json が届いてから中身を入れる）
    ============================================================ */
 /** 先に枠だけを出しておき、中身が入ったときに下の文章が動かないようにする */
-function buildMaterials() {
+function buildMaterials(id) {
   return `
     <div class="materials-section">
       <h2 class="section-title">育成素材</h2>
@@ -392,6 +399,7 @@ function buildMaterials() {
         ${'<div class="material-card"></div>'.repeat(8)}
         <div class="material-card material-card--wide"></div>
       </div>
+      <a href="plan.html?add=${id}" class="back-btn plan-link">育成計画に入れて、足りない数を見る</a>
     </div>`;
 }
 
@@ -429,11 +437,6 @@ function buildTalents(char) {
       <p class="talent-start"><a href="settings.html#talents">最初に表示するレベルを変える</a></p>
       ${char.talents.map(t => buildTalentCard(t)).join('')}
     </div>`;
-}
-
-/** 表示する天賦レベルの上限（値が入っている最後のレベル。到達できないレベルはデータに入れない） */
-function talentMaxLevel(talent) {
-  return Math.max(1, ...talent.multipliers.map(m => m.values.findLastIndex(v => v != null) + 1));
 }
 
 function buildTalentCard(talent) {
@@ -607,6 +610,37 @@ function buildConstellations(char) {
 }
 
 /* ============================================================
+   8. プロフィール
+   ============================================================ */
+function buildProfile({ profile }) {
+  if (!profile) return '';
+  const { dish } = profile;
+  const row = (label, value) => (value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : '');
+  return `
+    <div class="stats-section profile-section">
+      <h2 class="section-title">プロフィール</h2>
+      <dl class="material-info profile-info">
+        ${row('称号', profile.title)}
+        ${row('誕生日', profile.birthday)}
+        ${row('所属', profile.affiliation)}
+        ${row('命ノ星座', profile.constellation)}
+        ${row('声優', profile.voice)}
+        ${row('実装', `Ver.${profile.version}`)}
+      </dl>
+      ${dish ? `
+      <div class="passive-card item-piece profile-dish">
+        ${dish.image ? `<div class="item-piece__image"><img src="${dish.image}" alt="" loading="lazy" width="72" height="72"></div>` : ''}
+        <div>
+          <div class="item-piece__slot">オリジナル料理<span class="char-rarity--${dish.rarity}" aria-label="★${dish.rarity}"> ${'★'.repeat(dish.rarity)}</span></div>
+          <div class="passive-card__name">${dish.name}</div>
+          <div class="passive-card__desc">${dish.effect}</div>
+          <div class="item-note">「${dish.base.replace(/^「(.*)」$/, '$1')}」を作ると、ときどきできます。</div>
+        </div>
+      </div>` : ''}
+    </div>`;
+}
+
+/* ============================================================
    ユーティリティ
    ============================================================ */
 
@@ -614,19 +648,6 @@ function buildConstellations(char) {
 function fmt(n) {
   if (n == null) return '—';
   return Number(n).toLocaleString('ja-JP');
-}
-
-/**
- * 倍率をフォーマットする
- * @param {number|null} v - 値（null なら "—" を返す）
- * @param {boolean} usePercent - % を付けるか（デフォルト true）
- */
-function fmtMult(v, usePercent = true) {
-  if (v === null || v === undefined || v === '—') return '—';
-  const n = Number(v);
-  if (isNaN(n)) return String(v).replace(/(.)\+/g, '$1<wbr>+'); // 長い式は、スマホでは + の前で折り返せるようにする
-  const formatted = String(Math.round(n * 100) / 100); // 小数は最大2桁（例: HP上限の6.26%）
-  return usePercent ? `${formatted}%` : formatted;
 }
 
 /** 文字列を HTML id に使える形式にサニタイズ */

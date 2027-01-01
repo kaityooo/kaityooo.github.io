@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/yaoyao.webp",
  "description": "歌塵浪市真君のもっとも幼い弟子。優しくて思いやりのある「おませさん」。",
+ "profile": {
+  "title": "仙蕊玲瓏",
+  "birthday": "3月6日",
+  "affiliation": "歌塵浪市真君洞天",
+  "constellation": "木犀座",
+  "voice": "門脇舞以",
+  "version": "3.4",
+  "dish": {
+   "name": "軽策家庭料理",
+   "rarity": 3,
+   "base": "軽策農家料理",
+   "effect": "チーム全員の攻撃力+274、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/qingcehouseholddish.webp"
+  }
+ },
  "stats": {
   "baseHP": 12289,
   "baseATK": 212,

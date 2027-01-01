@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/shenhe.webp",
  "description": "仙人の弟子であり、気品溢れる女性。璃月の山奥にひっそりと住み、その気質は仙人のように孤独で淡々としている。",
+ "profile": {
+  "title": "孤辰悲哀",
+  "birthday": "3月10日",
+  "affiliation": "留雲借風真君洞天",
+  "constellation": "愁疏座",
+  "voice": "川澄綾子",
+  "version": "2.4",
+  "dish": {
+   "name": "連心麺",
+   "rarity": 3,
+   "base": "龍髭麺",
+   "effect": "チーム全員の攻撃力+274、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/heartstringnoodles.webp"
+  }
+ },
  "stats": {
   "baseHP": 12993,
   "baseATK": 304,

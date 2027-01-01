@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/xilonen.webp",
  "description": "ナナツカヤンの名鋳り師。山積みの仕事と快適な暮らしのバランスを取るのが得意。",
+ "profile": {
+  "title": "魂を鋳る烈火",
+  "birthday": "3月13日",
+  "affiliation": "ナナツカヤン",
+  "constellation": "オセロット座",
+  "voice": "ファイルーズあい",
+  "version": "5.1",
+  "dish": {
+   "name": "フルーツミルクキャンディ",
+   "rarity": 3,
+   "base": "チョコレート",
+   "effect": "スタミナを130回復する。",
+   "image": "images/foods/fruitflavoredmilkcandies.webp"
+  }
+ },
  "stats": {
   "baseHP": 12405,
   "baseATK": 275,

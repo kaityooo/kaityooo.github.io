@@ -9,6 +9,21 @@
  "region": "ナド・クライ",
  "image": "images/charactericon/illuga.webp",
  "description": "調査分隊「闇夜の鶯」メンバー。ライトキーパー最年少の分隊長。",
+ "profile": {
+  "title": "闇夜の燃芯",
+  "birthday": "12月23日",
+  "affiliation": "ライトキーパー",
+  "constellation": "オリオルス座",
+  "voice": "梅田修一朗",
+  "version": "6.3",
+  "dish": {
+   "name": "夜廻りのスープ",
+   "rarity": 3,
+   "base": "野菜の缶詰スープ",
+   "effect": "選択したキャラのHP上限の40%を回復し、さらにHPを2350回復する。",
+   "image": "images/foods/nightwatchsoup.webp"
+  }
+ },
  "stats": {
   "baseHP": 11962,
   "baseATK": 191,

@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/tartaglia.webp",
  "description": "ファトゥス第十一位、「公子」。その戦績や名前は広く知られている。",
+ "profile": {
+  "title": "「公子」",
+  "birthday": "7月20日",
+  "affiliation": "ファデュイ",
+  "constellation": "空鯨座",
+  "voice": "木村良平",
+  "version": "1.1",
+  "dish": {
+   "name": "極みの一釣り",
+   "rarity": 3,
+   "base": "ドドリアン海鮮スープ",
+   "effect": "チーム全員の防御力+282、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/aprizecatch.webp"
+  }
+ },
  "stats": {
   "baseHP": 13103,
   "baseATK": 301,

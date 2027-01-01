@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/wriothesley.webp",
  "description": "メロピデ要塞の公爵。漆黒の海底に潜む領主。",
+ "profile": {
+  "title": "寂罪の密使",
+  "birthday": "11月23日",
+  "affiliation": "メロピデ要塞",
+  "constellation": "獄守犬座",
+  "voice": "小野大輔",
+  "version": "4.1",
+  "dish": {
+   "name": "秘伝のローストリブ",
+   "rarity": 2,
+   "base": "スペアリブのロースト",
+   "effect": "選択したキャラのHP上限の30%を回復し、さらにHPを1750回復する。",
+   "image": "images/foods/secretsaucebbqribs.webp"
+  }
+ },
  "stats": {
   "baseHP": 13593,
   "baseATK": 311,

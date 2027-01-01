@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/chasca.webp",
  "description": "トラロカンの「調停者」。幾千万の争いを終結させる者。",
+ "profile": {
+  "title": "巡空の裁翼",
+  "birthday": "12月10日",
+  "affiliation": "トラロカン",
+  "constellation": "ヴァルチャー・グリフィス座",
+  "voice": "甲斐田裕子",
+  "version": "5.2",
+  "dish": {
+   "name": "しばしの休息",
+   "rarity": 3,
+   "base": "山と海と空",
+   "effect": "チーム全員が滑翔とダッシュに消費するスタミナ-25%、継続時間1800秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/momentofrespite.webp"
+  }
+ },
  "stats": {
   "baseHP": 9797,
   "baseATK": 347,

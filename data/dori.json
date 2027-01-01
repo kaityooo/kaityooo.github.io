@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/dori.webp",
  "description": "神出鬼没の旅商人。一番好きなものは、キラキラと輝くモラ。",
+ "profile": {
+  "title": "夢の庭に隠せし財宝",
+  "birthday": "12月21日",
+  "affiliation": "アルカサルザライパレス",
+  "constellation": "ランプ座",
+  "voice": "金田朋子",
+  "version": "3.0",
+  "dish": {
+   "name": "モラ、早くいらっしゃい！",
+   "rarity": 3,
+   "base": "バターチキン",
+   "effect": "チーム全員の攻撃力+274、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/showmethemora.webp"
+  }
+ },
  "stats": {
   "baseHP": 12397,
   "baseATK": 223,

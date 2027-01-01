@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/razor.webp",
  "description": "人間の町から離れた、モンド地域の奔狼領で狼と暮らす少年。勘が鋭く、動きが俊敏。",
+ "profile": {
+  "title": "狼少年",
+  "birthday": "9月9日",
+  "affiliation": "奔狼領",
+  "constellation": "狼座",
+  "voice": "内山昂輝",
+  "version": "1.0",
+  "dish": {
+   "name": "ツメ型ハッシュドポテト",
+   "rarity": 3,
+   "base": "モンド風ハッシュドポテト",
+   "effect": "選択したキャラのHP上限の40%を回復し、さらにHPを2350回復する。",
+   "image": "images/foods/puppypawhashbrown.webp"
+  }
+ },
  "stats": {
   "baseHP": 11962,
   "baseATK": 234,

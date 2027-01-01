@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/emilie.webp",
  "description": "秘密を瓶の中に隠す、フォンテーヌの調香師。",
+ "profile": {
+  "title": "千の跡を辿って",
+  "birthday": "9月22日",
+  "affiliation": "フォンテーヌ廷",
+  "constellation": "ポムム·ドゥ·アンブラ座",
+  "voice": "日笠陽子",
+  "version": "4.8",
+  "dish": {
+   "name": "香り交じり合う風味",
+   "rarity": 3,
+   "base": "フリカッセ·ドゥ·プーレ",
+   "effect": "チーム全員の攻撃力+274、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/afragrantfeastofflavors.webp"
+  }
+ },
  "stats": {
   "baseHP": 13568,
   "baseATK": 335,

@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/lyney.webp",
  "description": "話術に長け、優れた表現力を持つフォンテーヌの名高い魔術師。巧妙な手品と言葉で観客たちの心を動かす。",
+ "profile": {
+  "title": "幻光で惑わすトリック",
+  "birthday": "2月2日",
+  "affiliation": "ブーフ·ド·エテの館",
+  "constellation": "黒斑猫座",
+  "voice": "下野紘",
+  "version": "4.0",
+  "dish": {
+   "name": "キューブトリック",
+   "rarity": 3,
+   "base": "パート·ドゥ·フリュイ",
+   "effect": "チーム全員の会心率+20%、会心ダメージ+20%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/cubictricks.webp"
+  }
+ },
  "stats": {
   "baseHP": 11021,
   "baseATK": 318,

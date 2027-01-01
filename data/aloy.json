@@ -9,6 +9,21 @@
  "region": "",
  "image": "images/charactericon/aloy.webp",
  "description": "かつては異端者であったが、今は機敏で腕の立つ狩人。いついかなる時も、正確無比な矢を放つことができる。",
+ "profile": {
+  "title": "「異世界の救世主」",
+  "birthday": "4月4日",
+  "affiliation": "さすらいの女傑",
+  "constellation": "ノラの義勇兵座",
+  "voice": "高垣彩陽",
+  "version": "2.1",
+  "dish": {
+   "name": "満腹感ゼリー",
+   "rarity": 1,
+   "base": "ミントゼリー",
+   "effect": "選択したキャラのHP上限の16%を回復し、さらにHPを1350回復する。",
+   "image": "images/foods/satietygel.webp"
+  }
+ },
  "stats": {
   "baseHP": 10899,
   "baseATK": 234,

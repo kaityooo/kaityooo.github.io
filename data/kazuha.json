@@ -9,6 +9,21 @@
  "region": "稲妻",
  "image": "images/charactericon/kazuha.webp",
  "description": "稲妻より訪れし浪人。今は璃月の「南十字」武装船隊と行動を共にしている。穏やかで浮世離れした性格だが、過去に経験した様々な出来事を心の内に秘めている。",
+ "profile": {
+  "title": "風波流浪の紅葉",
+  "birthday": "10月29日",
+  "affiliation": "南十字船隊",
+  "constellation": "紅葉座",
+  "voice": "島﨑信長",
+  "version": "1.6",
+  "dish": {
+   "name": "雨奇晴好",
+   "rarity": 1,
+   "base": "干物の網焼き",
+   "effect": "選択したキャラのHP上限の16%を回復し、さらにHPを1350回復する。",
+   "image": "images/foods/allweatherbeauty.webp"
+  }
+ },
  "stats": {
   "baseHP": 13348,
   "baseATK": 297,

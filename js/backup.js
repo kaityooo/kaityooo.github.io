@@ -1,7 +1,7 @@
 /**
  * backup.js — この端末のブラウザに保存した内容を、まとめてファイルに保存し、戻す（使うページ: settings.html、my-artifacts.html）
  * ============================================================
- * 対象は localStorage の gw_ で始まるもの全部（チーム、キャラごとの入力、ローテーション、バフ、聖遺物、設定）。
+ * 対象は localStorage の gw_ で始まるもの全部（チーム、キャラごとの入力、ローテーション、バフ、聖遺物、お気に入り、育成計画、設定）。
  * 戻すときは、今の内容をファイルの内容に置き換える。途中で保存できなくなったら、元の内容に戻す。
  * ファイルの形: { app, version, saved: 保存した日時, data: { 名前: 保存してある文字 } }
  * ============================================================
@@ -16,11 +16,11 @@ const Backup = (() => {
     return Object.fromEntries(Object.keys(localStorage).filter(isOurs).sort().map(key => [key, localStorage.getItem(key)]));
   }
 
-  /** 何が入っているか。{ teams, chars, relics } の数 */
+  /** 何が入っているか。{ teams, chars, relics, favorites, plans } の数 */
   function summary(data) {
     const count = key => { try { return JSON.parse(data[key]).length || 0; } catch { return 0; } };
     const chars = Object.keys(data).filter(key => /^gw_damage_(?!mate_|enemy$|last$|watch$)/.test(key)).length;
-    return { teams: count('gw_teams'), chars, relics: count('gw_artifacts') };
+    return { teams: count('gw_teams'), chars, relics: count('gw_artifacts'), favorites: count('gw_favorites'), plans: count('gw_plan') };
   }
 
   const toText = () => JSON.stringify({ app: APP, version: 1, saved: new Date().toISOString(), data: read() });

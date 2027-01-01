@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/nilou.webp",
  "description": "「ズバイルシアター」の噂に名高い踊り子。そのダンスはしなやかで美しく、彼女自身も優しく純粋な心で人と接する。",
+ "profile": {
+  "title": "絨毯に舞い落ちる蓮光",
+  "birthday": "12月3日",
+  "affiliation": "ズバイルシアター",
+  "constellation": "睡蓮座",
+  "voice": "金元寿子",
+  "version": "3.1",
+  "dish": {
+   "name": "ひらめく踊り",
+   "rarity": 3,
+   "base": "パティサラプリン",
+   "effect": "チーム全員が登りとダッシュに消費するスタミナ-25%、継続時間1500秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/swirlingsteps.webp"
+  }
+ },
  "stats": {
   "baseHP": 15185,
   "baseATK": 230,

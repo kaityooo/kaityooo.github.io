@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/ifa.webp",
  "description": "花翼の集の竜医。人や動物、その他の生き物と共に過ごす生活を心から愛している。",
+ "profile": {
+  "title": "魂を導く疾風",
+  "birthday": "3月23日",
+  "affiliation": "トラロカン",
+  "constellation": "カテナ・オペレ座",
+  "voice": "寺島惇太",
+  "version": "5.6",
+  "dish": {
+   "name": "「心の支え」",
+   "rarity": 3,
+   "base": "ショコアトゥル水",
+   "effect": "チーム全員の防御力+282、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/emotionalsupport.webp"
+  }
+ },
  "stats": {
   "baseHP": 10081,
   "baseATK": 178,

@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/bennett.webp",
  "description": "モンドの少年冒険者。その優しさにそぐわない不運の持ち主。",
+ "profile": {
+  "title": "運命の試金石",
+  "birthday": "2月29日",
+  "affiliation": "冒険者協会",
+  "constellation": "岐路座",
+  "voice": "逢坂良太",
+  "version": "1.0",
+  "dish": {
+   "name": "テイワット風焦げ卵",
+   "rarity": 1,
+   "base": "テイワット風目玉焼き",
+   "effect": "選択したキャラを復活させ、HP上限の10%を回復し、さらにHPを150回復する。",
+   "image": "images/foods/teyvatcharredegg.webp"
+  }
+ },
  "stats": {
   "baseHP": 12397,
   "baseATK": 191,

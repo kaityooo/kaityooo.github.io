@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/kinich.webp",
  "description": "ウィッツトランの竜狩り人。代償を量ることに長けている。",
+ "profile": {
+  "title": "廻焔を継ぐ狩人",
+  "birthday": "11月11日",
+  "affiliation": "ウィッツトラン",
+  "constellation": "キメラ·アレブリヘス座",
+  "voice": "杉山紀彰",
+  "version": "5.0",
+  "dish": {
+   "name": "竜狩り人の褒賞",
+   "rarity": 3,
+   "base": "ブレイズ·ミートシチュー",
+   "effect": "チーム全員の会心率+20%、会心ダメージ+20%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/saurianhuntersreward.webp"
+  }
+ },
  "stats": {
   "baseHP": 12858,
   "baseATK": 332,

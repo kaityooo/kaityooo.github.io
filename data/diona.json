@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/diona.webp",
  "description": "稀な「非人類」の血統を引いている少女、「キャッツテール」の超人気バーテンダー。",
+ "profile": {
+  "title": "キャッツテールスペシャル",
+  "birthday": "1月18日",
+  "affiliation": "キャッツテール",
+  "constellation": "子猫座",
+  "voice": "井澤詩織",
+  "version": "1.1",
+  "dish": {
+   "name": "絶対オツマミじゃない",
+   "rarity": 1,
+   "base": "モンド風焼き魚",
+   "effect": "選択したキャラを復活させ、HP上限の10%を回復し、さらにHPを150回復する。",
+   "image": "images/foods/definitelynotbarfood.webp"
+  }
+ },
  "stats": {
   "baseHP": 9570,
   "baseATK": 212,

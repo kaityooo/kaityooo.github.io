@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/kaeya.webp",
  "description": "異国の顔を持つ剣士。西風騎士団の頭脳派である。",
+ "profile": {
+  "title": "寒風の剣士",
+  "birthday": "11月30日",
+  "affiliation": "西風騎士団",
+  "constellation": "孔雀羽座",
+  "voice": "鳥海浩輔",
+  "version": "1.0",
+  "dish": {
+   "name": "フルーティーな串焼き",
+   "rarity": 1,
+   "base": "鳥肉と野生キノコの串焼き",
+   "effect": "選択したキャラのHP上限の16%を回復し、さらにHPを1350回復する。",
+   "image": "images/foods/fruityskewers.webp"
+  }
+ },
  "stats": {
   "baseHP": 11636,
   "baseATK": 223,

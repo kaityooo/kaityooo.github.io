@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/mika.webp",
  "description": "平凡な家庭に生まれた若い騎士。小隊では「前進測量士」を担当している。控えめで慎重な性格の持ち主。",
+ "profile": {
+  "title": "霜晴の測量",
+  "birthday": "8月11日",
+  "affiliation": "西風騎士団",
+  "constellation": "森鳩座",
+  "voice": "三瓶由布子",
+  "version": "3.5",
+  "dish": {
+   "name": "測量士エッグバーガー",
+   "rarity": 3,
+   "base": "冒険者エッグバーガー",
+   "effect": "チーム全員の攻撃力+274、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/surveyorsbreakfastsandwich.webp"
+  }
+ },
  "stats": {
   "baseHP": 12506,
   "baseATK": 223,

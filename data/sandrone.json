@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/sandrone.webp",
  "description": "ファデュイ執行官第七位「傀儡」。数理をもって万象を解析し、お茶会には決まって顔を出す優雅な淑女。",
+ "profile": {
+  "title": "鏡水の解明",
+  "birthday": "1月13日",
+  "affiliation": "ファデュイ",
+  "constellation": "鏡の国の奇械座",
+  "voice": "本多真梨子",
+  "version": "6.7",
+  "dish": {
+   "name": "「お茶会のハーモニー」",
+   "rarity": 3,
+   "base": "花と果実のトリオ",
+   "effect": "チーム全員が登りとダッシュに消費するスタミナ-25%、継続時間1500秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/teapartypolyphony.webp"
+  }
+ },
  "stats": {
   "baseHP": 13226,
   "baseATK": 342,

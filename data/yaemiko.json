@@ -9,6 +9,21 @@
  "region": "稲妻",
  "image": "images/charactericon/yaemiko.webp",
  "description": "鳴神大社の宮司様であり、「八重堂」の編集長。華やかな見た目の裏には、思いもよらぬ知性と奸智が隠されている。",
+ "profile": {
+  "title": "浮世笑百姿",
+  "birthday": "6月27日",
+  "affiliation": "鳴神大社",
+  "constellation": "仙狐座",
+  "voice": "佐倉綾音",
+  "version": "2.5",
+  "dish": {
+   "name": "福は内うどん",
+   "rarity": 2,
+   "base": "うどん",
+   "effect": "選択したキャラを復活させ、HP上限の15%を回復し、さらにHPを550回復する。",
+   "image": "images/foods/fukuuchiudon.webp"
+  }
+ },
  "stats": {
   "baseHP": 10372,
   "baseATK": 340,

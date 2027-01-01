@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/yelan.webp",
  "description": "総務司所属を称する謎の人物。しかし、総務司の名簿上では「存在しない人」となっている。",
+ "profile": {
+  "title": "幽谷に咲く蘭",
+  "birthday": "4月20日",
+  "affiliation": "岩上茶室",
+  "constellation": "幽客座",
+  "voice": "遠藤綾",
+  "version": "2.7",
+  "dish": {
+   "name": "美露エビ",
+   "rarity": 3,
+   "base": "エビのあっさり炒め",
+   "effect": "チーム全員のシールド強化+35%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/dewdippedshrimp.webp"
+  }
+ },
  "stats": {
   "baseHP": 14450,
   "baseATK": 244,

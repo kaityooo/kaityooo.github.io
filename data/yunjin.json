@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/yunjin.webp",
  "description": "演技と創作の二つの才を持つ璃月劇の看板役者。雲菫の演じる姿は優雅でたおやかであり、まるで彼女の風格を表しているかのようである。",
+ "profile": {
+  "title": "紅絨毯に舞う麗姿",
+  "birthday": "5月21日",
+  "affiliation": "雲翰社",
+  "constellation": "虹章座",
+  "voice": "小岩井ことり",
+  "version": "2.4",
+  "dish": {
+   "name": "雲隠し玉",
+   "rarity": 2,
+   "base": "ハスの実入り茶碗蒸し",
+   "effect": "チーム全員がダッシュに消費するスタミナ-25%、継続時間1500秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/cloudshroudedjade.webp"
+  }
+ },
  "stats": {
   "baseHP": 10657,
   "baseATK": 191,

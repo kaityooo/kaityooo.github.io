@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/ororon.webp",
  "description": "謎煙の主出身だが、無数の命と共に、集落の外で生きる若者。",
+ "profile": {
+  "title": "暗黒の謎煙",
+  "birthday": "10月14日",
+  "affiliation": "ミクトラン",
+  "constellation": "チスイコウモリ座",
+  "voice": "近藤隆",
+  "version": "5.2",
+  "dish": {
+   "name": "ハニーセビチェ",
+   "rarity": 2,
+   "base": "セビチェ",
+   "effect": "チーム全員の攻撃力+114、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/honeyglazedceviche.webp"
+  }
+ },
  "stats": {
   "baseHP": 9244,
   "baseATK": 244,

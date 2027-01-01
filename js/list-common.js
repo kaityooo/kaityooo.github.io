@@ -69,7 +69,7 @@ function initCardGrid(grid, makeCard) {
  * @param {HTMLElement} search - bar の中の検索欄
  * @param {Function} onReset   - 絞り込みをすべて「全て」に戻す処理（検索の文字は残す）
  * @param {string} title       - ボタンと、開いた欄の見出し
- * @returns {{ update: Function }} update(件数, [{ label, clear }]) … 一覧が変わるたびに、選んでいる条件を渡して呼ぶ
+ * @returns {{ update: Function, close: Function }} update(件数, [{ label, clear }]) … 一覧が変わるたびに、選んでいる条件を渡して呼ぶ。close() … スマホで開いている欄を閉じる
  */
 function initFilterSheet(bar, search, onReset, title = '絞り込み') {
   const sheet = matchMedia('(max-width: 600px)'); // css/style.css の「19. レスポンシブ」と同じ幅
@@ -137,6 +137,7 @@ function initFilterSheet(bar, search, onReset, title = '絞り込み') {
   sheet.addEventListener('change', close); // 開いたまま画面を横にしたとき
 
   return {
+    close,
     update(count, active) {
       openButton.innerHTML = `${title}${active.length ? `<span class="filter-open__count">${active.length}</span>` : ''}`;
       panel.querySelector('.filter-panel__done').textContent  = `${count}件を表示`;

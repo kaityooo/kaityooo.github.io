@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/furina.webp",
  "description": "審判の舞台で、誰よりもスポットライトを浴びる存在——拍手が鳴り響き、その幕が閉じられるまで。",
+ "profile": {
+  "title": "不休のソリスト",
+  "birthday": "10月13日",
+  "affiliation": "フォンテーヌ廷",
+  "constellation": "頌歌者座",
+  "voice": "水瀬いのり",
+  "version": "4.2",
+  "dish": {
+   "name": "「プル·ラ·ジャスティス」",
+   "rarity": 3,
+   "base": "フォカロルスのために",
+   "effect": "チーム全員のHP上限+30%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/pourlajustice.webp"
+  }
+ },
  "stats": {
   "baseHP": 15307,
   "baseATK": 244,

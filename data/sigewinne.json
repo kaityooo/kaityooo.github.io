@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/sigewinne.webp",
  "description": "メロピデ要塞のメリュジーヌ看護師長。海底監獄の罪人たちを平等に思いやっている。",
+ "profile": {
+  "title": "龍の愛娘",
+  "birthday": "3月30日",
+  "affiliation": "メロピデ要塞",
+  "constellation": "ネレイス座",
+  "voice": "木野日菜",
+  "version": "4.7",
+  "dish": {
+   "name": "栄養たっぷりバランス食",
+   "rarity": 3,
+   "base": "バブルスフレ",
+   "effect": "選択したキャラのHP上限の34%を回復し、その後30秒間、5秒毎にHPを980回復する。",
+   "image": "images/foods/wellbalancedmeal.webp"
+  }
+ },
  "stats": {
   "baseHP": 13348,
   "baseATK": 193,

@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/fischl.webp",
  "description": "自称「断罪の皇女」。オズという漆黒の鴉とともに行動する謎の少女。",
+ "profile": {
+  "title": "断罪の皇女！！",
+  "birthday": "5月27日",
+  "affiliation": "冒険者協会",
+  "constellation": "幻ノ鴉座",
+  "voice": "内田真礼",
+  "version": "1.0",
+  "dish": {
+   "name": "祈聖シンフォニー",
+   "rarity": 3,
+   "base": "冷製肉盛り合わせ",
+   "effect": "チーム全員の物理ダメージ+55%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/dieheiligesinfonie.webp"
+  }
+ },
  "stats": {
   "baseHP": 9189,
   "baseATK": 244,

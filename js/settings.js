@@ -107,7 +107,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── データの保存と引っ越し ── */
   const result  = document.getElementById('backupResult');
-  const listOf  = ({ teams, chars, relics }) => `チーム ${teams}個、入力したキャラ ${chars}人、聖遺物 ${relics}個`;
+  const listOf  = ({ teams, chars, relics, favorites, plans }) =>
+    `チーム ${teams}個、入力したキャラ ${chars}人、聖遺物 ${relics}個、お気に入り ${favorites}人、育成計画 ${plans}人`;
   const say     = text => { result.innerHTML = `<p class="dmg-hint">${text}</p>`; };
   const button  = (id, label, main) => `<button type="button" class="relic-btn${main ? ' relic-btn--main' : ''}" id="${id}">${label}</button>`;
 

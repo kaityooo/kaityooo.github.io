@@ -13,6 +13,7 @@
  *   - レアリティ: データ内に存在する値を動的生成（★4 / ★5 など）
  *   - 国     : 固定リスト。どの国でもないキャラは「その他」
  *   - 並べ替え: Lv.90 の基礎ステータスの高い順。標準は data/index.json の順（レアリティ、実装の新しい順）
+ *   - お気に入り: 「選ぶ」を押すと、カードを押して付け外しする画面になる（js/favorites.js）
  *   - 名前   : 部分一致（ひらがなでもカタカナの名前に一致）
  *   - 全条件 : AND で結合
  * ============================================================
@@ -55,6 +56,7 @@ const filterState = {
   weapon:  'all',
   rarity:  'all',
   region:  'all',
+  favorite: 'all',
   sort:    'all', // 「全て」と同じ扱いで、並べ替えなし（標準）
   word:    '',
 };
@@ -108,6 +110,8 @@ async function init() {
     buildFilters();
     restoreFilters();
     applyFilters();
+    // キャラのページでお気に入りを変えて、「戻る」で戻ったとき
+    addEventListener('pageshow', e => { if (e.persisted) applyFilters(); });
 
   } catch (e) {
     console.error('[index.js] 初期化エラー:', e);
@@ -213,6 +217,22 @@ function buildFilters() {
   bar.appendChild(makeFilterBtn('region', 'all', '全て', true));
   [...REGIONS, OTHER_REGION].forEach(r => bar.appendChild(makeFilterBtn('region', r, r)));
 
+  bar.appendChild(makeSeparator());
+
+  /* ── お気に入り ── */
+  bar.appendChild(createLabel('お気に入り'));
+  bar.appendChild(makeFilterBtn('favorite', 'all', '全て', true));
+  bar.appendChild(makeFilterBtn('favorite', 'only', 'お気に入りだけ'));
+  const choose = document.createElement('button');
+  choose.type = 'button';
+  choose.className = 'filter-btn favorite-choose';
+  choose.innerHTML = `${Favorites.icon}お気に入りを選ぶ`;
+  choose.addEventListener('click', () => {
+    filterSheet.close();
+    startChoosing();
+  });
+  bar.appendChild(choose);
+
   filterSheet = initFilterSheet(bar, search, () => {
     clearFilters();
     applyFilters();
@@ -226,6 +246,7 @@ function activeFilters() {
     weapon:  ALL_WEAPONS.find(w => w.value === filterState.weapon)?.name,
     rarity:  filterState.rarity === 'all' ? '' : `★${filterState.rarity}`,
     region:  filterState.region === 'all' ? '' : filterState.region,
+    favorite: filterState.favorite === 'all' ? '' : 'お気に入り',
     sort:    currentSort() && `${currentSort().name}が高い順`,
   };
   return Object.entries(names).filter(([, name]) => name)
@@ -315,16 +336,19 @@ function restoreFilters() {
 function applyFilters() {
   const word = toSearchText(filterState.word);
   saveListState(filterState);
+  const favorites = new Set(Favorites.list());
   const filtered = allCharacters.filter(c => {
     const elOk = filterState.element === 'all' || c.element === filterState.element;
     const wpOk = filterState.weapon  === 'all' || c.weapon  === filterState.weapon;
     const raOk = filterState.rarity  === 'all' || String(c.rarity) === filterState.rarity;
     const reOk = filterState.region  === 'all' || regionOf(c)   === filterState.region;
-    return elOk && wpOk && raOk && reOk && toSearchText(c.name).includes(word);
+    const faOk = filterState.favorite === 'all' || favorites.has(c.id);
+    return elOk && wpOk && raOk && reOk && faOk && toSearchText(c.name).includes(word);
   });
   const sort = currentSort();
   if (sort) filtered.sort((a, b) => b.stats[sort.value] - a.stats[sort.value]); // 同じ値は標準の順のまま
   sortLabels.forEach((el, c) => showSortValue(el, c));
+  cardsOf.forEach((el, c) => el.classList.toggle('is-favorite', favorites.has(c.id)));
   document.getElementById('itemCount').textContent = `${filtered.length}件 / 全${allCharacters.length}件`;
   filterSheet.update(filtered.length, activeFilters());
   renderGrid(filtered);
@@ -366,7 +390,8 @@ function renderGrid(chars) {
     empty.style.gridColumn = '1 / -1';
     empty.innerHTML = `
       <div style="font-size:2.2rem;margin-bottom:10px">🔍</div>
-      <p style="margin-bottom:16px">該当するキャラクターはいません</p>
+      <p style="margin-bottom:16px">${filterState.favorite === 'only' && !Favorites.list().length
+        ? 'お気に入りのキャラはまだいません。<br>「絞り込み」の「お気に入りを選ぶ」か、キャラのページで登録できます。' : '該当するキャラクターはいません'}</p>
       <button
         onclick="resetFilters()"
         style="padding:6px 18px;border-radius:var(--radius-pill);
@@ -384,6 +409,9 @@ function renderGrid(chars) {
 /* ============================================================
    キャラクターカード生成
    ============================================================ */
+
+/** キャラ → カード。お気に入りの印を付け替えるときに使う */
+const cardsOf = new Map();
 
 /** 並べ替えに使っている値を出す欄。カードは使い回すので、並べ替えが変わるたびに全員分を書き直す */
 const sortLabels = new Map();
@@ -420,6 +448,7 @@ function makeCard(c, isFirst) {
              style="object-fit:contain"
              onerror="this.style.display='none'">
       </div>
+      <div class="char-card__favorite">${Favorites.icon}</div>
     </div>
     <div class="char-card__body">
       <div class="char-card__name">${c.name}</div>
@@ -432,9 +461,51 @@ function makeCard(c, isFirst) {
       <div class="char-card__sort"></div>
     </div>`;
   const sortLabel = a.querySelector('.char-card__sort');
+  cardsOf.set(c, a);
+  a.classList.toggle('is-favorite', Favorites.has(c.id));
+  a.addEventListener('click', e => {
+    if (!isChoosing()) return;
+    e.preventDefault();
+    a.classList.toggle('is-favorite', Favorites.toggle(c.id));
+    showChosenCount();
+  });
   sortLabels.set(c, sortLabel);
   showSortValue(sortLabel, c);
   return a;
+}
+
+/* ============================================================
+   お気に入りをまとめて選ぶ
+   ============================================================ */
+
+const isChoosing = () => document.documentElement.classList.contains('is-choosing');
+let chooseBar;
+
+/** カードを押すと、ページを開く代わりにお気に入りを付け外しする */
+function startChoosing() {
+  if (!chooseBar) {
+    chooseBar = document.createElement('div');
+    chooseBar.className = 'choose-bar';
+    chooseBar.innerHTML = '<span role="status"></span><button type="button">完了</button>';
+    chooseBar.querySelector('button').addEventListener('click', stopChoosing);
+    document.body.appendChild(chooseBar);
+  }
+  // 付いていないキャラも選べるように、全員を出す
+  filterState.favorite = 'all';
+  syncFilterButtons();
+  applyFilters();
+  document.documentElement.classList.add('is-choosing');
+  showChosenCount();
+  chooseBar.querySelector('button').focus({ preventScroll: true });
+}
+
+function stopChoosing() {
+  document.documentElement.classList.remove('is-choosing');
+  applyFilters();
+}
+
+function showChosenCount() {
+  chooseBar.querySelector('span').textContent = `お気に入りにするキャラを押してください（${Favorites.list().length}人）`;
 }
 
 /* ============================================================

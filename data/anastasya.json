@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/anastasya.webp",
  "description": "スネージナヤの女皇であり、天理に逆らうことを誓った氷の魔神。「ファデュイ」が忠誠を誓う対象でもある。",
+ "profile": {
+  "title": "蘇る霜冠",
+  "birthday": "12月22日",
+  "affiliation": "蒼星の王廷",
+  "constellation": "オートクラトリクス・ アナスタシス座",
+  "voice": "戸松遥",
+  "version": "7.3",
+  "dish": {
+   "name": "「永冬の恩寵」",
+   "rarity": 4,
+   "base": "宮廷焼き魚",
+   "effect": "チーム全員の防御力+369、与える治療効果+14%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/graceofeverwinter.webp"
+  }
+ },
  "stats": {
   "baseHP": 12736,
   "baseATK": 356,

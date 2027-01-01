@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/varka.webp",
  "description": "西風騎士団の大団長——モンドを守る北風騎士。",
+ "profile": {
+  "title": "北風騎士",
+  "birthday": "2月17日",
+  "affiliation": "西風騎士団",
+  "constellation": "天狼座",
+  "voice": "杉田智和",
+  "version": "6.4",
+  "dish": {
+   "name": "「爽快」",
+   "rarity": 2,
+   "base": "北地のスモークチキン",
+   "effect": "スタミナを80回復する。",
+   "image": "images/foods/heartyindulgence.webp"
+  }
+ },
  "stats": {
   "baseHP": 12613,
   "baseATK": 353,

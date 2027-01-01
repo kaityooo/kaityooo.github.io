@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/mavuika.webp",
  "description": "「キオンゴズィ」の古名を受け継いだナタの指導者。聖火で戦争の国を照らせることを願っている。",
+ "profile": {
+  "title": "夜を焼き尽くす炎",
+  "birthday": "8月28日",
+  "affiliation": "ウィッツトラン",
+  "constellation": "不敗の日輪座",
+  "voice": "小松未可子",
+  "version": "5.3",
+  "dish": {
+   "name": "「集いし炎の賛歌」",
+   "rarity": 3,
+   "base": "炎岩の歌",
+   "effect": "チーム全員の会心率+20%、会心ダメージ+20%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/hymnofgatheredflame.webp"
+  }
+ },
  "stats": {
   "baseHP": 12552,
   "baseATK": 359,

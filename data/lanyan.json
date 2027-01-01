@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/lanyan.webp",
  "description": "沈玉の谷出身の籐編み職人。端正な面持ちがすっきりとした印象を与える、泉のように瑞々しい少女。",
+ "profile": {
+  "title": "春を編む翦玉",
+  "birthday": "1月6日",
+  "affiliation": "沈玉の谷",
+  "constellation": "玄鳥座",
+  "voice": "若山詩音",
+  "version": "5.3",
+  "dish": {
+   "name": "花に翦玉",
+   "rarity": 2,
+   "base": "清心の花パイ",
+   "effect": "スタミナを80回復する。",
+   "image": "images/foods/jadecutflowers.webp"
+  }
+ },
  "stats": {
   "baseHP": 9244,
   "baseATK": 251,

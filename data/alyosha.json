@@ -9,6 +9,21 @@
  "region": "スネージナヤ",
  "image": "images/charactericon/alyosha.webp",
  "description": "スネージナヤの雪原を縦横無尽に駆ける熟練の狩人。その冷静な面差しの下には、人一倍熱い「理想」を秘めている。",
+ "profile": {
+  "title": "迅雷の猟犬",
+  "birthday": "2月9日",
+  "affiliation": "スネージナヤ",
+  "constellation": "カニス・バルゾーイ座",
+  "voice": "佐藤元",
+  "version": "7.0",
+  "dish": {
+   "name": "「寸分違わず」",
+   "rarity": 3,
+   "base": "スネージナヤ串焼き",
+   "effect": "チーム全員が登りとダッシュに消費するスタミナ-25%、継続時間1500秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/thebullseyeroast.webp"
+  }
+ },
  "stats": {
   "baseHP": 11962,
   "baseATK": 265,

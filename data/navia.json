@@ -9,6 +9,21 @@
  "region": "フォンテーヌ",
  "image": "images/charactericon/navia.webp",
  "description": "棘薔薇の会の現会長。愛らしく、強い責任感を持った素晴らしいボス。",
+ "profile": {
+  "title": "舵を這うラディアントローズ",
+  "birthday": "8月16日",
+  "affiliation": "棘薔薇の会",
+  "constellation": "野薔薇座",
+  "voice": "豊崎愛生",
+  "version": "4.3",
+  "dish": {
+   "name": "「どれでもどーぞ！」",
+   "rarity": 3,
+   "base": "カラフルマカロン",
+   "effect": "チーム全員が登りとダッシュに消費するスタミナ-25%、継続時間1500秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/pickwhatyoulike.webp"
+  }
+ },
  "stats": {
   "baseHP": 12650,
   "baseATK": 352,

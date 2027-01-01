@@ -9,6 +9,21 @@
  "region": "ナド・クライ",
  "image": "images/charactericon/columbina.webp",
  "description": "ナド・クライで生まれた「月の少女」——故郷へと帰る、空月。",
+ "profile": {
+  "title": "空月の帰郷",
+  "birthday": "1月14日",
+  "affiliation": "銀月の庭",
+  "constellation": "？？？",
+  "voice": "Lynn",
+  "version": "6.3",
+  "dish": {
+   "name": "遥かなる白月",
+   "rarity": 3,
+   "base": "フラワーベリーキャンディ",
+   "effect": "チーム全員のHP上限+30%、継続時間300秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/moonlitmirage.webp"
+  }
+ },
  "stats": {
   "baseHP": 14695,
   "baseATK": 96,

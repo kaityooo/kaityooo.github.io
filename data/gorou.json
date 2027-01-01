@@ -9,6 +9,21 @@
  "region": "稲妻",
  "image": "images/charactericon/gorou.webp",
  "description": "海祇島軍隊の大将で、部下から厚く信頼されている。",
+ "profile": {
+  "title": "雄々しき戎犬",
+  "birthday": "5月18日",
+  "affiliation": "海祇島",
+  "constellation": "柴犬座",
+  "voice": "畠中祐",
+  "version": "2.3",
+  "dish": {
+   "name": "常勝伝説",
+   "rarity": 3,
+   "base": "獣骨ラーメン",
+   "effect": "選択したキャラのHP上限の40%を回復し、さらにHPを2350回復する。",
+   "image": "images/foods/victoriouslegend.webp"
+  }
+ },
  "stats": {
   "baseHP": 9570,
   "baseATK": 183,

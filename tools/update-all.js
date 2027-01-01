@@ -11,7 +11,7 @@
  *   1. genshin-db（データ）と sharp（画像の変換）、subset-font（フォントの変換）を一時フォルダーに入れる
  *   2. 指定より新しいバージョンのものを取り除く
  *   3. 足りない画像だけを取得し、images/ に webp で保存する。キャラと武器は、小さく並べる所で使う縮小版も images/small/ に作る
- *   4. update-items.js、update-characters.js、update-upgrades.js、update-materials.js、update-damage.js、update-uid.js を順に実行する
+ *   4. update-items.js、update-characters.js、update-upgrades.js、update-materials.js、update-enemies.js、update-damage.js、update-uid.js を順に実行する
  *   5. update-fonts.js で、サイトで使う文字だけのフォントを作り直す
  *   6. update-files.js で「全データを保存」用のファイル一覧を作り直す
  *
@@ -51,6 +51,8 @@ function removeUnreleased(db) {
   drop(['characters'], db.version.characters);
   drop(['weapons'], db.version.weapons);
   drop(['artifacts'], db.version.artifacts);
+  // 古い敵はバージョンが空なので残す。新しく増えた敵は、update-enemies.js が「要確認」で知らせる
+  drop(['enemies'], Object.fromEntries(Object.entries(db.version.enemies).map(([key, version]) => [key, version || '1.0'])));
   return [...new Set(removed)];
 }
 
@@ -60,7 +62,8 @@ const PIECES   = ['flower', 'plume', 'sands', 'goblet', 'circlet'];
 
 /** 必要な画像の一覧（保存先と、ゲーム内の画像名） */
 function listImages(db) {
-  const { characters, talents, weapons, artifacts, materials } = db.data.Japanese;
+  const { characters, talents, weapons, artifacts, materials, foods, enemies } = db.data.Japanese;
+  const cooks = new Set(Object.values(characters).map(c => c.id));
   const used = new Set([characters, talents, weapons]
     .flatMap(Object.values).flatMap(item => Object.values(item.costs || {}).flat()).map(cost => cost.id));
   // キャラの経験値本と、武器の経験値になる鉱石。costs には入っていない
@@ -82,6 +85,14 @@ function listImages(db) {
       file: `images/materials/${key}.webp`,
       name: db.image.materials[key]?.filename_icon, folder: 'equip', size: 128,
     })),
+    ...Object.keys(foods).filter(key => cooks.has(foods[key].characterId)).map(key => ({
+      file: `images/foods/${key}.webp`,
+      name: db.image.foods[key]?.filename_icon, folder: 'equip', size: 128,
+    })),
+    ...Object.keys(enemies).map(key => ({
+      file: `images/enemies/${key}.webp`,
+      name: db.image.enemies[key]?.filename_icon, folder: 'monster', size: 128,
+    })),
   ];
 }
 
@@ -91,7 +102,7 @@ async function fetchImage({ file, name, folder, size = 256 }, sharp) {
   const urls = [
     `https://upload-os-bbs.mihoyo.com/game_record/genshin/${folder}/${name}.png`,
     `https://enka.network/ui/${name}.png`,
-    `https://gi.yatta.moe/assets/UI/${name}.png`,
+    `https://gi.yatta.moe/assets/UI/${folder === 'monster' ? 'monster/' : ''}${name}.png`,
   ];
   for (const url of urls) {
     try {
@@ -127,7 +138,7 @@ const listed = file => {
   const [items] = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', file), 'utf8')));
   return items.map(item => item.id || item);
 };
-const LISTS = { キャラ: 'index.json', 武器: 'weapons.json', 聖遺物: 'artifacts.json', 育成素材: 'materials.json' };
+const LISTS = { キャラ: 'index.json', 武器: 'weapons.json', 聖遺物: 'artifacts.json', 育成素材: 'materials.json', 敵: 'enemy-list.json' };
 
 async function main() {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'genshin-update-'));
@@ -144,6 +155,7 @@ async function main() {
     const missing = listImages(db).filter(({ file }) => !fs.existsSync(path.join(ROOT, file)));
     const failed  = [];
     const queue   = [...missing];
+    missing.forEach(({ file }) => fs.mkdirSync(path.dirname(path.join(ROOT, file)), { recursive: true }));
     await Promise.all(Array.from({ length: 6 }, async () => { // 6枚ずつ同時に取得する
       while (queue.length) {
         const image = queue.shift();
@@ -158,6 +170,7 @@ async function main() {
     run('update-characters.js')(dbFile);
     run('update-upgrades.js')();
     run('update-materials.js')(dbFile);
+    run('update-enemies.js')(dbFile);
     run('update-damage.js')(dbFile);
     run('update-uid.js')(dbFile);
     run('update-fonts.js')(path.join(temp, 'node_modules'));

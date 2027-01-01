@@ -9,6 +9,21 @@
  "region": "ナタ",
  "image": "images/charactericon/citlali.webp",
  "description": "謎煙の主の大シャーマン。一族の誰もが敬う「黒曜石の老婆」。",
+ "profile": {
+  "title": "白星黒曜",
+  "birthday": "1月20日",
+  "affiliation": "ミクトラン",
+  "constellation": "アナワトルの鏡座",
+  "voice": "田野アサミ",
+  "version": "5.3",
+  "dish": {
+   "name": "「唯一無二の秘法」",
+   "rarity": 3,
+   "base": "タタコス",
+   "effect": "選択したキャラを復活させ、HP上限の20%を回復し、さらにHPを1500回復する。",
+   "image": "images/foods/secretart.webp"
+  }
+ },
  "stats": {
   "baseHP": 11634,
   "baseATK": 127,

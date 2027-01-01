@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/cyno.webp",
  "description": "教令院の学者たちを監督する「大マハマトラ」。クシャレワー学院が作った『大マッハマシン』よりも効率よく仕事をこなす。",
+ "profile": {
+  "title": "緘秘の裁き",
+  "birthday": "6月23日",
+  "affiliation": "沈黙の殿",
+  "constellation": "金狼座",
+  "voice": "入野自由",
+  "version": "3.1",
+  "dish": {
+   "name": "決闘の魂",
+   "rarity": 3,
+   "base": "タフチーン",
+   "effect": "選択したキャラのHP上限の34%を回復し、その後30秒間、5秒毎にHPを980回復する。",
+   "image": "images/foods/duelsoul.webp"
+  }
+ },
  "stats": {
   "baseHP": 12491,
   "baseATK": 318,

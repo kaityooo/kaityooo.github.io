@@ -9,6 +9,21 @@
  "region": "スメール",
  "image": "images/charactericon/kaveh.webp",
  "description": "スメールの著名建築デザイナー。多くの物事に対し、行き過ぎた思いやりの心を持つ。唯美主義者だが、現実に悩まされている。",
+ "profile": {
+  "title": "天穹の鏡",
+  "birthday": "7月9日",
+  "affiliation": "個人デザインアトリエ",
+  "constellation": "極楽鳥座",
+  "voice": "内田雄馬",
+  "version": "3.6",
+  "dish": {
+   "name": "丹精込めた一作",
+   "rarity": 2,
+   "base": "ファテ",
+   "effect": "選択したキャラを復活させ、HP上限の15%を回復し、さらにHPを550回復する。",
+   "image": "images/foods/theendeavor.webp"
+  }
+ },
  "stats": {
   "baseHP": 11962,
   "baseATK": 234,

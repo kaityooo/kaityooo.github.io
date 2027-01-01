@@ -9,6 +9,21 @@
  "region": "璃月",
  "image": "images/charactericon/xiangling.webp",
  "description": "璃月出身で、ちょっと有名な料理人。料理に対する情熱を持っており、激辛料理が大の得意。",
+ "profile": {
+  "title": "万民百味",
+  "birthday": "11月2日",
+  "affiliation": "万民堂",
+  "constellation": "長杓座",
+  "voice": "小澤亜李",
+  "version": "1.0",
+  "dish": {
+   "name": "万民堂水煮魚",
+   "rarity": 3,
+   "base": "黒背スズキの唐辛子煮込み",
+   "effect": "選択したキャラのHP上限の34%を回復し、その後30秒間、5秒毎にHPを980回復する。",
+   "image": "images/foods/wanminrestaurantsboiledfish.webp"
+  }
+ },
  "stats": {
   "baseHP": 10875,
   "baseATK": 225,

@@ -9,6 +9,21 @@
  "region": "モンド",
  "image": "images/charactericon/prune.webp",
  "description": "小さな「魔女ハンター」。「弱い者いじめばかりして、悪行の限りを尽くす」魔女を討伐するため、はるばるナド・クライからやってきた。",
+ "profile": {
+  "title": "拙き夢を心に秘めて",
+  "birthday": "11月20日",
+  "affiliation": "モンド城",
+  "constellation": "魔塔座",
+  "voice": "長月あおい",
+  "version": "6.6",
+  "dish": {
+   "name": "くるくるスペシャル",
+   "rarity": 3,
+   "base": "ルーレットカクテル",
+   "effect": "チーム全員が登りとダッシュに消費するスタミナ-25%、継続時間1500秒。マルチプレイ中、自分のキャラクターにのみ有効。",
+   "image": "images/foods/spinningspecial.webp"
+  }
+ },
  "stats": {
   "baseHP": 9679,
   "baseATK": 221,
