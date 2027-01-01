@@ -61,6 +61,7 @@ document.addEventListener('DOMContentLoaded', init);
 
 async function init() {
   const id = new URLSearchParams(location.search).get('id');
+  const restoreScroll = rememberScroll();
   if (!id) { showError('キャラクターIDが指定されていません。'); return; }
 
   try {
@@ -86,6 +87,7 @@ async function init() {
       showMaterials(id, data);
       restoreScroll();
     });
+    fetchOptional(`data/damage/${id}.json`, null).then(data => initStatLevel(char, data));
     const [notes, glossary] = await terms;
     addTooltips = view => Tooltip.annotate(document.getElementById('charContent'), view, notes[id], glossary);
     addTooltips(shownView);
@@ -94,16 +96,6 @@ async function init() {
     showError('データの読み込みに失敗しました。');
   }
 }
-
-/**
- * 素材のページなどから戻ったときに、見ていた位置に戻す
- * 内容は開いてから作るので、ブラウザ任せだと一番上に戻ることがある
- */
-function restoreScroll() {
-  const y = history.state?.scrollY;
-  if (y && scrollY === 0) scrollTo({ top: y, behavior: 'instant' });
-}
-addEventListener('pagehide', () => history.replaceState({ scrollY }, ''));
 
 /** 文中の用語に解説を付ける（表示中のキャラデータを渡す）。用語解説が届くまでは、渡されたデータを覚えておく */
 let shownView;
@@ -252,7 +244,7 @@ function initUpgradeToggle(char, upgrade) {
     saveUpgradeState(upgrade.type, isOn);
 
     // 選択中の天賦レベルを残したまま、文章が変わる3つのセクションだけ描き直す
-    const levels = [...document.querySelectorAll('.level-slider')].map(s => [s.id, s.value]);
+    const levels = [...document.querySelectorAll('.talents-section .level-slider')].map(s => [s.id, s.value]);
     const view = isOn ? applyUpgrade(char, upgrade) : char;
     document.querySelector('.talents-section').outerHTML        = buildTalents(view);
     document.querySelector('.passives-section').outerHTML       = buildPassives(view);
@@ -313,6 +305,9 @@ function buildHero(char, el) {
 /* ============================================================
    2. ステータス
    ============================================================ */
+/** レベルの段階。「80+」は突破した後（tools/panel-stats.js の STAGES と同じ並び） */
+const STAT_STAGES = ['1', '20', '20+', '40', '40+', '50', '50+', '60', '60+', '70', '70+', '80', '80+', '90', '95', '100'];
+
 function buildStats(char) {
   const s = char.stats;
   if (!s) return '';
@@ -320,24 +315,30 @@ function buildStats(char) {
   return `
     <div class="stats-section">
       <h2 class="section-title">基礎ステータス</h2>
+      <div class="talent-level-control" id="statLevel">
+        <span class="talent-level-control__label">キャラLv.</span>
+        <span class="talent-level-control__current stat-level__current">90</span>
+        <input type="range" min="0" max="${STAT_STAGES.length - 1}" value="${STAT_STAGES.indexOf('90')}" disabled
+          class="level-slider" aria-label="キャラレベル" />
+      </div>
       <div class="stats-grid">
         <div class="stat-cell">
           <div class="stat-cell__label">基礎HP</div>
-          <div class="stat-cell__value">${fmt(s.baseHP)}</div>
+          <div class="stat-cell__value" data-stat="hp">${fmt(s.baseHP)}</div>
         </div>
         <div class="stat-cell">
           <div class="stat-cell__label">基礎攻撃力</div>
-          <div class="stat-cell__value">${fmt(s.baseATK)}</div>
+          <div class="stat-cell__value" data-stat="atk">${fmt(s.baseATK)}</div>
         </div>
         <div class="stat-cell">
           <div class="stat-cell__label">基礎防御力</div>
-          <div class="stat-cell__value">${fmt(s.baseDEF)}</div>
+          <div class="stat-cell__value" data-stat="def">${fmt(s.baseDEF)}</div>
         </div>
         ${s.ascensionStat ? `
         <div class="stat-cell">
           <div class="stat-cell__label">突破ステータス</div>
           <div class="stat-cell__value stat-cell__value--text">${s.ascensionStat}</div>
-          <div class="stat-cell__unit">${s.ascensionValue || ''}</div>
+          <div class="stat-cell__unit" data-stat="bonus">${s.ascensionValue || ''}</div>
         </div>` : ''}
         ${s.specialStat ? `
         <div class="stat-cell stat-cell--special">
@@ -348,11 +349,35 @@ function buildStats(char) {
     </div>`;
 }
 
+/** レベルを選べるようにする。data はダメージ計算と共通のデータで、値は STAT_STAGES の順。読めなければ Lv.90 のまま見せる */
+function initStatLevel(char, data) {
+  const control = document.getElementById('statLevel');
+  if (!control) return;
+  if (data?.base?.hp.length !== STAT_STAGES.length) { control.remove(); return; }
+
+  const { base, bonus } = data;
+  const slider = control.querySelector('input');
+  const show = (stat, text) => {
+    const cell = document.querySelector(`.stats-section [data-stat="${stat}"]`);
+    if (cell) cell.textContent = text;
+  };
+  const update = () => {
+    const i    = Number(slider.value);
+    const text = STAT_STAGES[i].replace('+', '（突破後）');
+    slider.style.setProperty('--pct', `${(i / (STAT_STAGES.length - 1)) * 100}%`);
+    slider.setAttribute('aria-valuetext', `Lv.${text}`);
+    control.querySelector('.stat-level__current').textContent = text;
+    ['hp', 'atk', 'def'].forEach(stat => show(stat, fmt(Math.round(base[stat][i]))));
+    show('bonus', bonus.to === 'em' ? String(Math.round(bonus.v[i])) : `${Number((bonus.v[i] * 100 + 1e-6).toFixed(1))}%`);
+  };
+  slider.addEventListener('input', update);
+  slider.disabled = false;
+  update();
+}
+
 /* ============================================================
    2.5 育成素材（data/materials.json が届いてから中身を入れる）
    ============================================================ */
-const MATERIAL_ORDER = ['talent', 'weekly', 'gem', 'boss', 'specialty', 'enemy'];
-
 /** 先に枠だけを出しておき、中身が入ったときに下の文章が動かないようにする */
 function buildMaterials() {
   return `
@@ -360,7 +385,7 @@ function buildMaterials() {
       <h2 class="section-title">育成素材</h2>
       <p class="material-note">Lv.90、天賦3つをLv.10まで上げるときの合計</p>
       <div class="material-grid">
-        ${'<div class="material-card"></div>'.repeat(MATERIAL_ORDER.length + 2)}
+        ${'<div class="material-card"></div>'.repeat(8)}
         <div class="material-card material-card--wide"></div>
       </div>
     </div>`;
@@ -374,19 +399,10 @@ function showMaterials(id, data) {
     return;
   }
 
-  const cards = data.materials.filter(m => counts[m.id])
-    .sort((a, b) => MATERIAL_ORDER.indexOf(a.kind) - MATERIAL_ORDER.indexOf(b.kind))
-    .map(m => materialCard({
-      href:  `material.html?id=${m.id}&from=${id}`,
-      kind:  `${materialKind(m.kind)}${m.days ? `<span class="material-card__days">（${daysText(m.days)}）</span>` : ''}`,
-      name:  materialName(m),
-      items: m.tiers.map((t, i) => ({ ...t, count: counts[m.id][i] })).filter(t => t.count),
-    }));
-
   const { crown, exp, mora } = data.shared;
   const total = mora.level + mora.ascension + mora.talents;
   document.querySelector('.material-grid').innerHTML = [
-    ...cards,
+    ...materialCards(data, counts, id),
     materialCard({ kind: '天賦素材', name: crown.name, items: [crown] }),
     materialCard({ kind: '経験値本', name: exp.name, items: [exp] }),
     materialCard({
@@ -396,23 +412,6 @@ function showMaterials(id, data) {
       wide:  true,
     }),
   ].join('');
-}
-
-/** 素材1種類。段階のある素材は、段階ごとに画像と数を並べる。href が無いもの（モラなど）は押せない */
-function materialCard({ href, kind, name, items, wide = false }) {
-  const tag = href ? 'a' : 'div';
-  return `
-    <${tag} ${href ? `href="${href}"` : ''} class="material-card${wide ? ' material-card--wide' : ''}">
-      <span class="material-card__kind">${kind}</span>
-      <span class="material-card__name">${name}</span>
-      <span class="material-card__items">
-        ${items.map(item => `
-        <span class="material-count">
-          ${item.image ? `<img src="${item.image}" alt="${item.name}" title="${item.name}" width="40" height="40" loading="lazy">` : ''}
-          <span>×${item.count.toLocaleString()}</span>
-        </span>`).join('')}
-      </span>
-    </${tag}>`;
 }
 
 /* ============================================================

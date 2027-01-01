@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="char-detail-layout">
         ${buildHero(artifact)}
         ${buildEffects(artifact)}
+        ${buildSources(artifact)}
         ${buildPieces(artifact)}
       </div>`;
   } catch (e) {
@@ -50,6 +51,18 @@ function buildEffects(a) {
           <div class="constellation-card__num">${e.count}セット</div>
           <div class="constellation-card__effect">${e.text}</div>
         </div>`).join('')}
+    </div>`;
+}
+
+function buildSources(a) {
+  return `
+    <div class="stats-section">
+      <h2 class="section-title">入手場所</h2>
+      ${a.domains.length ? `
+      <ul class="source-list">
+        ${a.domains.map(d => `<li><span class="source-list__region">${d.region}</span>${d.place}</li>`).join('')}
+      </ul>` : ''}
+      ${a.drop ? `<p class="source-note">${a.drop}を倒して手に入${a.domains.length ? 'ることもあります' : 'ります'}。</p>` : ''}
     </div>`;
 }
 

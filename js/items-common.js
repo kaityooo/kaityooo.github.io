@@ -69,7 +69,7 @@ function makeItemCard({ href, image, icon, name, rarity, badge, meta, isFirst })
  * @param {Function} opt.toCard  - 1件分のデータから makeItemCard の引数を作る
  * @param {string}   opt.noun    - 「武器」など、件数表示に使う名前
  * @param {string}   opt.searchLabel - 検索欄の案内（省略すると「武器名で検索」など）
- * データに searchText があれば、name の代わりに検索に使う
+ * データに searchText があれば、name の代わりに検索に使う。絞り込みに使う値は、配列（どれかに一致）でもよい
  */
 function initItemList({ items, filters, toCard, noun, searchLabel = `${noun}名で検索` }) {
   const bar   = document.getElementById('filterBar');
@@ -126,7 +126,7 @@ function initItemList({ items, filters, toCard, noun, searchLabel = `${noun}名�
     saveListState({ ...state, word: search.value });
     const hits = items.filter(item =>
       toSearchText(item.searchText || item.name).includes(word) &&
-      filters.every(({ key }) => state[key] === 'all' || String(item[key]) === state[key]));
+      filters.every(({ key }) => state[key] === 'all' || [item[key]].flat().map(String).includes(state[key])));
 
     count.textContent = `${hits.length}件 / 全${items.length}件`;
     sheet.update(hits.length, activeFilters());

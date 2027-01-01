@@ -206,8 +206,8 @@ entries.forEach(({ char }) => {
   const old  = readOr(file, null);
   if (old && !old.generated) { kept.push(char.id); return; }
   write(file, char);
-  const { id, name, element, weapon, rarity, image } = char;
-  summaries.push({ id, name, element, weapon, rarity, image });
+  const { id, name, element, weapon, rarity, region, image, stats: { baseHP, baseATK, baseDEF } } = char;
+  summaries.push({ id, name, element, weapon, rarity, region, image, stats: { baseHP, baseATK, baseDEF } });
 });
 
 const ids    = entries.map(e => e.char.id);

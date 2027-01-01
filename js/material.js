@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const material = data.materials.find(m => m.id === id);
     if (!material) throw new Error(`素材がありません: ${id}`);
     const users = materialUsers(data, material);
-    showCharacterBack(data);
+    showBack(data);
     document.title = `${materialName(material)} — 原神 Wiki`;
     container.innerHTML = `
       <div class="char-detail-layout">
@@ -22,17 +22,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
-/** キャラのページから来たときは、見ていたキャラに戻るボタンを出す */
-function showCharacterBack(data) {
+/** キャラか武器のページから来たときは、見ていたページに戻るボタンを出す */
+function showBack(data) {
   const from = new URLSearchParams(location.search).get('from');
-  if (!from || !Object.hasOwn(data.characters, from)) return;
-  const href = `character.html?id=${from}`;
+  const list = ['characters', 'weapons'].find(key => from && Object.hasOwn(data[key], from));
+  if (!list) return;
+  const href = `${list === 'weapons' ? 'weapon' : 'character'}.html?id=${from}`;
   const a = document.createElement('a');
   a.href = href;
   a.className = 'back-btn';
-  a.textContent = `← ${data.characters[from].name}に戻る`;
+  a.textContent = `← ${data[list][from].name}に戻る`;
   a.addEventListener('click', e => {
-    // 直前のページがそのキャラなら、ブラウザの「戻る」と同じにして、見ていた位置に戻す
+    // 直前のページがそのページなら、ブラウザの「戻る」と同じにして、見ていた位置に戻す
     if (document.referrer !== new URL(href, location.href).href || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     history.back();

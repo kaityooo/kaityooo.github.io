@@ -2,6 +2,9 @@
  * list-common.js — 一覧ページ（キャラ・武器・聖遺物）の共通処理
  */
 
+/** 国の並び順。新しい国が増えたら足す（tools/update-materials.js の REGIONS にも） */
+const REGIONS = ['モンド', '璃月', '稲妻', 'スメール', 'フォンテーヌ', 'ナタ', 'ナド・クライ', 'スネージナヤ'];
+
 /** 検索用に、空白を除いて小文字にし、ひらがなをカタカナにそろえる */
 function toSearchText(s) {
   return s.normalize('NFKC').replace(/\s/g, '').toLowerCase()
@@ -65,9 +68,10 @@ function initCardGrid(grid, makeCard) {
  * @param {HTMLElement} bar    - 検索欄と絞り込みボタンが入った欄
  * @param {HTMLElement} search - bar の中の検索欄
  * @param {Function} onReset   - 絞り込みをすべて「全て」に戻す処理（検索の文字は残す）
+ * @param {string} title       - ボタンと、開いた欄の見出し
  * @returns {{ update: Function }} update(件数, [{ label, clear }]) … 一覧が変わるたびに、選んでいる条件を渡して呼ぶ
  */
-function initFilterSheet(bar, search, onReset) {
+function initFilterSheet(bar, search, onReset, title = '絞り込み') {
   const sheet = matchMedia('(max-width: 600px)'); // css/style.css の「19. レスポンシブ」と同じ幅
   const root  = document.documentElement;
 
@@ -76,8 +80,8 @@ function initFilterSheet(bar, search, onReset) {
   panel.tabIndex  = -1;
   panel.innerHTML = `
     <div class="filter-panel__head">
-      <span id="filterPanelTitle">絞り込み</span>
-      <button type="button" class="filter-panel__close" aria-label="絞り込みを閉じる">×</button>
+      <span id="filterPanelTitle">${title}</span>
+      <button type="button" class="filter-panel__close" aria-label="${title}を閉じる">×</button>
     </div>
     <div class="filter-panel__body"></div>
     <div class="filter-panel__foot">
@@ -134,7 +138,7 @@ function initFilterSheet(bar, search, onReset) {
 
   return {
     update(count, active) {
-      openButton.innerHTML = `絞り込み${active.length ? `<span class="filter-open__count">${active.length}</span>` : ''}`;
+      openButton.innerHTML = `${title}${active.length ? `<span class="filter-open__count">${active.length}</span>` : ''}`;
       panel.querySelector('.filter-panel__done').textContent  = `${count}件を表示`;
       panel.querySelector('.filter-panel__reset').disabled    = !active.length;
       chips.replaceChildren(...active.map(({ label, clear }) => {
@@ -142,7 +146,7 @@ function initFilterSheet(bar, search, onReset) {
         chip.type = 'button';
         chip.className = 'filter-chip';
         chip.textContent = `${label} ×`;
-        chip.setAttribute('aria-label', `${label} の絞り込みを外す`);
+        chip.setAttribute('aria-label', `${label} を外す`);
         chip.addEventListener('click', clear);
         return chip;
       }));

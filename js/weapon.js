@@ -1,9 +1,11 @@
-/* weapon.js — 武器詳細ページ（data/weapons/{id}.json を表示） */
+/* weapon.js — 武器詳細ページ（data/weapons/{id}.json と、data/materials.json の必要数を表示） */
 document.addEventListener('DOMContentLoaded', async () => {
   const container = document.getElementById('itemContent');
   const id = new URLSearchParams(location.search).get('id') || '';
+  const restoreScroll = rememberScroll();
   try {
     if (!/^[\w-]+$/.test(id)) throw new Error('武器IDが正しくありません');
+    const materialsReady = fetchJSON('data/materials.json').catch(e => { console.warn('[weapon.js]', e); });
     const weapon = await fetchJSON(`data/weapons/${id}.json`);
     document.title = `${weapon.name} — 原神 Wiki`;
     container.innerHTML = `
@@ -13,6 +15,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         ${buildEffect(weapon)}
       </div>`;
     initRefinement(weapon);
+    container.firstElementChild.insertAdjacentHTML('beforeend', buildMaterials(weapon, await materialsReady));
+    restoreScroll();
   } catch (e) {
     console.error('[weapon.js]', e);
     showItemError(container, '武器が見つかりません', 'weapons.html');
@@ -103,4 +107,30 @@ function initRefinement(w) {
     document.getElementById('refineValue').textContent = rank;
     document.getElementById('effectText').innerHTML = w.effects[rank - 1];
   });
+}
+
+/** 最大レベルまでの育成素材。data は data/materials.json */
+function buildMaterials(w, data) {
+  const section = body => `
+    <div class="materials-section">
+      <h2 class="section-title">育成素材</h2>
+      ${body}
+    </div>`;
+  if (!data) return section('<p class="item-note">育成素材を読み込めませんでした。</p>');
+
+  const { counts, mora } = data.weapons[w.id] || {};
+  if (!counts || !Object.keys(counts).length) return ''; // 任務で強化する「星鋒の剣」など
+  const level = data.shared.weaponLevel[w.rarity];
+  return section(`
+      <p class="material-note">Lv.${w.levels.at(-1)}まで上げるときの合計</p>
+      <div class="material-grid">
+        ${materialCards(data, counts, w.id).join('')}
+        ${materialCard({ kind: '武器の経験値', name: data.shared.ore.name, items: [{ ...data.shared.ore, count: level.ore }] })}
+        ${materialCard({
+          kind:  `レベル ${level.mora.toLocaleString()}　突破 ${mora.toLocaleString()}`,
+          name:  data.shared.mora.name,
+          items: [{ ...data.shared.mora, count: level.mora + mora }],
+          wide:  true,
+        })}
+      </div>`);
 }

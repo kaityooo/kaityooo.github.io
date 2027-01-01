@@ -63,7 +63,8 @@ function listImages(db) {
   const { characters, talents, weapons, artifacts, materials } = db.data.Japanese;
   const used = new Set([characters, talents, weapons]
     .flatMap(Object.values).flatMap(item => Object.values(item.costs || {}).flat()).map(cost => cost.id));
-  used.add(materials.heroswit.id); // キャラの経験値本。costs には入っていない
+  // キャラの経験値本と、武器の経験値になる鉱石。costs には入っていない
+  used.add(materials.heroswit.id).add(materials.mysticenhancementore.id);
   return [
     ...Object.keys(characters).filter(key => talents[key] || key === 'aether').map(key => ({
       file: `images/charactericon/${SITE_IDS[key] || key}.webp`,

@@ -39,6 +39,12 @@ const LEVEL_EXP    = 8362650;
 const EXP_PER_BOOK = 20000; // 大英雄の経験
 const EXP_PER_MORA = 5;
 
+// 武器を最大レベル（★1と★2は70、ほかは90）まで上げる経験値。★1から順。genshin-db に無い
+// 出典: ゲーム内データの WeaponLevelExcelConfigData（requiredExps の合計）
+const WEAPON_EXP      = [719875, 1079675, 3988200, 6042650, 9064450];
+const EXP_PER_ORE     = 10000; // 仕上げ用魔鉱
+const ORE_EXP_PER_MORA = 10;
+
 /* ── 素材を、合成でつながるものごとにまとめる ── */
 const materials = Object.entries(ja.materials).map(([key, m]) => ({ ...m, key, typeText: m.typeText || '' }));
 const byId      = new Map(materials.map(m => [m.id, m]));
@@ -96,6 +102,7 @@ function countCosts(...lists) {
 const characters = {};
 const required   = {}; // キャラのID → { talents, ascension }（それぞれ 素材ID → 必要な数）
 const weapons    = {};
+const requiredByWeapon = {}; // 武器のID → 素材ID → 必要な数
 
 read('data/index.json').characters.forEach(id => {
   const key      = DB_KEYS[id] || id;
@@ -119,6 +126,7 @@ read('data/index.json').characters.forEach(id => {
 });
 read('data/weapons.json').weapons.forEach(({ id, name, image }) => {
   weapons[id] = { name, image };
+  requiredByWeapon[id] = countCosts([ja.weapons[id], 1]);
   costs(ja.weapons[id]).forEach(m => addUser(m, 'weapons', id));
 });
 
@@ -148,13 +156,21 @@ const result = [...groups].map(([group, { first, characters: chars, weapons: arm
 }).sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.sortId - b.sortId);
 
 const unknown = result.filter(m => m.region && !REGIONS.includes(m.region)).map(m => m.region);
-if (unknown.length) throw new Error(`未対応の地域です（js/materials-common.js の REGIONS にも追加）: ${[...new Set(unknown)].join(', ')}`);
+if (unknown.length) throw new Error(`未対応の地域です（js/list-common.js の REGIONS にも追加）: ${[...new Set(unknown)].join(', ')}`);
 
-/* ── 必要な数。キャラごとに { 素材のキー: 段階ごとの数 }（段階は materials の tiers と同じ順） ── */
+/* ── 必要な数。キャラと武器ごとに { 素材のキー: 段階ごとの数 }（段階は materials の tiers と同じ順） ── */
+const allTiers = [...groups.keys()].map(tiersOf);
+const countsBy = total => Object.fromEntries(
+  allTiers.filter(tiers => tiers.some(total)).map(tiers => [tiers[0].key, tiers.map(total)]));
+
 Object.entries(required).forEach(([id, { talents, ascension }]) => {
-  const total = m => (talents[m.id] || 0) + (ascension[m.id] || 0);
-  characters[id].counts = Object.fromEntries([...groups.keys()].map(tiersOf)
-    .filter(tiers => tiers.some(total)).map(tiers => [tiers[0].key, tiers.map(total)]));
+  characters[id].counts = countsBy(m => (talents[m.id] || 0) + (ascension[m.id] || 0));
+});
+
+const moraId = ja.materials.mora.id;
+Object.entries(requiredByWeapon).forEach(([id, counts]) => {
+  weapons[id].counts = countsBy(m => counts[m.id] || 0);
+  weapons[id].mora   = counts[moraId] || 0;
 });
 
 /** モラと知恵の冠の数。全キャラ同じなので1つにまとめる（違うキャラが出たら止める） */
@@ -173,6 +189,10 @@ const shared = {
     ...sharedItem('mora'),
     level: LEVEL_EXP / EXP_PER_MORA, ascension: sharedCount('モラ', 'ascension'), talents: sharedCount('モラ', 'talents'),
   },
+  ore: sharedItem('mysticenhancementore'),
+  // ★の数 → レベル上げに使う魔鉱とモラの数
+  weaponLevel: Object.fromEntries(WEAPON_EXP.map((exp, i) =>
+    [i + 1, { ore: Math.ceil(exp / EXP_PER_ORE), mora: Math.ceil(exp / ORE_EXP_PER_MORA) }])),
 };
 
 fs.writeFileSync(path.join(ROOT, 'data/materials.json'), `${JSON.stringify({
