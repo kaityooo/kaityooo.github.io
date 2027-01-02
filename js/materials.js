@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const all  = hash === 'all';
     dailyView.hidden = all;
     allView.hidden   = !all;
-    document.querySelectorAll('.view-tab:not([data-page])').forEach(tab => {
+    document.querySelectorAll('.view-tab').forEach(tab => {
       const active = (tab.hash === '#all') === all;
       tab.classList.toggle('is-active', active);
       if (active) tab.setAttribute('aria-current', 'page');
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // 曜日を切り替えるたびに「戻る」の回数が増えないように、履歴を置き換える
   document.querySelector('.site-main').addEventListener('click', e => {
-    const link = e.target.closest('.view-tab:not([data-page]), .day-btn');
+    const link = e.target.closest('.view-tab, .day-btn');
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     history.replaceState(null, '', link.hash || location.pathname);
